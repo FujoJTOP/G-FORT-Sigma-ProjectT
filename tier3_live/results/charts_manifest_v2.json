@@ -1,0 +1,14 @@
+{
+  "chart_prover_v2_7b": {
+    "repo_id": "unsloth/DeepSeek-Prover-V2-7B-bnb-4bit",
+    "local_dir": "e:\\ProjectT\\hf_cache\\charts\\chart_prover_v2_7b",
+    "size_GiB": 4.4872,
+    "sync_s": 649.6
+  },
+  "chart_r1_qwen3_8b": {
+    "repo_id": "unsloth/DeepSeek-R1-0528-Qwen3-8B-bnb-4bit",
+    "local_dir": "e:\\ProjectT\\hf_cache\\charts\\chart_r1_qwen3_8b",
+    "size_GiB": 5.6671,
+    "sync_s": 189.6
+  }
+}

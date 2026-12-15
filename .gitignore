@@ -1,0 +1,52 @@
+# Python / virtual environments / caches
+.venv/
+.uv_cache/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Model weights, HuggingFace caches, and multi-GB binary artifacts
+hf_cache/
+checkpoints/
+tier3_agi/vault_54b/
+*.bin
+*.trit5.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+
+# Rust build artifacts (keep Cargo.toml and src/)
+native_ternary/target/
+
+# SQLite transient journal/WAL files
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# LaTeX intermediate build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+tier3_live/paper/_preview*/
+tier3_live/paper/_test_tex/
+tier3_live/paper/compile_*.txt
+
+# Personal / unrelated documents (strictly excluded from public git history)
+Personal_Narrative_Yuxuanjiang.docx
+*.docx
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

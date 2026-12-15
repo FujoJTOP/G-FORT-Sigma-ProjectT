@@ -1,0 +1,161 @@
+=== The Limits of Emergence: 8-Module Lean 4.36.0 Core Verification Audit ===
+
+--- GFORT.lean                       | LOC=1876 | Decls= 72 | Audited= 28 | PASS (0 sorryAx) ---
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'GFORT.obstruction_impossibility' does not depend on any axioms
+'GFORT.metric_obstruction_lower_bound' does not depend on any axioms
+'GFORT.grounded_metric_obstruction_bound' depends on axioms: [propext, Quot.sound]
+'GFORT.ground_confounding_impossibility' does not depend on any axioms
+'GFORT.coordinate_linearity_separation_all_n' depends on axioms: [propext, Quot.sound]
+'GFORT.pythagorean_risk_decomposition_rat' depends on axioms: [propext, Quot.sound]
+'GFORT.pythagorean_optimal_at_mean' depends on axioms: [propext, Quot.sound]
+'GFORT.sumSqScaled_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFORT.sumSqScaled_eq_zero_iff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFORT.sse_algebra_identity' depends on axioms: [propext, Quot.sound]
+'GFORT.quotientOntology_faithful' depends on axioms: [Quot.sound]
+'GFORT.quotientOntology_universal_minimal' depends on axioms: [Classical.choice, Quot.sound]
+'GFORT.quotientOfOntology_faithful' depends on axioms: [Quot.sound]
+'GFORT.quotientOfOntology_iso_canonical' depends on axioms: [Classical.choice, Quot.sound]
+'GFORT.fiberSplitOntology_faithful_surj' depends on axioms: [Classical.choice]
+'GFORT.fiber_split_exact_anova_drop' depends on axioms: [propext, Quot.sound]
+'GFORT.gaugeTransform_faithful' depends on axioms: [propext]
+'GFORT.gaugeTransform_iso' depends on axioms: [propext]
+'GFORT.conjugacy_orbit_preservation' does not depend on any axioms
+'GFORT.gauge_decoupled_grounded_factorization' does not depend on any axioms
+'GFORT.gqs_canonical_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFORT.domain_conservative_preserves_derivations' does not depend on any axioms
+'GFORT.semantic_preservation_multi_step' does not depend on any axioms
+'GFORT.semantic_preservation_trans' does not depend on any axioms
+'GFORT.fiberSplit_domain_conservative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFORT.quotient_semantic_preservation' depends on axioms: [Quot.sound]
+'GFORT.gauge_domain_conservative' depends on axioms: [propext]
+'GFORT.lyapunov_finite_step_bound' depends on axioms: [propext, Quot.sound]
+'GFORT.lyapunov_strict_acyclicity' depends on axioms: [propext, Quot.sound]
+'GFORT.lyapunov_no_infinite_chain' depends on axioms: [propext, Quot.sound]
+'GFORT.anti_memorization_barrier' depends on axioms: [propext, Quot.sound]
+'GFORT.unstratified_wireheading_exists' does not depend on any axioms
+'GFORT.grounded_stratification_immunity' does not depend on any axioms
+'GFORT.faithful_separates_non_obsEquiv' does not depend on any axioms
+'GFORT.grounded_partial_collapse_impossibility' depends on axioms: [propext, Quot.sound]
+'GFORT.stratified_grounded_reflection_strict_refinement' does not depend on any axioms
+'GFORT.orthogonal_subspace_zero_interference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFORT.deep_nonlinear_orthogonal_preservation' does not depend on any axioms
+'GFORT.finite_hardware_rank_conservation' depends on axioms: [propext, Quot.sound]
+'GFORT.reversible_coupling_bijection' depends on axioms: [propext, Quot.sound]
+'GFORT.coupling_gaugeTransform_sound_iso' depends on axioms: [propext, Quot.sound]
+
+
+--- OW_GFORT.lean                    | LOC= 993 | Decls= 26 | Audited= 13 | PASS (0 sorryAx) ---
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'OWGfort.passive_unidentifiable_active_separable' does not depend on any axioms
+'OWGfort.active_intervention_strict_elimination' depends on axioms: [propext, Quot.sound]
+'OWGfort.safe_intervention_invariant_preservation' does not depend on any axioms
+'OWGfort.safe_galileo_loop_identification' depends on axioms: [propext, Quot.sound]
+'OWGfort.eps_approximate_bisimulation_grounded_bound' depends on axioms: [propext, Quot.sound]
+'OWGfort.contractive_rg_infinite_horizon_stability' depends on axioms: [propext, Quot.sound]
+'OWGfort.renormalization_tower_composition' depends on axioms: [propext, Quot.sound]
+'OWGfort.bidirectional_zoom_controller_soundness' depends on axioms: [propext, Quot.sound]
+'OWGfort.macro_planning_horizon_compression' depends on axioms: [propext, Quot.sound]
+'OWGfort.objective_world_drift_witness_soundness' does not depend on any axioms
+'OWGfort.selective_deprecation_constructive_soundness' depends on axioms: [propext]
+'OWGfort.piecewise_stationary_bounded_reconstructions' depends on axioms: [propext, Quot.sound]
+'OWGfort.tom_cognitive_hierarchy_and_pure_nash_impossibility' depends on axioms: [propext]
+'OWGfort.mdl_derived_autotelic_noisy_tv_immunity' depends on axioms: [propext, Quot.sound]
+'OWGfort.autotelic_curriculum_exhaustion_bound' depends on axioms: [propext, Quot.sound]
+'OWGfort.single_channel_physical_tampering_vulnerability' does not depend on any axioms
+'OWGfort.cross_channel_conservation_completeness' does not depend on any axioms
+'OWGfort.dual_sensor_world_tamper_alarm' depends on axioms: [propext]
+'OWGfort.functorial_alignment_preservation_iso' does not depend on any axioms
+'OWGfort.functorial_alignment_quotient_zero_paralysis' does not depend on any axioms
+
+
+--- OW_CAPACITY_BOUND.lean           | LOC= 197 | Decls=  7 | Audited=  5 | PASS (0 sorryAx) ---
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'OWCapacity.finite_bit_model_pigeonhole_collision' depends on axioms: [propext, Quot.sound]
+'OWCapacity.static_monolith_unbounded_capacity_impossibility' depends on axioms: [propext, Quot.sound]
+'OWCapacity.universal_bit_capacity_lower_bound' depends on axioms: [propext, Quot.sound]
+'OWCapacity.gfort_orthogonal_rank_transformer_param_floor' depends on axioms: [propext, Quot.sound]
+'OWCapacity.gfort_recurrent_factorized_strict_compression' depends on axioms: [propext, Quot.sound]
+
+
+--- GRAND_AGI_THEOREM.lean           | LOC=1127 | Decls= 36 | Audited= 18 | PASS (0 sorryAx) ---
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'GFortSigma.trit5_codec_exact_roundtrip' depends on axioms: [propext, Quot.sound]
+'GFortSigma.trit5_codec_injective' depends on axioms: [propext, Quot.sound]
+'GFortSigma.packed_ternary_vector_fivefold_capacity' depends on axioms: [propext, Quot.sound]
+'GFortSigma.shannon_resident_vram_hard_ceiling' depends on axioms: [propext, Quot.sound]
+'GFortSigma.packing_efficiency_strict_world_gain' depends on axioms: [propext, Quot.sound]
+'GFortSigma.weight_space_factorization_exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFortSigma.recurrent_shared_operator_equivalence_and_param_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GFortSigma.kronecker_operator_action_exact_and_compressed' depends on axioms: [propext, Quot.sound]
+'GFortSigma.chart_local_vram_invariant' depends on axioms: [propext]
+'GFortSigma.exec_trace_exact_latency_law' depends on axioms: [propext, Quot.sound]
+'GFortSigma.pcie_amortization_dominance' depends on axioms: [propext, Quot.sound]
+'GFortSigma.multi_chart_bounded_amortized_gain' depends on axioms: [propext, Quot.sound]
+'GFortSigma.multimodal_product_fiber_intersection' does not depend on any axioms
+'GFortSigma.multimodal_product_strict_disambiguation' does not depend on any axioms
+'GFortSigma.cross_modal_binding_alarm_non_tautological' does not depend on any axioms
+'GFortSigma.embodied_robust_exponential_cbf_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFortSigma.deep_tom_order_k_false_belief_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFortSigma.deep_tom_concrete_deception_and_real_world_defense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GFortSigma.deep_tom_coalition_pareto_dominance' depends on axioms: [propext, Quot.sound]
+'GFortSigma.grand_unified_tier0_to_tier3_agi_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFortSigma.rtx4080_tier3_system_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+--- CLOUD_LLM_OBSTRUCTIONS.lean      | LOC= 538 | Decls= 10 | Audited=  8 | PASS (0 sorryAx) ---
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'CloudLLMObs.bounded_context_frozen_weight_impossibility' depends on axioms: [propext, Quot.sound]
+'CloudLLMObs.passive_corpus_causal_unidentifiability' depends on axioms: [propext]
+'CloudLLMObs.causal_obstruction_inhabited' depends on axioms: [propext]
+'CloudLLMObs.unsound_verifier_ceiling_and_horizon_decay' depends on axioms: [propext, Quot.sound]
+'CloudLLMObs.cloud_network_latency_cbf_violation' depends on axioms: [propext, Quot.sound]
+'CloudLLMObs.stability_plasticity_drift_trilemma' depends on axioms: [propext]
+'CloudLLMObs.correlated_monolith_condorcet_collapse' depends on axioms: [propext, Quot.sound]
+'CloudLLMObs.cloud_llm_six_obstructions_master_theorem' depends on axioms: [propext, Quot.sound]
+
+
+--- AGI_EXISTENCE_THEOREM.lean       | LOC= 456 | Decls=  9 | Audited=  5 | PASS (0 sorryAx) ---
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'AGIExistence.agi_birth_window_sandwich_theorem' depends on axioms: [propext, Quot.sound]
+'AGIExistence.agi_unbounded_external_vault_escapes_monolith_wall' depends on axioms: [propext, Quot.sound]
+'AGIExistence.agi_zero_fp_verification_crushes_error' depends on axioms: [propext, Quot.sound]
+'AGIExistence.agi_constructive_existence_theorem' depends on axioms: [propext, Quot.sound]
+'AGIExistence.agi_structural_necessity_dichotomy' depends on axioms: [propext, Quot.sound]
+
+
+--- ASI_DICHOTOMY_THEOREM.lean       | LOC= 489 | Decls= 16 | Audited=  8 | PASS (0 sorryAx) ---
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'ASIDichotomy.type1_bounded_physical_asi_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ASIDichotomy.type1_asi_concrete_witness' does not depend on any axioms
+'ASIDichotomy.asi_cantor_turing_diagonal_impossibility' depends on axioms: [propext]
+'ASIDichotomy.asi_tarski_self_certification_impossibility' does not depend on any axioms
+'ASIDichotomy.asi_reflexive_strategic_omniscience_impossibility' depends on axioms: [propext]
+'ASIDichotomy.asi_bekenstein_finite_state_collision' depends on axioms: [propext, Quot.sound]
+'ASIDichotomy.asi_causal_probe_query_lower_bound' depends on axioms: [propext, Quot.sound]
+'ASIDichotomy.asi_kolmogorov_incompressibility_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ASIDichotomy.asi_finite_energy_no_singularity_explosion' depends on axioms: [propext, Quot.sound]
+'ASIDichotomy.grand_asi_dichotomy_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+--- EMERGENCE_DEEP_THEOREMS.lean     | LOC= 689 | Decls= 32 | Audited=  8 | PASS (0 sorryAx) ---
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'EmergenceDeepTheorems.condorcet_odd_committee_step_identity' depends on axioms: [propext, Quot.sound]
+'EmergenceDeepTheorems.condorcet_odd_committee_strict_amplification' depends on axioms: [propext, Quot.sound]
+'EmergenceDeepTheorems.condorcet_odd_committee_strict_fp_suppression' depends on axioms: [propext, Quot.sound]
+'EmergenceDeepTheorems.kolmogorov_quantitative_incompressibility_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EmergenceDeepTheorems.kolmogorov_at_least_half_incompressible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EmergenceDeepTheorems.delayed_cbf_exact_margin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmergenceDeepTheorems.superlinear_horizon_scale_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmergenceDeepTheorems.superlinear_horizon_cubic_lower_bound' depends on axioms: [propext, Quot.sound]
+
+
+TOTAL (8 Modules)                | LOC=6365 | Decls=208 | Audited= 93 | ALL_PASS=True

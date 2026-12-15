@@ -1,0 +1,58 @@
+{
+  "theory": "G-FORT (Grounded Functorial Ontology Reconstruction Theory — Hardened v2)",
+  "sympy_version": "1.14.0",
+  "timestamp_utc": "2026-12-14T20:59:55.197444+00:00",
+  "proofs": [
+    {
+      "theorem": "S1: Continuous L2 Pythagorean, Strictly Positive Fiber-Split Drop & Normalized Gibbs-CMI",
+      "pythagorean_residual": "0",
+      "fiber_split_variance_drop_formula": "a*b*delta**2/(a + b)**2",
+      "fiber_split_variance_drop_strictly_positive": true,
+      "gibbs_second_derivative": "1/t",
+      "gibbs_strictly_convex": true,
+      "shannon_cmi_chain_residual": "0",
+      "gibbs_sum_cmi_link_residual": "0",
+      "cross_ratio_determinant_characterization_verified": true,
+      "status": "PROVED"
+    },
+    {
+      "theorem": "S2: Arbitrary-Rank Matrix Orthogonal Null-Space Zero-Interference & Symmetry",
+      "symbolic_symmetry_verified": true,
+      "symbolic_PU_zero": true,
+      "symbolic_idempotent": true,
+      "direct_W0_plus_DeltaW_invariance_verified": true,
+      "concrete_parametric_4x2_interference": "[[0], [0]]",
+      "status": "PROVED"
+    },
+    {
+      "theorem": "S3: Polynomial-Shear Epicycle Diffeomorphism -> Zero-Curvature Linear SO(2)+SO(2) Conjugacy",
+      "left_inverse_residual": "0",
+      "right_inverse_residual": "0",
+      "jacobian_determinant": "1",
+      "raw_curvature_at_w1_0_w2_pi2": "-2*beta",
+      "raw_curvature_strictly_nonzero": true,
+      "canonical_hessian_nonzero_entries": 0,
+      "orbital_invariant_r1_sq_drift": "0",
+      "orbital_invariant_r2_sq_drift": "0",
+      "conjugacy_phi_Traw_minus_A_phi_residual": "0",
+      "status": "PROVED"
+    },
+    {
+      "theorem": "S4: Full 2-Half Alternating Continuous RealNVP Two-Sided Invertibility & Positive Jacobian",
+      "left_inverse_residual": "0",
+      "right_inverse_residual": "0",
+      "half1_jacobian_det": "exp(sa1(x1, x2) + sa2(x1, x2))",
+      "half2_jacobian_det": "exp(sb1(z3, z4) + sb2(z3, z4))",
+      "total_jacobian_strictly_positive_sympy_certified": true,
+      "status": "PROVED"
+    },
+    {
+      "theorem": "S5: Exponential-to-Linear Transition-Law Parameter/MDL Collapse (G o Q o S)",
+      "compression_ratio_formula": "G * m^(K - 1) / K",
+      "base_case_K2_margin_ge_1": "dG*dm/2 + dG + dm + 1 >= 1 > 0",
+      "step_growth_margin_K_ge_2": "(dK*dm + dK + 2*dm + 1) / (K + 1) > 0",
+      "general_asymptotic_limit_m_gt_1": "oo",
+      "status": "PROVED"
+    }
+  ]
+}

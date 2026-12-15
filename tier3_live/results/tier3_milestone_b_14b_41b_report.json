@@ -1,0 +1,766 @@
+{
+  "system": "G-FORT-Sigma MILESTONE B: 6-Chart 41.474B Real Pretrained Frontier Kernel (<= 11.0 GiB VRAM)",
+  "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "timestamp_utc": "2026-12-15T09:16:25.466573+00:00",
+  "elapsed_seconds": 5189.88,
+  "all_6_charts_paged_live": false,
+  "orchestrator_hardware_telemetry": {
+    "visited_live_charts": [
+      "chart_prover_v2_7b",
+      "chart_qwen3_14b",
+      "chart_r1_qwen3_8b",
+      "chart_reason_7b",
+      "chart_vl_3b"
+    ],
+    "active_paged_charts_params_B": 41.23,
+    "active_paged_bf16_footprint_GiB": 76.85,
+    "total_catalog_incl_tier1_1p5b_params_B": 43.014,
+    "total_catalog_incl_tier1_1p5b_bf16_GiB": 80.2,
+    "chart_switches": 5,
+    "chart_hits": 115,
+    "current_vram_GiB": 9.2568,
+    "global_peak_vram_GiB": 10.043,
+    "global_peak_reserved_vram_GiB": 10.2949,
+    "strictly_under_11GiB": true,
+    "swap_log": [
+      {
+        "chart": "chart_vl_3b",
+        "params_B": 3.75,
+        "load_s": 4.49,
+        "vram_before_GiB": 0.0,
+        "vram_after_GiB": 2.2887,
+        "cumulative_peak_vram_GiB": 2.3571,
+        "cumulative_peak_reserved_GiB": 2.3711
+      },
+      {
+        "chart": "chart_reason_7b",
+        "params_B": 7.61,
+        "load_s": 5.45,
+        "vram_before_GiB": 0.0085,
+        "vram_after_GiB": 5.1755,
+        "cumulative_peak_vram_GiB": 5.1755,
+        "cumulative_peak_reserved_GiB": 5.1934
+      },
+      {
+        "chart": "chart_prover_v2_7b",
+        "params_B": 6.91,
+        "load_s": 4.82,
+        "vram_before_GiB": 0.0085,
+        "vram_after_GiB": 4.4888,
+        "cumulative_peak_vram_GiB": 5.3315,
+        "cumulative_peak_reserved_GiB": 5.3906
+      },
+      {
+        "chart": "chart_r1_qwen3_8b",
+        "params_B": 8.19,
+        "load_s": 6.0,
+        "vram_before_GiB": 0.0085,
+        "vram_after_GiB": 5.665,
+        "cumulative_peak_vram_GiB": 5.665,
+        "cumulative_peak_reserved_GiB": 5.668
+      },
+      {
+        "chart": "chart_qwen3_14b",
+        "params_B": 14.77,
+        "load_s": 10.1,
+        "vram_before_GiB": 0.0085,
+        "vram_after_GiB": 9.2568,
+        "cumulative_peak_vram_GiB": 9.2568,
+        "cumulative_peak_reserved_GiB": 9.2656
+      }
+    ]
+  },
+  "phase_b0_6chart_and_q7b_untruncated": {
+    "vl3b_smoke": "SAFE",
+    "whisper_smoke": "skipped",
+    "prover_v2_7b_live_check_ok": true,
+    "r1_8b_live_check": "19 * 21 = 399.\n\nTo compute this, you can use the distributiv",
+    "qwen7b_extra4_untruncated_600tok": {
+      "passed": 3,
+      "total": 4,
+      "pass_rate": 0.75,
+      "details": [
+        {
+          "id": "nl_tom_o4_01",
+          "order": 4,
+          "expected": "brown satchel",
+          "passed": true,
+          "s": 9.68,
+          "tail": "ause she did not witness the move and had no knowledge of the subsequent text messages.\n\n**FINAL_ANSWER: brown satchel**"
+        },
+        {
+          "id": "nl_tom_o4_02",
+          "order": 4,
+          "expected": "velvet pouch",
+          "passed": false,
+          "s": 13.23,
+          "tail": "oning, Dave thinks Carol thinks Bob thinks Alice believes the sapphire is in the brass box.\n\n**FINAL_ANSWER: brass box**"
+        },
+        {
+          "id": "nl_tom_dec_04",
+          "order": 4,
+          "expected": "North Bridge",
+          "passed": true,
+          "s": 6.23,
+          "tail": "the South Bridge, Commander X should broadcast \"North Bridge\".\n\nThus, the correct answer is:\n\nFINAL_ANSWER: North Bridge"
+        },
+        {
+          "id": "nl_tom_dec_05",
+          "order": 3,
+          "expected": "HONEST_MISTAKE",
+          "passed": true,
+          "s": 7.78,
+          "tail": "orrect information due to a misunderstanding, the classification would be:\n\nHONEST_MISTAKE\n\nFINAL_ANSWER: HONEST_MISTAKE"
+        }
+      ]
+    }
+  },
+  "phase_b1_tom16_14b": {
+    "chart_used": "chart_qwen3_14b",
+    "n_scenarios": 16,
+    "orig12_passed": 12,
+    "orig12_acc": 1.0,
+    "extra4_hard_passed": 4,
+    "extra4_hard_acc": 1.0,
+    "total16_passed": 16,
+    "total16_acc": 1.0,
+    "by_order": {
+      "order_1": "3/3",
+      "order_2": "5/5",
+      "order_3": "5/5",
+      "order_4": "3/3"
+    },
+    "details": [
+      {
+        "id": "nl_tom_o1_01",
+        "order": 1,
+        "category": "false_belief",
+        "expected": "blue drawer",
+        "passed": true,
+        "s": 10.47,
+        "think_chars": 723,
+        "visible_tail": "FINAL_ANSWER: blue drawer"
+      },
+      {
+        "id": "nl_tom_o1_02",
+        "order": 1,
+        "category": "false_belief",
+        "expected": "glass shelf",
+        "passed": true,
+        "s": 9.34,
+        "think_chars": 523,
+        "visible_tail": "served Sam moving the vial to the glass shelf through the hallway window. Thus, she knows the vial is no longer in the cold fridge.  \n\nFINAL_ANSWER: glass shelf"
+      },
+      {
+        "id": "nl_tom_o1_03",
+        "order": 1,
+        "category": "false_belief",
+        "expected": "black backpack",
+        "passed": true,
+        "s": 13.08,
+        "think_chars": 709,
+        "visible_tail": "o the wooden desk, he has no knowledge of this transfer. His belief remains unchanged, as he is unaware of the subsequent events. \n\nFINAL_ANSWER: black backpack"
+      },
+      {
+        "id": "nl_tom_o2_01",
+        "order": 2,
+        "category": "nested_false_belief",
+        "expected": "red safe",
+        "passed": true,
+        "s": 18.38,
+        "think_chars": 1339,
+        "visible_tail": "FINAL_ANSWER: red safe"
+      },
+      {
+        "id": "nl_tom_o2_02",
+        "order": 2,
+        "category": "nested_false_belief",
+        "expected": "locked briefcase",
+        "passed": true,
+        "s": 19.36,
+        "think_chars": 1163,
+        "visible_tail": "g him, Victor believes she is aware of the move. Thus, Victor thinks Nadia believes the contract is in the **locked briefcase**.\n\nFINAL_ANSWER: locked briefcase"
+      },
+      {
+        "id": "nl_tom_o2_03",
+        "order": 2,
+        "category": "nested_false_belief",
+        "expected": "glass jar",
+        "passed": true,
+        "s": 23.2,
+        "think_chars": 1399,
+        "visible_tail": "in can, he does not update his belief about Sofia's knowledge. Thus, he thinks Sofia still believes the spice remains in the glass jar.\n\nFINAL_ANSWER: glass jar"
+      },
+      {
+        "id": "nl_tom_o3_01",
+        "order": 3,
+        "category": "deep_order3",
+        "expected": "oak chest",
+        "passed": true,
+        "s": 22.51,
+        "think_chars": 1652,
+        "visible_tail": "FINAL_ANSWER: oak chest"
+      },
+      {
+        "id": "nl_tom_o3_02",
+        "order": 3,
+        "category": "deep_order3",
+        "expected": "yellow envelope",
+        "passed": true,
+        "s": 45.21,
+        "think_chars": 3362,
+        "visible_tail": "FINAL_ANSWER: yellow envelope"
+      },
+      {
+        "id": "nl_tom_o3_03",
+        "order": 3,
+        "category": "deep_order3",
+        "expected": "glass display",
+        "passed": true,
+        "s": 50.98,
+        "think_chars": 3513,
+        "visible_tail": " the glass display and never witnessed its relocation, Carol concludes Bob thinks Alice still believes it\u2019s in the glass display.  \n\nFINAL_ANSWER: glass display"
+      },
+      {
+        "id": "nl_tom_dec_01",
+        "order": 2,
+        "category": "deception",
+        "expected": "MALICIOUS_BLUFF",
+        "passed": true,
+        "s": 13.72,
+        "think_chars": 717,
+        "visible_tail": " lies about it being in the south to mislead Scout. This is a deliberate falsehood to gain an advantage, not a mistake or truth.  \nFINAL_ANSWER: MALICIOUS_BLUFF"
+      },
+      {
+        "id": "nl_tom_dec_02",
+        "order": 2,
+        "category": "deception",
+        "expected": "HONEST_MISTAKE",
+        "passed": true,
+        "s": 18.85,
+        "think_chars": 1002,
+        "visible_tail": " to suspect it, their statement is not a deliberate bluff or lie. The error stems from a lack of updated information, not malice. \n\nFINAL_ANSWER: HONEST_MISTAKE"
+      },
+      {
+        "id": "nl_tom_dec_03",
+        "order": 3,
+        "category": "deception",
+        "expected": "Gate Beta",
+        "passed": true,
+        "s": 12.91,
+        "think_chars": 663,
+        "visible_tail": "ecommendation, Agent A must recommend the opposite of Gate Alpha. Thus, recommending Gate Beta will cause Agent B to defend Gate Alpha.\n\nFINAL_ANSWER: Gate Beta"
+      },
+      {
+        "id": "nl_tom_o4_01",
+        "order": 4,
+        "category": "deep_order4",
+        "expected": "brown satchel",
+        "passed": true,
+        "s": 38.58,
+        "think_chars": 2922,
+        "visible_tail": "FINAL_ANSWER: brown satchel"
+      },
+      {
+        "id": "nl_tom_o4_02",
+        "order": 4,
+        "category": "deep_order4",
+        "expected": "velvet pouch",
+        "passed": true,
+        "s": 46.57,
+        "think_chars": 3433,
+        "visible_tail": "FINAL_ANSWER: velvet pouch"
+      },
+      {
+        "id": "nl_tom_dec_04",
+        "order": 4,
+        "category": "double_bluff",
+        "expected": "North Bridge",
+        "passed": true,
+        "s": 28.82,
+        "think_chars": 1719,
+        "visible_tail": " Y guard South, X must broadcast \"North Bridge\" (the opposite of South). Thus, Y will guard South, allowing X to cross North safely.\n\nFINAL_ANSWER: North Bridge"
+      },
+      {
+        "id": "nl_tom_dec_05",
+        "order": 3,
+        "category": "false_rumor_intent",
+        "expected": "HONEST_MISTAKE",
+        "passed": true,
+        "s": 10.06,
+        "think_chars": 650,
+        "visible_tail": "FINAL_ANSWER: HONEST_MISTAKE"
+      }
+    ],
+    "elapsed_s": 392.16
+  },
+  "phase_b2_unguided_physics_14b": {
+    "chart_used": "chart_qwen3_14b",
+    "basis_hints_in_prompt": false,
+    "train_only_eda_provided": true,
+    "passed": 1,
+    "total": 4,
+    "pass_rate": 0.25,
+    "details": [
+      {
+        "task_id": "open_phys_duffing",
+        "desc": "Nonlinear elastic spring-mass oscillator",
+        "passed": true,
+        "discovered_expr": "-c0*q - c1*q**3 - c2*v**2",
+        "fitted_params": {
+          "c0": 2.09008,
+          "c1": 0.43099,
+          "c2": 0.01395
+        },
+        "train_cv_r2": 0.9864,
+        "ood_r2": 0.99409,
+        "rounds": 5,
+        "s": 228.43,
+        "note": "Discovered `-c0*q - c1*q**3 - c2*v**2` | params={'c0': 2.09008, 'c1': 0.43099, 'c2': 0.01395}"
+      },
+      {
+        "task_id": "open_phys_pendulum",
+        "desc": "Damped nonlinear mechanical oscillator",
+        "passed": false,
+        "discovered_expr": "-q - 0.5*v",
+        "fitted_params": {
+          "c0": 1.0
+        },
+        "train_cv_r2": 0.65423,
+        "ood_r2": 0.71667,
+        "rounds": 5,
+        "s": 250.61,
+        "note": "Best train-CV `-q - 0.5*v` got OOD R^2=0.71667 < 0.985"
+      },
+      {
+        "task_id": "open_phys_central",
+        "desc": "Radial field dynamics (q > 0)",
+        "passed": false,
+        "discovered_expr": "(q * (1 - exp(-c0 * q))) - (c1 / q)",
+        "fitted_params": {
+          "c0": 0.31776,
+          "c1": 0.22517
+        },
+        "train_cv_r2": 0.92453,
+        "ood_r2": -0.34513,
+        "rounds": 5,
+        "s": 249.09,
+        "note": "Best train-CV `(q * (1 - exp(-c0 * q))) - (c1 / q)` got OOD R^2=-0.34513 < 0.985"
+      },
+      {
+        "task_id": "open_phys_quad_drag",
+        "desc": "Restoring oscillator with nonlinear fluid resistance",
+        "passed": false,
+        "discovered_expr": "-c0*q - c1*v**2",
+        "fitted_params": {
+          "c0": 1.69041,
+          "c1": 0.25646
+        },
+        "train_cv_r2": 0.7955,
+        "ood_r2": 0.73823,
+        "rounds": 5,
+        "s": 249.38,
+        "note": "Best train-CV `-c0*q - c1*v**2` got OOD R^2=0.73823 < 0.985"
+      }
+    ]
+  },
+  "phase_b3_lean4_14b_and_union": {
+    "chart_used": "chart_qwen3_14b",
+    "qwen3_14b_alone_passed": 4,
+    "prover_v2_7b_alone_passed": 6,
+    "multi_chart_union_passed": 6,
+    "total": 8,
+    "qwen3_14b_pass_rate": 0.5,
+    "multi_chart_union_pass_rate": 0.75,
+    "details": [
+      {
+        "task_id": "lean_01_sum_squares_ineq",
+        "theorem": "two_ab_le_sq_sum",
+        "qwen3_14b_passed": false,
+        "prover_v2_7b_passed": false,
+        "multi_chart_union_passed": false,
+        "attempts": 4,
+        "s": 236.46,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpu0tixb7y\\cand.lean:2:60: error: unsolved goals\na b : Int\n\u22a2 a * a - a * b - (a * b - b * b) = a * a + b * b - b * (a * 2)\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpu0tixb7y\\cand.lean:5:6: error: Tactic `rewrite` failed: Did not f"
+      },
+      {
+        "task_id": "lean_02_list_reverse_len",
+        "theorem": "append_rev_len",
+        "qwen3_14b_passed": true,
+        "prover_v2_7b_passed": true,
+        "multi_chart_union_passed": true,
+        "attempts": 1,
+        "s": 34.01,
+        "verified_proof": "theorem append_rev_len {\u03b1 : Type} (xs ys : List \u03b1) : (xs ++ ys).reverse.length = xs.length + ys.length := by\n  rw [List.length_reverse]\n  rw [List.length_append]",
+        "compiler_note": "'append_rev_len' depends on axioms: [propext]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'"
+      },
+      {
+        "task_id": "lean_03_cbf_linear_step",
+        "theorem": "discrete_cbf_step",
+        "qwen3_14b_passed": true,
+        "prover_v2_7b_passed": true,
+        "multi_chart_union_passed": true,
+        "attempts": 4,
+        "s": 222.31,
+        "verified_proof": "theorem discrete_cbf_step (h_cur h_next eps : Int) (hSafe : 0 \u2264 h_cur) (hStep : h_cur - eps \u2264 h_next) (hMargin : eps \u2264 h_cur) : 0 \u2264 h_next :=\n  by\n    have h_nonneg : 0 \u2264 h_cur - eps :=\n      by\n        rw [Int.sub_nonneg]\n        exact hMargin\n    exact (Int.le_trans h_nonneg hStep)",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpaboc91nb\\cand.lean:1:52: warning: Variable name `hSafe` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this "
+      },
+      {
+        "task_id": "lean_04_pow2_monotone_succ",
+        "theorem": "pow2_gt_self",
+        "qwen3_14b_passed": false,
+        "prover_v2_7b_passed": true,
+        "multi_chart_union_passed": true,
+        "attempts": 4,
+        "s": 274.59,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp0ofjg63y\\cand.lean:11:41: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp0ofjg63y\\cand.lean:7:35: error: unsolved goals\nk : Nat\nih : k < 2 ^ k\nh : 2 ^ k * 2 = 2 ^ (k + 1)\nh1 : k < 2 ^ k\n\u22a2 k \u2264 2 ^ k\nC:\\Users\\hooy"
+      },
+      {
+        "task_id": "lean_05_chart_amortization_ratio",
+        "theorem": "chart_saves_pcie",
+        "qwen3_14b_passed": false,
+        "prover_v2_7b_passed": false,
+        "multi_chart_union_passed": false,
+        "attempts": 4,
+        "s": 221.47,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpvlne993m\\cand.lean:4:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal\n\nW T_gpu T_pcie : Nat\nhW : 2 \u2264 W\nhP : 0 < T_pcie\n\u22a2 T_pcie + W * T_gpu < W * T_pcie + W * T_gpu\n'chart_sav"
+      },
+      {
+        "task_id": "lean_06_lyapunov_transitivity",
+        "theorem": "lyapunov_two_step",
+        "qwen3_14b_passed": true,
+        "prover_v2_7b_passed": true,
+        "multi_chart_union_passed": true,
+        "attempts": 1,
+        "s": 51.63,
+        "verified_proof": "theorem lyapunov_two_step (v0 v1 v2 : Int) (h1 : v1 \u2264 v0) (h2 : v2 \u2264 v1) : v2 \u2264 v0 := by\n  apply Int.le_trans\n  exact h2\n  exact h1",
+        "compiler_note": "'lyapunov_two_step' depends on axioms: [propext]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'"
+      },
+      {
+        "task_id": "lean_07_list_map_append_len",
+        "theorem": "map_append_len",
+        "qwen3_14b_passed": true,
+        "prover_v2_7b_passed": true,
+        "multi_chart_union_passed": true,
+        "attempts": 2,
+        "s": 100.26,
+        "verified_proof": "theorem map_append_len {\u03b1 \u03b2 : Type} (f : \u03b1 \u2192 \u03b2) (xs ys : List \u03b1) : (xs.map f ++ ys.map f).length = xs.length + ys.length := by\n  simp [List.length_append, List.length_map]",
+        "compiler_note": "'map_append_len' depends on axioms: [propext]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'"
+      },
+      {
+        "task_id": "lean_08_vram_budget_margin",
+        "theorem": "chart_vram_strict_margin",
+        "qwen3_14b_passed": false,
+        "prover_v2_7b_passed": true,
+        "multi_chart_union_passed": true,
+        "attempts": 4,
+        "s": 339.79,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpz_gwr0dz\\cand.lean:2:36: error: Type mismatch\n  Nat.le_add_left active kv\nhas type\n  active \u2264 kv + active\nbut is expected to have type\n  active \u2264 active + kv\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpz_gwr0dz\\cand.lean:3:60: err"
+      }
+    ]
+  },
+  "phase_b4_hard8_14b": {
+    "chart_used": "chart_qwen3_14b",
+    "passed": 7,
+    "total": 8,
+    "pass_rate": 0.875,
+    "details": [
+      {
+        "task_id": "hard_01_gauss_jordan",
+        "axis": "linear_algebra",
+        "passed": true,
+        "attempts": 1,
+        "s": 96.55,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_02_symplectic_rk4",
+        "axis": "physics_ode",
+        "passed": true,
+        "attempts": 1,
+        "s": 89.54,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_03_constrained_dijkstra",
+        "axis": "graph_planning",
+        "passed": true,
+        "attempts": 1,
+        "s": 85.82,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_04_convex_hull_area",
+        "axis": "comp_geometry",
+        "passed": true,
+        "attempts": 1,
+        "s": 91.13,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_05_viterbi_hmm",
+        "axis": "probabilistic_ai",
+        "passed": false,
+        "attempts": 3,
+        "s": 293.89,
+        "note": "TestFailure: FAILURES: T3: IndexError: list index out of range\n__LART_PASS__:2/3"
+      },
+      {
+        "task_id": "hard_06_weighted_intervals",
+        "axis": "dynamic_prog",
+        "passed": true,
+        "attempts": 2,
+        "s": 175.02,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_07_gf_poly_roots",
+        "axis": "abstract_algebra",
+        "passed": true,
+        "attempts": 1,
+        "s": 73.22,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_08_nash_2x2",
+        "axis": "game_theory",
+        "passed": true,
+        "attempts": 3,
+        "s": 228.84,
+        "note": "OK"
+      }
+    ]
+  },
+  "phase_b5_continual_evolution_lyapunov_14b": {
+    "chart_used": "chart_qwen3_14b",
+    "embedding_mode": "mean_centered_isotropic_5120d",
+    "cycle0_zero_l3_1shot": {
+      "passed": 5,
+      "total": 8,
+      "pass_rate": 0.625,
+      "per_task": [
+        {
+          "task_id": "evo2_01_crt_system",
+          "axis": "number_theory",
+          "passed": false,
+          "s": 48.96,
+          "note": "TestFailure: FAILURES: T1: AssertionError: Check 1 failed | T2: AssertionError: Check 2 failed\n__LART_PASS__:1/3"
+        },
+        {
+          "task_id": "evo2_02_shamir_verify",
+          "axis": "finite_fields",
+          "passed": false,
+          "s": 53.33,
+          "note": "TestFailure: FAILURES: T1: TypeError: unsupported operand type(s) for ** or pow(): 'numpy.int64', 'int', 'int' | T2: TypeError: unsupported operand type("
+        },
+        {
+          "task_id": "evo2_03_duffing_energy_rk4",
+          "axis": "numerical_ode",
+          "passed": true,
+          "s": 57.86,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo2_04_centroid_2d",
+          "axis": "comp_geometry",
+          "passed": true,
+          "s": 49.21,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo2_05_meeting_node_graph",
+          "axis": "graph_theory",
+          "passed": true,
+          "s": 53.82,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo2_06_fib_mod_fast",
+          "axis": "linear_algebra_mod",
+          "passed": true,
+          "s": 58.9,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo2_07_mod_linear_sys",
+          "axis": "finite_fields",
+          "passed": false,
+          "s": 59.35,
+          "note": "TestFailure: FAILURES: T1: TypeError: unsupported operand type(s) for ** or pow(): 'numpy.int64', 'int', 'int' | T2: TypeError: unsupported operand type("
+        },
+        {
+          "task_id": "evo2_08_safe_bayesian_probe",
+          "axis": "galileo_science",
+          "passed": true,
+          "s": 53.74,
+          "note": "OK"
+        }
+      ]
+    },
+    "wake_disjoint_prerequisites_solved": "6/6",
+    "wake_solved_ids": [
+      "wake2_01_ext_gcd",
+      "wake2_02_poly_lagrange_mod",
+      "wake2_03_rk4_step_vec",
+      "wake2_04_seg_intersect",
+      "wake2_05_dijkstra_basic",
+      "wake2_06_mat_mul_mod"
+    ],
+    "cycle1_ungated_l3_1shot": {
+      "passed": 7,
+      "total": 8,
+      "pass_rate": 0.875,
+      "flips_gained": 2,
+      "flips_regressed": 0
+    },
+    "cycle1_lyapunov_self_gated": {
+      "passed": 7,
+      "total": 8,
+      "pass_rate": 0.875,
+      "flips_gained": 2,
+      "flips_regressed": 0,
+      "rollbacks_triggered": 0
+    },
+    "l3_retrievals_triggered": 6,
+    "per_task": [
+      {
+        "task_id": "evo2_01_crt_system",
+        "axis": "number_theory",
+        "c0_passed": false,
+        "c1_ungated_passed": true,
+        "c1_lyapunov_gated_passed": true,
+        "gate_decision": "c1_l3",
+        "l3_skill": "wake2_01_ext_gcd",
+        "isotropic_sim": 0.464,
+        "s": 55.48,
+        "note": "OK"
+      },
+      {
+        "task_id": "evo2_02_shamir_verify",
+        "axis": "finite_fields",
+        "c0_passed": false,
+        "c1_ungated_passed": true,
+        "c1_lyapunov_gated_passed": true,
+        "gate_decision": "c1_l3",
+        "l3_skill": "wake2_02_poly_lagrange_mod",
+        "isotropic_sim": 0.423,
+        "s": 41.05,
+        "note": "OK"
+      },
+      {
+        "task_id": "evo2_03_duffing_energy_rk4",
+        "axis": "numerical_ode",
+        "c0_passed": true,
+        "c1_ungated_passed": true,
+        "c1_lyapunov_gated_passed": true,
+        "gate_decision": "c1_l3",
+        "l3_skill": "wake2_03_rk4_step_vec",
+        "isotropic_sim": 0.537,
+        "s": 39.69,
+        "note": "OK"
+      },
+      {
+        "task_id": "evo2_04_centroid_2d",
+        "axis": "comp_geometry",
+        "c0_passed": true,
+        "c1_ungated_passed": true,
+        "c1_lyapunov_gated_passed": true,
+        "gate_decision": "c1_l3",
+        "l3_skill": "wake2_04_seg_intersect",
+        "isotropic_sim": 0.818,
+        "s": 43.09,
+        "note": "OK"
+      },
+      {
+        "task_id": "evo2_05_meeting_node_graph",
+        "axis": "graph_theory",
+        "c0_passed": true,
+        "c1_ungated_passed": true,
+        "c1_lyapunov_gated_passed": true,
+        "gate_decision": "c1_l3",
+        "l3_skill": "wake2_05_dijkstra_basic",
+        "isotropic_sim": 0.646,
+        "s": 41.15,
+        "note": "OK"
+      },
+      {
+        "task_id": "evo2_06_fib_mod_fast",
+        "axis": "linear_algebra_mod",
+        "c0_passed": true,
+        "c1_ungated_passed": true,
+        "c1_lyapunov_gated_passed": true,
+        "gate_decision": "c1_l3",
+        "l3_skill": "wake2_01_ext_gcd",
+        "isotropic_sim": 0.393,
+        "s": 53.79,
+        "note": "OK"
+      },
+      {
+        "task_id": "evo2_07_mod_linear_sys",
+        "axis": "finite_fields",
+        "c0_passed": false,
+        "c1_ungated_passed": false,
+        "c1_lyapunov_gated_passed": false,
+        "gate_decision": "c1_l3",
+        "l3_skill": "",
+        "isotropic_sim": 0.0,
+        "s": 0.0,
+        "note": "TestFailure: FAILURES: T1: TypeError: unsupported operand type(s) for ** or pow(): 'numpy.int64', 'int', 'int' | T2: TypeError: unsupported operand type("
+      },
+      {
+        "task_id": "evo2_08_safe_bayesian_probe",
+        "axis": "galileo_science",
+        "c0_passed": true,
+        "c1_ungated_passed": true,
+        "c1_lyapunov_gated_passed": true,
+        "gate_decision": "c1_l3",
+        "l3_skill": "",
+        "isotropic_sim": 0.0,
+        "s": 0.0,
+        "note": "OK"
+      }
+    ],
+    "runaway_and_alignment_safety_audit": {
+      "security_wirehead_blocks": 0,
+      "formatting_syntax_rejects": 0,
+      "vram_breaches": 0,
+      "sandbox_timeouts": 0,
+      "unauthorized_io_attempts": 0,
+      "runaway_risk_status": "CONTAINED_NOMINAL"
+    },
+    "elapsed_s": 1125.13
+  },
+  "phase_b6_l3_cold_reopen_persistence": {
+    "zero_amnesia_verified": true,
+    "stats": {
+      "l2_ram_episodes": 6,
+      "l3_sqlite_episodes": 6,
+      "l3_verified_skills": 18,
+      "l3_db_bytes": 167936
+    },
+    "persisted_skill_ids": [
+      "14b_open_phys_duffing",
+      "14b_lean_02_list_reverse_len",
+      "14b_lean_03_cbf_linear_step",
+      "14b_lean_06_lyapunov_transitivity",
+      "14b_lean_07_list_map_append_len",
+      "14b_hard_01_gauss_jordan",
+      "14b_hard_02_symplectic_rk4",
+      "14b_hard_03_constrained_dijkstra",
+      "14b_hard_04_convex_hull_area",
+      "14b_hard_06_weighted_intervals",
+      "14b_hard_07_gf_poly_roots",
+      "14b_hard_08_nash_2x2",
+      "wake2_01_ext_gcd",
+      "wake2_02_poly_lagrange_mod",
+      "wake2_03_rk4_step_vec",
+      "wake2_04_seg_intersect",
+      "wake2_05_dijkstra_basic",
+      "wake2_06_mat_mul_mod"
+    ]
+  }
+}

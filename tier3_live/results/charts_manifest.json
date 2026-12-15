@@ -1,0 +1,20 @@
+{
+  "chart_audio_whisper": {
+    "repo_id": "openai/whisper-small",
+    "local_dir": "e:\\ProjectT\\hf_cache\\charts\\chart_audio_whisper",
+    "size_GiB": 0.9047,
+    "sync_s": 264.8
+  },
+  "chart_vl_3b": {
+    "repo_id": "unsloth/Qwen2.5-VL-3B-Instruct-bnb-4bit",
+    "local_dir": "e:\\ProjectT\\hf_cache\\charts\\chart_vl_3b",
+    "size_GiB": 2.3034,
+    "sync_s": 677.7
+  },
+  "chart_reason_7b": {
+    "repo_id": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
+    "local_dir": "e:\\ProjectT\\hf_cache\\charts\\chart_reason_7b",
+    "size_GiB": 5.1811,
+    "sync_s": 3299.4
+  }
+}

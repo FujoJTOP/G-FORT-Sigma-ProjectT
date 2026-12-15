@@ -1,0 +1,8 @@
+{
+  "chart_qwen3_14b": {
+    "repo_id": "unsloth/Qwen3-14B-bnb-4bit",
+    "local_dir": "e:\\ProjectT\\hf_cache\\charts\\chart_qwen3_14b",
+    "size_GiB": 9.2618,
+    "sync_s": 637.1
+  }
+}

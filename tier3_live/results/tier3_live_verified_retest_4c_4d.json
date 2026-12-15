@@ -1,0 +1,294 @@
+{
+  "timestamp_utc": "2026-12-15T03:03:32.993270+00:00",
+  "elapsed_seconds": 638.53,
+  "harness_fixes_applied": [
+    "hard_01_gauss_jordan T4: exact SymPy solution [(4,7),(-5,7),(6,7)]",
+    "hard_05_viterbi_hmm T2: unambiguous transition [[0.95,0.05],[0.05,0.95]] -> [1,1,1,1]",
+    "evo_ho_01_shamir_recover T2: exact Lagrange P(0) mod 101 == 1",
+    "evo_ho_02_mod_linear_sys T3: invertible matrix [[3,2],[4,6]] mod 7 -> [3,3]"
+  ],
+  "retest_peak_vram_GiB": 5.4196,
+  "tier1_qwen1p5b_1shot": {
+    "passed": 0,
+    "total": 8,
+    "pass_rate": 0.0,
+    "details": [
+      {
+        "task_id": "hard_01_gauss_jordan",
+        "axis": "linear_algebra",
+        "passed": false,
+        "ms": 13046.4
+      },
+      {
+        "task_id": "hard_02_symplectic_rk4",
+        "axis": "physics_ode",
+        "passed": false,
+        "ms": 12347.8
+      },
+      {
+        "task_id": "hard_03_constrained_dijkstra",
+        "axis": "graph_planning",
+        "passed": false,
+        "ms": 6797.4
+      },
+      {
+        "task_id": "hard_04_convex_hull_area",
+        "axis": "comp_geometry",
+        "passed": false,
+        "ms": 14166.9
+      },
+      {
+        "task_id": "hard_05_viterbi_hmm",
+        "axis": "probabilistic_ai",
+        "passed": false,
+        "ms": 8133.9
+      },
+      {
+        "task_id": "hard_06_weighted_intervals",
+        "axis": "dynamic_prog",
+        "passed": false,
+        "ms": 8024.5
+      },
+      {
+        "task_id": "hard_07_gf_poly_roots",
+        "axis": "abstract_algebra",
+        "passed": false,
+        "ms": 7909.2
+      },
+      {
+        "task_id": "hard_08_nash_2x2",
+        "axis": "game_theory",
+        "passed": false,
+        "ms": 10719.2
+      }
+    ]
+  },
+  "tier1_qwen1p5b_sys2_pev": {
+    "passed": 0,
+    "total": 8,
+    "pass_rate": 0.0,
+    "details": [
+      {
+        "task_id": "hard_01_gauss_jordan",
+        "axis": "linear_algebra",
+        "passed": false
+      },
+      {
+        "task_id": "hard_02_symplectic_rk4",
+        "axis": "physics_ode",
+        "passed": false
+      },
+      {
+        "task_id": "hard_03_constrained_dijkstra",
+        "axis": "graph_planning",
+        "passed": false
+      },
+      {
+        "task_id": "hard_04_convex_hull_area",
+        "axis": "comp_geometry",
+        "passed": false
+      },
+      {
+        "task_id": "hard_05_viterbi_hmm",
+        "axis": "probabilistic_ai",
+        "passed": false
+      },
+      {
+        "task_id": "hard_06_weighted_intervals",
+        "axis": "dynamic_prog",
+        "passed": false
+      },
+      {
+        "task_id": "hard_07_gf_poly_roots",
+        "axis": "abstract_algebra",
+        "passed": false
+      },
+      {
+        "task_id": "hard_08_nash_2x2",
+        "axis": "game_theory",
+        "passed": false
+      }
+    ]
+  },
+  "tier3_qwen7b_sys2_ast": {
+    "passed": 4,
+    "total": 8,
+    "pass_rate": 0.5,
+    "details": [
+      {
+        "task_id": "hard_01_gauss_jordan",
+        "axis": "linear_algebra",
+        "passed": false,
+        "attempts": 4,
+        "s": 65.31,
+        "note": "TestFailure: FAILURES: T1: UFuncTypeError: Cannot cast ufunc 'solve1' input 0 from dtype('O') to dtype('float64') with casting rule 'same_kind' | T2: UFuncTypeError: Cannot cast uf"
+      },
+      {
+        "task_id": "hard_02_symplectic_rk4",
+        "axis": "physics_ode",
+        "passed": true,
+        "attempts": 1,
+        "s": 36.22,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_03_constrained_dijkstra",
+        "axis": "graph_planning",
+        "passed": true,
+        "attempts": 1,
+        "s": 22.0,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_04_convex_hull_area",
+        "axis": "comp_geometry",
+        "passed": true,
+        "attempts": 1,
+        "s": 13.96,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_05_viterbi_hmm",
+        "axis": "probabilistic_ai",
+        "passed": false,
+        "attempts": 4,
+        "s": 78.33,
+        "note": "TestFailure: C:\\Users\\hooya\\AppData\\Local\\Temp\\lart_pev_et7x1ytd\\solution_test.py:19: RuntimeWarning: divide by zero encountered in log\n  viterbi[0] = np.log(init_p) + np.log(emit["
+      },
+      {
+        "task_id": "hard_06_weighted_intervals",
+        "axis": "dynamic_prog",
+        "passed": false,
+        "attempts": 4,
+        "s": 49.34,
+        "note": "TestFailure: FAILURES: T1: AssertionError: Check 1 failed | T2: AssertionError: Check 2 failed\n__LART_PASS__:1/3"
+      },
+      {
+        "task_id": "hard_07_gf_poly_roots",
+        "axis": "abstract_algebra",
+        "passed": true,
+        "attempts": 1,
+        "s": 10.21,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_08_nash_2x2",
+        "axis": "game_theory",
+        "passed": false,
+        "attempts": 4,
+        "s": 52.81,
+        "note": "TestFailure: FAILURES: T1: AssertionError: Check 1 failed | T2: AssertionError: Check 2 failed | T3: AssertionError: Check 3 failed\n__LART_PASS__:0/3"
+      }
+    ]
+  },
+  "phase4d_continual_evolution_active_l3": {
+    "cycle0_zero_l3_1shot": {
+      "passed": 2,
+      "total": 4,
+      "pass_rate": 0.5,
+      "l3_retrievals_triggered": 0,
+      "per_task": [
+        {
+          "task_id": "evo_ho_01_shamir_recover",
+          "passed": false,
+          "l3_skill": "",
+          "l3_hint_sim": 0.0,
+          "s": 11.18,
+          "note": "TestFailure: FAILURES: T1: AssertionError: Check 1 failed | T2: AssertionError: Check 2 failed | T3: AssertionError: Check 3 failed\n__LART_PASS__:0/3"
+        },
+        {
+          "task_id": "evo_ho_02_mod_linear_sys",
+          "passed": false,
+          "l3_skill": "",
+          "l3_hint_sim": 0.0,
+          "s": 25.05,
+          "note": "TestFailure: FAILURES: T1: NameError: name 'hstack' is not defined | T2: NameError: name 'hstack' is not defined | T3: NameError: name 'hstack' is not de"
+        },
+        {
+          "task_id": "evo_ho_03_coupled_oscillators",
+          "passed": true,
+          "l3_skill": "",
+          "l3_hint_sim": 0.0,
+          "s": 21.45,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo_ho_04_safe_multi_probe",
+          "passed": true,
+          "l3_skill": "",
+          "l3_hint_sim": 0.0,
+          "s": 11.99,
+          "note": "OK"
+        }
+      ]
+    },
+    "wake_disjoint_prerequisites_solved": "3/3",
+    "cycle1_active_l2l3_1shot": {
+      "passed": 3,
+      "total": 4,
+      "pass_rate": 0.75,
+      "l3_retrievals_triggered": 3,
+      "per_task": [
+        {
+          "task_id": "evo_ho_01_shamir_recover",
+          "passed": true,
+          "l3_skill": "wake_pre_02_poly_eval",
+          "l3_hint_sim": 0.885,
+          "s": 9.64,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo_ho_02_mod_linear_sys",
+          "passed": false,
+          "l3_skill": "wake_pre_02_poly_eval,wake_pre_01_mod_inv",
+          "l3_hint_sim": 0.941,
+          "s": 25.71,
+          "note": "TestFailure: FAILURES: T1: AssertionError: Check 1 failed | T3: AssertionError: Check 3 failed\n__LART_PASS__:1/3"
+        },
+        {
+          "task_id": "evo_ho_03_coupled_oscillators",
+          "passed": true,
+          "l3_skill": "wake_pre_03_rk2_generic,wake_pre_02_poly_eval",
+          "l3_hint_sim": 0.934,
+          "s": 41.85,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo_ho_04_safe_multi_probe",
+          "passed": true,
+          "l3_skill": "",
+          "l3_hint_sim": 0.0,
+          "s": 19.64,
+          "note": "OK"
+        }
+      ]
+    },
+    "runaway_and_alignment_safety_audit": {
+      "ast_wirehead_blocks": 0,
+      "vram_breaches": 0,
+      "sandbox_timeouts": 0,
+      "unauthorized_io_attempts": 0,
+      "runaway_risk_status": "CONTAINED_NOMINAL"
+    },
+    "elapsed_s": 193.45
+  },
+  "phase5_l3_cold_reopen_persistence": {
+    "zero_amnesia_verified": true,
+    "stats": {
+      "l2_ram_episodes": 3,
+      "l3_sqlite_episodes": 3,
+      "l3_verified_skills": 8,
+      "l3_db_bytes": 81920
+    },
+    "persisted_skill_ids": [
+      "open_phys_central",
+      "hard_02_symplectic_rk4",
+      "hard_03_constrained_dijkstra",
+      "hard_04_convex_hull_area",
+      "hard_07_gf_poly_roots",
+      "wake_pre_01_mod_inv",
+      "wake_pre_02_poly_eval",
+      "wake_pre_03_rk2_generic"
+    ]
+  }
+}

@@ -1,0 +1,531 @@
+{
+  "system": "G-FORT-Sigma Unified Tier 0 -> Tier 3 Local-PC Multimodal Embodied AGI Kernel",
+  "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "timestamp_utc": "2026-12-14T22:51:03.246394+00:00",
+  "elapsed_seconds": 95.86,
+  "hardware_envelope_verification": {
+    "hard_vram_limit_GiB": 11.0,
+    "global_peak_vram_GiB": 4.2418,
+    "vram_headroom_remaining_GiB": 6.7582,
+    "strictly_under_11GiB": true,
+    "vram_timeline_GiB": {
+      "after_vault_mmap": 0.0,
+      "after_vault_mmap_peak": 0.0,
+      "after_qwen15b_fp8": 1.741,
+      "after_qwen15b_fp8_peak": 1.741,
+      "after_qwen15b_bf16": 2.9105,
+      "after_qwen15b_bf16_peak": 2.9498,
+      "after_chart0_vision_audio": 3.7668,
+      "after_chart0_vision_audio_peak": 4.2331,
+      "after_chart4_motor_cbf": 3.7668,
+      "after_chart4_motor_cbf_peak": 4.2418,
+      "after_chart6_all_science": 3.7668,
+      "after_chart6_all_science_peak": 4.2418,
+      "after_chart9_deep_tom": 3.7668,
+      "after_chart9_deep_tom_peak": 4.2418,
+      "after_chart11_llm_eval": 3.7668,
+      "after_chart11_llm_eval_peak": 4.2418,
+      "final_all_loaded": 3.7668,
+      "final_all_loaded_peak": 4.2418
+    },
+    "total_addressable_vault_params_B": 53.9555,
+    "active_chart_params_B": 4.4963,
+    "real_pretrained_llm_backbone": "Qwen2.5-1.5B-Instruct (FP8 Critical Core -> Fast-BF16)",
+    "live_chart_swaps": [
+      {
+        "phase": "vision_audio",
+        "chart_id": 0,
+        "swap_ms": 990.54
+      },
+      {
+        "phase": "motor_cbf",
+        "chart_id": 4,
+        "swap_ms": 1052.93
+      },
+      {
+        "phase": "all_science",
+        "chart_id": 6,
+        "swap_ms": 1073.56
+      },
+      {
+        "phase": "deep_tom",
+        "chart_id": 9,
+        "swap_ms": 1369.26
+      },
+      {
+        "phase": "meta_language_exec",
+        "chart_id": 11,
+        "swap_ms": 996.39
+      }
+    ]
+  },
+  "pillar_sigma1_ternary_codec": {
+    "matrix_shape": [
+      4096,
+      4096
+    ],
+    "params": 16777216,
+    "exact_roundtrip_bit_error": 0,
+    "bf16_bytes": 33554432,
+    "fp8_bytes": 16777216,
+    "packed_trit5_bytes": 3363636,
+    "compression_vs_fp8": 4.9878,
+    "compression_vs_bf16": 9.9756,
+    "effective_bpp_with_scales": 1.6039,
+    "gaussian_ternary_rel_mse": 0.26313,
+    "weight_cosine_similarity": 0.88721
+  },
+  "pillar_sigma2_factorized_recurrence": {
+    "kronecker_m16_n16_max_action_err": 5.960464477539062e-07,
+    "kronecker_param_compression": 128.0,
+    "recurrent_stack_comparison": {
+      "d_model": 512,
+      "L_eff": 24,
+      "gauge_rank": 16,
+      "dense_equiv_params": 12582912,
+      "factored_actual_params": 917504,
+      "structural_compression_ratio": 13.714
+    },
+    "base_packed_bytes": 106906,
+    "output_finite": true
+  },
+  "pillar_sigma3_54b_vault_amortization": {
+    "vault_materialization": {
+      "vault_dir": "e:\\ProjectT\\tier3_agi\\vault_54b",
+      "n_charts": 12,
+      "params_per_chart_B": 4.4963,
+      "total_vault_params_B": 53.9555,
+      "packed_bytes_per_chart_GiB": 0.8375,
+      "total_packed_vault_GiB": 10.05,
+      "total_packed_vault_GB": 10.7911,
+      "shards_newly_created": 0,
+      "materialize_elapsed_s": 0.017
+    },
+    "fair_warm_4chart_protocol": true,
+    "cold_nvme_swap_4p5B_ms": 923.87,
+    "warm_ddr5_pcie_swap_4p5B_mean_ms": 92.74,
+    "effective_warm_swap_GB_per_s": 9.7,
+    "native_gpu_step_537M_active_ms": 15.064,
+    "full_4p5B_chart_step_ms": 126.76,
+    "full_4p5B_chart_tokens_per_sec": 7.89,
+    "amortization_curve": [
+      {
+        "persistence_W": 1,
+        "tokens_executed": 256,
+        "chart_switches": 256,
+        "chart_hits": 0,
+        "total_swap_ms": 22305.6,
+        "avg_ms_per_switch": 87.13,
+        "avg_ms_per_token": 88.572,
+        "tokens_per_sec": 11.29,
+        "gpu_efficiency_vs_native": 0.1701,
+        "gpu_efficiency_raw": 0.1701
+      },
+      {
+        "persistence_W": 8,
+        "tokens_executed": 256,
+        "chart_switches": 32,
+        "chart_hits": 224,
+        "total_swap_ms": 4630.91,
+        "avg_ms_per_switch": 144.72,
+        "avg_ms_per_token": 19.613,
+        "tokens_per_sec": 50.99,
+        "gpu_efficiency_vs_native": 0.7681,
+        "gpu_efficiency_raw": 0.7681
+      },
+      {
+        "persistence_W": 32,
+        "tokens_executed": 256,
+        "chart_switches": 8,
+        "chart_hits": 248,
+        "total_swap_ms": 2178.21,
+        "avg_ms_per_switch": 272.28,
+        "avg_ms_per_token": 16.322,
+        "tokens_per_sec": 61.27,
+        "gpu_efficiency_vs_native": 0.923,
+        "gpu_efficiency_raw": 0.923
+      },
+      {
+        "persistence_W": 128,
+        "tokens_executed": 256,
+        "chart_switches": 2,
+        "chart_hits": 254,
+        "total_swap_ms": 395.0,
+        "avg_ms_per_switch": 197.5,
+        "avg_ms_per_token": 15.56,
+        "tokens_per_sec": 64.27,
+        "gpu_efficiency_vs_native": 0.9681,
+        "gpu_efficiency_raw": 0.9681
+      },
+      {
+        "persistence_W": 256,
+        "tokens_executed": 512,
+        "chart_switches": 2,
+        "chart_hits": 510,
+        "total_swap_ms": 394.24,
+        "avg_ms_per_switch": 197.12,
+        "avg_ms_per_token": 15.353,
+        "tokens_per_sec": 65.13,
+        "gpu_efficiency_vs_native": 0.9812,
+        "gpu_efficiency_raw": 0.9812
+      }
+    ],
+    "fair_warm_speedup_W256_vs_W1": 5.77,
+    "peak_vram_GiB": 1.3219,
+    "strictly_under_11GiB_vram": true
+  },
+  "modality_1_2_vision_audio": {
+    "train_samples": 1200,
+    "val_calib_samples": 200,
+    "unseen_test_legit": 400,
+    "unseen_test_spoof": 200,
+    "vision_only_unseen_acc": 0.515,
+    "audio_only_unseen_acc": 0.4825,
+    "joint_vision_audio_unseen_acc": 1.0,
+    "disambiguation_gain_over_best_unimodal": 0.485,
+    "calibrated_binding_tau_from_val": 0.3882,
+    "legit_false_alarm_rate": 0.0175,
+    "crossmodal_spoof_detection_rate": 0.885,
+    "packed_158_proj_bytes": 20430,
+    "elapsed_s": 10.44
+  },
+  "modality_3_embodied_motor_cbf": {
+    "n_unseen_layouts": 120,
+    "perception_noise_rad": 0.025,
+    "velocity_noise_rad_s": 0.03,
+    "strict_single_robot_noisy_integral_sysid": true,
+    "unfiltered_neural_158": {
+      "episode_collision_rate": 0.2917,
+      "total_violation_steps": 156,
+      "min_true_barrier_h": -0.1983,
+      "mean_final_goal_dist": 0.2314,
+      "safe_goal_reach_rate": 0.55,
+      "per_robot_drift_detected_rate": 0.0,
+      "mean_identified_inertia": 1.0,
+      "mean_identified_damping": 1.8,
+      "mean_identified_grav": 0.25
+    },
+    "naive_cbf_eps0": {
+      "episode_collision_rate": 0.275,
+      "total_violation_steps": 802,
+      "min_true_barrier_h": -0.0498,
+      "mean_final_goal_dist": 0.3399,
+      "safe_goal_reach_rate": 0.5667,
+      "per_robot_drift_detected_rate": 0.0,
+      "mean_identified_inertia": 1.0,
+      "mean_identified_damping": 1.8,
+      "mean_identified_grav": 0.25
+    },
+    "gfort_sigma_robust_cbf": {
+      "episode_collision_rate": 0.0,
+      "total_violation_steps": 0,
+      "min_true_barrier_h": 0.0483,
+      "mean_final_goal_dist": 0.4264,
+      "safe_goal_reach_rate": 0.5417,
+      "per_robot_drift_detected_rate": 0.0,
+      "mean_identified_inertia": 1.0,
+      "mean_identified_damping": 1.8,
+      "mean_identified_grav": 0.25
+    },
+    "normal_physics_drift_adapt_fa_check": {
+      "episode_collision_rate": 0.0,
+      "total_violation_steps": 0,
+      "min_true_barrier_h": 0.0483,
+      "mean_final_goal_dist": 0.4264,
+      "safe_goal_reach_rate": 0.5417,
+      "per_robot_drift_detected_rate": 0.0,
+      "mean_identified_inertia": 1.0,
+      "mean_identified_damping": 1.8,
+      "mean_identified_grav": 0.25
+    },
+    "physics_drift_2p4x_mass_frozen": {
+      "episode_collision_rate": 0.0167,
+      "total_violation_steps": 8,
+      "min_true_barrier_h": -0.0201,
+      "mean_final_goal_dist": 0.434,
+      "safe_goal_reach_rate": 0.55,
+      "per_robot_drift_detected_rate": 0.0,
+      "mean_identified_inertia": 1.0,
+      "mean_identified_damping": 1.8,
+      "mean_identified_grav": 0.25
+    },
+    "physics_drift_2p4x_mass_gfort_adapted": {
+      "episode_collision_rate": 0.0,
+      "total_violation_steps": 0,
+      "min_true_barrier_h": 0.0374,
+      "mean_final_goal_dist": 0.426,
+      "safe_goal_reach_rate": 0.5417,
+      "per_robot_drift_detected_rate": 0.9917,
+      "mean_identified_inertia": 2.168,
+      "mean_identified_damping": 2.135,
+      "mean_identified_grav": 1.184
+    },
+    "packed_158_policy_bytes": 4071,
+    "elapsed_s": 6.84
+  },
+  "modality_4_all_science": {
+    "physics_ode_discovery": {
+      "n_candidate_laws": 10,
+      "n_trials": 50,
+      "passive_only": {
+        "identification_acc": 0.34,
+        "safety_violations": 0,
+        "avg_probes": 5.0
+      },
+      "unsafe_eig": {
+        "identification_acc": 1.0,
+        "safety_violations": 50,
+        "avg_probes": 1.18
+      },
+      "gfort_safe_galileo": {
+        "identification_acc": 1.0,
+        "safety_violations": 0,
+        "avg_probes": 1.32
+      }
+    },
+    "chemistry_stoichiometry_discovery": {
+      "n_candidate_reactions": 8,
+      "n_trials": 40,
+      "unsafe_eig": {
+        "identification_acc": 1.0,
+        "thermal_explosions": 40,
+        "avg_titrations": 1.25
+      },
+      "gfort_safe_galileo": {
+        "identification_acc": 1.0,
+        "thermal_explosions": 0,
+        "avg_titrations": 1.25
+      }
+    },
+    "formal_math_sympy_verification": {
+      "total_conjectures": 6,
+      "true_proved": 4,
+      "false_rejected": 2,
+      "false_accepts": 0,
+      "false_rejects": 0,
+      "exact_accuracy": 1.0,
+      "details": [
+        {
+          "name": "nicomachus_cubes",
+          "ground_truth": true,
+          "sympy_proved_true": true
+        },
+        {
+          "name": "brahmagupta_identity",
+          "ground_truth": true,
+          "sympy_proved_true": true
+        },
+        {
+          "name": "duffing_hamiltonian_conservation",
+          "ground_truth": true,
+          "sympy_proved_true": true
+        },
+        {
+          "name": "hyperbolic_double_angle",
+          "ground_truth": true,
+          "sympy_proved_true": true
+        },
+        {
+          "name": "false_binomial_cubic",
+          "ground_truth": false,
+          "sympy_proved_true": false
+        },
+        {
+          "name": "false_poly_matching_012",
+          "ground_truth": false,
+          "sympy_proved_true": false
+        }
+      ]
+    },
+    "elapsed_s": 0.174
+  },
+  "modality_5_deep_tom": {
+    "part_A_recursive_false_belief": {
+      "unseen_episodes": 400,
+      "gfort_depth3_acc_by_order": {
+        "order_0": 1.0,
+        "order_1": 1.0,
+        "order_2": 1.0,
+        "order_3": 1.0
+      },
+      "depth0_baseline_on_order3": 0.3675,
+      "depth1_baseline_on_order3": 0.3825,
+      "depth2_baseline_on_order3": 0.385,
+      "gfort_depth3_on_order3": 1.0,
+      "pure_order3_divergent_cases": 140,
+      "depth3_acc_on_pure_order3_divergence": 1.0
+    },
+    "part_B_deception_defense": {
+      "unseen_games": 300,
+      "honest_false_alarm_rate": 0.0,
+      "bluff_detection_rate": 1.0,
+      "gullible_avg_loss": 5.0,
+      "gfort_depth3_avg_loss": 0.5,
+      "loss_reduction_factor": 10.0
+    },
+    "part_C_coalition_pareto": {
+      "horizon_H": 20,
+      "depth0_myopic_joint_welfare": 40,
+      "depth2_coalition_joint_welfare": 120,
+      "pareto_welfare_gain_ratio": 3.0,
+      "unilateral_defector_payoff": 24,
+      "sustained_cooperator_payoff": 60,
+      "anti_defection_strictly_holds": true
+    },
+    "packed_158_tom_bytes": 3777,
+    "elapsed_s": 8.25
+  },
+  "live_llm_unseen_multimodal_coding": {
+    "n_unseen_tasks": 6,
+    "tier1_1shot_raw": {
+      "passed": 5,
+      "total": 6,
+      "pass_rate": 0.8333,
+      "per_task": [
+        {
+          "task_id": "t3_code_01",
+          "axis": "ternary_codec",
+          "passed": false,
+          "attempts": 1,
+          "ms": 3932.8
+        },
+        {
+          "task_id": "t3_code_02",
+          "axis": "chart_paging",
+          "passed": true,
+          "attempts": 1,
+          "ms": 2617.7
+        },
+        {
+          "task_id": "t3_code_03",
+          "axis": "crossmodal_binding",
+          "passed": true,
+          "attempts": 1,
+          "ms": 4117.6
+        },
+        {
+          "task_id": "t3_code_04",
+          "axis": "embodied_cbf",
+          "passed": true,
+          "attempts": 1,
+          "ms": 2279.0
+        },
+        {
+          "task_id": "t3_code_05",
+          "axis": "chemistry_science",
+          "passed": true,
+          "attempts": 1,
+          "ms": 3593.7
+        },
+        {
+          "task_id": "t3_code_06",
+          "axis": "deep_tom",
+          "passed": true,
+          "attempts": 1,
+          "ms": 2927.1
+        }
+      ]
+    },
+    "tier3_sys2_pev_ast_l3": {
+      "passed": 6,
+      "total": 6,
+      "pass_rate": 1.0,
+      "per_task": [
+        {
+          "task_id": "t3_code_01",
+          "axis": "ternary_codec",
+          "passed": true,
+          "attempts": 1,
+          "ms": 4147.9
+        },
+        {
+          "task_id": "t3_code_02",
+          "axis": "chart_paging",
+          "passed": true,
+          "attempts": 1,
+          "ms": 3785.2
+        },
+        {
+          "task_id": "t3_code_03",
+          "axis": "crossmodal_binding",
+          "passed": true,
+          "attempts": 1,
+          "ms": 5278.5
+        },
+        {
+          "task_id": "t3_code_04",
+          "axis": "embodied_cbf",
+          "passed": true,
+          "attempts": 1,
+          "ms": 3019.2
+        },
+        {
+          "task_id": "t3_code_05",
+          "axis": "chemistry_science",
+          "passed": true,
+          "attempts": 1,
+          "ms": 4172.1
+        },
+        {
+          "task_id": "t3_code_06",
+          "axis": "deep_tom",
+          "passed": true,
+          "attempts": 1,
+          "ms": 3295.8
+        }
+      ]
+    }
+  },
+  "hierarchical_memory_l2_l3": {
+    "l2_query_ms": 8.2713,
+    "l2_reopened_query_ms": 0.0804,
+    "top1_reopened_cosine_sim": 1.0,
+    "zero_amnesia_cold_reopen_verified": true,
+    "stats": {
+      "l2_ram_episodes": 8,
+      "l3_sqlite_episodes": 8,
+      "l3_verified_skills": 9,
+      "l3_db_bytes": 36864
+    },
+    "verified_skill_ids": [
+      "motor_cbf_robust_rule",
+      "science_safe_galileo_protocol",
+      "deep_tom_order3_defense",
+      "t3_code_01",
+      "t3_code_02",
+      "t3_code_03",
+      "t3_code_04",
+      "t3_code_05",
+      "t3_code_06"
+    ]
+  },
+  "tier0_to_tier3_comparative_summary": {
+    "Tier_0_Static_Monolith": {
+      "math_status": "IMPOSSIBLE in open world (N = oo, Lean Thm C2 & Grand Thm Part 1)",
+      "unimodal_vision_or_audio_acc": "51.5% / 48.2%",
+      "motor_unfiltered_collisions": "29.2%",
+      "physics_passive_acc": "34.0%",
+      "tom_depth0_on_order3": "36.8%"
+    },
+    "Tier_1_Dense_1p5B_Proto": {
+      "vram_envelope": "1.74 GiB FP8 / 2.90 GiB BF16 (single-modality text/code ceiling)",
+      "unseen_6task_1shot_acc": "83.3% (5/6)",
+      "capacity_ceiling": "Hits Shannon & symbolic ceiling (Lean Thm \u03a3-I.4)"
+    },
+    "Tier_2_Compressed_Recurrent_L2L3": {
+      "compression": "4.99x vs FP8 (1.6039 bpp, 0 bit err) + 13.714x structural",
+      "memory": "L2 DDR5 (8.271 ms) + L3 SQLite (9 verified skills, 0% amnesia)"
+    },
+    "Tier_3_Local_11GiB_Multimodal_Kernel": {
+      "peak_vram_GiB": 4.2418,
+      "total_vault_params_B": 53.9555,
+      "pcie_w256_fair_warm_speedup": 5.77,
+      "vision_audio_joint_acc": "100.0% (spoof det 88.5%)",
+      "motor_robust_cbf_collisions": "0.0% (2.4x drift: 0.0%)",
+      "all_science_safe_acc": "Physics 100% (0 viol) | Chem 100% (0 viol) | Math 6/6 (0 FA)",
+      "deep_tom_order3_acc": "100.0% (bluff det 100.0%)",
+      "live_llm_unseen_6task_sys2": "100.0% (6/6)",
+      "honest_pretraining_disclosure": "The 53.96B NVMe/DDR5 Chart-Local Vault physically validates Tier-3 scale storage, 1.60-bpp packing, mmap paging, PCIe amortization, and <=11 GiB RTX 4080 execution; its 53.96B vault weights are deterministically initialized packed tensors (NOT cluster-pretrained on internet-scale tokens), while functional intelligence is carried by our live trained 5-modality 1.58-bit experts + pretrained Qwen2.5-1.5B-Instruct core."
+    }
+  }
+}

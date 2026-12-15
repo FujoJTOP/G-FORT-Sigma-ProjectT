@@ -1,0 +1,40 @@
+{
+  "n_unseen_layouts": 120,
+  "global_rrt_plan_ms_per_episode": 2.01,
+  "previous_local_cbf_safe_reach_rate": 0.5417,
+  "global_rrt_robust_cbf_normal": {
+    "episode_collision_rate": 0.0,
+    "total_violation_steps": 0,
+    "min_true_barrier_h": 0.1007,
+    "mean_final_goal_dist": 0.0209,
+    "safe_goal_reach_rate": 1.0,
+    "per_robot_drift_detected_rate": 0.0,
+    "mean_identified_inertia": 1.0,
+    "mean_identified_grav": 0.25
+  },
+  "global_rrt_2p4x_drift_frozen": {
+    "episode_collision_rate": 0.0,
+    "total_violation_steps": 0,
+    "min_true_barrier_h": 0.0708,
+    "mean_final_goal_dist": 0.5079,
+    "safe_goal_reach_rate": 0.2,
+    "per_robot_drift_detected_rate": 0.0,
+    "mean_identified_inertia": 1.0,
+    "mean_identified_grav": 0.25
+  },
+  "global_rrt_2p4x_drift_adapted": {
+    "episode_collision_rate": 0.0,
+    "total_violation_steps": 0,
+    "min_true_barrier_h": 0.1008,
+    "mean_final_goal_dist": 0.02,
+    "safe_goal_reach_rate": 1.0,
+    "per_robot_drift_detected_rate": 0.975,
+    "mean_identified_inertia": 1.455,
+    "mean_identified_grav": 1.197
+  },
+  "rendered_scene_pngs": [
+    "e:\\ProjectT\\tier3_live\\scenes\\robot_safe_rrt_normal.png",
+    "e:\\ProjectT\\tier3_live\\scenes\\robot_safe_rrt_drift.png"
+  ],
+  "elapsed_s": 2.87
+}

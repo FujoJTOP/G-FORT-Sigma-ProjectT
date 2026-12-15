@@ -1,0 +1,6 @@
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'AGIExistence.agi_birth_window_sandwich_theorem' depends on axioms: [propext, Quot.sound]
+'AGIExistence.agi_unbounded_external_vault_escapes_monolith_wall' depends on axioms: [propext, Quot.sound]
+'AGIExistence.agi_zero_fp_verification_crushes_error' depends on axioms: [propext, Quot.sound]
+'AGIExistence.agi_constructive_existence_theorem' depends on axioms: [propext, Quot.sound]
+'AGIExistence.agi_structural_necessity_dichotomy' depends on axioms: [propext, Quot.sound]

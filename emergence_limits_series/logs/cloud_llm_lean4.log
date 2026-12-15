@@ -1,0 +1,9 @@
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'CloudLLMObs.bounded_context_frozen_weight_impossibility' depends on axioms: [propext, Quot.sound]
+'CloudLLMObs.passive_corpus_causal_unidentifiability' depends on axioms: [propext]
+'CloudLLMObs.causal_obstruction_inhabited' depends on axioms: [propext]
+'CloudLLMObs.unsound_verifier_ceiling_and_horizon_decay' depends on axioms: [propext, Quot.sound]
+'CloudLLMObs.cloud_network_latency_cbf_violation' depends on axioms: [propext, Quot.sound]
+'CloudLLMObs.stability_plasticity_drift_trilemma' depends on axioms: [propext]
+'CloudLLMObs.correlated_monolith_condorcet_collapse' depends on axioms: [propext, Quot.sound]
+'CloudLLMObs.cloud_llm_six_obstructions_master_theorem' depends on axioms: [propext, Quot.sound]

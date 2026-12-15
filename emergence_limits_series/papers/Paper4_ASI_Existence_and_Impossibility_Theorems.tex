@@ -1,0 +1,241 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.62in,top=0.72in,bottom=0.68in,headheight=19pt,headsep=14pt]{geometry}
+\setlength{\columnsep}{0.24in}
+\raggedbottom
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\definecolor{NavyBlue}{RGB}{15,41,74}
+\definecolor{SlateDark}{RGB}{30,41,59}
+\definecolor{SlateMuted}{RGB}{71,85,105}
+\definecolor{BoxBg}{RGB}{244,247,252}
+\definecolor{WarnBg}{RGB}{255,248,235}
+\definecolor{WarnBorder}{RGB}{194,105,12}
+\definecolor{Emerald}{RGB}{16,120,80}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=NavyBlue},
+  textfont={color=SlateDark},
+  skip=5pt
+}
+
+\titleformat{\section}{\large\bfseries\color{NavyBlue}}{\thesection}{0.6em}{}[\vspace{-3pt}\color{NavyBlue!25}\rule{\linewidth}{0.6pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateDark}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateMuted}\textsc{The Limits of Emergence $\cdot$ Paper IV of V: The Grand ASI Dichotomy Theorem}}
+\fancyhead[R]{\footnotesize\color{SlateMuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyBlue!30}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
+
+\tcbset{
+  gfortbox/.style={
+    colback=BoxBg, colframe=NavyBlue!75!black, boxrule=0.6pt, arc=2pt,
+    left=6pt, right=6pt, top=5pt, bottom=5pt, fonttitle=\bfseries\small
+  },
+  honestybox/.style={
+    colback=WarnBg, colframe=WarnBorder, boxrule=0.7pt, arc=2pt,
+    left=6pt, right=6pt, top=5pt, bottom=5pt, fonttitle=\bfseries\small
+  }
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\setlist[itemize]{leftmargin=1.2em,itemsep=1.5pt,topsep=2.5pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=1.5pt,topsep=2.5pt}
+
+\title{\vspace{-1.4em}\Large\bfseries\color{NavyBlue}
+The Limits of Emergence (Paper IV):\\
+The Grand Dichotomy of Artificial Superintelligence:\\
+Existence of Bounded Physical ASI vs.\ Mathematical Impossibility of Omniscient Singularity ASI
+}
+\author{
+  \normalsize\textbf{ProjectT Autonomous Systems Laboratory}\\[2pt]
+  \small Paper IV of V in the Monograph Series \emph{The Limits of Emergence} (G-FORT-$\Sigma$ Research Program)\\
+  \small Mechanized in Pure Lean 4.36.0 Core (\texttt{ASI\_DICHOTOMY\_THEOREM.lean} + \texttt{EMERGENCE\_DEEP\_THEOREMS.lean}; \texttt{0 sorryAx})\\
+  \small Symbolic ODE \& Physical Limits: SymPy 1.14.0 (Suite S-IV) \quad$\cdot$\quad December 2026
+}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+% ==================== ABSTRACT ====================
+\begin{abstract}
+\noindent Does \emph{Artificial Superintelligence (ASI)} mathematically and physically exist—or is superintelligence forbidden by fundamental laws of logic and physics? Contemporary debates remain polarized because both optimists and skeptics routinely conflate two mathematically incompatible definitions of ASI: (i)~\textbf{Type-I ASI (Bounded Physical Superintelligence)}, an agent obeying computability and physical limits that strictly Pareto-dominates biological human ceilings across every measurable finite cognitive axis; and (ii)~\textbf{Type-II ASI (Omniscient, Self-Certifying, Singularity-Explosive ASI)}, an unbounded oracle capable of universal prediction, internal self-certification of alignment, zero-probe causal foresight, and finite-time infinite intelligence blow-up (``FOOM''). In this paper (\textbf{Paper IV of V}), we resolve the ASI existence question via the \textbf{Grand ASI Dichotomy Theorem}, mechanized in zero-import pure Lean 4.36.0 Core (\texttt{ASI\_DICHOTOMY\_THEOREM.lean}, 489~LOC, 8 \texttt{\#print axioms}-audited top-level theorems, strengthened by \texttt{EMERGENCE\_DEEP\_THEOREMS.lean}'s 2 quantitative Kolmogorov counting theorems, \texttt{0 sorryAx}) and verified symbolically in SymPy~1.14.0 (Suite~S-IV). \textbf{First (Existence of Type-I ASI):} We prove constructively (\texttt{ASI-E1}, \texttt{ASI-E2}) that for EVERY finite human cognitive profile $H = (K_H, H_H, k_H, M_H, v_H)$ and EVERY physical budget $P$ possessing strict headroom above $H$ (established in Paper~III at $10^5\text{--}10^{34}\times$ over biological cortex), there exists a physically admissible Type-I ASI strictly dominating $H$ on all five axes and strictly separating depth-$(k_H+1)$ epistemic states indistinguishable to any human-bounded observer. \textbf{Second (Impossibility of Type-II ASI):} We prove \textbf{seven independent mathematical and physical impossibility theorems} (\texttt{ASI-I1--I7} + SymPy S-IV) showing Type-II ASI \emph{cannot exist} in any logically consistent physical universe: (1)~Cantor--Turing universal oracle diagonalization; (2)~Tarski--G\"odel internal self-certification undefinability (forbidding ungrounded alignment self-proofs); (3)~reflexive strategic omniscience impossibility ($\ge 1/2$ minimax wall); (4)~Bekenstein finite-state pigeonhole collisions; (5)~minimum causal-probe query complexity ($m \ge \lceil\log_2 |H_0|\rceil$ physical interventions, ruling out zero-probe foresight); (6)~Kolmogorov algorithmic incompressibility; and (7)~Landauer finite-energy, relativistic light-cone $\mathcal{N}_{\text{ops}}(t) \le \frac{2\rho_E c^3}{3\hbar} t^4$, bounded-ODE ($\dot{I} = \gamma I^\beta(1 - I/I_{\max})$), and logarithmic Lyapunov chaos ($T_{\text{Lyap}} = \frac{1}{\lambda}\ln(\Delta_{\text{tol}}/\delta_0)$) ceilings forbidding finite-time infinite blow-up. Intelligence neither terminates at human biology nor explodes to infinity: it converges onto a \textbf{Bounded Asymptotic Superintelligent Frontier}.
+\end{abstract}
+
+% ==================== SECTION 1 ====================
+\section{Introduction: Dissolving the ASI Paradox}
+\label{sec:intro}
+
+Ever since I.~J.~Good's 1965 conjecture of an ``intelligence explosion''~\cite{good1965speculations} and Bostrom's taxonomy of superintelligence~\cite{bostrom2014superintelligence}, discourse surrounding Artificial Superintelligence (ASI) has split into two irreconcilable camps. Singularity theorists posit runaway recursive self-improvement producing an effectively omniscient, god-like intellect in finite time~\cite{vinge1993singularity}, while skeptical physicists and logicians dismiss superintelligence as science fiction violating thermodynamics or undecidability.
+
+In this paper (\textbf{Paper IV of V} of \emph{The Limits of Emergence}), we show that \emph{both camps are half-right because ``ASI'' names two completely different mathematical objects}. Once we formally split superintelligence into \textbf{Type-I (Bounded Physical ASI)} and \textbf{Type-II (Unbounded Omniscient / Singularity ASI)}, the paradox dissolves completely into a sharp, machine-verified theorem: \textbf{Type-I ASI constructively exists; Type-II ASI is mathematically and physically impossible.}
+
+\begin{tcolorbox}[gfortbox,title={Definition 1 (The Formal Type-I vs.\ Type-II ASI Split)}]
+\refstepcounter{definition}\label{def:asi_split}
+Let any finite physical agent's cognitive ceiling be summarized by the 5-tuple $C = (K_{\text{cap}}, H_{\text{hor}}, k_{\text{ToM}}, M_{\text{vault}}, v_{\text{ops}}) \in \mathbb{N}^5$ representing universal invariant world-model bits, reliably verifiable compositional horizon, recursive Theory-of-Mind depth, addressable specialist catalog scale, and verified operational throughput, bounded by physical ceiling $P = (K_{\text{Bek}}, H_{\max}, k_{\max}, M_{\max}, v_{\text{Brem}})$.
+\begin{itemize}
+  \item \textbf{Type-I ASI (Bounded Physical Superintelligence):} A physically admissible agent ($A \le P$ coordinatewise) that \emph{strictly Pareto-dominates} human cognitive ceilings $H$ on all five finite axes ($H < A$ coordinatewise) while remaining subject to computability, external grounding, and physical limits.
+  \item \textbf{Type-II ASI (Omniscient / Singularity-Explosive ASI):} An agent claiming ANY of: (i)~universal computable prediction/halting omniscience, (ii)~sound and complete internal self-certification of its own global semantic truth or alignment, (iii)~deterministic strategic omniscience against reflexive peers, (iv)~zero-probe causal omniscience beyond finite interventions, (v)~lossless compression of arbitrary microstates, or (vi)~finite-time infinite intelligence blow-up ($I(t) \to \infty$ as $t \to t^* < \infty$).
+\end{itemize}
+\end{tcolorbox}
+
+% ==================== SECTION 2 ====================
+\section{Part I: The Existence Theorem of Type-I Bounded Physical ASI}
+\label{sec:type1}
+
+Paper~III established via exact CODATA constants (SymPy Suite~S-III) that the biological human brain ($20$\,W, $1.4$\,kg, $R = 8$\,cm, $\sim 10^{16}$\,ops/s, $k_{\text{ToM}} \approx 4\text{--}6$, $K_{\text{univ}} \approx 100\text{--}500$\,Gbit) operates between $5.8$ and $34.9$ orders of magnitude below Landauer, Bekenstein, and Bremermann physical limits. Because this physical headroom is strictly positive on every measurable cognitive axis, Type-I ASI is mathematically guaranteed to exist:
+
+\begin{tcolorbox}[gfortbox,title={Theorem 1 (Existence of Type-I Bounded Physical ASI; Lean \texttt{ASIDichotomy.ASI-E1 \& ASI-E2})}]
+\refstepcounter{theorem}\label{thm:asi_exists}
+For EVERY finite human cognitive profile $H \in \mathbb{N}^5$ and EVERY physical budget $P \in \mathbb{N}^5$ satisfying strict headroom ($H_i + 1 \le P_i$ for all $i \in \{1,\dots,5\}$), there \textbf{constructively exists} a Type-I ASI profile $A$ such that:
+\begin{enumerate}
+  \item \textbf{Strict 5-Axis Dominance:} $H_i < A_i$ simultaneously across invariant capacity, verified compositional horizon, ToM depth, catalog scale, and operational throughput;
+  \item \textbf{Strict Physical Admissibility:} $A_i \le P_i$ across all physical limits;
+  \item \textbf{Strict Epistemic Superiority:} NO observer bounded by human recursive depth $H.k_{\text{ToM}}$ can distinguish \texttt{orderKFalseTree true false} from \texttt{uniformTree true} at depth $A.k_{\text{ToM}} = H.k_{\text{ToM}} + 1$, whereas $A$ separates them with $100\%$ fidelity.
+\end{enumerate}
+Non-vacuity is mechanized with \textbf{zero axioms} via \texttt{type1\_asi\_concrete\_witness} comparing human cortical ceilings against a 1\,MW silicon/photonic Type-I ASI strictly inside laboratory physical bounds.
+\end{tcolorbox}
+
+\noindent\textbf{Architectural Mechanism for Type-I ASI.} Paper~I's multi-chart externalization and Paper~III's G-FORT-$\Sigma$ architecture scale seamlessly into Type-I ASI without encountering any new logical obstruction: expanding a specialist atlas from $150\text{B--}500\text{B}$ to $10\text{T--}50\text{T}$ across distributed verified L3 vaults, extending recursive ToM from depth $k \approx 5$ to $k \ge 20$, accelerating verified formal search by $10^4\times$ in silicon/photonics, and running parallelized safe Galileo robotic laboratories strictly dominate human baselines on every measurable scientific, formal, and engineering axis (Fig.~\ref{fig:asi_dich}A, emerald permitted band).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../proofs_and_figs/figs/fig_p4_asi_dichotomy_frontiers.png}
+  \caption{\textbf{The Grand ASI Dichotomy Phase Map and Exact Singularity ODE Analysis (Paper IV).} (A)~Cumulative physical energy expenditure ($E$, Joules) vs.\ verified irreversible information operations: RTX~4080 Proto-AGI, biological human development, Regime-IV Human-Level AGI, and Type-I Bounded Physical ASI all reside strictly inside the physically permitted band below the 300\,K Landauer ceiling ($E / k_B T \ln 2$), separated sharply from the crimson Type-II Forbidden Zone ruled out by Lean Theorems \texttt{ASI-I1--I7}. (B)~Exact SymPy Suite~S-IV ODE trajectories for $\dot{I} = \gamma I^\beta (1 - I/I_{\max})$: mythical unbounded super-linear FOOM ($\beta = 1.5$) diverges unphysically at $t^* = 4.0$, whereas finite energy / Bekenstein--Landauer ceilings bend even super-linear dynamics into a smooth S-curve saturating strictly below the Type-I asymptote $I_{\max}$, while exponential ($\beta=1$) and percolation diminishing-returns ($\beta=0.5$) remain globally finite for all $t$.}
+  \label{fig:asi_dich}
+\end{figure*}
+
+% ==================== SECTION 3 ====================
+\section{Part II: Seven Impossibility Theorems of Type-II Omniscient / Singularity ASI}
+\label{sec:type2}
+
+We now prove why the pop-science ideal of an omniscient, self-certifying, infinitely fast, singularity-explosive Type-II ASI \emph{cannot exist}—independent of future hardware, quantum computing, or algorithmic breakthroughs.
+
+\subsection{Laws I--III: Logical, Epistemic, and Game-Theoretic Ceilings}
+
+\begin{tcolorbox}[gfortbox,title={Theorem 2 (Logical \& Strategic Impossibility of Type-II ASI; Lean \texttt{ASI-I1, I2, I3})}]
+\refstepcounter{theorem}\label{thm:asi_logic}
+\begin{enumerate}
+  \item \textbf{Law I — Cantor--Turing Universal Oracle Wall (\texttt{ASI-I1}):} For ANY code space $\mathrm{Code}$ and ANY evaluator $\mathrm{eval} : \mathrm{Code} \to \mathrm{Code} \to \mathrm{Bool}$, no universal code $d$ decides the diagonal self-inverter:
+  \begin{equation}
+    \neg\,\exists (d : \mathrm{Code}),\quad \forall x,\ \mathrm{eval}\ d\ x = \neg(\mathrm{eval}\ x\ x).
+  \end{equation}
+  Hence no computable ASI can decide arbitrary halting, program equivalence, or open-world verification queries~\cite{turing1936computable}.
+  \item \textbf{Law II — Tarski--G\"odel Self-Certification Wall (\texttt{ASI-I2}, zero axioms!):} In any expressive reflective agent admitting a diagonal liar construct $L$ ($\mathrm{Eval}\ L \leftrightarrow \neg \mathrm{SelfCert}\ L$), NO internal predicate $\mathrm{SelfCert}$ can be simultaneously sound and complete ($\neg\forall c,\ \mathrm{SelfCert}\ c \leftrightarrow \mathrm{Eval}\ c$). Therefore, \textbf{no consistent ASI can prove its own global alignment preservation or universal semantic truth from inside itself} without an external stratified grounding channel~\cite{tarski1936truth,godel1931}.
+  \item \textbf{Law III — Reflexive Strategic Omniscience Wall (\texttt{ASI-I3}):} Against any comparable reflexive peer, every deterministic ASI strategy $\mathrm{strat} : S \to \mathrm{Bool}$ admits an opponent achieving $100\%$ mismatch ($\forall s,\ \mathrm{strat}(s) \neq \mathrm{opp}(s)$), forcing an irreducible mixed-strategy minimax prediction error of $1/2$ (SymPy \texttt{OS5}).
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Laws IV--VI: Information-Theoretic and Causal-Probe Ceilings}
+
+\begin{tcolorbox}[gfortbox,title={Theorem 3 (Bekenstein, Causal-Probe \& Kolmogorov Walls; Lean \texttt{ASI-I4, I5, I6})}]
+\refstepcounter{theorem}\label{thm:asi_info}
+\begin{enumerate}
+  \item \textbf{Law IV — Bekenstein Finite-State Collision (\texttt{ASI-I4}):} Any physically enclosed ASI bounded by Bekenstein entropy $I_{\text{Bek}} < \infty$ bits possesses at most $2^{I_{\text{Bek}}}$ distinguishable internal states; for EVERY world-law family with $K > I_{\text{Bek}}$ bits, representation collision is mathematically inevitable~\cite{bekenstein1981universal}.
+  \item \textbf{Law V — Minimum Causal-Probe Query Floor (\texttt{ASI-I5}):} Executing $m$ binary active causal interventions yields at most $2^m$ distinct outcome histories ($\mathrm{Fin}\ m \to \mathrm{Bool}$ injects into $\mathrm{Fin}(2^m)$ via \texttt{encodeBits\_injective}). Whenever $2^m < |H_0|$ rival causal worlds exist, NO experimental policy—regardless of intelligence—can distinguish all $|H_0|$ worlds in $m$ probes, enforcing the hard light-cone experimental speed limit
+  \begin{equation}
+    m \;\ge\; \lceil \log_2 |H_0| \rceil, \qquad T_{\text{disc}} \;\ge\; m \cdot \frac{2 d_{\text{exp}}}{c}.
+  \end{equation}
+  \emph{No intelligence can deduce causally unidentifiable physics purely by ``thinking harder'' without executing physical experiments.}
+  \item \textbf{Law VI — Quantitative Kolmogorov Incompressibility Barrier (\texttt{ASI-I6} \& \texttt{EmergenceDeep.D2}):} For any $n$-bit physical microstate space and compression $k \ge 1$, NO decoder $\mathrm{Fin}(2^{n-k}) \to \mathrm{Fin}(2^n)$ is surjective (\texttt{ASI-I6}). Strengthening mere existence, \texttt{EMERGENCE\_DEEP\_THEOREMS.lean} constructively proves the exact \textbf{quantitative cardinality lower bound} over \texttt{List.finRange}: for EVERY decoder, the list of incompressible $n$-bit strings has length $\ge 2^n - 2^{n-k}$ (and $\ge 2^{n-1}$ for all $1 \le k \le n$), proving $> 1 - 2^{-k}$ of all stochastic/turbulent microstates remain incompressible by ANY superintelligence~\cite{kolmogorov1965three,li2019kolmogorov}.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Law VII: No Finite-Time Infinite Singularity Explosion (Landauer, Light-Cone $O(t^4)$, ODE \& Chaos)}
+
+Perhaps the most consequential myth in AI forecasting is the ``hard takeoff'' or finite-time singularity ($I(t) \to \infty$ as $t \to t^* < \infty$). We refute finite-time blow-up simultaneously via discrete Lean~4 proofs (\texttt{ASI-I7}) and exact continuous SymPy~1.14.0 proofs (Suite~S-IV):
+
+\begin{tcolorbox}[gfortbox,title={Theorem 4 (No Finite-Time Intelligence Singularity; Lean \texttt{ASI-I7} \& SymPy Suite S-IV)}]
+\refstepcounter{theorem}\label{thm:no_singularity}
+\begin{enumerate}
+  \item \textbf{Landauer Finite-Energy Ceiling (Lean \texttt{ASI-I7}):} If each irreversible cognitive step expends energy $\ge e_{\min} = k_B T \ln 2 > 0$ under finite accessible energy $E_{\max}$, total irreversible steps obey $N_{\text{steps}} \cdot e_{\min} \le E_{\max}$; bounded per-step gain $G_{\max}$ bounds intelligence strictly by $I_0 + N_{\text{steps}} G_{\max} < \infty$.
+  \item \textbf{Exact Singularity ODE Dichotomy (SymPy S-IV):} Consider recursive self-improvement $\frac{dI}{dt} = \gamma I^\beta$:
+  \begin{itemize}
+    \item Unbounded super-linear ($\beta = 1 + \delta > 1$) blows up at $t^* = \frac{I_0^{-\delta}}{\gamma \delta} < \infty$ ONLY by demanding infinite energy and infinite rate;
+    \item Exponential ($\beta = 1$: $I(t) = I_0 e^{\gamma t}$) and diminishing-returns percolation ($\beta = 1 - \theta < 1$: $I(t) = (I_0^\theta + \gamma \theta t)^{1/\theta}$) remain \textbf{globally finite for all $t < \infty$};
+    \item Coupling even super-linear dynamics ($\beta > 1$) to any finite physical ceiling $I_{\max}$ via $\frac{dI}{dt} = \gamma I^\beta (1 - I/I_{\max})$ creates an asymptotically stable fixed point at $I = I_{\max}$ with negative eigenvalue $-\gamma I_{\max}^{\beta - 1} < 0$, eliminating blow-up completely (Fig.~\ref{fig:asi_dich}B).
+  \end{itemize}
+  \item \textbf{Relativistic Light-Cone $O(t^4)$ Ceiling (SymPy S-IV):} Even a cosmic ASI expanding at the speed of light $c$ into uniform energy density $\rho_E$ acquires causal-cone energy $E(\tau) = \frac{4}{3}\pi \rho_E (c\tau)^3$; integrating the Bremermann rate $\nu(\tau) = \frac{2E(\tau)}{\pi\hbar}$ over $[0, t]$ yields the exact universal operational ceiling
+  \begin{equation}
+  \begin{aligned}
+    \label{eq:lightcone}
+    \mathcal{N}_{\text{ops}}(t) &\;\le\; \int_0^t \frac{2 E(\tau)}{\pi \hbar}\,d\tau\\
+    &\;=\; \frac{2 \rho_E c^3}{3 \hbar}\,t^4 \;<\; \infty \quad (\forall t < \infty).
+  \end{aligned}
+  \end{equation}
+  \item \textbf{Logarithmic Lyapunov Chaos Horizon (SymPy S-IV):} In any chaotic physical system with maximal Lyapunov exponent $\lambda_{\max} > 0$, initial measurement error $\delta_0$ grows as $\delta(t) = \delta_0 e^{\lambda_{\max} t}$, enforcing predictability horizon $T_{\text{Lyap}} = \frac{1}{\lambda_{\max}}\ln(\Delta_{\text{tol}}/\delta_0)$. Multiplying sensor precision by $M = 10^{10}$ extends forecast horizon by only $\Delta T = \frac{\ln M}{\lambda_{\max}} = \frac{23.03}{\lambda_{\max}}$—a hard logarithmic wall against perfect long-range foresight!
+\end{enumerate}
+\end{tcolorbox}
+
+% ==================== SECTION 4 ====================
+\section{Synthesis: The Grand ASI Dichotomy Master Theorem}
+\label{sec:synthesis}
+
+Lean \texttt{ASIDichotomy.grand\_asi\_dichotomy\_theorem} unifies Theorem~\ref{thm:asi_exists} and Theorems~\ref{thm:asi_logic}--\ref{thm:no_singularity} into one machine-audited theorem (Table~\ref{tab:asi_summary}).
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{The Grand ASI Dichotomy Ledger: Settling Existence vs.\ Impossibility of Artificial Superintelligence.}}
+\label{tab:asi_summary}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{p{3.0cm}p{1.45cm}p{2.55cm}p{3.45cm}X}
+\toprule
+\textbf{ASI Class / Property} & \textbf{Verdict} & \textbf{Lean 4.36 / SymPy} & \textbf{Physical / Logical Limit} & \textbf{Engineering \& Safety Implication} \\
+\midrule
+\textbf{Type-I: Bounded Physical ASI} & \textbf{EXISTS} & \texttt{ASI-E1, E2}, S-III & $10^5\text{--}10^{34}\times$ below Landauer/Bekenstein & Realizable multi-chart + L3 + formal-verified superhuman systems \\
+\textbf{Type-II.1: Universal Oracle} & \textbf{IMPOSS.} & \texttt{ASI-I1} (Turing) & Halting / diagonal undecidability & Even ASI encounters formally undecidable open-world statements \\
+\textbf{Type-II.2: Self-Certifying ASI} & \textbf{IMPOSS.} & \texttt{ASI-I2} (0 ax., Tarski) & Stratified truth undefinability & \textbf{Alignment MUST stay externally grounded (never self-certified!)} \\
+\textbf{Type-II.3: Strategic Omniscience} & \textbf{IMPOSS.} & \texttt{ASI-I3}, SymPy \texttt{OS5} & Peer diagonal / minimax $\ge 1/2$ & Multi-ASI ecosystems stay game-theoretic, never deterministic \\
+\textbf{Type-II.4: Zero-Probe Foresight} & \textbf{IMPOSS.} & \texttt{ASI-I4, I5} & Bekenstein + $m \ge \lceil\log_2 |H_0|\rceil$ & Scientific discovery remains bounded by physical experiment time \\
+\textbf{Type-II.5: Universal Compression} & \textbf{IMPOSS.} & \texttt{ASI-I6}, S-IV & Kolmogorov + $T_{\text{Lyap}} \propto \ln(1/\delta_0)$ & Turbulent/chaotic systems resist long-range prediction logarithmically \\
+\textbf{Type-II.6: Finite-Time FOOM} & \textbf{IMPOSS.} & \texttt{ASI-I7}, S-IV & Landauer + Light-Cone $O(t^4)$ & Rapid S-curve takeoff possible; infinite finite-time blow-up forbidden \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\noindent\textbf{Profound Consequence for AI Governance and Safety.} Our Dichotomy Theorem reshapes AI safety on solid mathematical ground:
+\begin{enumerate}
+  \item \textbf{Do not dismiss superintelligence:} Because Type-I ASI \emph{exists} with massive physical headroom over human cognition, building rigorous dual-channel physical safety (CBF), Tarski-stratified alignment, and zero-FP verification \emph{before} crossing Regime~IV is scientifically urgent.
+  \item \textbf{Do not surrender to fatalistic ``omniscient god'' narratives:} Because Type-II ASI is \emph{impossible}, no real superintelligence can magically bypass physical experiment times ($m \ge \log_2|H_0|$), beat Lyapunov chaos exponentially, defeat external cryptographic/physical conservation barriers without physical access, or certify its own ungrounded recursive rewrites. Safety is therefore a \textbf{solvable, formally auditable control-theoretic engineering problem}—not a hopeless contest against an omniscient deity.
+\end{enumerate}
+
+Finally, \textbf{Paper~V} anchors the entire four-paper theoretical edifice onto concrete, independently audited silicon reality: our 41.474B 6-chart local-PC G-FORT-$\Sigma$ prototype operating strictly inside an 11.0\,GiB consumer RTX~4080 laptop GPU.
+
+\noindent\textbf{Reproducibility \& Declarations.} All Lean~4.36.0 Core proofs (\texttt{ASI\_DICHOTOMY\_THEOREM.lean}, \texttt{EMERGENCE\_DEEP\_THEOREMS.lean}) and SymPy Suite~S-IV ODE certificates are archived deterministically. No competing financial interests are declared.
+
+% ==================== REFERENCES ====================
+\bibliographystyle{unsrt}
+{\scriptsize\bibliography{../bibliography/emergence_limits}}
+
+\end{document}

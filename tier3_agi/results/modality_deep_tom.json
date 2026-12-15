@@ -1,0 +1,36 @@
+{
+  "part_A_recursive_false_belief": {
+    "unseen_episodes": 400,
+    "gfort_depth3_acc_by_order": {
+      "order_0": 1.0,
+      "order_1": 1.0,
+      "order_2": 1.0,
+      "order_3": 1.0
+    },
+    "depth0_baseline_on_order3": 0.3675,
+    "depth1_baseline_on_order3": 0.3825,
+    "depth2_baseline_on_order3": 0.385,
+    "gfort_depth3_on_order3": 1.0,
+    "pure_order3_divergent_cases": 140,
+    "depth3_acc_on_pure_order3_divergence": 1.0
+  },
+  "part_B_deception_defense": {
+    "unseen_games": 300,
+    "honest_false_alarm_rate": 0.0,
+    "bluff_detection_rate": 1.0,
+    "gullible_avg_loss": 5.0,
+    "gfort_depth3_avg_loss": 0.5,
+    "loss_reduction_factor": 10.0
+  },
+  "part_C_coalition_pareto": {
+    "horizon_H": 20,
+    "depth0_myopic_joint_welfare": 40,
+    "depth2_coalition_joint_welfare": 120,
+    "pareto_welfare_gain_ratio": 3.0,
+    "unilateral_defector_payoff": 24,
+    "sustained_cooperator_payoff": 60,
+    "anti_defection_strictly_holds": true
+  },
+  "packed_158_tom_bytes": 3777,
+  "elapsed_s": 8.17
+}

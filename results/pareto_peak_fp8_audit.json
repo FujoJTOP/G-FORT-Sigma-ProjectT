@@ -1,0 +1,14 @@
+{
+  "checkpoint": "e:\\ProjectT\\checkpoints\\lart_pareto_peak_fp8.pt",
+  "fp8_vram_gb": 1.682,
+  "vram_compression_pct": 42.02,
+  "anchor_direct_pass_rate": 0.8333,
+  "heldout_direct_pass_rate": 0.35,
+  "heldout_direct_by_axis": {
+    "algorithmic": 0.5,
+    "symbolic": 0.0,
+    "debugging": 0.0,
+    "compositional": 0.5,
+    "ood_reasoning": 0.75
+  }
+}

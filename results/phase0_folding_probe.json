@@ -1,0 +1,67 @@
+{
+  "hf_parity_max_abs_diff": 0.0,
+  "hf_parity_top1_match": 1.0,
+  "hf_parity_passed": true,
+  "step0_folding_topologies": {
+    "6L_x4_cyclic (0.72B)": {
+      "params_B": 0.709,
+      "compression_pct": 54.1,
+      "pairwise_cosines": [
+        -0.0004,
+        -0.0,
+        -0.0002,
+        0.0001,
+        0.0005,
+        0.0001
+      ],
+      "step0_token_kl": 12.283,
+      "step0_ppl": 3053417.46,
+      "step0_top1_agree": 0.0
+    },
+    "6L_x4_contiguous_mid (0.72B)": {
+      "params_B": 0.709,
+      "compression_pct": 54.1,
+      "pairwise_cosines": [],
+      "step0_token_kl": 8.203,
+      "step0_ppl": 132531.92,
+      "step0_top1_agree": 0.0142
+    },
+    "8L_x3_contiguous_mid (0.81B)": {
+      "params_B": 0.804,
+      "compression_pct": 47.95,
+      "pairwise_cosines": [],
+      "step0_token_kl": 8.056,
+      "step0_ppl": 345022.74,
+      "step0_top1_agree": 0.0492
+    },
+    "12L_x2_stride_contig (1.00B)": {
+      "params_B": 0.993,
+      "compression_pct": 35.65,
+      "pairwise_cosines": [
+        -0.0006,
+        0.001,
+        -0.0005,
+        -0.0,
+        0.0004,
+        -0.0006,
+        -0.0005,
+        0.0007,
+        0.0009,
+        0.0003,
+        -0.0004,
+        -0.0002
+      ],
+      "step0_token_kl": 10.148,
+      "step0_ppl": 479295.92,
+      "step0_top1_agree": 0.0071
+    },
+    "12L_x2_contiguous_mid (1.00B)": {
+      "params_B": 0.993,
+      "compression_pct": 35.65,
+      "pairwise_cosines": [],
+      "step0_token_kl": 8.601,
+      "step0_ppl": 847414.71,
+      "step0_top1_agree": 0.0213
+    }
+  }
+}

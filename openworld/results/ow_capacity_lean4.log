@@ -1,0 +1,6 @@
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'OWCapacity.finite_bit_model_pigeonhole_collision' depends on axioms: [propext, Quot.sound]
+'OWCapacity.static_monolith_unbounded_capacity_impossibility' depends on axioms: [propext, Quot.sound]
+'OWCapacity.universal_bit_capacity_lower_bound' depends on axioms: [propext, Quot.sound]
+'OWCapacity.gfort_orthogonal_rank_transformer_param_floor' depends on axioms: [propext, Quot.sound]
+'OWCapacity.gfort_recurrent_factorized_strict_compression' depends on axioms: [propext, Quot.sound]

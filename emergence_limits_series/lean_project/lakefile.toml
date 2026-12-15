@@ -1,0 +1,13 @@
+name = "emergence_limits_verification"
+version = "1.0.0"
+defaultTargets = ["EmergenceLimits"]
+
+[[lean_lib]]
+name = "EmergenceLimits"
+srcDir = ".."
+globs = [
+  "lean_proofs.CLOUD_LLM_OBSTRUCTIONS",
+  "lean_proofs.AGI_EXISTENCE_THEOREM",
+  "lean_proofs.ASI_DICHOTOMY_THEOREM",
+  "lean_proofs.EMERGENCE_DEEP_THEOREMS"
+]

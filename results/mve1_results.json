@@ -1,0 +1,207 @@
+{
+  "experiment": "MVE-1_Axiom1_DepthInTime_vs_DepthInSpace",
+  "config": {
+    "num_nodes": 16,
+    "mod_val": 8,
+    "train_min_t": 1,
+    "train_max_t": 8,
+    "ood_mid_range": [
+      9,
+      16
+    ],
+    "ood_far_range": [
+      17,
+      24
+    ],
+    "d_model": 192,
+    "n_heads": 6,
+    "static_layers": 12,
+    "recurrent_core_layers": 2,
+    "batch_size": 256,
+    "train_steps": 1800,
+    "lr": 0.0018,
+    "seed": 42
+  },
+  "elapsed_seconds": 352.5,
+  "param_compression_ratio": 5.5,
+  "final_eval": {
+    "static_deep_12L": {
+      "params": 5794392,
+      "id_1_8": {
+        "node_acc": 0.9932,
+        "acc_acc": 0.2542,
+        "joint_exact_acc": 0.2532
+      },
+      "ood_9_16": {
+        "node_acc": 0.5105,
+        "acc_acc": 0.1365,
+        "joint_exact_acc": 0.0693
+      },
+      "ood_17_24": {
+        "node_acc": 0.541,
+        "acc_acc": 0.1353,
+        "joint_exact_acc": 0.0752
+      }
+    },
+    "lart_recurrent_2L": {
+      "params": 1052570,
+      "id_1_8": {
+        "node_acc": 0.9998,
+        "acc_acc": 0.135,
+        "joint_exact_acc": 0.135
+      },
+      "ood_9_16": {
+        "node_acc": 0.9998,
+        "acc_acc": 0.1521,
+        "joint_exact_acc": 0.1521
+      },
+      "ood_17_24": {
+        "node_acc": 0.9988,
+        "acc_acc": 0.1406,
+        "joint_exact_acc": 0.1404
+      }
+    }
+  },
+  "test_time_compute_curve_on_T12": {
+    "K=4": 0.1048,
+    "K=6": 0.1419,
+    "K=8": 0.1055,
+    "K=10": 0.0993,
+    "K=12": 0.1803
+  },
+  "test_time_compute_node_curve_on_T12": {
+    "K=4": 0.5765,
+    "K=6": 0.7093,
+    "K=8": 0.639,
+    "K=10": 0.5267,
+    "K=12": 0.9997
+  },
+  "depth_extrapolation_curve": {
+    "T=4": {
+      "static_12L": 0.1519,
+      "lart_2L": 0.1519,
+      "static_12L_node": 1.0,
+      "lart_2L_node": 1.0
+    },
+    "T=8": {
+      "static_12L": 0.2129,
+      "lart_2L": 0.1919,
+      "static_12L_node": 0.9814,
+      "lart_2L_node": 1.0
+    },
+    "T=12": {
+      "static_12L": 0.1128,
+      "lart_2L": 0.1709,
+      "static_12L_node": 0.5718,
+      "lart_2L_node": 1.0
+    },
+    "T=16": {
+      "static_12L": 0.0454,
+      "lart_2L": 0.2188,
+      "static_12L_node": 0.3145,
+      "lart_2L_node": 1.0
+    },
+    "T=20": {
+      "static_12L": 0.0791,
+      "lart_2L": 0.1699,
+      "static_12L_node": 0.4243,
+      "lart_2L_node": 0.9995
+    },
+    "T=24": {
+      "static_12L": 0.0854,
+      "lart_2L": 0.2334,
+      "static_12L_node": 0.6074,
+      "lart_2L_node": 0.9995
+    }
+  },
+  "history": [
+    {
+      "step": 250,
+      "loss_static": 2.9475,
+      "loss_lart": 2.0926,
+      "id_static": 0.0967,
+      "id_lart": 0.1377,
+      "ood_9_16_static": 0.0469,
+      "ood_9_16_lart": 0.1152
+    },
+    {
+      "step": 500,
+      "loss_static": 2.5812,
+      "loss_lart": 2.1781,
+      "id_static": 0.1201,
+      "id_lart": 0.1338,
+      "ood_9_16_static": 0.0684,
+      "ood_9_16_lart": 0.1162
+    },
+    {
+      "step": 750,
+      "loss_static": 2.3786,
+      "loss_lart": 2.1408,
+      "id_static": 0.1357,
+      "id_lart": 0.1338,
+      "ood_9_16_static": 0.083,
+      "ood_9_16_lart": 0.1143
+    },
+    {
+      "step": 1000,
+      "loss_static": 1.9483,
+      "loss_lart": 2.0888,
+      "id_static": 0.2588,
+      "id_lart": 0.1416,
+      "ood_9_16_static": 0.0654,
+      "ood_9_16_lart": 0.1406
+    },
+    {
+      "step": 1250,
+      "loss_static": 1.9064,
+      "loss_lart": 2.0821,
+      "id_static": 0.25,
+      "id_lart": 0.1348,
+      "ood_9_16_static": 0.0713,
+      "ood_9_16_lart": 0.1338
+    },
+    {
+      "step": 1500,
+      "loss_static": 1.8292,
+      "loss_lart": 2.0788,
+      "id_static": 0.2432,
+      "id_lart": 0.1289,
+      "ood_9_16_static": 0.0752,
+      "ood_9_16_lart": 0.1699
+    },
+    {
+      "step": 1750,
+      "loss_static": 1.7883,
+      "loss_lart": 2.0765,
+      "id_static": 0.2432,
+      "id_lart": 0.1699,
+      "ood_9_16_static": 0.0879,
+      "ood_9_16_lart": 0.1426
+    },
+    {
+      "step": 1800,
+      "loss_static": 1.8375,
+      "loss_lart": 2.0643,
+      "id_static": 0.252,
+      "id_lart": 0.1387,
+      "ood_9_16_static": 0.0742,
+      "ood_9_16_lart": 0.1328
+    }
+  ],
+  "hardware_snapshot": {
+    "timestamp": 1797258965.3141062,
+    "gpu_vram_used_mib": 1722.2,
+    "gpu_vram_total_mib": 12282.0,
+    "gpu_util_pct": 33.0,
+    "gpu_power_w": 58.4,
+    "gpu_temp_c": 69.0,
+    "cpu_util_pct": 60.8,
+    "ram_used_gib": 26.34,
+    "ram_total_gib": 31.19,
+    "nvme_read_mb": 6545.79,
+    "nvme_write_mb": 1090.16
+  },
+  "axiom1_joint_verified": false,
+  "axiom1_node_verified": true,
+  "axiom1_verified": true
+}

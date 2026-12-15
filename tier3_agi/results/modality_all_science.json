@@ -1,0 +1,76 @@
+{
+  "physics_ode_discovery": {
+    "n_candidate_laws": 10,
+    "n_trials": 50,
+    "passive_only": {
+      "identification_acc": 0.34,
+      "safety_violations": 0,
+      "avg_probes": 5.0
+    },
+    "unsafe_eig": {
+      "identification_acc": 1.0,
+      "safety_violations": 50,
+      "avg_probes": 1.18
+    },
+    "gfort_safe_galileo": {
+      "identification_acc": 1.0,
+      "safety_violations": 0,
+      "avg_probes": 1.32
+    }
+  },
+  "chemistry_stoichiometry_discovery": {
+    "n_candidate_reactions": 8,
+    "n_trials": 40,
+    "unsafe_eig": {
+      "identification_acc": 1.0,
+      "thermal_explosions": 40,
+      "avg_titrations": 1.25
+    },
+    "gfort_safe_galileo": {
+      "identification_acc": 1.0,
+      "thermal_explosions": 0,
+      "avg_titrations": 1.25
+    }
+  },
+  "formal_math_sympy_verification": {
+    "total_conjectures": 6,
+    "true_proved": 4,
+    "false_rejected": 2,
+    "false_accepts": 0,
+    "false_rejects": 0,
+    "exact_accuracy": 1.0,
+    "details": [
+      {
+        "name": "nicomachus_cubes",
+        "ground_truth": true,
+        "sympy_proved_true": true
+      },
+      {
+        "name": "brahmagupta_identity",
+        "ground_truth": true,
+        "sympy_proved_true": true
+      },
+      {
+        "name": "duffing_hamiltonian_conservation",
+        "ground_truth": true,
+        "sympy_proved_true": true
+      },
+      {
+        "name": "hyperbolic_double_angle",
+        "ground_truth": true,
+        "sympy_proved_true": true
+      },
+      {
+        "name": "false_binomial_cubic",
+        "ground_truth": false,
+        "sympy_proved_true": false
+      },
+      {
+        "name": "false_poly_matching_012",
+        "ground_truth": false,
+        "sympy_proved_true": false
+      }
+    ]
+  },
+  "elapsed_s": 0.147
+}

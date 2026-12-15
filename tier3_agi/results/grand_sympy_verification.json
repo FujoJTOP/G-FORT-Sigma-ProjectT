@@ -1,0 +1,84 @@
+{
+  "theory": "G-FORT-Sigma (Hardened v2): Grand Unified Theory of Resource-Bounded Multimodal Open-World AGI",
+  "sympy_version": "1.14.0",
+  "timestamp_utc": "2026-12-14T22:37:44.438896+00:00",
+  "proofs": [
+    {
+      "theorem": "GS1: Symbolic Lloyd-Max Ternary Optimality & Consistent GiB/GB RTX 4080 Envelope",
+      "log2_3_bpp": 1.584963,
+      "trit5_byte_rate_bpp": 1.6,
+      "packing_overhead_bpp": 0.015037,
+      "exact_param_gain_vs_fp8": 5,
+      "d2MSE_da2_strictly_positive": true,
+      "exact_dMSE_dt_identity_proved": "2 * a*(t) * phi(t) * (2*t - a*(t))",
+      "lloyd_max_t_star": 0.612003,
+      "lloyd_max_a_star": 1.224006,
+      "lloyd_max_d2MSE_dt2_positive": 1.01301,
+      "gaussian_ternary_global_min_mse": 0.190174,
+      "gaussian_binary_1bit_mse": 0.36338,
+      "rtx4080_9p5GiB_usable_GB_decimal": 10.2005,
+      "rtx4080_9p5GiB_shannon_ceiling_Gibits_binary": 76.0,
+      "rtx4080_9p5GiB_shannon_ceiling_Gbits_decimal": 81.6044,
+      "rtx4080_9p5GiB_fp8_params_B": 10.2005,
+      "rtx4080_9p5GiB_trit5_params_B": 51.0027,
+      "status": "PROVED"
+    },
+    {
+      "theorem": "GS2: Weight-Space Symmetry Factorization & Sharp R-Recurrent Collapse Proof",
+      "shared_base_exact_diff": "-d*(-L*d + 2*L*r + d)",
+      "shared_base_asymptotic_limit": "d/(2*r)",
+      "recurrent_exact_breakeven_diff": "-L*d*(-R*d + 2*R*r + d)/R",
+      "tier3_L80_d8192_r128_shared_base_ratio": 22.857,
+      "tier3_L80_R8_d8192_r64_recurrent_ratio": 7.111,
+      "status": "PROVED"
+    },
+    {
+      "theorem": "GS3: Chart-Local PCIe Amortization Law on 120B (24.0 GB > 11 GiB) Vault (Dual Regimes)",
+      "vault_example": "120B packed trit5 = 24.0 GB (22.35 GiB) across 24 charts of 1.0 GB (5.0B params/chart)",
+      "efficiency_formula": "BW_pcie*S_active*W/(BW_gpu*S_chart + BW_pcie*S_active*W)",
+      "speedup_formula": "W*(BW_gpu*S_chart + BW_pcie*S_active)/(BW_gpu*S_chart + BW_pcie*S_active*W)",
+      "asymptotic_efficiency_W_to_inf": 1,
+      "asymptotic_speedup_limit": "BW_gpu*S_chart/(BW_pcie*S_active) + 1",
+      "strictly_monotonic_in_W": true,
+      "rtx4080_regimes": {
+        "packed_streaming_2GB": {
+          "chart_swap_1GB_5Bparams_ms": 41.667,
+          "native_gpu_token_ms": 4.63,
+          "eff_W1_per_token_moe": 0.1,
+          "eff_W32_chart_local": 0.7805,
+          "eff_W256_chart_local": 0.966,
+          "speedup_W256_vs_W1": 9.66
+        },
+        "dequantized_hbm_6GB": {
+          "chart_swap_1GB_5Bparams_ms": 41.667,
+          "native_gpu_token_ms": 13.889,
+          "eff_W1_per_token_moe": 0.25,
+          "eff_W32_chart_local": 0.9143,
+          "eff_W256_chart_local": 0.9884,
+          "speedup_W256_vs_W1": 3.954
+        }
+      },
+      "status": "PROVED"
+    },
+    {
+      "theorem": "GS4: CBF Integrating-Factor Inequality & Bidirectional Vision/Audio Physical Binding",
+      "integrating_factor_identity_residual": "0",
+      "variation_of_constants_lower_bound": "(alpha*h0 + s_min*exp(alpha*t) - s_min)*exp(-alpha*t)/alpha",
+      "excess_margin_over_boundary": "s_min/alpha - s_min*exp(-alpha*t)/alpha",
+      "legit_crossmodal_residual": "0",
+      "audio_spoof_residual_nonzero": "delta_a",
+      "visual_velocity_spoof_residual_positive": "dv*eta_rad*m*(dv + 2*v2)/2",
+      "status": "PROVED"
+    },
+    {
+      "theorem": "GS5: Deep Recursive ToM Strict VoI Lower Bound Over ALL Mixed Depth-(k-1) Strategies",
+      "voi_mixed_formula": "delta*(-q*u + q*v + u)/(u + v)",
+      "affine_in_q_second_deriv": 0,
+      "voi_endpoint_q0_positive": "delta*u/(u + v)",
+      "voi_endpoint_q1_positive": "delta*v/(u + v)",
+      "convex_combination_identity_residual": 0,
+      "strictly_positive_for_all_mixed_q_in_0_1": true,
+      "status": "PROVED"
+    }
+  ]
+}

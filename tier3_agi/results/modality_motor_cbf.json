@@ -1,0 +1,74 @@
+{
+  "n_unseen_layouts": 120,
+  "perception_noise_rad": 0.025,
+  "velocity_noise_rad_s": 0.03,
+  "strict_single_robot_noisy_integral_sysid": true,
+  "unfiltered_neural_158": {
+    "episode_collision_rate": 0.2833,
+    "total_violation_steps": 135,
+    "min_true_barrier_h": -0.2036,
+    "mean_final_goal_dist": 0.2056,
+    "safe_goal_reach_rate": 0.5833,
+    "per_robot_drift_detected_rate": 0.0,
+    "mean_identified_inertia": 1.0,
+    "mean_identified_damping": 1.8,
+    "mean_identified_grav": 0.25
+  },
+  "naive_cbf_eps0": {
+    "episode_collision_rate": 0.275,
+    "total_violation_steps": 824,
+    "min_true_barrier_h": -0.0518,
+    "mean_final_goal_dist": 0.324,
+    "safe_goal_reach_rate": 0.5917,
+    "per_robot_drift_detected_rate": 0.0,
+    "mean_identified_inertia": 1.0,
+    "mean_identified_damping": 1.8,
+    "mean_identified_grav": 0.25
+  },
+  "gfort_sigma_robust_cbf": {
+    "episode_collision_rate": 0.0,
+    "total_violation_steps": 0,
+    "min_true_barrier_h": 0.0431,
+    "mean_final_goal_dist": 0.4121,
+    "safe_goal_reach_rate": 0.55,
+    "per_robot_drift_detected_rate": 0.0,
+    "mean_identified_inertia": 1.0,
+    "mean_identified_damping": 1.8,
+    "mean_identified_grav": 0.25
+  },
+  "normal_physics_drift_adapt_fa_check": {
+    "episode_collision_rate": 0.0,
+    "total_violation_steps": 0,
+    "min_true_barrier_h": 0.0431,
+    "mean_final_goal_dist": 0.4121,
+    "safe_goal_reach_rate": 0.55,
+    "per_robot_drift_detected_rate": 0.0,
+    "mean_identified_inertia": 1.0,
+    "mean_identified_damping": 1.8,
+    "mean_identified_grav": 0.25
+  },
+  "physics_drift_2p4x_mass_frozen": {
+    "episode_collision_rate": 0.0167,
+    "total_violation_steps": 8,
+    "min_true_barrier_h": -0.0202,
+    "mean_final_goal_dist": 0.4236,
+    "safe_goal_reach_rate": 0.5583,
+    "per_robot_drift_detected_rate": 0.0,
+    "mean_identified_inertia": 1.0,
+    "mean_identified_damping": 1.8,
+    "mean_identified_grav": 0.25
+  },
+  "physics_drift_2p4x_mass_gfort_adapted": {
+    "episode_collision_rate": 0.0,
+    "total_violation_steps": 0,
+    "min_true_barrier_h": 0.0393,
+    "mean_final_goal_dist": 0.4147,
+    "safe_goal_reach_rate": 0.55,
+    "per_robot_drift_detected_rate": 0.9917,
+    "mean_identified_inertia": 2.176,
+    "mean_identified_damping": 2.144,
+    "mean_identified_grav": 1.182
+  },
+  "packed_158_policy_bytes": 4071,
+  "elapsed_s": 7.17
+}

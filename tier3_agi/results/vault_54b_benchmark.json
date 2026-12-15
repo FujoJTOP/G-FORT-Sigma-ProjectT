@@ -1,0 +1,85 @@
+{
+  "vault_materialization": {
+    "vault_dir": "e:\\ProjectT\\tier3_agi\\vault_54b",
+    "n_charts": 12,
+    "params_per_chart_B": 4.4963,
+    "total_vault_params_B": 53.9555,
+    "packed_bytes_per_chart_GiB": 0.8375,
+    "total_packed_vault_GiB": 10.05,
+    "total_packed_vault_GB": 10.7911,
+    "shards_newly_created": 0,
+    "materialize_elapsed_s": 0.017
+  },
+  "fair_warm_4chart_protocol": true,
+  "cold_nvme_swap_4p5B_ms": 923.87,
+  "warm_ddr5_pcie_swap_4p5B_mean_ms": 92.74,
+  "effective_warm_swap_GB_per_s": 9.7,
+  "native_gpu_step_537M_active_ms": 15.064,
+  "full_4p5B_chart_step_ms": 126.76,
+  "full_4p5B_chart_tokens_per_sec": 7.89,
+  "amortization_curve": [
+    {
+      "persistence_W": 1,
+      "tokens_executed": 256,
+      "chart_switches": 256,
+      "chart_hits": 0,
+      "total_swap_ms": 22305.6,
+      "avg_ms_per_switch": 87.13,
+      "avg_ms_per_token": 88.572,
+      "tokens_per_sec": 11.29,
+      "gpu_efficiency_vs_native": 0.1701,
+      "gpu_efficiency_raw": 0.1701
+    },
+    {
+      "persistence_W": 8,
+      "tokens_executed": 256,
+      "chart_switches": 32,
+      "chart_hits": 224,
+      "total_swap_ms": 4630.91,
+      "avg_ms_per_switch": 144.72,
+      "avg_ms_per_token": 19.613,
+      "tokens_per_sec": 50.99,
+      "gpu_efficiency_vs_native": 0.7681,
+      "gpu_efficiency_raw": 0.7681
+    },
+    {
+      "persistence_W": 32,
+      "tokens_executed": 256,
+      "chart_switches": 8,
+      "chart_hits": 248,
+      "total_swap_ms": 2178.21,
+      "avg_ms_per_switch": 272.28,
+      "avg_ms_per_token": 16.322,
+      "tokens_per_sec": 61.27,
+      "gpu_efficiency_vs_native": 0.923,
+      "gpu_efficiency_raw": 0.923
+    },
+    {
+      "persistence_W": 128,
+      "tokens_executed": 256,
+      "chart_switches": 2,
+      "chart_hits": 254,
+      "total_swap_ms": 395.0,
+      "avg_ms_per_switch": 197.5,
+      "avg_ms_per_token": 15.56,
+      "tokens_per_sec": 64.27,
+      "gpu_efficiency_vs_native": 0.9681,
+      "gpu_efficiency_raw": 0.9681
+    },
+    {
+      "persistence_W": 256,
+      "tokens_executed": 512,
+      "chart_switches": 2,
+      "chart_hits": 510,
+      "total_swap_ms": 394.24,
+      "avg_ms_per_switch": 197.12,
+      "avg_ms_per_token": 15.353,
+      "tokens_per_sec": 65.13,
+      "gpu_efficiency_vs_native": 0.9812,
+      "gpu_efficiency_raw": 0.9812
+    }
+  ],
+  "fair_warm_speedup_W256_vs_W1": 5.77,
+  "peak_vram_GiB": 1.3219,
+  "strictly_under_11GiB_vram": true
+}

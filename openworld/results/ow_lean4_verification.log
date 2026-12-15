@@ -1,0 +1,21 @@
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'OWGfort.passive_unidentifiable_active_separable' does not depend on any axioms
+'OWGfort.active_intervention_strict_elimination' depends on axioms: [propext, Quot.sound]
+'OWGfort.safe_intervention_invariant_preservation' does not depend on any axioms
+'OWGfort.safe_galileo_loop_identification' depends on axioms: [propext, Quot.sound]
+'OWGfort.eps_approximate_bisimulation_grounded_bound' depends on axioms: [propext, Quot.sound]
+'OWGfort.contractive_rg_infinite_horizon_stability' depends on axioms: [propext, Quot.sound]
+'OWGfort.renormalization_tower_composition' depends on axioms: [propext, Quot.sound]
+'OWGfort.bidirectional_zoom_controller_soundness' depends on axioms: [propext, Quot.sound]
+'OWGfort.macro_planning_horizon_compression' depends on axioms: [propext, Quot.sound]
+'OWGfort.objective_world_drift_witness_soundness' does not depend on any axioms
+'OWGfort.selective_deprecation_constructive_soundness' depends on axioms: [propext]
+'OWGfort.piecewise_stationary_bounded_reconstructions' depends on axioms: [propext, Quot.sound]
+'OWGfort.tom_cognitive_hierarchy_and_pure_nash_impossibility' depends on axioms: [propext]
+'OWGfort.mdl_derived_autotelic_noisy_tv_immunity' depends on axioms: [propext, Quot.sound]
+'OWGfort.autotelic_curriculum_exhaustion_bound' depends on axioms: [propext, Quot.sound]
+'OWGfort.single_channel_physical_tampering_vulnerability' does not depend on any axioms
+'OWGfort.cross_channel_conservation_completeness' does not depend on any axioms
+'OWGfort.dual_sensor_world_tamper_alarm' depends on axioms: [propext]
+'OWGfort.functorial_alignment_preservation_iso' does not depend on any axioms
+'OWGfort.functorial_alignment_quotient_zero_paralysis' does not depend on any axioms

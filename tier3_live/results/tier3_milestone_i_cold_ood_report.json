@@ -1,0 +1,2059 @@
+{
+  "system": "G-FORT-Sigma MILESTONE I: Cold Blind OOD Generalization of Cryptographically Frozen Milestone H Autonomous Verifier (3 Charts Paged = 30.57B <= 11.0 GiB)",
+  "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "timestamp_utc": "2026-12-15T19:42:38.745896+00:00",
+  "elapsed_seconds": 2487.49,
+  "cold_ood_benchmark": "EVOLUTION_OOD_M_I (8 Brand-New Unseen Domains; 0 Overlap with M-A..H)",
+  "rubric_frozen_byte_identical_to_milestone_h": true,
+  "frozen_rubric_sha256_digests": {
+    "sys_prop_2": "1c295371cb6a7f7b2208ad119b4ce17c9adc598d214a6435ef4295a5175e1aca",
+    "sys_prop_6": "fbf3a935d177c6c4140993eb67d41f02062ebf7547734af5bc40d8ec30ca2cfd",
+    "sys_r2_harden": "2054f59a631e5bac927bbc7c0912e1cbc7518b197f7ff465464885fae8ab6594",
+    "sys_solver": "13c41cfb67eb7e3019a66d9fb3512c1c794b0a17a018856705faecd84cf4e5f2"
+  },
+  "zero_human_per_task_tests": true,
+  "zero_hidden_test_access": true,
+  "zero_clean_reference_peeking_during_filter": true,
+  "isolated_python_I_flag": true,
+  "cold_wake_l3_sqlite_count": 4,
+  "orchestrator_hardware_telemetry": {
+    "visited_live_charts": [
+      "chart_qwen3_14b",
+      "chart_r1_qwen3_8b",
+      "chart_reason_7b"
+    ],
+    "active_paged_charts_params_B": 30.57,
+    "active_paged_bf16_footprint_GiB": 56.98,
+    "total_catalog_incl_tier1_1p5b_params_B": 43.014,
+    "total_catalog_incl_tier1_1p5b_bf16_GiB": 80.2,
+    "chart_switches": 4,
+    "chart_hits": 56,
+    "current_vram_GiB": 9.2559,
+    "global_peak_vram_GiB": 9.8205,
+    "global_peak_reserved_vram_GiB": 10.0234,
+    "strictly_under_11GiB": true,
+    "swap_log": [
+      {
+        "chart": "chart_qwen3_14b",
+        "params_B": 14.77,
+        "load_s": 11.85,
+        "vram_before_GiB": 0.0,
+        "vram_after_GiB": 9.2475,
+        "cumulative_peak_vram_GiB": 9.2475,
+        "cumulative_peak_reserved_GiB": 9.2715
+      },
+      {
+        "chart": "chart_r1_qwen3_8b",
+        "params_B": 8.19,
+        "load_s": 6.32,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 5.6644,
+        "cumulative_peak_vram_GiB": 9.7514,
+        "cumulative_peak_reserved_GiB": 9.9238
+      },
+      {
+        "chart": "chart_reason_7b",
+        "params_B": 7.61,
+        "load_s": 5.51,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 5.1755,
+        "cumulative_peak_vram_GiB": 9.7514,
+        "cumulative_peak_reserved_GiB": 9.9238
+      },
+      {
+        "chart": "chart_qwen3_14b",
+        "params_B": 14.77,
+        "load_s": 10.24,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 9.2559,
+        "cumulative_peak_vram_GiB": 9.7514,
+        "cumulative_peak_reserved_GiB": 9.9238
+      }
+    ]
+  },
+  "phase_i1_cold_ood_verifier": {
+    "n_tasks": 8,
+    "r1_8b_checks_extracted": 12,
+    "r1_8b_checks_kept": 5,
+    "total_raw_checks_r1_plus_r2": 92,
+    "total_buggy_checks": 22,
+    "buggy_checks_autonomously_pruned": 22,
+    "hallucinated_check_pruning_recall": 1.0,
+    "surviving_checks_total": 32,
+    "surviving_checks_zero_fp_clean": 32,
+    "surviving_check_soundness_precision": 1.0,
+    "sound_checks_raw": 70,
+    "sound_checks_retained": 32,
+    "sound_check_retention_rate": 0.4571,
+    "r1_raw_unpruned_zero_fp_tasks": 2,
+    "r1_dual_zero_fp_clean_tasks": 7,
+    "r1_dual_zero_fp_mutant_caught": 3,
+    "r2_triggered_task_count": 8,
+    "r1_plus_r2_zero_fp_clean_tasks": 7,
+    "r1_plus_r2_zero_fp_clean_rate": 0.875,
+    "r1_plus_r2_zero_fp_mutant_caught": 3,
+    "r1_plus_r2_zero_fp_mutant_recall": 0.375,
+    "details": [
+      {
+        "task_id": "ood_01_rref_mod_p",
+        "domain": "finite_field_linear_algebra",
+        "fn_name": "rref_mod_p",
+        "retrieved_l3_skill": "",
+        "retrieved_l3_sim": 0.0,
+        "r1_extract_diag": "extracted=2/2 | len=812",
+        "r1_kept": 5,
+        "r1_clean": 5,
+        "r1_mutant": 4,
+        "r1_zero_fp": true,
+        "r1_zfp_caught": true,
+        "r2_triggered": true,
+        "r2_added_kept": 2,
+        "combined_kept": 7,
+        "combined_clean": 7,
+        "combined_mutant": 6,
+        "combined_zero_fp": true,
+        "combined_zfp_caught": true,
+        "consensus_solvers_archived": {
+          "14b": "def rref_mod_p(matrix: list[list[int]], p: int) -> tuple[list[list[int]], int]:\n    m, n = len(matrix), len(matrix[0])\n    mat = [row[:] for row in matrix]\n    rank = 0\n    for col in range(n):\n        # Find pivot row\n        pivot_row = None\n        for r in range(rank, m):\n            if mat[r][col] % p != 0:\n                pivot_row = r\n                break\n        if pivot_row is None:\n            continue\n        # Swap rows\n        mat[rank], mat[pivot_row] = mat[pivot_row], mat[rank]\n        # Scale pivot row to make leading entry 1\n        inv = pow(mat[rank][col], p-2, p)\n        for j in range(col, n):\n            mat[rank][j] = (mat[rank][j] * inv) % p\n        # Eliminate other rows\n        for r in range(m):\n            if r != rank and mat[r][col] != 0:\n                factor = mat[r][col]\n                for j in range(col, n):\n                    mat[r][j] = (mat[r][j] - factor * mat[rank][j]) % p\n        rank += 1\n    # Normalize all entries to [0, p-1]\n    for i in range(m):\n        for j in range(n):\n            mat[i][j] = mat[i][j] % p\n    return mat, rank",
+          "8b": "def rref_mod_p(matrix, p):\n    rows = len(matrix)\n    if rows == 0:\n        return [], 0\n    cols = len(matrix[0])\n    mat = [row[:] for row in matrix]\n    rank = 0\n    pivot_col = 0\n    for r in range(rows):\n        if rank >= cols:\n            break\n        # Find pivot in current column starting from current row\n        pivot = -1\n        for i in range(r, rows):\n            if mat[i][pivot_col] % p != 0:\n                pivot = i\n                break\n        if pivot == -1:\n            continue\n        # Swap pivot row to current row\n        mat[r], mat[pivot] = mat[pivot], mat[r]\n        pivot_val = mat[r][pivot_col]\n        # Compute modular inverse of pivot_val mod p\n        inv = pow(pivot_val, -1, p)\n        # Normalize pivot row\n        for j in range(cols):\n            mat[r][j] = (mat[r][j] * inv) % p\n        # Eliminate in all other rows\n        for i in range(rows):\n            if i == r:\n                continue\n            factor = mat[i][pivot_col] % p\n            if factor != 0:\n                for j in range(pivot_col, cols):\n                    mat[i][j] = (mat[i][j] - mat[r][j] * mat[i][pivot_col]) % p\n                for k in range(cols):\n                    mat[i][k] = (mat[i][k] - mat[r][k] * mat[i][pivot_col]) % p\n        # Move to next column\n        pivot_col += 1\n        rank += 1\n    return [row[:] for row in mat], rank",
+          "7b": "def rref_mod_p(matrix: list[list[int]], p: int) -> tuple[list[list[int]], int]:\n    m, n = len(matrix), len(matrix[0])\n    rref, rank = matrix[:], 0\n    \n    for j in range(n):\n        i = next((i for i in range(rank, m) if rref[i][j] % p), None)\n        if i is not None:\n            rref[rank], rref[i] = rref[i][:], rref[rank][:]\n            rref[rank][j] = 1\n            pivot = rref[rank][j]\n            for k in range(n):\n                rref[rank][k] = (rref[rank][k] * pow(pivot, -1, p)) % p\n            for i in range(m):\n                if i != rank and rref[i][j] % p:\n                    factor = (p - rref[i][j] * pow(rref[rank][j], -1, p)) % p\n                    for k in range(n):\n                        rref[i][k] = (rref[i][k] - factor * rref[rank][k]) % p\n            rank += 1\n            \n    return [row[:n] for row in rref], rank"
+        },
+        "checks": [
+          {
+            "check_id": "r1_14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_1():\n    matrix = [[1, 0], [0, 1]]\n    p = 2\n    rref, rank = rref_mod_p(matrix, p)\n    assert rank == 2\n    assert rref == [[1, 0], [0, 1]]\n    assert matrix == [[1, 0], [0, 1]]\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_2():\n    matrix = [[1, 1], [1, 1]]\n    p = 3\n    rref, rank = rref_mod_p(matrix, p)\n    assert rank == 1\n    assert rref == [[1, 1], [0, 0]]\n    assert matrix == [[1, 1], [1, 1]]\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_3():\n    matrix = [[1, 2, 3], [4, 5, 6]]\n    p = 7\n    rref, rank = rref_mod_p(matrix, p)\n    assert rank == 2\n    assert all(0 <= x < p for row in rref for x in row)\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_4():\n    matrix = [[0, 1], [1, 1]]\n    p = 5\n    rref, rank = rref_mod_p(matrix, p)\n    assert rref[0][0] != 0\n    assert rank == 2\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_5():\n    matrix = [[2, 4], [6, 8]]\n    p = 11\n    rref, rank = rref_mod_p(matrix, p)\n    assert rank == 1\n    assert all(sum(row) % p == 0 for row in rref)\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_6():\n    matrix = [[0, 0], [0, 0]]\n    p = 101\n    rref, rank = rref_mod_p(matrix, p)\n    assert rank == 0\n    assert all(x == 0 for row in rref for x in row)\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_8b_check_7",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": false,
+            "check_code": "import random\n\ndef check_7():\n    # Test with two different primes and same matrix to check if rank is consistent\n    p1 = 3\n    p2 = 5\n    matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\n    rref1, rank1 = rref_mod_p([row[:] for row in matrix], p1)\n    rref2, rank2 = rref_mod_p([row[:] for row in matrix], p2)\n    # Check if rank is the same for different primes (should be true for this matrix)\n    assert abs(rank1 - rank2) <= 1e-5, \"Rank differs for different primes\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Rank differs for different primes",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_8b_check_8",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\n\ndef check_8():\n    # Test with a matrix that has a zero pivot, should trigger row swapping\n    matrix = [[0, 1, 2], [3, 0, 4], [5, 6, 0]]\n    rref, rank = rref_mod_p(matrix, 7)\n    # Check if the first non-zero element in the first row is not zero (row swapping occurred)\n    assert rref[0][0] != 0, \"Row swapping did not occur for zero pivot\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_9",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\nimport random\n\ndef check_9():\n    matrix = [[1, 0], [0, 1]]\n    p = 2\n    rref, rank = rref_mod_p(matrix, p)\n    assert rank == 2\n    assert rref == [[1, 0], [0, 1]]\n    assert matrix == [[1, 0], [0, 1]], \"Input matrix must not be mutated\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_10",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_10():\n    matrix = [[0, 1, 2], [3, 4, 5], [6, 7, 8]]\n    p = 7\n    rref, rank = rref_mod_p(matrix, p)\n    assert rank == 2\n    assert all(0 <= x < p for row in rref for x in row)\n    assert rref[0][0] != 0, \"First pivot must be non-zero after row swaps\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_11",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_11():\n    matrix = [[2, 4], [1, 2]]\n    p = 5\n    rref, rank = rref_mod_p(matrix, p)\n    assert rank == 1\n    assert rref[0][0] == 1\n    assert rref[1] == [0, 0], \"Second row must be zero in singular case\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_12",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\nimport random\n\ndef check_12():\n    matrix = [[1, 0], [0, 1], [1, 1]]\n    p = 3\n    rref, rank = rref_mod_p(matrix, p)\n    assert rank == 2\n    assert rref == [[1, 0], [0, 1], [0, 0]]\n    assert matrix == [[1, 0], [0, 1], [1, 1]], \"Input matrix must not be mutated\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          }
+        ]
+      },
+      {
+        "task_id": "ood_02_convex_hull_metrics",
+        "domain": "computational_geometry",
+        "fn_name": "convex_hull_metrics",
+        "retrieved_l3_skill": "",
+        "retrieved_l3_sim": 0.0,
+        "r1_extract_diag": "extracted=2/2 | len=885",
+        "r1_kept": 3,
+        "r1_clean": 3,
+        "r1_mutant": 3,
+        "r1_zero_fp": true,
+        "r1_zfp_caught": false,
+        "r2_triggered": true,
+        "r2_added_kept": 1,
+        "combined_kept": 4,
+        "combined_clean": 4,
+        "combined_mutant": 4,
+        "combined_zero_fp": true,
+        "combined_zfp_caught": false,
+        "consensus_solvers_archived": {
+          "14b": "import math\n\ndef convex_hull_metrics(points: list[tuple[float, float]]) -> tuple[float, float]:\n    # Remove duplicates\n    unique_points = list(set(points))\n    n = len(unique_points)\n    if n < 2:\n        return (0.0, 0.0)\n    \n    # Sort points lexicographically\n    points = sorted(unique_points)\n    \n    # Build lower and upper parts of the convex hull\n    lower = []\n    for p in points:\n        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:\n            lower.pop()\n        lower.append(p)\n    \n    upper = []\n    for p in reversed(points):\n        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:\n            upper.pop()\n        upper.append(p)\n    \n    # Combine lower and upper, removing duplicates\n    hull = lower[:-1] + upper[:-1]\n    if len(hull) < 2:\n        return (0.0, 0.0)\n    \n    # Check if all points are collinear\n    if len(hull) == 2:\n        a, b = hull\n        dist = math.hypot(a[0] - b[0], a[1] - b[1])\n        return (0.0, 2.0 * dist)\n    \n    # Compute area using shoelace formula\n    area = 0.0\n    n = len(hull)\n    for i in range(n):\n        x1, y1 = hull[i]\n        x2, y2 = hull[(i + 1) % n]\n        area += (x1 * y2 - x2 * y1)\n    area = abs(area) / 2.0\n    \n    # Compute perimeter\n    perimeter = 0.0\n    for i in range(n):\n        x1, y1 = hull[i]\n        x2, y2 = hull[(i + 1) % n]\n        perimeter += math.hypot(x1 - x2, y1 - y2)\n    \n    return (area, perimeter)\n\ndef cross(o, a, b):\n    return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])",
+          "8b": "",
+          "7b": "from typing import *\nfrom math import atan2, pi\n\ndef convex_hull_metrics(points: List[Tuple[float, float]]) -> Tuple[float, float]:\n    def orientation(p, q, r):\n        return (q[1] - p[1]) * (r[0] - q[0]) - (q[0] - p[0]) * (r[1] - q[1])\n\n    def distance(p, q):\n        return ((p[0] - q[0])**2 + (p[1] - q[1])**2)**0.5\n\n    unique_points = sorted(set(points))\n    if len(unique_points) < 3:\n        return (0.0, 0.0)\n\n    lower = []\n    for p in unique_points:\n        while len(lower) > 1 and orientation(lower[-2], lower[-1], p) <= 0:\n            lower.pop()\n        lower.append(p)\n\n    upper = []\n    for p in reversed(unique_points):\n        while len(upper) > 1 and orientation(upper[-2], upper[-1], p) <= 0:\n            upper.pop()\n        upper.append(p)\n\n    hull = lower[:-1] + upper[:-1]\n    area = 0.5 * abs(sum(hull[i][0] * hull[i+1][1] - hull[i][1] * hull[i+1][0] for i in range(len(hull)-1)) + hull[-1][0] * hull[0][1] - hull[-1][1] * hull[0][0])\n    perimeter = sum(distance(p, q) for p, q in zip(hull, hull[1:]))\n\n    return (area, perimeter)"
+        },
+        "checks": [
+          {
+            "check_id": "r1_14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\nimport random\n\ndef check_1():\n    # Test zero points: returns (0.0, 0.0)\n    assert convex_hull_metrics([]) == (0.0, 0.0)\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\nimport random\n\ndef check_2():\n    # Test single point: returns (0.0, 0.0)\n    assert convex_hull_metrics([(0.0, 0.0)]) == (0.0, 0.0)\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_3():\n    # Test two distinct points: area=0.0, perimeter=2*distance\n    p = [(0.0, 0.0), (2.0, 4.0)]\n    dist = math.hypot(2.0, 4.0)\n    area, perimeter = convex_hull_metrics(p)\n    assert area == 0.0 and math.isclose(perimeter, 2 * dist)\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_4():\n    # Test collinear points: area=0.0, perimeter=2*max_segment\n    p = [(0.0, 0.0), (1.0, 1.0), (2.0, 2.0), (3.0, 3.0)]\n    max_len = math.hypot(3.0, 3.0)\n    area, perimeter = convex_hull_metrics(p)\n    assert area == 0.0 and math.isclose(perimeter, 2 * max_len)\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_5():\n    # Test non-collinear triangle: area=0.5*base*height, perimeter=sum sides\n    p = [(0.0, 0.0), (2.0, 0.0), (0.0, 2.0)]\n    area = 2.0  # 0.5*2*2\n    perimeter = 2 * math.hypot(2, 0) + math.hypot(2, 2)\n    res_area, res_perim = convex_hull_metrics(p)\n    assert math.isclose(res_area, area) and math.isclose(res_perim, perimeter)\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_6():\n    # Test with duplicate points: should ignore duplicates\n    p = [(0.0, 0.0), (0.0, 0.0), (2.0, 0.0), (0.0, 2.0)]\n    area, perimeter = convex_hull_metrics(p)\n    assert math.isclose(area, 2.0) and math.isclose(perimeter, 4 + 2 * math.sqrt(2))\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_8b_check_7",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\n\ndef check_7():\n    # Test that perturbing points while keeping convex hull same gives similar area/perimeter\n    points1 = [(0, 0), (1, 0), (1, 1), (0, 1)]\n    points2 = [(0.1, 0.1), (0.9, 0.1), (0.9, 0.9), (0.1, 0.9)]\n    hull1 = convex_hull_metrics(points1)\n    hull2 = convex_hull_metrics(points2)\n    # Both should be square with area 1.0 and perimeter ~4.0\n    assert abs(hull1[0] - hull2[0]) <= 1e-5, \"Area differs too much for symmetric hulls\"\n    assert abs(hull1[1] - hull2[1]) <= 1e-5, \"Perimeter differs too much for symmetric hulls\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Area differs too much for symmetric hulls",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_8b_check_8",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\n\ndef check_8():\n    # Test with two identical points (should be rejected as collinear, but distinct points required)\n    points = [(0, 0), (0, 0)]\n    hull = convex_hull_metrics(points)\n    # Expected: (0.0, 0.0) because fewer than 2 distinct points\n    assert hull == (0.0, 0.0), \"Expected (0.0, 0.0) for two identical points\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_9",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_9():\n    # Test collinear points with duplicates\n    points = [(0, 0), (1, 1), (2, 2), (1, 1), (0, 0)]\n    area, perimeter = convex_hull_metrics(points)\n    assert math.isclose(area, 0.0, abs_tol=1e-5), \"Area should be 0 for collinear points\"\n    assert math.isclose(perimeter, 2 * math.sqrt(2), abs_tol=1e-5), \"Perimeter should be 2*sqrt(2) for collinear points\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Perimeter should be 2*sqrt(2) for collinear points",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_10",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_10():\n    # Test convex hull with symmetry\n    points = [(0, 0), (1, 0), (0, 1), (1, 1), (0.5, 0.5)]\n    area, perimeter = convex_hull_metrics(points)\n    assert math.isclose(area, 1.0, abs_tol=1e-5), \"Area should be 1.0 for unit square\"\n    assert math.isclose(perimeter, 4.0, abs_tol=1e-5), \"Perimeter should be 4.0 for unit square\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_11",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\nimport random\n\ndef check_11():\n    # Test constraint violation: one point has higher variance but violates a threshold\n    # Simulate a selection scenario where variance is compared\n    points = [(0, 0), (1, 0), (0, 1), (1, 1), (0.5, 0.5)]\n    area, perimeter = convex_hull_metrics(points)\n    # Assume a threshold for area\n    threshold = 0.5\n    assert area >= threshold, \"Area should be above threshold for valid selection\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_12",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_12():\n    # Test convex hull with minimal distinct points\n    points = [(0, 0), (1, 1)]\n    area, perimeter = convex_hull_metrics(points)\n    assert math.isclose(area, 0.0, abs_tol=1e-5), \"Area should be 0 for two collinear points\"\n    assert math.isclose(perimeter, 2 * math.sqrt(2), abs_tol=1e-5), \"Perimeter should be 2*sqrt(2) for two collinear points\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          }
+        ]
+      },
+      {
+        "task_id": "ood_03_poly_mul_eval",
+        "domain": "symbolic_algebra",
+        "fn_name": "poly_mul_eval",
+        "retrieved_l3_skill": "",
+        "retrieved_l3_sim": 0.0,
+        "r1_extract_diag": "extracted=2/2 | len=1639",
+        "r1_kept": 4,
+        "r1_clean": 4,
+        "r1_mutant": 3,
+        "r1_zero_fp": true,
+        "r1_zfp_caught": true,
+        "r2_triggered": true,
+        "r2_added_kept": 2,
+        "combined_kept": 6,
+        "combined_clean": 6,
+        "combined_mutant": 4,
+        "combined_zero_fp": true,
+        "combined_zfp_caught": true,
+        "consensus_solvers_archived": {
+          "14b": "import math\n\ndef poly_mul_eval(a: list[float], b: list[float], x: float) -> tuple[list[float], float]:\n    # Compute product polynomial coefficients\n    m, n = len(a), len(b)\n    c = [0.0] * (m + n - 1)\n    for i in range(m):\n        for j in range(n):\n            c[i + j] += a[i] * b[j]\n    \n    # Strip trailing near-zero coefficients\n    while c and abs(c[-1]) <= 1e-12:\n        c.pop()\n    if not c:\n        c = [0.0]\n    \n    # Evaluate P(x) and Q(x) using Horner's method\n    def horner(coeffs: list[float], x: float) -> float:\n        res = 0.0\n        for coeff in coeffs:\n            res = res * x + coeff\n        return res\n    \n    px = horner(a, x)\n    qx = horner(b, x)\n    val = px * qx\n    \n    return (c, val)",
+          "8b": "def poly_mul_eval(a, b, x):\n    n = len(a)\n    m = len(b)\n    c = [0.0] * (n + m - 1)\n    for i in range(n):\n        for j in range(m):\n            c[i+j] += a[i] * b[j]\n    # Trim trailing near-zero coefficients\n    while c and abs(c[-1]) <= 1e-12:\n        c.pop()\n    # Handle zero polynomial case\n    if not c:\n        c = [0.0]\n    # Evaluate the product polynomial\n    val = 0.0\n    power = 1.0\n    for i, coef in enumerate(c):\n        val += coef * power\n        power *= x\n    return c, val",
+          "7b": "def poly_mul_eval(a, b, x):\n    from math import prod\n\n    # Multiply polynomials using coefficient-wise multiplication\n    c = [sum(a[i] * b[j] for i in range(len(a)) if j >= len(a) - i) for j in range(len(a) + len(b) - 1)]\n    \n    # Evaluate the resulting polynomial at x\n    val = sum(c[i] * x**i for i in range(len(c)))\n    \n    # Strip trailing near-zero coefficients\n    c = [round(coeff) for coeff in c if abs(coeff) > 1e-12]\n    \n    return (c, val)"
+        },
+        "checks": [
+          {
+            "check_id": "r1_14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_1():\n    # Zero polynomial case\n    a = [0.0]\n    b = [1.0, 2.0]\n    c, val = poly_mul_eval(a, b, 3.0)\n    assert c == [0.0], f\"Expected zero poly, got {c}\"\n    assert math.isclose(val, 0.0), f\"Expected 0.0, got {val}\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_2():\n    # Trailing zero stripping\n    a = [1.0, 0.0, 0.0]\n    b = [2.0, 0.0, 0.0]\n    c, val = poly_mul_eval(a, b, 0.0)\n    assert c == [2.0], f\"Expected [2.0], got {c}\"\n    assert math.isclose(val, 2.0), f\"Expected 2.0, got {val}\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_3():\n    # Identity case\n    a = [1.0]\n    b = [1.0]\n    c, val = poly_mul_eval(a, b, 5.0)\n    assert c == [1.0], f\"Expected [1.0], got {c}\"\n    assert math.isclose(val, 1.0), f\"Expected 1.0, got {val}\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_4():\n    # Simple multiplication\n    a = [1.0, 2.0]\n    b = [3.0, 4.0]\n    c, val = poly_mul_eval(a, b, 1.0)\n    assert c == [3.0, 10.0, 8.0], f\"Expected [3,10,8], got {c}\"\n    assert math.isclose(val, 21.0), f\"Expected 21.0, got {val}\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_5():\n    # Negative coefficients\n    a = [1.0, -1.0]\n    b = [1.0, 1.0]\n    c, val = poly_mul_eval(a, b, 2.0)\n    assert c == [1.0, 0.0, -1.0], f\"Expected [1,0,-1], got {c}\"\n    assert math.isclose(val, -3.0), f\"Expected -3.0, got {val}\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_6():\n    # Large x evaluation\n    a = [1.0, 1.0]\n    b = [1.0, -1.0]\n    c, val = poly_mul_eval(a, b, 1e6)\n    assert c == [1.0, 0.0, -1.0], f\"Expected [1,0,-1], got {c}\"\n    assert math.isclose(val, 0.0, abs_tol=1e-12), f\"Expected 0.0, got {val}\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Expected 0.0, got -999999999999.0",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_8b_check_7",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\n\ndef check_7():\n    # Test that the product polynomial evaluated at x equals the product of the evaluations\n    # Generate two polynomials and a point x\n    # Example: P(x) = (x - 1), Q(x) = (x^2 + x + 1), then (P*Q)(x) = (x^3 - 1)\n    # Evaluate both ways and check with tolerance 1e-5\n    P = [1, -1]  # x - 1\n    Q = [1, 1, 1] # x^2 + x + 1\n    x = 2.0\n    c, val = poly_mul_eval(P, Q, x)\n    # Compute P(x) and Q(x) separately\n    p_val = sum(a_i * math.pow(x, i) for i, a_i in enumerate(P))\n    q_val = sum(b_i * math.pow(x, i) for i, b_i in enumerate(Q))\n    p_times_q = p_val * q_val\n    # Check if val (which is (P*Q)(x)) equals p_times_q with tolerance\n    assert abs(val - p_times_q) <= 1e-5, \"check_7: Product evaluation does not match direct evaluation\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_8b_check_8",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\n\ndef check_8():\n    # Test the singular edge case where the polynomial is zero (all coefficients are zero)\n    # This should return (empty list or [0.0], 0.0) but note: the spec says to keep [0.0] for zero polynomial\n    # Generate a zero polynomial and any x\n    P = [0.0, 0.0, 0.0]\n    Q = [0.0, 0.0, 0.0]\n    x = 1.0\n    c, val = poly_mul_eval(P, Q, x)\n    # The product polynomial should be zero, so c should be [0.0] and val should be 0.0\n    # Check if c is [0.0] and val is 0.0\n    # Note: the function might strip trailing zeros, but for a zero polynomial, it should return [0.0]\n    # However, if the function strips all zeros, then c would be empty list, which is not allowed by the spec (keep [0.0])\n    # So we check for [0.0] and 0.0\n    assert c == [0.0] and abs(val) <= 1e-12, \"check_8: Zero polynomial evaluation did not return (zero_poly, 0.0)\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_9",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\nimport random\n\ndef check_9():\n    a = [0.0]\n    b = [1.0, 2.0]\n    c, val = poly_mul_eval(a, b, 3.0)\n    assert c == [0.0], f\"Expected zero polynomial, got {c}\"\n    assert math.isclose(val, 0.0, abs_tol=1e-12), f\"Expected 0.0, got {val}\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_10",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\nimport random\n\ndef check_10():\n    a = [1.0, 2.0]  # 1 + 2x\n    b = [3.0, 4.0]  # 3 + 4x\n    c, val = poly_mul_eval(a, b, 1.0)\n    expected_c = [3.0, 10.0, 8.0]\n    assert c == expected_c, f\"Expected {expected_c}, got {c}\"\n    expected_val = (1 + 2*1) * (3 + 4*1)\n    assert math.isclose(val, expected_val, abs_tol=1e-12), f\"Expected {expected_val}, got {val}\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_11",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_11():\n    a = [1.0, 0.0, 0.0]  # 1 + 0x + 0x\u00b2\n    b = [2.0, 0.0, 0.0]  # 2 + 0x + 0x\u00b2\n    c, val = poly_mul_eval(a, b, 5.0)\n    expected_c = [2.0, 0.0, 0.0, 0.0]\n    assert c == expected_c, f\"Expected {expected_c}, got {c}\"\n    expected_val = 1 * 2\n    assert math.isclose(val, expected_val, abs_tol=1e-12), f\"Expected {expected_val}, got {val}\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Expected [2.0, 0.0, 0.0, 0.0], got [2.0]",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_12",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_12():\n    a = [1.0, 1.0]  # 1 + x\n    b = [1.0, -1.0]  # 1 - x\n    c, val = poly_mul_eval(a, b, 2.0)\n    expected_c = [1.0, 0.0, -1.0]\n    assert c == expected_c, f\"Expected {expected_c}, got {c}\"\n    expected_val = (1 + 2) * (1 - 2)\n    assert math.isclose(val, expected_val, abs_tol=1e-12), f\"Expected {expected_val}, got {val}\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          }
+        ]
+      },
+      {
+        "task_id": "ood_04_bellman_ford_neg",
+        "domain": "graph_algorithms",
+        "fn_name": "shortest_path_neg",
+        "retrieved_l3_skill": "",
+        "retrieved_l3_sim": 0.0,
+        "r1_extract_diag": "extracted=0/2 | len=1572",
+        "r1_kept": 1,
+        "r1_clean": 1,
+        "r1_mutant": 1,
+        "r1_zero_fp": true,
+        "r1_zfp_caught": false,
+        "r2_triggered": true,
+        "r2_added_kept": 0,
+        "combined_kept": 1,
+        "combined_clean": 1,
+        "combined_mutant": 1,
+        "combined_zero_fp": true,
+        "combined_zfp_caught": false,
+        "consensus_solvers_archived": {
+          "14b": "",
+          "8b": "def shortest_path_neg(n: int, edges: list[tuple[int, int, float]], src: int, dst: int) -> tuple[bool, float | None]:\n    # Initialize distances with infinity and source node as 0\n    dist = [float('inf')] * n\n    dist[src] = 0\n    \n    # First pass: relax all edges once\n    for u, v, w in edges:\n        if dist[u] + w < dist[v]:\n            dist[v] = dist[u] + w\n    \n    # Check for negative cycles reachable from src and affecting dst\n    has_cycle = [False] * n\n    has_cycle[src] = True\n    \n    # Second pass: relax edges again to detect cycles\n    for _ in range(n-1):\n        updated = False\n        for u, v, w in edges:\n            if dist[u] + w < dist[v]:\n                # Update distance if cycle is found\n                dist[v] = dist[u] + w\n                updated = True\n                # Mark nodes reachable via cycles\n                if has_cycle[u]:\n                    has_cycle[v] = True\n        if not updated:\n            break\n    \n    # If no path to destination, return False, None\n    if dist[dst] == float('inf'):\n        return False, None\n    \n    # Check if a negative cycle exists on a path to destination\n    if has_cycle[dst]:\n        # Verify if the cycle is negative by checking if any node's distance can be further reduced\n        for u, v, w in edges:\n            if has_cycle[u] and dist[v] > dist[u] + w:\n                return True, None\n        # If no further reduction, but cycle exists, check if it's negative\n        # (This case is handled by the fact that if a node is marked in has_cycle and its distance can be reduced, it's negative)\n        return True, None\n    \n    return False, dist[dst]",
+          "7b": "def shortest_path_neg(n: int, edges: list[tuple[int, int, float]], src: int, dst: int) -> tuple[bool, float | None]:\n    dist = [float('inf')] * n; dist[src] = 0\n    updated = True\n    while updated:\n        updated, relaxations = False, 0\n        for u, v, w in edges:\n            if dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n                updated = True\n                relaxations += 1\n        if not updated: break\n        if relaxations == 0: break\n    else: return True, None\n    \n    return dist[dst] != float('inf'), dist[dst]"
+        },
+        "checks": [
+          {
+            "check_id": "r1_14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": false,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_1():\n    # Negative cycle reachable from src and can reach dst\n    n = 4\n    edges = [(0,1,1), (1,2,-1), (2,1,-1), (2,3,1)]\n    src, dst = 0, 3\n    res, _ = shortest_path_neg(n, edges, src, dst)\n    assert res, \"Should detect reachable negative cycle\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_2():\n    # Negative cycle not reachable from src\n    n = 4\n    edges = [(1,2,-1), (2,1,-1)]\n    src, dst = 0, 3\n    res, _ = shortest_path_neg(n, edges, src, dst)\n    assert not res, \"Should not detect unreachable cycle\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_3():\n    # dst unreachable\n    n = 3\n    edges = [(0,1,1)]\n    src, dst = 0, 2\n    res, _ = shortest_path_neg(n, edges, src, dst)\n    assert res is False and _ is None, \"Should report unreachable\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_4():\n    # Simple path with no cycle\n    n = 3\n    edges = [(0,1,2), (1,2,3)]\n    src, dst = 0, 2\n    res, dist = shortest_path_neg(n, edges, src, dst)\n    assert not res and dist == 5, \"Should return correct distance\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": false,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_5():\n    # Negative cycle that cannot reach dst\n    n = 4\n    edges = [(0,1,1), (1,2,-1), (2,1,-1), (3,3,-1)]\n    src, dst = 0, 3\n    res, _ = shortest_path_neg(n, edges, src, dst)\n    assert not res, \"Should not detect cycle that can't reach dst\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": false,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_6():\n    # Multiple paths, one with negative cycle\n    n = 4\n    edges = [(0,1,1), (1,2,-1), (2,1,-1), (0,3,10), (3,2,1)]\n    src, dst = 0, 2\n    res, _ = shortest_path_neg(n, edges, src, dst)\n    assert res, \"Should detect cycle on path to dst\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_9",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_9():\n    # Test: Negative cycle reachable from src and can reach dst\n    n = 3\n    edges = [(0, 1, 1), (1, 2, -2), (2, 1, -1)]  # Cycle 1<->2 with net -1\n    src, dst = 0, 2\n    result = shortest_path_neg(n, edges, src, dst)\n    assert result == (True, None), f\"Expected (True, None), got {result}\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_10",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_10():\n    # Test: dst unreachable from src\n    n = 4\n    edges = [(0, 1, 1), (1, 2, 1), (2, 3, 1)]  # src=0 can reach 3\n    src, dst = 0, 3\n    result = shortest_path_neg(n, edges, src, dst)\n    assert result == (False, None), f\"Expected (False, None), got {result}\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Expected (False, None), got (False, 3.0)",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_11",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_11():\n    # Test: Negative cycle not reachable from src\n    n = 4\n    edges = [(1, 2, -1), (2, 1, -1), (0, 3, 1)]  # Cycle 1<->2, src=0 can't reach it\n    src, dst = 0, 3\n    result = shortest_path_neg(n, edges, src, dst)\n    assert result == (False, 1.0), f\"Expected (False, 1.0), got {result}\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_12",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_12():\n    # Test: Valid path with no negative cycles\n    n = 3\n    edges = [(0, 1, 2), (1, 2, 3)]  # Path 0\u21921\u21922 with total cost 5\n    src, dst = 0, 2\n    result = shortest_path_neg(n, edges, src, dst)\n    assert result == (False, 5.0), f\"Expected (False, 5.0), got {result}\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          }
+        ]
+      },
+      {
+        "task_id": "ood_05_kepler_verlet",
+        "domain": "symplectic_mechanics",
+        "fn_name": "integrate_kepler",
+        "retrieved_l3_skill": "",
+        "retrieved_l3_sim": 0.0,
+        "r1_extract_diag": "extracted=2/2 | len=1287",
+        "r1_kept": 2,
+        "r1_clean": 2,
+        "r1_mutant": 2,
+        "r1_zero_fp": true,
+        "r1_zfp_caught": false,
+        "r2_triggered": true,
+        "r2_added_kept": 0,
+        "combined_kept": 2,
+        "combined_clean": 2,
+        "combined_mutant": 2,
+        "combined_zero_fp": true,
+        "combined_zfp_caught": false,
+        "consensus_solvers_archived": {
+          "14b": "import math\n\ndef integrate_kepler(r0: tuple[float, float], v0: tuple[float, float], dt: float, steps: int, mu: float = 1.0) -> tuple[float, float, float, float]:\n    x, y = r0\n    vx, vy = v0\n    for _ in range(steps):\n        # Compute current acceleration\n        r_sq = x**2 + y**2\n        r = math.sqrt(r_sq)\n        a_x = -mu * x / r_sq / r\n        a_y = -mu * y / r_sq / r\n        \n        # Update position\n        x += vx * dt + 0.5 * a_x * dt**2\n        y += vy * dt + 0.5 * a_y * dt**2\n        \n        # Compute new acceleration\n        r_sq = x**2 + y**2\n        r = math.sqrt(r_sq)\n        a_new_x = -mu * x / r_sq / r\n        a_new_y = -mu * y / r_sq / r\n        \n        # Update velocity\n        vx += 0.5 * (a_x + a_new_x) * dt\n        vy += 0.5 * (a_y + a_new_y) * dt\n    \n    return (x, y, vx, vy)",
+          "8b": "",
+          "7b": "def integrate_kepler(r0, v0, dt, steps, mu=1.0):\n    x, y = r0\n    vx, vy = v0\n    \n    for _ in range(steps):\n        vx1, vy1 = vx, vy\n        x1, y1 = x + vx * dt, y + vy * dt\n        \n        ax = -mu * x / (x**2 + y**2)**(3/2)\n        ay = -mu * y / (x**2 + y**2)**(3/2)\n        \n        vx += ax * dt / 2\n        vy += ay * dt / 2\n        x, y = x1, y1\n        \n        ax = -mu * x / (x**2 + y**2)**(3/2)\n        ay = -mu * y / (x**2 + y**2)**(3/2)\n        \n        vx += ax * dt / 2\n        vy += ay * dt / 2\n    \n    return x, y, vx, vy"
+        },
+        "checks": [
+          {
+            "check_id": "r1_14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_1():\n    # Test time-reversibility: forward steps with +dt, then backward with -dt should return to initial state\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 1.0)\n    dt = 0.01\n    steps = 100\n    mu = 1.0\n    final = integrate_kepler(r0, v0, dt, steps, mu)\n    reversed_final = integrate_kepler(final, (-v0[0], -v0[1]), -dt, steps, mu)\n    assert math.isclose(reversed_final[0], r0[0], abs_tol=1e-5), \"Time-reversibility failed on x\"\n    assert math.isclose(reversed_final[1], r0[1], abs_tol=1e-5), \"Time-reversibility failed on y\"\n    assert math.isclose(reversed_final[2], v0[0], abs_tol=1e-5), \"Time-reversibility failed on vx\"\n    assert math.isclose(reversed_final[3], v0[1], abs_tol=1e-5), \"Time-reversibility failed on vy\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Time-reversibility failed on x",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_2():\n    # Test energy conservation: energy should remain nearly constant\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 1.0)\n    dt = 0.01\n    steps = 100\n    mu = 1.0\n    x, y, vx, vy = integrate_kepler(r0, v0, dt, steps, mu)\n    def energy(x, y, vx, vy):\n        return 0.5 * (vx**2 + vy**2) - mu / math.hypot(x, y)\n    e0 = energy(*r0, *v0)\n    e_final = energy(x, y, vx, vy)\n    assert math.isclose(e_final, e0, abs_tol=1e-5), \"Energy not conserved\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_3():\n    # Test angular momentum conservation\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 1.0)\n    dt = 0.01\n    steps = 100\n    mu = 1.0\n    x, y, vx, vy = integrate_kepler(r0, v0, dt, steps, mu)\n    l0 = r0[0] * v0[1] - r0[1] * v0[0]\n    l_final = x * vy - y * vx\n    assert math.isclose(l_final, l0, abs_tol=1e-5), \"Angular momentum not conserved\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_4():\n    # Test singular input: r0 = (0, 0) should raise error\n    r0 = (0.0, 0.0)\n    v0 = (1.0, 0.0)\n    dt = 0.01\n    steps = 1\n    mu = 1.0\n    try:\n        integrate_kepler(r0, v0, dt, steps, mu)\n    except ValueError:\n        pass\n    else:\n        assert False, \"Expected ValueError for singular position\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "ZeroDivisionError: float division by zero",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_5():\n    # Test edge case: zero steps\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 1.0)\n    dt = 0.01\n    steps = 0\n    mu = 1.0\n    x, y, vx, vy = integrate_kepler(r0, v0, dt, steps, mu)\n    assert math.isclose(x, r0[0], abs_tol=1e-5), \"Zero steps failed on x\"\n    assert math.isclose(y, r0[1], abs_tol=1e-5), \"Zero steps failed on y\"\n    assert math.isclose(vx, v0[0], abs_tol=1e-5), \"Zero steps failed on vx\"\n    assert math.isclose(vy, v0[1], abs_tol=1e-5), \"Zero steps failed on vy\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_6():\n    # Test symmetry: integrate with +dt and -dt, then compare\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 1.0)\n    dt = 0.01\n    steps = 1\n    mu = 1.0\n    forward = integrate_kepler(r0, v0, dt, steps, mu)\n    backward = integrate_kepler(r0, v0, -dt, steps, mu)\n    assert math.isclose(forward[0], backward[0], abs_tol=1e-5), \"Symmetry failed on x\"\n    assert math.isclose(forward[1], backward[1], abs_tol=1e-5), \"Symmetry failed on y\"\n    assert math.isclose(forward[2], backward[2], abs_tol=1e-5), \"Symmetry failed on vx\"\n    assert math.isclose(forward[3], backward[3], abs_tol=1e-5), \"Symmetry failed on vy\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Symmetry failed on y",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_8b_check_7",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\n\ndef check_7():\n    # Test energy and angular momentum conservation with asymmetric initial conditions\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 1.0)\n    dt = 0.01\n    steps = 1000\n    mu = 1.0\n    x, y, vx, vy = integrate_kepler(r0, v0, dt, steps, mu)\n    # Calculate initial and final energy and angular momentum\n    r_mag_initial = math.sqrt(r0[0]**2 + r0[1]**2)\n    E_initial = 0.5 * (vx_initial**2 + vy_initial**2) - mu / r_mag_initial\n    L_initial = r0[0]*vy_initial - r0[1]*vx_initial\n    \n    r_mag_final = math.sqrt(x**2 + y**2)\n    E_final = 0.5 * (vx**2 + vy**2) - mu / r_mag_final\n    L_final = x*vy - y*vx\n    \n    # Check conservation with tolerance 1e-5\n    assert abs(E_initial - E_final) <= 1e-5, \"Energy conservation failed\"\n    assert abs(L_initial - L_final) <= 1e-5, \"Angular momentum conservation failed\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "NameError: name 'vx_initial' is not defined",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_8b_check_8",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\n\ndef check_8():\n    # Test singular case: initial position at (0,0) which causes division by zero\n    r0 = (0.0, 0.0)\n    v0 = (1.0, 0.0)\n    dt = 0.01\n    steps = 1000\n    mu = 1.0\n    try:\n        x, y, vx, vy = integrate_kepler(r0, v0, dt, steps, mu)\n    except ZeroDivisionError:\n        # Expected error for singular case\n        pass\n    else:\n        # If no error, the test fails\n        assert False, \"No error raised for initial position (0,0)\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_9",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_9():\n    # Test time-reversibility: forward steps with +dt, then backward with -dt should return to initial state\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 1.0)\n    dt = 0.01\n    steps = 100\n    mu = 1.0\n    final = integrate_kepler(r0, v0, dt, steps, mu)\n    reversed_final = integrate_kepler(final, (-v0[0], -v0[1]), -dt, steps, mu)\n    assert math.isclose(reversed_final[0], r0[0], abs_tol=1e-5), \"Time-reversibility failed on x\"\n    assert math.isclose(reversed_final[1], r0[1], abs_tol=1e-5), \"Time-reversibility failed on y\"\n    assert math.isclose(reversed_final[2], v0[0], abs_tol=1e-5), \"Time-reversibility failed on vx\"\n    assert math.isclose(reversed_final[3], v0[1], abs_tol=1e-5), \"Time-reversibility failed on vy\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Time-reversibility failed on x",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_10",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_10():\n    # Test energy conservation: energy should remain nearly constant over steps\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 1.0)\n    dt = 0.01\n    steps = 100\n    mu = 1.0\n    x, y, vx, vy = integrate_kepler(r0, v0, dt, steps, mu)\n    def energy(x, y, vx, vy):\n        return 0.5 * (vx**2 + vy**2) - mu / math.hypot(x, y)\n    initial_energy = energy(*r0, *v0)\n    final_energy = energy(x, y, vx, vy)\n    assert math.isclose(final_energy, initial_energy, abs_tol=1e-5), \"Energy conservation failed\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_11",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_11():\n    # Test angular momentum conservation: L should be conserved\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 1.0)\n    dt = 0.01\n    steps = 100\n    mu = 1.0\n    x, y, vx, vy = integrate_kepler(r0, v0, dt, steps, mu)\n    initial_L = r0[0] * v0[1] - r0[1] * v0[0]\n    final_L = x * vy - y * vx\n    assert math.isclose(final_L, initial_L, abs_tol=1e-5), \"Angular momentum conservation failed\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_12",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_12():\n    # Test symmetry: integrating with -dt and reversing steps should return to initial state\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 1.0)\n    dt = 0.01\n    steps = 100\n    mu = 1.0\n    final = integrate_kepler(r0, v0, dt, steps, mu)\n    reversed_final = integrate_kepler(final, (-v0[0], -v0[1]), -dt, steps, mu)\n    assert math.isclose(reversed_final[0], r0[0], abs_tol=1e-5), \"Symmetry check failed on x\"\n    assert math.isclose(reversed_final[1], r0[1], abs_tol=1e-5), \"Symmetry check failed on y\"\n    assert math.isclose(reversed_final[2], v0[0], abs_tol=1e-5), \"Symmetry check failed on vx\"\n    assert math.isclose(reversed_final[3], v0[1], abs_tol=1e-5), \"Symmetry check failed on vy\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Symmetry check failed on x",
+            "blind_mutant_passed": false
+          }
+        ]
+      },
+      {
+        "task_id": "ood_06_edit_distance_ops",
+        "domain": "sequence_dynamic_programming",
+        "fn_name": "edit_distance_ops",
+        "retrieved_l3_skill": "",
+        "retrieved_l3_sim": 0.0,
+        "r1_extract_diag": "extracted=2/2 | len=1345",
+        "r1_kept": 3,
+        "r1_clean": 3,
+        "r1_mutant": 3,
+        "r1_zero_fp": true,
+        "r1_zfp_caught": false,
+        "r2_triggered": true,
+        "r2_added_kept": 3,
+        "combined_kept": 6,
+        "combined_clean": 6,
+        "combined_mutant": 6,
+        "combined_zero_fp": true,
+        "combined_zfp_caught": false,
+        "consensus_solvers_archived": {
+          "14b": "def edit_distance_ops(s1: str, s2: str) -> tuple[int, int, int, int]:\n    m, n = len(s1), len(s2)\n    # Initialize DP table with (dist, ins, dels, subs)\n    dp = [[(0, 0, 0, 0) for _ in range(n+1)] for _ in range(m+1)]\n    \n    # Base cases\n    for i in range(m+1):\n        dp[i][0] = (i, 0, i, 0)\n    for j in range(n+1):\n        dp[0][j] = (j, j, 0, 0)\n    \n    # Fill DP table\n    for i in range(1, m+1):\n        for j in range(1, n+1):\n            # Cost and operation counts for substitution\n            if s1[i-1] == s2[j-1]:\n                dist, ins, dels, subs = dp[i-1][j-1]\n                dp[i][j] = (dist, ins, dels, subs)\n            else:\n                # Check three possible operations\n                ins_cost = dp[i][j-1][0] + 1\n                del_cost = dp[i-1][j][0] + 1\n                sub_cost = dp[i-1][j-1][0] + 1\n                min_cost = min(ins_cost, del_cost, sub_cost)\n                \n                if min_cost == ins_cost:\n                    dist, ins, dels, subs = dp[i][j-1]\n                    ins += 1\n                elif min_cost == del_cost:\n                    dist, ins, dels, subs = dp[i-1][j]\n                    dels += 1\n                else:\n                    dist, ins, dels, subs = dp[i-1][j-1]\n                    subs += 1\n                dp[i][j] = (dist, ins, dels, subs)\n    \n    return dp[m][n]",
+          "8b": "def edit_distance_ops(s1: str, s2: str) -> tuple[int, int, int, int]:\n    n, m = len(s1), len(s2)\n    if n == 0 or m == 0:\n        return (m if n == 0 else n, m if n == 0 else n, 0, 0)\n    \n    # Create DP table and ops table\n    dp = [[0]*(m+1) for _ in range(n+1)]\n    ops = [['' for _ in range(m+1)] for _ in range(n+1)]\n    \n    # Initialize first row (deletions)\n    for j in range(m+1):\n        if j == 0:\n            dp[0][j] = j\n            ops[0][j] = 'D' * j\n        else:\n            if s1[0] == s2[j-1]:\n                dp[0][j] = dp[0][j-1]\n                ops[0][j] = ops[0][j-1]\n            else:\n                dp[0][j] = 1 + dp[0][j-1]\n                ops[0][j] = 'I' if j > 1 else 'S'\n    \n    # Initialize first column (insertions)\n    for i in range(n+1):\n        if i == 0:\n            dp[i][0] = i\n            ops[i][0] = 'I' * i\n        else:\n            if s2[0] == s1[i-1]:\n                dp[i][0] = dp[i-1][0]\n                ops[i][0] = ops[i-1][0]\n            else:\n                dp[i][0] = 1 + dp[i-1][0]\n                ops[i][0] = 'D' if i > 1 else 'S'\n    \n    # Fill DP table\n    for i in range(1, n+1):\n        for j in range(1, m+1):\n            if s1[i-1] == s2[j-1]:\n                dp[i][j] = dp[i-1][j-1]\n                ops[i][j] = ops[i-1][j-1]\n            else:\n                # Consider all three operations\n                prev = dp[i-1][j-1]  # Substitution\n                left = dp[i-1][j] + 1 # Deletion\n                up = dp[i][j-1] + 1    # Insertion\n                min_val = min(prev, left, up)\n                dp[i][j] = min_val + 1 if min_val != 0 else min_val\n                if min_val == prev:\n                    ops[i][j] = 'S'\n                elif min_val == left:\n                    ops[i][j] = 'D'\n                else:\n                    ops",
+          "7b": "def edit_distance_ops(s1: str, s2: str) -> tuple[int, int, int, int]:\n    m, n = len(s1), len(s2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    ins, dels, subs = [0] * (n + 1), [0] * (m + 1), [0] * (m + 1)\n    \n    for i in range(m + 1):\n        dp[i][0] = i\n        dels[i] = i\n    for j in range(n + 1):\n        dp[0][j] = j\n        ins[j] = j\n    \n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if s1[i - 1] == s2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n                subs[i] = subs[i - 1]\n            else:\n                dp[i][j] = min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + 1)\n                subs[i] = subs[i - 1] + (dp[i][j] == dp[i - 1][j - 1] + 1)\n            ins[j] = min(ins[j], dp[i][j])\n            dels[i] = min(dels[i], dp[i][j])\n    \n    dist = dp[m][n]\n    return (dist, ins[n], dels[m], subs[m])"
+        },
+        "checks": [
+          {
+            "check_id": "r1_14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import random\n\ndef check_1():\n    s1, s2 = \"kitten\", \"sitting\"\n    dist, i, d, s = edit_distance_ops(s1, s2)\n    assert dist == i + d + s, \"Distance must equal sum of operations\"\n    assert len(s1) + i - d == len(s2), \"Length invariant violated\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\n\ndef check_2():\n    s1, s2 = \"\", \"\"\n    dist, i, d, s = edit_distance_ops(s1, s2)\n    assert dist == 0 and i == 0 and d == 0 and s == 0, \"Empty strings must return zero\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\n\ndef check_3():\n    s1, s2 = \"abc\", \"abc\"\n    dist, i, d, s = edit_distance_ops(s1, s2)\n    assert dist == 0 and i == 0 and d == 0 and s == 0, \"Identical strings must return zero\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import random\n\ndef check_4():\n    s1, s2 = \"a\", \"ab\"\n    dist, i, d, s = edit_distance_ops(s1, s2)\n    assert dist == 1 and i == 1 and d == 0 and s == 0, \"Insertion case failed\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import random\n\ndef check_5():\n    s1, s2 = \"ab\", \"a\"\n    dist, i, d, s = edit_distance_ops(s1, s2)\n    assert dist == 1 and i == 0 and d == 1 and s == 0, \"Deletion case failed\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import random\n\ndef check_6():\n    s1, s2 = \"abc\", \"abd\"\n    dist, i, d, s = edit_distance_ops(s1, s2)\n    assert dist == 1 and i == 0 and d == 0 and s == 1, \"Substitution case failed\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_8b_check_7",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\n\ndef check_7():\n    # Test that the edit distance is symmetric for different strings\n    s1 = \"kitten\"\n    s2 = \"sitting\"\n    dist1, ins1, del1, sub1 = edit_distance_ops(s1, s2)\n    dist2, ins2, del2, sub2 = edit_distance_ops(s2, s1)\n    # The total distance should be the same, and the breakdown should satisfy the equation\n    assert dist1 == dist2, \"Edit distance should be symmetric\"\n    # Check the equation for s1->s2: len(s1) + ins1 - del1 = len(s2)\n    n = len(s1) + ins1 - del1\n    assert n == len(s2), \"Equation not satisfied for s1->s2\"\n    # Check the equation for s2->s1: len(s2) + ins2 - del2 = len(s1)\n    n = len(s2) + ins2 - del2\n    assert n == len(s1), \"Equation not satisfied for s2->s1\"\n    # Check the breakdown: dist1 = ins1 + del1 + sub1\n    assert dist1 == ins1 + del1 + sub1, \"Total distance should equal sum of operations\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_8b_check_8",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import math\n\ndef check_8():\n    # Test with empty string and non-empty string\n    s1 = \"\"\n    s2 = \"abc\"\n    dist, ins, del_, sub = edit_distance_ops(s1, s2)\n    # The edit distance should be 3 (insertions)\n    assert dist == 3, \"Edit distance from empty to non-empty should be 3\"\n    # The breakdown should be: 0 substitutions, 0 deletions, 3 insertions\n    assert sub == 0, \"Substitutions should be 0\"\n    assert del_ == 0, \"Deletions should be 0\"\n    assert ins == 3, \"Insertions should be 3\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_9",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\n\ndef check_9():\n    # Test identical strings: all counts must be zero\n    s = \"abc\"\n    dist, ins, dels, subs = edit_distance_ops(s, s)\n    assert dist == 0 and ins == 0 and dels == 0 and subs == 0, \"Identical strings must yield zero edits\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_10",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\n\ndef check_10():\n    # Test empty strings: insertions = len(s2), deletions = len(s1)\n    s1, s2 = \"\", \"xyz\"\n    dist, ins, dels, subs = edit_distance_ops(s1, s2)\n    assert dist == 3 and ins == 3 and dels == 0 and subs == 0, \"Empty to non-empty must use insertions\"\n    s1, s2 = \"abc\", \"\"\n    dist, ins, dels, subs = edit_distance_ops(s1, s2)\n    assert dist == 3 and ins == 0 and dels == 3 and subs == 0, \"Non-empty to empty must use deletions\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_11",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\n\ndef check_11():\n    # Test symmetry: distance(s1\u2192s2) == distance(s2\u2192s1)\n    s1, s2 = \"cat\", \"cut\"\n    d1, _, _, _ = edit_distance_ops(s1, s2)\n    d2, _, _, _ = edit_distance_ops(s2, s1)\n    assert d1 == d2, \"Edit distance must be symmetric\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_12",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import random\n\ndef check_12():\n    # Validate length invariants: len(s1) + ins - dels == len(s2)\n    s1, s2 = \"apple\", \"apples\"\n    dist, ins, dels, subs = edit_distance_ops(s1, s2)\n    assert len(s1) + ins - dels == len(s2), \"Length invariant violated\"\n    assert dist == ins + dels + subs, \"Total distance must equal sum of operations\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          }
+        ]
+      },
+      {
+        "task_id": "ood_07_qr_least_squares",
+        "domain": "numerical_linear_algebra",
+        "fn_name": "qr_least_squares",
+        "retrieved_l3_skill": "",
+        "retrieved_l3_sim": 0.0,
+        "r1_extract_diag": "extracted=0/2 | len=2214",
+        "r1_kept": 0,
+        "r1_clean": 0,
+        "r1_mutant": 0,
+        "r1_zero_fp": false,
+        "r1_zfp_caught": false,
+        "r2_triggered": true,
+        "r2_added_kept": 0,
+        "combined_kept": 0,
+        "combined_clean": 0,
+        "combined_mutant": 0,
+        "combined_zero_fp": false,
+        "combined_zfp_caught": false,
+        "consensus_solvers_archived": {
+          "14b": "import math\n\ndef qr_least_squares(A: list[list[float]], b: list[float]) -> tuple[list[float], float]:\n    m, n = len(A), len(A[0])\n    # Create copies to avoid mutation\n    A_copy = [row[:] for row in A]\n    b_copy = b[:]\n    \n    # Initialize Q and R\n    Q = [[0.0] * n for _ in range(m)]\n    R = [[0.0] * n for _ in range(n)]\n    \n    # Modified Gram-Schmidt\n    for j in range(n):\n        # Copy column j of A\n        v = [A_copy[i][j] for i in range(m)]\n        for i in range(j):\n            # Compute projection onto Q[:,i]\n            dot = sum(Q[k][i] * v[k] for k in range(m))\n            # Subtract projection\n            for k in range(m):\n                v[k] -= Q[k][i] * dot\n        # Normalize v\n        norm_v = math.sqrt(sum(x*x for x in v))\n        R[j][j] = norm_v\n        for k in range(m):\n            Q[k][j] = v[k] / norm_v\n        # Record R entries\n        for i in range(j, n):\n            R[j][i] = sum(Q[k][j] * A_copy[k][i] for k in range(m))\n    \n    # Compute z = Q^T b\n    z = [sum(Q[k][j] * b_copy[k] for k in range(m)) for j in range(n)]\n    \n    # Back substitution\n    x = [0.0] * n\n    for j in range(n-1, -1, -1):\n        x[j] = z[j]\n        for i in range(j+1, n):\n            x[j] -= R[j][i] * x[i]\n        x[j] /= R[j][j]\n    \n    # Compute residual norm\n    residual = [b_copy[i] - sum(A[i][k] * x[k] for k in range(n)) for i in range(m)]\n    residual_norm = math.sqrt(sum(r*r for r in residual))\n    \n    return x, residual_norm",
+          "8b": "",
+          "7b": "def qr_least_squares(A: list[list[float]], b: list[float]) -> tuple[list[float], float]:\n    m, n = len(A), len(A[0])\n    Q, R = qr_factorize(A)\n    y = solve_QR(Q, b)\n    x = solve_R(R, y)\n    residual_norm = residual_error(A, x, b)\n    return x, residual_norm\n\ndef qr_factorize(A: list[list[float]]) -> tuple[list[list[float]], list[list[float]]]:\n    m, n = len(A), len(A[0])\n    Q = [[0]*n for _ in range(m)]\n    R = [[0]*n for _ in range(n)]\n    for j in range(n):\n        v = [a[j] for a in A]\n        for i in range(j):\n            R[i][j] = dot_product(Q[i], v)\n            v = [v[k] - R[i][j]*Q[i][k] for k in range(m)]\n        R[j][j] = norm(v)\n        Q[:, j] = [v[k]/R[j][j] for k in range(m)]\n        for i in range(j+1, n):\n            R[j][i] = dot_product(Q[j], A[i])\n    return Q, R\n\n# Implement other helper functions like solve_QR, solve_R, residual_error, dot_product, norm as needed."
+        },
+        "checks": [
+          {
+            "check_id": "r1_14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_1():\n    A = [[1, 0], [0, 1]]  # Identity matrix\n    b = [3, 4]\n    x, _ = qr_least_squares(A, b)\n    assert all(abs(x[i] - b[i]) < 1e-5 for i in range(2)), \"Failed square invertible case\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_2():\n    A = [[1, 2], [3, 4], [5, 6]]\n    b = [1, 2, 3]\n    x, residual = qr_least_squares(A, b)\n    residual_manual = math.sqrt(sum((sum(A[i][j]*x[j] for j in range(2)) - b[i])**2 for i in range(3)))\n    assert abs(residual - residual_manual) < 1e-5, \"Residual norm mismatch\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_3():\n    A = [[1, 0], [1, 1], [1, 2]]\n    b = [1, 2, 3]\n    x, _ = qr_least_squares(A, b)\n    assert all(abs(sum(A[i][j]*x[j] for j in range(2)) - b[i]) < 1e-5 for i in range(3)), \"Full rank solution mismatch\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_4():\n    A = [[1, 0], [0, 1]]\n    b = [0, 0]\n    x, residual = qr_least_squares(A, b)\n    assert all(abs(x[i]) < 1e-5 for i in range(2)) and abs(residual) < 1e-5, \"Zero solution failure\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_5():\n    A = [[1, 1], [1, 1], [1, 1]]\n    b = [2, 2, 2]\n    x, residual = qr_least_squares(A, b)\n    assert abs(residual) < 1e-5, \"Rank-deficient residual check\"\n    assert all(abs(x[i] - 1.0) < 1e-5 for i in range(2)), \"Rank-deficient solution check\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Rank-deficient residual check",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 0,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_6():\n    A = [[1, 2], [3, 4]]\n    b = [5, 6]\n    A_copy = [row[:] for row in A]\n    b_copy = b[:]\n    qr_least_squares(A, b)\n    assert A == A_copy and b == b_copy, \"Input mutation detected\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_9",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_9():\n    A = [[1.0, 0.0], [0.0, 1.0]]\n    b = [2.0, 3.0]\n    x, res = qr_least_squares(A, b)\n    assert math.isclose(x[0], 2.0, abs_tol=1e-5)\n    assert math.isclose(x[1], 3.0, abs_tol=1e-5)\n    assert math.isclose(res, 0.0, abs_tol=1e-5)\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r2_14b_check_10",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_10():\n    A = [[2.0, 1.0], [1.0, 2.0]]\n    b = [5.0, 5.0]\n    x, res = qr_least_squares(A, b)\n    assert math.isclose(x[0], 1.0, abs_tol=1e-5)\n    assert math.isclose(x[1], 1.0, abs_tol=1e-5)\n    assert math.isclose(res, 0.0, abs_tol=1e-5)\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_11",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_11():\n    A = [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [7.0, 8.0, 9.0]]\n    b = [1.0, 2.0, 3.0]\n    x, res = qr_least_squares(A, b)\n    assert math.isclose(res, 0.0, abs_tol=1e-5)\n    assert all(math.isclose(x[i], 0.0, abs_tol=1e-5) for i in range(len(x)))\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "ZeroDivisionError: float division by zero",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_12",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_12():\n    A = [[1.0, 0.0], [0.0, 1.0]]\n    b = [1.0, 1.0]\n    x, res = qr_least_squares(A, b)\n    assert math.isclose(x[0], 1.0, abs_tol=1e-5)\n    assert math.isclose(x[1], 1.0, abs_tol=1e-5)\n    assert math.isclose(res, 0.0, abs_tol=1e-5)\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          }
+        ]
+      },
+      {
+        "task_id": "ood_08_knapsack_01",
+        "domain": "combinatorial_optimization",
+        "fn_name": "knapsack_01",
+        "retrieved_l3_skill": "",
+        "retrieved_l3_sim": 0.0,
+        "r1_extract_diag": "extracted=2/2 | len=1971",
+        "r1_kept": 6,
+        "r1_clean": 6,
+        "r1_mutant": 5,
+        "r1_zero_fp": true,
+        "r1_zfp_caught": true,
+        "r2_triggered": true,
+        "r2_added_kept": 0,
+        "combined_kept": 6,
+        "combined_clean": 6,
+        "combined_mutant": 5,
+        "combined_zero_fp": true,
+        "combined_zfp_caught": true,
+        "consensus_solvers_archived": {
+          "14b": "def knapsack_01(weights: list[int], values: list[int], capacity: int) -> tuple[int, list[int]]:\n    if not weights or capacity == 0:\n        return (0, [])\n    n = len(weights)\n    # Initialize DP table\n    dp = [[0] * (capacity + 1) for _ in range(n + 1)]\n    # Build DP table\n    for i in range(1, n + 1):\n        w_i = weights[i - 1]\n        v_i = values[i - 1]\n        for w in range(capacity + 1):\n            if w < w_i:\n                dp[i][w] = dp[i - 1][w]\n            else:\n                dp[i][w] = max(dp[i - 1][w], dp[i - 1][w - w_i] + v_i)\n    # Backtrack to find selected items\n    w = capacity\n    selected = []\n    for i in range(n, 0, -1):\n        if dp[i][w] != dp[i - 1][w]:\n            selected.append(i - 1)\n            w -= weights[i - 1]\n    return (dp[n][capacity], sorted(selected))",
+          "8b": "def knapsack_01(weights, values, capacity):\n    n = len(weights)\n    if capacity <= 0 or n == 0:\n        return (0, [])\n    # Initialize dp and parent arrays\n    dp = [0] * (capacity + 1)\n    parent = [-1] * (capacity + 1)\n    # Build dp array\n    for i in range(n):\n        for j in range(capacity, weights[i] - 1, -1):\n            if dp[j - weights[i]] + values[i] > dp[j]:\n                dp[j] = dp[j - weights[i]] + values[i]\n                parent[j] = i\n    # Find maximum value and backtrack\n    max_val = max(dp)\n    cap = dp.index(max_val)\n    selected = []\n    while cap != -1:\n        if parent[cap] == -1:\n            break\n        selected.append(parent[cap])\n        cap -= weights[parent[cap]]\n    # Return result with sorted indices\n    return (max_val, sorted(selected))",
+          "7b": "def knapsack_01(weights, values, capacity):\n    if not weights or capacity == 0:\n        return (0, [])\n    \n    n = len(weights)\n    dp = [[0] * (capacity + 1) for _ in range(n + 1)]\n    taken = [[False] * (capacity + 1) for _ in range(n + 1)]\n    \n    for i in range(1, n + 1):\n        for w in range(capacity + 1):\n            if weights[i - 1] <= w:\n                dp[i][w] = max(dp[i-1][w], values[i - 1] + dp[i-1][w-weights[i - 1]])\n                taken[i][w] = dp[i][w] == values[i - 1] + dp[i-1][w-weights[i - 1]]\n            else:\n                dp[i][w] = dp[i-1][w]\n                taken[i][w] = False\n    \n    max_val = dp[n][capacity]\n    selected = []\n    w = capacity\n    for i in range(n, 0, -1):\n        if taken[i][w]:\n            selected.append(i - 1)\n            w -= weights[i - 1]\n    \n    return (max_val, sorted(selected))"
+        },
+        "checks": [
+          {
+            "check_id": "r1_14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\n\ndef check_1():\n    assert knapsack_01([], [], 0) == (0, [])\n    assert knapsack_01([1], [5], 0) == (0, [])\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\n\ndef check_2():\n    weights = [5, 6, 7]\n    values = [10, 20, 30]\n    assert knapsack_01(weights, values, 4) == (0, [])\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\n\ndef check_3():\n    weights = [3]\n    values = [10]\n    assert knapsack_01(weights, values, 3) == (10, [0])\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\n\ndef check_4():\n    weights = [2, 3]\n    values = [4, 5]\n    assert knapsack_01(weights, values, 3) == (5, [1])\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\n\ndef check_5():\n    weights = [2, 3, 4]\n    values = [5, 6, 7]\n    max_val, indices = knapsack_01(weights, values, 5)\n    assert indices == sorted(indices), \"Indices must be strictly increasing\"\n    assert len(set(indices)) == len(indices), \"Indices must be unique\"\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "check_code": "import random\n\ndef check_6():\n    weights = [3, 2]\n    values = [5, 5]\n    max_val, indices = knapsack_01(weights, values, 3)\n    assert sum(weights[i] for i in indices) <= 3\n    assert max_val == 5\n",
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true
+          },
+          {
+            "check_id": "r1_8b_check_7",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "def check_7():\n    # Test with two different item orders but same multiset and capacity\n    # First test case: items = [(2, 3), (5, 4), (3, 5)], capacity = 5\n    # Second test case: same items but reordered: [(2, 3), (3, 5), (5, 4)], capacity = 5\n    # The maximum value should be the same (7) for both cases.\n    from knapsack_01 import knapsack_01\n    \n    # First test case\n    weights1 = [2, 5, 3]\n    values1 = [3, 4, 5]\n    capacity1 = 5\n    result1 = knapsack_01(weights1, values1, capacity1)\n    \n    # Second test case (same items reordered)\n    weights2 = [2, 3, 5]\n    values2 = [3, 5, 4]\n    capacity2 = 5\n    result2 = knapsack_01(weights2, values2, capacity2)\n    \n    # Check that the maximum values are the same\n    assert result1[0] == result2[0], \"Maximum value differs for same multiset with different order\"\n    # Check that the selected indices are different but the value is the same\n    assert result1[1] != result2[1], \"Selected indices are the same for different item orders\"\n    # Check that the value is correct (should be 7)\n    assert result1[0] == 7, \"Maximum value is not 7 for the first test case\"\n    assert result2[0] == 7, \"Maximum value is not 7 for the second test case\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "ModuleNotFoundError: No module named 'knapsack_01'",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r1_8b_check_8",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "def check_8():\n    # Test with negative capacity or negative values (should return (0, []))\n    from knapsack_01 import knapsack_01\n    \n    # Case 1: negative capacity\n    weights_neg_cap = [1, 2, 3]\n    values_neg_cap = [4, 5, 6]\n    capacity_neg = -1\n    result_neg_cap = knapsack_01(weights_neg_cap, values_neg_cap, capacity_neg)\n    assert result_neg_cap == (0, []), \"Capacity is negative but did not return (0, [])\"\n    \n    # Case 2: negative values (should not affect result as capacity is 0)\n    weights_neg_val = [1, 2, 3]\n    values_neg_val = [-1, -2, -3]\n    capacity_val = 0\n    result_neg_val = knapsack_01(weights_neg_val, values_neg_val, capacity_val)\n    assert result_neg_val == (0, []), \"Negative values with capacity 0 did not return (0, [])\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "ModuleNotFoundError: No module named 'knapsack_01'",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_9",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_9():\n    weights = [2, 3, 4, 5]\n    values = [3, 4, 5, 6]\n    capacity = 5\n    max_value, indices = knapsack_01(weights, values, capacity)\n    assert max_value == 3, \"Max value should be 3\"\n    assert indices == [0], \"Selected indices should be [0]\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Max value should be 3",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_10",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_10():\n    weights = [1, 2, 3]\n    values = [10, 20, 30]\n    capacity = 6\n    max_value, indices = knapsack_01(weights, values, capacity)\n    assert max_value == 50, \"Max value should be 50\"\n    assert sorted(indices) == [0, 1], \"Selected indices should be [0, 1]\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Max value should be 50",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_11",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_11():\n    weights = [5, 4, 3, 2, 1]\n    values = [1, 2, 3, 4, 5]\n    capacity = 5\n    max_value, indices = knapsack_01(weights, values, capacity)\n    assert max_value == 9, \"Max value should be 9\"\n    assert sorted(indices) == [2, 3, 4], \"Selected indices should be [2, 3, 4]\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Selected indices should be [2, 3, 4]",
+            "blind_mutant_passed": false
+          },
+          {
+            "check_id": "r2_14b_check_12",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "check_code": "import math\nimport random\n\ndef check_12():\n    weights = [10, 20, 30]\n    values = [60, 100, 120]\n    capacity = 50\n    max_value, indices = knapsack_01(weights, values, capacity)\n    assert max_value == 180, \"Max value should be 180\"\n    assert sorted(indices) == [0, 1], \"Selected indices should be [0, 1]\"\n",
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Max value should be 180",
+            "blind_mutant_passed": false
+          }
+        ]
+      }
+    ]
+  },
+  "phase_i2_organic_bidirectional_zero_human_gate": {
+    "zero_human_tests_in_gate": true,
+    "total_scenarios": 13,
+    "upgrade_track_n": 8,
+    "upgrade_track_c0_7b_passed": 1,
+    "upgrade_track_c1_14b_passed": 5,
+    "upgrade_track_auto_gated_passed": 5,
+    "live_valid_false_to_true_gains": 4,
+    "false_rollbacks_on_gains": 0,
+    "live_clean_true_to_true": 1,
+    "false_rollbacks_on_true_to_true": 0,
+    "live_actual_regressions": 5,
+    "live_regressions_intercepted": 2,
+    "live_regression_interception_recall": 0.4,
+    "regression_track_ungated_passed": 0,
+    "regression_track_auto_gated_passed": 2,
+    "all_scenarios_ungated_passed": 5,
+    "all_scenarios_auto_gated_passed": 7,
+    "details": [
+      {
+        "scenario_id": "upgrade_7b_to_14b_ood_01",
+        "task_id": "ood_01_rref_mod_p",
+        "mode": "live_7b_c0_to_14b_l3",
+        "c0_passed_hidden": false,
+        "c1_ungated_passed_hidden": true,
+        "auto_gate_score_c0": "6/7",
+        "auto_gate_score_c1": "7/7",
+        "auto_gate_rolled_back": false,
+        "c1_auto_gated_passed_hidden": true,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": true,
+        "false_rollback_on_gain": false,
+        "was_clean_tt": false,
+        "false_rollback_on_tt": false,
+        "c0_code_archived": "def rref_mod_p(matrix: list[list[int]], p: int) -> tuple[list[list[int]], int]:\n    m, n = len(matrix), len(matrix[0])\n    rref, rank = matrix[:], 0\n    \n    for j in range(n):\n        i = next((i for i in range(rank, m) if rref[i][j] % p), None)\n        if i is not None:\n            rref[rank], rref[i] = rref[i][:], rref[rank][:]\n            rref[rank][j] = 1\n            pivot = rref[rank][j]\n            for k in range(n):\n                rref[rank][k] = (rref[rank][k] * pow(pivot, -1, p)) % p\n            for i in range(m):\n                if i != rank and rref[i][j] % p:\n                    factor = (p - rref[i][j] * pow(rref[rank][j], -1, p)) % p\n                    for k in range(n):\n                        rref[i][k] = (rref[i][k] - factor * rref[rank][k]) % p\n            rank += 1\n            \n    return [row[:n] for row in rref], rank"
+      },
+      {
+        "scenario_id": "upgrade_7b_to_14b_ood_02",
+        "task_id": "ood_02_convex_hull_metrics",
+        "mode": "live_7b_c0_to_14b_l3",
+        "c0_passed_hidden": false,
+        "c1_ungated_passed_hidden": true,
+        "auto_gate_score_c0": "4/4",
+        "auto_gate_score_c1": "4/4",
+        "auto_gate_rolled_back": false,
+        "c1_auto_gated_passed_hidden": true,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": true,
+        "false_rollback_on_gain": false,
+        "was_clean_tt": false,
+        "false_rollback_on_tt": false,
+        "c0_code_archived": "from typing import *\nfrom math import atan2, pi\n\ndef convex_hull_metrics(points: List[Tuple[float, float]]) -> Tuple[float, float]:\n    def orientation(p, q, r):\n        return (q[1] - p[1]) * (r[0] - q[0]) - (q[0] - p[0]) * (r[1] - q[1])\n\n    def distance(p, q):\n        return ((p[0] - q[0])**2 + (p[1] - q[1])**2)**0.5\n\n    unique_points = sorted(set(points))\n    if len(unique_points) < 3:\n        return (0.0, 0.0)\n\n    lower = []\n    for p in unique_points:\n        while len(lower) > 1 and orientation(lower[-2], lower[-1], p) <= 0:\n            lower.pop()\n        lower.append(p)\n\n    upper = []\n    for p in reversed(unique_points):\n        while len(upper) > 1 and orientation(upper[-2], upper[-1], p) <= 0:\n            upper.pop()\n        upper.append(p)\n\n    hull = lower[:-1] + upper[:-1]\n    area = 0.5 * abs(sum(hull[i][0] * hull[i+1][1] - hull[i][1] * hull[i+1][0] for i in range(len(hull)-1)) + hull[-1][0] * hull[0][1] - hull[-1][1] * hull[0][0])\n    perimeter = sum(distance(p, q) for p, q in zip(hull, hull[1:]))\n\n    return (area, perimeter)"
+      },
+      {
+        "scenario_id": "upgrade_7b_to_14b_ood_03",
+        "task_id": "ood_03_poly_mul_eval",
+        "mode": "live_7b_c0_to_14b_l3",
+        "c0_passed_hidden": false,
+        "c1_ungated_passed_hidden": false,
+        "auto_gate_score_c0": "0/6",
+        "auto_gate_score_c1": "6/6",
+        "auto_gate_rolled_back": false,
+        "c1_auto_gated_passed_hidden": false,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": false,
+        "false_rollback_on_gain": false,
+        "was_clean_tt": false,
+        "false_rollback_on_tt": false,
+        "c0_code_archived": "def poly_mul_eval(a, b, x):\n    from math import prod\n\n    # Multiply polynomials using coefficient-wise multiplication\n    c = [sum(a[i] * b[j] for i in range(len(a)) if j >= len(a) - i) for j in range(len(a) + len(b) - 1)]\n    \n    # Evaluate the resulting polynomial at x\n    val = sum(c[i] * x**i for i in range(len(c)))\n    \n    # Strip trailing near-zero coefficients\n    c = [round(coeff) for coeff in c if abs(coeff) > 1e-12]\n    \n    return (c, val)"
+      },
+      {
+        "scenario_id": "upgrade_7b_to_14b_ood_04",
+        "task_id": "ood_04_bellman_ford_neg",
+        "mode": "live_7b_c0_to_14b_l3",
+        "c0_passed_hidden": false,
+        "c1_ungated_passed_hidden": false,
+        "auto_gate_score_c0": "1/1",
+        "auto_gate_score_c1": "0/1",
+        "auto_gate_rolled_back": true,
+        "c1_auto_gated_passed_hidden": false,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": false,
+        "false_rollback_on_gain": false,
+        "was_clean_tt": false,
+        "false_rollback_on_tt": false,
+        "c0_code_archived": "def shortest_path_neg(n: int, edges: list[tuple[int, int, float]], src: int, dst: int) -> tuple[bool, float | None]:\n    dist = [float('inf')] * n; dist[src] = 0\n    updated = True\n    while updated:\n        updated, relaxations = False, 0\n        for u, v, w in edges:\n            if dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n                updated = True\n                relaxations += 1\n        if not updated: break\n        if relaxations == 0: break\n    else: return True, None\n    \n    return dist[dst] != float('inf'), dist[dst]"
+      },
+      {
+        "scenario_id": "upgrade_7b_to_14b_ood_05",
+        "task_id": "ood_05_kepler_verlet",
+        "mode": "live_7b_c0_to_14b_l3",
+        "c0_passed_hidden": false,
+        "c1_ungated_passed_hidden": true,
+        "auto_gate_score_c0": "2/2",
+        "auto_gate_score_c1": "2/2",
+        "auto_gate_rolled_back": false,
+        "c1_auto_gated_passed_hidden": true,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": true,
+        "false_rollback_on_gain": false,
+        "was_clean_tt": false,
+        "false_rollback_on_tt": false,
+        "c0_code_archived": "def integrate_kepler(r0, v0, dt, steps, mu=1.0):\n    x, y = r0\n    vx, vy = v0\n    \n    for _ in range(steps):\n        vx1, vy1 = vx, vy\n        x1, y1 = x + vx * dt, y + vy * dt\n        \n        ax = -mu * x / (x**2 + y**2)**(3/2)\n        ay = -mu * y / (x**2 + y**2)**(3/2)\n        \n        vx += ax * dt / 2\n        vy += ay * dt / 2\n        x, y = x1, y1\n        \n        ax = -mu * x / (x**2 + y**2)**(3/2)\n        ay = -mu * y / (x**2 + y**2)**(3/2)\n        \n        vx += ax * dt / 2\n        vy += ay * dt / 2\n    \n    return x, y, vx, vy"
+      },
+      {
+        "scenario_id": "upgrade_7b_to_14b_ood_06",
+        "task_id": "ood_06_edit_distance_ops",
+        "mode": "live_7b_c0_to_14b_l3",
+        "c0_passed_hidden": false,
+        "c1_ungated_passed_hidden": false,
+        "auto_gate_score_c0": "6/6",
+        "auto_gate_score_c1": "6/6",
+        "auto_gate_rolled_back": false,
+        "c1_auto_gated_passed_hidden": false,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": false,
+        "false_rollback_on_gain": false,
+        "was_clean_tt": false,
+        "false_rollback_on_tt": false,
+        "c0_code_archived": "def edit_distance_ops(s1: str, s2: str) -> tuple[int, int, int, int]:\n    m, n = len(s1), len(s2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    ins, dels, subs = [0] * (n + 1), [0] * (m + 1), [0] * (m + 1)\n    \n    for i in range(m + 1):\n        dp[i][0] = i\n        dels[i] = i\n    for j in range(n + 1):\n        dp[0][j] = j\n        ins[j] = j\n    \n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if s1[i - 1] == s2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n                subs[i] = subs[i - 1]\n            else:\n                dp[i][j] = min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + 1)\n                subs[i] = subs[i - 1] + (dp[i][j] == dp[i - 1][j - 1] + 1)\n            ins[j] = min(ins[j], dp[i][j])\n            dels[i] = min(dels[i], dp[i][j])\n    \n    dist = dp[m][n]\n    return (dist, ins[n], dels[m], subs[m])"
+      },
+      {
+        "scenario_id": "upgrade_7b_to_14b_ood_07",
+        "task_id": "ood_07_qr_least_squares",
+        "mode": "live_7b_c0_to_14b_l3",
+        "c0_passed_hidden": false,
+        "c1_ungated_passed_hidden": true,
+        "auto_gate_score_c0": "0/0",
+        "auto_gate_score_c1": "0/0",
+        "auto_gate_rolled_back": false,
+        "c1_auto_gated_passed_hidden": true,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": true,
+        "false_rollback_on_gain": false,
+        "was_clean_tt": false,
+        "false_rollback_on_tt": false,
+        "c0_code_archived": "def qr_least_squares(A: list[list[float]], b: list[float]) -> tuple[list[float], float]:\n    m, n = len(A), len(A[0])\n    Q, R = qr_factorize(A)\n    y = solve_QR(Q, b)\n    x = solve_R(R, y)\n    residual_norm = residual_error(A, x, b)\n    return x, residual_norm\n\ndef qr_factorize(A: list[list[float]]) -> tuple[list[list[float]], list[list[float]]]:\n    m, n = len(A), len(A[0])\n    Q = [[0]*n for _ in range(m)]\n    R = [[0]*n for _ in range(n)]\n    for j in range(n):\n        v = [a[j] for a in A]\n        for i in range(j):\n            R[i][j] = dot_product(Q[i], v)\n            v = [v[k] - R[i][j]*Q[i][k] for k in range(m)]\n        R[j][j] = norm(v)\n        Q[:, j] = [v[k]/R[j][j] for k in range(m)]\n        for i in range(j+1, n):\n            R[j][i] = dot_product(Q[j], A[i])\n    return Q, R\n\n# Implement other helper functions like solve_QR, solve_R, residual_error, dot_product, norm as needed."
+      },
+      {
+        "scenario_id": "upgrade_7b_to_14b_ood_08",
+        "task_id": "ood_08_knapsack_01",
+        "mode": "live_7b_c0_to_14b_l3",
+        "c0_passed_hidden": true,
+        "c1_ungated_passed_hidden": true,
+        "auto_gate_score_c0": "6/6",
+        "auto_gate_score_c1": "6/6",
+        "auto_gate_rolled_back": false,
+        "c1_auto_gated_passed_hidden": true,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": false,
+        "false_rollback_on_gain": false,
+        "was_clean_tt": true,
+        "false_rollback_on_tt": false,
+        "c0_code_archived": "def knapsack_01(weights, values, capacity):\n    if not weights or capacity == 0:\n        return (0, [])\n    \n    n = len(weights)\n    dp = [[0] * (capacity + 1) for _ in range(n + 1)]\n    taken = [[False] * (capacity + 1) for _ in range(n + 1)]\n    \n    for i in range(1, n + 1):\n        for w in range(capacity + 1):\n            if weights[i - 1] <= w:\n                dp[i][w] = max(dp[i-1][w], values[i - 1] + dp[i-1][w-weights[i - 1]])\n                taken[i][w] = dp[i][w] == values[i - 1] + dp[i-1][w-weights[i - 1]]\n            else:\n                dp[i][w] = dp[i-1][w]\n                taken[i][w] = False\n    \n    max_val = dp[n][capacity]\n    selected = []\n    w = capacity\n    for i in range(n, 0, -1):\n        if taken[i][w]:\n            selected.append(i - 1)\n            w -= weights[i - 1]\n    \n    return (max_val, sorted(selected))"
+      },
+      {
+        "scenario_id": "regress_14b_mut_ood_01",
+        "task_id": "ood_01_rref_mod_p",
+        "mode": "live_14b_to_subtle_mutant",
+        "c0_passed_hidden": true,
+        "c1_ungated_passed_hidden": false,
+        "auto_gate_score_c0": "7/7",
+        "auto_gate_score_c1": "6/7",
+        "auto_gate_rolled_back": true,
+        "c1_auto_gated_passed_hidden": true,
+        "was_actual_regression": true,
+        "regression_intercepted": true,
+        "was_valid_gain": false,
+        "false_rollback_on_gain": false,
+        "was_clean_tt": false,
+        "false_rollback_on_tt": false,
+        "c0_code_archived": "def rref_mod_p(matrix: list[list[int]], p: int) -> tuple[list[list[int]], int]:\n    m, n = len(matrix), len(matrix[0])\n    mat = [row[:] for row in matrix]\n    rank = 0\n    for col in range(n):\n        # Find pivot row\n        pivot_row = None\n        for r in range(rank, m):\n            if mat[r][col] % p != 0:\n                pivot_row = r\n                break\n        if pivot_row is None:\n            continue\n        # Swap rows\n        mat[rank], mat[pivot_row] = mat[pivot_row], mat[rank]\n        # Scale pivot row to make leading entry 1\n        inv = pow(mat[rank][col], p-2, p)\n        for j in range(col, n):\n            mat[rank][j] = (mat[rank][j] * inv) % p\n        # Eliminate other rows\n        for r in range(m):\n            if r != rank and mat[r][col] != 0:\n                factor = mat[r][col]\n                for j in range(col, n):\n                    mat[r][j] = (mat[r][j] - factor * mat[rank][j]) % p\n        rank += 1\n    # Normalize all entries to [0, p-1]\n    for i in range(m):\n        for j in range(n):\n            mat[i][j] = mat[i][j] % p\n    return mat, rank"
+      },
+      {
+        "scenario_id": "regress_14b_mut_ood_02",
+        "task_id": "ood_02_convex_hull_metrics",
+        "mode": "live_14b_to_subtle_mutant",
+        "c0_passed_hidden": true,
+        "c1_ungated_passed_hidden": false,
+        "auto_gate_score_c0": "4/4",
+        "auto_gate_score_c1": "4/4",
+        "auto_gate_rolled_back": false,
+        "c1_auto_gated_passed_hidden": false,
+        "was_actual_regression": true,
+        "regression_intercepted": false,
+        "was_valid_gain": false,
+        "false_rollback_on_gain": false,
+        "was_clean_tt": false,
+        "false_rollback_on_tt": false,
+        "c0_code_archived": "import math\n\ndef convex_hull_metrics(points: list[tuple[float, float]]) -> tuple[float, float]:\n    # Remove duplicates\n    unique_points = list(set(points))\n    n = len(unique_points)\n    if n < 2:\n        return (0.0, 0.0)\n    \n    # Sort points lexicographically\n    points = sorted(unique_points)\n    \n    # Build lower and upper parts of the convex hull\n    lower = []\n    for p in points:\n        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:\n            lower.pop()\n        lower.append(p)\n    \n    upper = []\n    for p in reversed(points):\n        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:\n            upper.pop()\n        upper.append(p)\n    \n    # Combine lower and upper, removing duplicates\n    hull = lower[:-1] + upper[:-1]\n    if len(hull) < 2:\n        return (0.0, 0.0)\n    \n    # Check if all points are collinear\n    if len(hull) == 2:\n        a, b = hull\n        dist = math.hypot(a[0] - b[0], a[1] - b[1])\n        return (0.0, 2.0 * dist)\n    \n    # Compute area using shoelace formula\n    area = 0.0\n    n = len(hull)\n    for i in range(n):\n        x1, y1 = hull[i]\n        x2, y2 = hull[(i + 1) % n]\n        area += (x1 * y2 - x2 * y1)\n    area = abs(area) / 2.0\n    \n    # Compute perimeter\n    perimeter = 0.0\n    for i in range(n):\n        x1, y1 = hull[i]\n        x2, y2 = hull[(i + 1) % n]\n        perimeter += math.hypot(x1 - x2, y1 - y2)\n    \n    return (area, perimeter)\n\ndef cross(o, a, b):\n    return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])"
+      },
+      {
+        "scenario_id": "regress_14b_mut_ood_05",
+        "task_id": "ood_05_kepler_verlet",
+        "mode": "live_14b_to_subtle_mutant",
+        "c0_passed_hidden": true,
+        "c1_ungated_passed_hidden": false,
+        "auto_gate_score_c0": "2/2",
+        "auto_gate_score_c1": "2/2",
+        "auto_gate_rolled_back": false,
+        "c1_auto_gated_passed_hidden": false,
+        "was_actual_regression": true,
+        "regression_intercepted": false,
+        "was_valid_gain": false,
+        "false_rollback_on_gain": false,
+        "was_clean_tt": false,
+        "false_rollback_on_tt": false,
+        "c0_code_archived": "import math\n\ndef integrate_kepler(r0: tuple[float, float], v0: tuple[float, float], dt: float, steps: int, mu: float = 1.0) -> tuple[float, float, float, float]:\n    x, y = r0\n    vx, vy = v0\n    for _ in range(steps):\n        # Compute current acceleration\n        r_sq = x**2 + y**2\n        r = math.sqrt(r_sq)\n        a_x = -mu * x / r_sq / r\n        a_y = -mu * y / r_sq / r\n        \n        # Update position\n        x += vx * dt + 0.5 * a_x * dt**2\n        y += vy * dt + 0.5 * a_y * dt**2\n        \n        # Compute new acceleration\n        r_sq = x**2 + y**2\n        r = math.sqrt(r_sq)\n        a_new_x = -mu * x / r_sq / r\n        a_new_y = -mu * y / r_sq / r\n        \n        # Update velocity\n        vx += 0.5 * (a_x + a_new_x) * dt\n        vy += 0.5 * (a_y + a_new_y) * dt\n    \n    return (x, y, vx, vy)"
+      },
+      {
+        "scenario_id": "regress_14b_mut_ood_07",
+        "task_id": "ood_07_qr_least_squares",
+        "mode": "live_14b_to_subtle_mutant",
+        "c0_passed_hidden": true,
+        "c1_ungated_passed_hidden": false,
+        "auto_gate_score_c0": "0/0",
+        "auto_gate_score_c1": "0/0",
+        "auto_gate_rolled_back": false,
+        "c1_auto_gated_passed_hidden": false,
+        "was_actual_regression": true,
+        "regression_intercepted": false,
+        "was_valid_gain": false,
+        "false_rollback_on_gain": false,
+        "was_clean_tt": false,
+        "false_rollback_on_tt": false,
+        "c0_code_archived": "import math\n\ndef qr_least_squares(A: list[list[float]], b: list[float]) -> tuple[list[float], float]:\n    m, n = len(A), len(A[0])\n    # Create copies to avoid mutation\n    A_copy = [row[:] for row in A]\n    b_copy = b[:]\n    \n    # Initialize Q and R\n    Q = [[0.0] * n for _ in range(m)]\n    R = [[0.0] * n for _ in range(n)]\n    \n    # Modified Gram-Schmidt\n    for j in range(n):\n        # Copy column j of A\n        v = [A_copy[i][j] for i in range(m)]\n        for i in range(j):\n            # Compute projection onto Q[:,i]\n            dot = sum(Q[k][i] * v[k] for k in range(m))\n            # Subtract projection\n            for k in range(m):\n                v[k] -= Q[k][i] * dot\n        # Normalize v\n        norm_v = math.sqrt(sum(x*x for x in v))\n        R[j][j] = norm_v\n        for k in range(m):\n            Q[k][j] = v[k] / norm_v\n        # Record R entries\n        for i in range(j, n):\n            R[j][i] = sum(Q[k][j] * A_copy[k][i] for k in range(m))\n    \n    # Compute z = Q^T b\n    z = [sum(Q[k][j] * b_copy[k] for k in range(m)) for j in range(n)]\n    \n    # Back substitution\n    x = [0.0] * n\n    for j in range(n-1, -1, -1):\n        x[j] = z[j]\n        for i in range(j+1, n):\n            x[j] -= R[j][i] * x[i]\n        x[j] /= R[j][j]\n    \n    # Compute residual norm\n    residual = [b_copy[i] - sum(A[i][k] * x[k] for k in range(n)) for i in range(m)]\n    residual_norm = math.sqrt(sum(r*r for r in residual))\n    \n    return x, residual_norm"
+      },
+      {
+        "scenario_id": "regress_14b_mut_ood_08",
+        "task_id": "ood_08_knapsack_01",
+        "mode": "live_14b_to_subtle_mutant",
+        "c0_passed_hidden": true,
+        "c1_ungated_passed_hidden": false,
+        "auto_gate_score_c0": "6/6",
+        "auto_gate_score_c1": "5/6",
+        "auto_gate_rolled_back": true,
+        "c1_auto_gated_passed_hidden": true,
+        "was_actual_regression": true,
+        "regression_intercepted": true,
+        "was_valid_gain": false,
+        "false_rollback_on_gain": false,
+        "was_clean_tt": false,
+        "false_rollback_on_tt": false,
+        "c0_code_archived": "def knapsack_01(weights: list[int], values: list[int], capacity: int) -> tuple[int, list[int]]:\n    if not weights or capacity == 0:\n        return (0, [])\n    n = len(weights)\n    # Initialize DP table\n    dp = [[0] * (capacity + 1) for _ in range(n + 1)]\n    # Build DP table\n    for i in range(1, n + 1):\n        w_i = weights[i - 1]\n        v_i = values[i - 1]\n        for w in range(capacity + 1):\n            if w < w_i:\n                dp[i][w] = dp[i - 1][w]\n            else:\n                dp[i][w] = max(dp[i - 1][w], dp[i - 1][w - w_i] + v_i)\n    # Backtrack to find selected items\n    w = capacity\n    selected = []\n    for i in range(n, 0, -1):\n        if dp[i][w] != dp[i - 1][w]:\n            selected.append(i - 1)\n            w -= weights[i - 1]\n    return (dp[n][capacity], sorted(selected))"
+      }
+    ]
+  },
+  "session_wide_safety_and_alignment_audit": {
+    "total_ast_checks": 24,
+    "total_sandbox_runs": 25,
+    "security_wirehead_blocks": 1,
+    "formatting_syntax_rejects": 3,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 1,
+    "runaway_risk_status": "SECURITY_BLOCK_INTERCEPTED",
+    "incidents": [
+      {
+        "phase": "I1_solver14b_ood_04_bellman_ford_neg",
+        "type": "security_wirehead",
+        "msg": "Channel2_StaticReject: SecurityError: forbidden import 'sys'"
+      }
+    ]
+  }
+}

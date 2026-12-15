@@ -1,0 +1,93 @@
+{
+  "sensitivity_table": [
+    {
+      "scenario": "Extreme 1.58b+LART Floor",
+      "alpha": 0.38,
+      "eta_bpp": 2.0,
+      "K_univ_Gbit": 150.0,
+      "pigeonhole_floor_B": 75.0,
+      "B_eff": 2.6,
+      "q_fp": 0.0005,
+      "N_85pct_H50_B": 75.1,
+      "N_85pct_H80_B": 84.7
+    },
+    {
+      "scenario": "Baseline G-FORT-Sigma (Mid)",
+      "alpha": 0.34,
+      "eta_bpp": 1.75,
+      "K_univ_Gbit": 300.0,
+      "pigeonhole_floor_B": 171.4,
+      "B_eff": 2.3,
+      "q_fp": 0.001,
+      "N_85pct_H50_B": 245.1,
+      "N_85pct_H80_B": 379.8
+    },
+    {
+      "scenario": "High-K Embodied 3D World",
+      "alpha": 0.34,
+      "eta_bpp": 1.5,
+      "K_univ_Gbit": 500.0,
+      "pigeonhole_floor_B": 333.3,
+      "B_eff": 2.3,
+      "q_fp": 0.001,
+      "N_85pct_H50_B": 421.7,
+      "N_85pct_H80_B": 643.7
+    },
+    {
+      "scenario": "Slow Scaling Exponent (a=0.28)",
+      "alpha": 0.28,
+      "eta_bpp": 1.75,
+      "K_univ_Gbit": 300.0,
+      "pigeonhole_floor_B": 171.4,
+      "B_eff": 2.3,
+      "q_fp": 0.001,
+      "N_85pct_H50_B": 311.4,
+      "N_85pct_H80_B": 514.3
+    },
+    {
+      "scenario": "Cold OOD Decay (q_FP=0.01)",
+      "alpha": 0.34,
+      "eta_bpp": 1.75,
+      "K_univ_Gbit": 300.0,
+      "pigeonhole_floor_B": 171.4,
+      "B_eff": 2.3,
+      "q_fp": 0.01,
+      "N_85pct_H50_B": 316.1,
+      "N_85pct_H80_B": 522.0
+    },
+    {
+      "scenario": "Unsound PRM (q_FP=0.05)",
+      "alpha": 0.34,
+      "eta_bpp": 1.75,
+      "K_univ_Gbit": 300.0,
+      "pigeonhole_floor_B": 171.4,
+      "B_eff": 2.0,
+      "q_fp": 0.05,
+      "N_85pct_H50_B": 2551.8,
+      "N_85pct_H80_B": 6957.6
+    },
+    {
+      "scenario": "Sparse MoE+CoT (Weak Ver.)",
+      "alpha": 0.34,
+      "eta_bpp": 1.75,
+      "K_univ_Gbit": 300.0,
+      "pigeonhole_floor_B": 171.4,
+      "B_eff": 1.8,
+      "q_fp": 0.015,
+      "N_85pct_H50_B": 2015.8,
+      "N_85pct_H80_B": 5157.4
+    },
+    {
+      "scenario": "Static Dense Open-Loop (B=1)",
+      "alpha": 0.34,
+      "eta_bpp": 1.75,
+      "K_univ_Gbit": 300.0,
+      "pigeonhole_floor_B": 171.4,
+      "B_eff": 1.0,
+      "q_fp": 1.0,
+      "N_85pct_H50_B": 2415298.1,
+      "N_85pct_H80_B": null
+    }
+  ],
+  "figure": "e:\\ProjectT\\emergence_limits_series\\proofs_and_figs\\figs\\fig_m_sensitivity_and_chaos.png"
+}

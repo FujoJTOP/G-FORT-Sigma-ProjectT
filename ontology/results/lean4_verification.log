@@ -1,0 +1,42 @@
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'GFORT.obstruction_impossibility' does not depend on any axioms
+'GFORT.metric_obstruction_lower_bound' does not depend on any axioms
+'GFORT.grounded_metric_obstruction_bound' depends on axioms: [propext, Quot.sound]
+'GFORT.ground_confounding_impossibility' does not depend on any axioms
+'GFORT.coordinate_linearity_separation_all_n' depends on axioms: [propext, Quot.sound]
+'GFORT.pythagorean_risk_decomposition_rat' depends on axioms: [propext, Quot.sound]
+'GFORT.pythagorean_optimal_at_mean' depends on axioms: [propext, Quot.sound]
+'GFORT.sumSqScaled_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFORT.sumSqScaled_eq_zero_iff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFORT.sse_algebra_identity' depends on axioms: [propext, Quot.sound]
+'GFORT.quotientOntology_faithful' depends on axioms: [Quot.sound]
+'GFORT.quotientOntology_universal_minimal' depends on axioms: [Classical.choice, Quot.sound]
+'GFORT.quotientOfOntology_faithful' depends on axioms: [Quot.sound]
+'GFORT.quotientOfOntology_iso_canonical' depends on axioms: [Classical.choice, Quot.sound]
+'GFORT.fiberSplitOntology_faithful_surj' depends on axioms: [Classical.choice]
+'GFORT.fiber_split_exact_anova_drop' depends on axioms: [propext, Quot.sound]
+'GFORT.gaugeTransform_faithful' depends on axioms: [propext]
+'GFORT.gaugeTransform_iso' depends on axioms: [propext]
+'GFORT.conjugacy_orbit_preservation' does not depend on any axioms
+'GFORT.gauge_decoupled_grounded_factorization' does not depend on any axioms
+'GFORT.gqs_canonical_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFORT.domain_conservative_preserves_derivations' does not depend on any axioms
+'GFORT.semantic_preservation_multi_step' does not depend on any axioms
+'GFORT.semantic_preservation_trans' does not depend on any axioms
+'GFORT.fiberSplit_domain_conservative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFORT.quotient_semantic_preservation' depends on axioms: [Quot.sound]
+'GFORT.gauge_domain_conservative' depends on axioms: [propext]
+'GFORT.lyapunov_finite_step_bound' depends on axioms: [propext, Quot.sound]
+'GFORT.lyapunov_strict_acyclicity' depends on axioms: [propext, Quot.sound]
+'GFORT.lyapunov_no_infinite_chain' depends on axioms: [propext, Quot.sound]
+'GFORT.anti_memorization_barrier' depends on axioms: [propext, Quot.sound]
+'GFORT.unstratified_wireheading_exists' does not depend on any axioms
+'GFORT.grounded_stratification_immunity' does not depend on any axioms
+'GFORT.faithful_separates_non_obsEquiv' does not depend on any axioms
+'GFORT.grounded_partial_collapse_impossibility' depends on axioms: [propext, Quot.sound]
+'GFORT.stratified_grounded_reflection_strict_refinement' does not depend on any axioms
+'GFORT.orthogonal_subspace_zero_interference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFORT.deep_nonlinear_orthogonal_preservation' does not depend on any axioms
+'GFORT.finite_hardware_rank_conservation' depends on axioms: [propext, Quot.sound]
+'GFORT.reversible_coupling_bijection' depends on axioms: [propext, Quot.sound]
+'GFORT.coupling_gaugeTransform_sound_iso' depends on axioms: [propext, Quot.sound]

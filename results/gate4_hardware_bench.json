@@ -1,0 +1,21 @@
+{
+  "l2_avx512_1p58bit": {
+    "exactness_max_abs_err": 2.6e-06,
+    "exactness_passed": true,
+    "swiglu_expert_params": 41287680,
+    "swiglu_bf16_mb": 78.75,
+    "swiglu_packed_1p58bit_mb": 7.89,
+    "compression_ratio_vs_bf16": 9.98,
+    "fits_in_7945hx_64mb_l3": true,
+    "swiglu_41M_latency_ms": 3.26,
+    "lowrank_r128_skill_packed_kb": 77.5,
+    "lowrank_r128_skill_latency_ms": 0.621,
+    "pcie4_128kb_dma_us": 18.07,
+    "l2_14gib_ddr5_capacity_billions_params": 75.2
+  },
+  "l3_dual_nvme": {
+    "channels": "E: (episodic) + D: (knowledge shard)",
+    "dual_write_mb_s": 1273.7,
+    "dual_read_mb_s": 2013.4
+  }
+}

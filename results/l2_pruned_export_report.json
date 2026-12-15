@@ -1,0 +1,21 @@
+{
+  "pruned_layer_indices": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    24,
+    25
+  ],
+  "total_pruned_ffn_params": 330301440,
+  "total_pruned_ffn_params_M": 330.3,
+  "bf16_size_mb": 630.0,
+  "packed_1p58bit_size_mb": 63.11,
+  "compression_ratio": 9.98,
+  "all_8_experts_fit_inside_64mb_l3": true,
+  "real_pruned_layer_41M_latency_ms": 2.645,
+  "saved_shard_path": "D:\\AI\\Data\\lart_l3_knowledge_shard\\pruned_8layers_1p58bit.npz",
+  "export_elapsed_s": 1.69
+}

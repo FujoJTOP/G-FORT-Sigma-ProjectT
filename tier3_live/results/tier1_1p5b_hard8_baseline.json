@@ -1,0 +1,55 @@
+{
+  "passed": 0,
+  "total": 8,
+  "pass_rate": 0.0,
+  "details": [
+    {
+      "task_id": "hard_01_gauss_jordan",
+      "axis": "linear_algebra",
+      "passed": false,
+      "ms": 13592.0
+    },
+    {
+      "task_id": "hard_02_symplectic_rk4",
+      "axis": "physics_ode",
+      "passed": false,
+      "ms": 12347.8
+    },
+    {
+      "task_id": "hard_03_constrained_dijkstra",
+      "axis": "graph_planning",
+      "passed": false,
+      "ms": 6797.4
+    },
+    {
+      "task_id": "hard_04_convex_hull_area",
+      "axis": "comp_geometry",
+      "passed": false,
+      "ms": 14166.9
+    },
+    {
+      "task_id": "hard_05_viterbi_hmm",
+      "axis": "probabilistic_ai",
+      "passed": false,
+      "ms": 9734.3
+    },
+    {
+      "task_id": "hard_06_weighted_intervals",
+      "axis": "dynamic_prog",
+      "passed": false,
+      "ms": 8024.5
+    },
+    {
+      "task_id": "hard_07_gf_poly_roots",
+      "axis": "abstract_algebra",
+      "passed": false,
+      "ms": 7909.2
+    },
+    {
+      "task_id": "hard_08_nash_2x2",
+      "axis": "game_theory",
+      "passed": false,
+      "ms": 10719.2
+    }
+  ]
+}

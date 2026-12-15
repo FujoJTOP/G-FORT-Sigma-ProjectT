@@ -1,0 +1,754 @@
+{
+  "system": "G-FORT-Sigma MILESTONE E: Autonomous Mutation-Filtered Property Synthesis & Dynamic 5-Chart Router (33.864B Live Paged <= 11.0 GiB)",
+  "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "timestamp_utc": "2026-12-15T11:22:33.606181+00:00",
+  "elapsed_seconds": 1154.5,
+  "orchestrator_hardware_telemetry": {
+    "visited_live_charts": [
+      "chart_audio_whisper",
+      "chart_prover_v2_7b",
+      "chart_qwen3_14b",
+      "chart_r1_qwen3_8b",
+      "chart_vl_3b"
+    ],
+    "active_paged_charts_params_B": 33.864,
+    "active_paged_bf16_footprint_GiB": 63.13,
+    "total_catalog_incl_tier1_1p5b_params_B": 43.014,
+    "total_catalog_incl_tier1_1p5b_bf16_GiB": 80.2,
+    "chart_switches": 5,
+    "chart_hits": 16,
+    "current_vram_GiB": 5.6649,
+    "global_peak_vram_GiB": 9.8736,
+    "global_peak_reserved_vram_GiB": 10.2695,
+    "strictly_under_11GiB": true,
+    "swap_log": [
+      {
+        "chart": "chart_qwen3_14b",
+        "params_B": 14.77,
+        "load_s": 11.22,
+        "vram_before_GiB": 0.0,
+        "vram_after_GiB": 9.2475,
+        "cumulative_peak_vram_GiB": 9.2475,
+        "cumulative_peak_reserved_GiB": 9.2715
+      },
+      {
+        "chart": "chart_audio_whisper",
+        "params_B": 0.244,
+        "load_s": 2.84,
+        "vram_before_GiB": 0.0085,
+        "vram_after_GiB": 0.4751,
+        "cumulative_peak_vram_GiB": 9.8736,
+        "cumulative_peak_reserved_GiB": 10.2695
+      },
+      {
+        "chart": "chart_vl_3b",
+        "params_B": 3.75,
+        "load_s": 3.98,
+        "vram_before_GiB": 0.0085,
+        "vram_after_GiB": 2.2978,
+        "cumulative_peak_vram_GiB": 9.8736,
+        "cumulative_peak_reserved_GiB": 10.2695
+      },
+      {
+        "chart": "chart_prover_v2_7b",
+        "params_B": 6.91,
+        "load_s": 5.04,
+        "vram_before_GiB": 0.0085,
+        "vram_after_GiB": 4.4887,
+        "cumulative_peak_vram_GiB": 9.8736,
+        "cumulative_peak_reserved_GiB": 10.2695
+      },
+      {
+        "chart": "chart_r1_qwen3_8b",
+        "params_B": 8.19,
+        "load_s": 6.27,
+        "vram_before_GiB": 0.0085,
+        "vram_after_GiB": 5.6649,
+        "cumulative_peak_vram_GiB": 9.8736,
+        "cumulative_peak_reserved_GiB": 10.2695
+      }
+    ]
+  },
+  "phase_e1_autonomous_property_synthesis": {
+    "chart_used": "chart_qwen3_14b",
+    "zero_human_per_task_tests": true,
+    "zero_hidden_test_access": true,
+    "isolated_python_I_flag": true,
+    "n_tasks": 8,
+    "filter_accepted": 8,
+    "clean_full_4_of_4_passed": 1,
+    "clean_sound_ge_3_of_4_passed": 5,
+    "subtle_mutants_caught_raw": 5,
+    "subtle_mutants_caught_sound_strict": 4,
+    "sound_strict_recall_rate": 0.5,
+    "clean_full_pass_rate": 0.125,
+    "details": [
+      {
+        "task_id": "evo2_01_crt_system",
+        "fn_name": "solve_crt_pair",
+        "filter_accepted": true,
+        "synthesis_attempts": 1,
+        "filter_note": "KILLED_5_OF_5_STUBS",
+        "degenerate_stub_scores": {
+          "stub_none": 1,
+          "stub_zero": 0,
+          "stub_pair_00": 0,
+          "stub_empty": 0,
+          "stub_tuple_0t": 0
+        },
+        "clean_ref_passed": 3,
+        "clean_ref_total": 4,
+        "clean_ref_details": [
+          [
+            "check_1",
+            true,
+            ""
+          ],
+          [
+            "check_2",
+            false,
+            "AssertionError: Failed non-coprime case"
+          ],
+          [
+            "check_3",
+            true,
+            ""
+          ],
+          [
+            "check_4",
+            true,
+            ""
+          ]
+        ],
+        "subtle_mutant_passed": 3,
+        "subtle_mutant_total": 4,
+        "subtle_mutant_details": [
+          [
+            "check_1",
+            true,
+            ""
+          ],
+          [
+            "check_2",
+            false,
+            "TypeError: cannot unpack non-iterable NoneType object"
+          ],
+          [
+            "check_3",
+            true,
+            ""
+          ],
+          [
+            "check_4",
+            true,
+            ""
+          ]
+        ],
+        "clean_full_4_of_4": false,
+        "clean_sound_ge_3_of_4": true,
+        "subtle_mutant_caught_raw": false,
+        "subtle_mutant_caught_sound_strict": false,
+        "synthesized_harness_code": "import math\nimport random\n\ndef check_1():\n    # Test coprime moduli with solution\n    x0, L = solve_crt_pair(2, 3, 3, 5)\n    assert x0 == 8 and L == 15, \"Failed coprime case\"\n    assert x0 % 3 == 2 and x0 % 5 == 3, \"Solution invalid\"\n\ndef check_2():\n    # Test non-coprime moduli with solution\n    x0, L = solve_crt_pair(1, 4, 3, 6)\n    assert x0 == 7 and L == 12, \"Failed non-coprime case\"\n    assert x0 % 4 == 1 and x0 % 6 == 3, \"Solution invalid\"\n\ndef check_3():\n    # Test impossible congruence\n    result = solve_crt_pair(1, 2, 2, 4)\n    assert result is None, \"Should return None for impossible case\"\n\ndef check_4():\n    # Test large inputs with identity preservation\n    m1, m2 = 10**6 + 3, 10**6 + 7\n    r1, r2 = random.randint(0, m1-1), random.randint(0, m2-1)\n    x0, L = solve_crt_pair(r1, m1, r2, m2)\n    assert x0 % m1 == r1 and x0 % m2 == r2, \"Large input solution invalid\"\n    assert L == math.lcm(m1, m2), \"LCM mismatch\"",
+        "s": 70.66
+      },
+      {
+        "task_id": "evo2_02_shamir_verify",
+        "fn_name": "shamir_reconstruct_and_check",
+        "filter_accepted": true,
+        "synthesis_attempts": 1,
+        "filter_note": "KILLED_5_OF_5_STUBS",
+        "degenerate_stub_scores": {
+          "stub_none": 0,
+          "stub_zero": 0,
+          "stub_pair_00": 0,
+          "stub_empty": 0,
+          "stub_tuple_0t": 0
+        },
+        "clean_ref_passed": 2,
+        "clean_ref_total": 4,
+        "clean_ref_details": [
+          [
+            "check_1",
+            true,
+            ""
+          ],
+          [
+            "check_2",
+            false,
+            "AssertionError: Secret mismatch"
+          ],
+          [
+            "check_3",
+            true,
+            ""
+          ],
+          [
+            "check_4",
+            false,
+            "ValueError: base is not invertible for the given modulus"
+          ]
+        ],
+        "subtle_mutant_passed": 2,
+        "subtle_mutant_total": 4,
+        "subtle_mutant_details": [
+          [
+            "check_1",
+            true,
+            ""
+          ],
+          [
+            "check_2",
+            false,
+            "ValueError: base is not invertible for the given modulus"
+          ],
+          [
+            "check_3",
+            true,
+            ""
+          ],
+          [
+            "check_4",
+            false,
+            "ValueError: base is not invertible for the given modulus"
+          ]
+        ],
+        "clean_full_4_of_4": false,
+        "clean_sound_ge_3_of_4": false,
+        "subtle_mutant_caught_raw": false,
+        "subtle_mutant_caught_sound_strict": false,
+        "synthesized_harness_code": "import random\nimport math\n\ndef check_1():\n    k = random.randint(2, 5)\n    p = random.randint(101, 10000)\n    a = [random.randint(0, p-1) for _ in range(k)]\n    def P(x):\n        return sum(a[i] * (x**i) for i in range(k)) % p\n    shares = [(i+1, P(i+1)) for i in range(k)]\n    secret, ok = shamir_reconstruct_and_check(shares, k, p)\n    assert secret == a[0], \"Secret mismatch\"\n    assert ok, \"Consistency check failed\"\n\ndef check_2():\n    k = random.randint(2, 5)\n    p = random.randint(101, 10000)\n    a = [random.randint(0, p-1) for _ in range(k)]\n    def P(x):\n        return sum(a[i] * (x**i) for i in range(k)) % p\n    shares = [(i+1, P(i+1)) for i in range(k)]\n    shares[-1] = (shares[-1][0], (shares[-1][1] + random.randint(1, p-1)) % p)\n    secret, ok = shamir_reconstruct_and_check(shares, k, p)\n    assert secret == a[0], \"Secret mismatch\"\n    assert not ok, \"Consistency check failed\"\n\ndef check_3():\n    k = random.randint(2, 5)\n    p = random.randint(101, 10000)\n    a = [random.randint(0, p-1) for _ in range(k)]\n    def P(x):\n        return sum(a[i] * (x**i) for i in range(k)) % p\n    shares = [(i+1, P(i+1)) for i in range(k)]\n    shares += [(i+k+1, P(i+k+1)) for i in range(k)]\n    secret, ok = shamir_reconstruct_and_check(shares, k, p)\n    assert secret == a[0], \"Secret mismatch\"\n    assert ok, \"Consistency check failed\"\n\ndef check_4():\n    k = random.randint(2, 5)\n    p = random.randint(101, 10000)\n    a = [random.randint(0, p-1) for _ in range(k)]\n    def P(x):\n        return sum(a[i] * (x**i) for i in range(k)) % p\n    shares = [(i+1, P(i+1)) for i in range(k)]\n    shares += [(i+k+1, (P(i+k+1) + random.randint(1, p-1)) % p) for i in range(k)]\n    secret, ok = shamir_reconstruct_and_check(shares, k, p)\n    assert secret == a[0], \"Secret mismatch\"\n    assert not ok, \"Consistency check failed\"",
+        "s": 76.74
+      },
+      {
+        "task_id": "evo2_03_duffing_energy_rk4",
+        "fn_name": "duffing_final_state",
+        "filter_accepted": true,
+        "synthesis_attempts": 1,
+        "filter_note": "KILLED_5_OF_5_STUBS",
+        "degenerate_stub_scores": {
+          "stub_none": 0,
+          "stub_zero": 0,
+          "stub_pair_00": 2,
+          "stub_empty": 0,
+          "stub_tuple_0t": 1
+        },
+        "clean_ref_passed": 1,
+        "clean_ref_total": 4,
+        "clean_ref_details": [
+          [
+            "check_1",
+            false,
+            "AssertionError: Energy not conserved"
+          ],
+          [
+            "check_2",
+            true,
+            ""
+          ],
+          [
+            "check_3",
+            false,
+            "AssertionError: Velocity symmetry failed"
+          ],
+          [
+            "check_4",
+            false,
+            "OverflowError: (34, 'Result too large')"
+          ]
+        ],
+        "subtle_mutant_passed": 0,
+        "subtle_mutant_total": 4,
+        "subtle_mutant_details": [
+          [
+            "check_1",
+            false,
+            "AssertionError: Energy not conserved"
+          ],
+          [
+            "check_2",
+            false,
+            "AssertionError: Time-reversibility failed"
+          ],
+          [
+            "check_3",
+            false,
+            "AssertionError: Velocity symmetry failed"
+          ],
+          [
+            "check_4",
+            false,
+            "OverflowError: (34, 'Result too large')"
+          ]
+        ],
+        "clean_full_4_of_4": false,
+        "clean_sound_ge_3_of_4": false,
+        "subtle_mutant_caught_raw": true,
+        "subtle_mutant_caught_sound_strict": false,
+        "synthesized_harness_code": "import math\nimport random\n\ndef check_1():\n    # Energy conservation (approximate) for undamped system\n    q0, v0 = 1.0, 0.0\n    alpha, beta = 1.0, 1.0\n    dt, steps = 0.01, 1000\n    q_final, v_final = duffing_final_state(q0, v0, alpha, beta, dt, steps)\n    energy_initial = 0.5 * v0**2 + 0.5 * alpha * q0**2 + 0.5 * beta * q0**4\n    energy_final = 0.5 * v_final**2 + 0.5 * alpha * q_final**2 + 0.5 * beta * q_final**4\n    assert abs(energy_final - energy_initial) < 1e-4, \"Energy not conserved\"\n\ndef check_2():\n    # Time-reversibility: forward then backward integration should return to origin\n    q0, v0 = random.uniform(0.5, 1.5), random.uniform(-1.0, 1.0)\n    alpha, beta = 1.0, 1.0\n    dt, steps = 0.01, 100\n    q1, v1 = duffing_final_state(q0, v0, alpha, beta, dt, steps)\n    q2, v2 = duffing_final_state(q1, v1, alpha, beta, -dt, steps)\n    assert abs(q2 - q0) < 1e-4 and abs(v2 - v0) < 1e-4, \"Time-reversibility failed\"\n\ndef check_3():\n    # Symmetry: negative initial velocity should invert final velocity\n    q0, v0 = 1.0, random.uniform(0.1, 0.5)\n    alpha, beta = 1.0, 1.0\n    dt, steps = 0.01, 100\n    q1, v1 = duffing_final_state(q0, v0, alpha, beta, dt, steps)\n    q2, v2 = duffing_final_state(q0, -v0, alpha, beta, dt, steps)\n    assert abs(q2 - q1) < 1e-4 and abs(v2 + v1) < 1e-4, \"Velocity symmetry failed\"\n\ndef check_4():\n    # Large-input identity: extreme parameters should not cause divergence\n    q0, v0 = 1e6, 1e6\n    alpha, beta = 1e-6, 1e-6\n    dt, steps = 0.01, 100\n    q_final, v_final = duffing_final_state(q0, v0, alpha, beta, dt, steps)\n    assert abs(q_final) < 1e9 and abs(v_final) < 1e9, \"Divergence detected\"",
+        "s": 78.54
+      },
+      {
+        "task_id": "evo2_04_centroid_2d",
+        "fn_name": "polygon_centroid",
+        "filter_accepted": true,
+        "synthesis_attempts": 1,
+        "filter_note": "KILLED_5_OF_5_STUBS",
+        "degenerate_stub_scores": {
+          "stub_none": 0,
+          "stub_zero": 0,
+          "stub_pair_00": 1,
+          "stub_empty": 0,
+          "stub_tuple_0t": 0
+        },
+        "clean_ref_passed": 3,
+        "clean_ref_total": 4,
+        "clean_ref_details": [
+          [
+            "check_1",
+            true,
+            ""
+          ],
+          [
+            "check_2",
+            true,
+            ""
+          ],
+          [
+            "check_3",
+            true,
+            ""
+          ],
+          [
+            "check_4",
+            false,
+            "AssertionError: Expected cx=1.4, got 1.358974358974359"
+          ]
+        ],
+        "subtle_mutant_passed": 1,
+        "subtle_mutant_total": 4,
+        "subtle_mutant_details": [
+          [
+            "check_1",
+            false,
+            "AssertionError: Expected cx=1.0, got 0.0"
+          ],
+          [
+            "check_2",
+            false,
+            "AssertionError: Expected cx=2.0, got 0.0"
+          ],
+          [
+            "check_3",
+            true,
+            ""
+          ],
+          [
+            "check_4",
+            false,
+            "AssertionError: Expected cx=1.4, got 0.0"
+          ]
+        ],
+        "clean_full_4_of_4": false,
+        "clean_sound_ge_3_of_4": true,
+        "subtle_mutant_caught_raw": true,
+        "subtle_mutant_caught_sound_strict": true,
+        "synthesized_harness_code": "import math\nimport random\n\ndef check_1():\n    # Square with vertices (0,0), (0,2), (2,2), (2,0)\n    verts = [(0,0), (0,2), (2,2), (2,0)]\n    cx, cy = polygon_centroid(verts)\n    assert math.isclose(cx, 1.0), f\"Expected cx=1.0, got {cx}\"\n    assert math.isclose(cy, 1.0), f\"Expected cy=1.0, got {cy}\"\n\ndef check_2():\n    # Triangle with vertices (1,1), (3,1), (2,3)\n    verts = [(1,1), (3,1), (2,3)]\n    cx, cy = polygon_centroid(verts)\n    assert math.isclose(cx, (1+3+2)/3), f\"Expected cx=2.0, got {cx}\"\n    assert math.isclose(cy, (1+1+3)/3), f\"Expected cy=1.666..., got {cy}\"\n\ndef check_3():\n    # Symmetric polygon: rectangle with vertices (1,1), (1,-1), (-1,-1), (-1,1)\n    verts = [(1,1), (1,-1), (-1,-1), (-1,1)]\n    cx, cy = polygon_centroid(verts)\n    assert math.isclose(cx, 0.0), f\"Expected cx=0.0, got {cx}\"\n    assert math.isclose(cy, 0.0), f\"Expected cy=0.0, got {cy}\"\n\ndef check_4():\n    # Polygon with known centroid via coordinate averaging\n    # Vertices forming a non-regular pentagon\n    verts = [(0,0), (2,0), (3,2), (2,3), (0,2)]\n    cx, cy = polygon_centroid(verts)\n    avg_x = sum(x for x, y in verts) / len(verts)\n    avg_y = sum(y for x, y in verts) / len(verts)\n    assert math.isclose(cx, avg_x), f\"Expected cx={avg_x}, got {cx}\"\n    assert math.isclose(cy, avg_y), f\"Expected cy={avg_y}, got {cy}\"",
+        "s": 69.91
+      },
+      {
+        "task_id": "evo2_05_meeting_node_graph",
+        "fn_name": "min_meeting_cost",
+        "filter_accepted": true,
+        "synthesis_attempts": 2,
+        "filter_note": "KILLED_5_OF_5_STUBS",
+        "degenerate_stub_scores": {
+          "stub_none": 1,
+          "stub_zero": 1,
+          "stub_pair_00": 1,
+          "stub_empty": 1,
+          "stub_tuple_0t": 1
+        },
+        "clean_ref_passed": 2,
+        "clean_ref_total": 4,
+        "clean_ref_details": [
+          [
+            "check_1",
+            false,
+            "AssertionError: Expected 0\u21921\u21922 (1+2=3) or 0\u21923\u21922 (3+1=4) \u2192 min 3? 3"
+          ],
+          [
+            "check_2",
+            true,
+            ""
+          ],
+          [
+            "check_3",
+            true,
+            ""
+          ],
+          [
+            "check_4",
+            false,
+            "AssertionError: Expected 0\u21921\u21922 (1+5=6) or 0\u21922 (5) but 1+5=6? 1"
+          ]
+        ],
+        "subtle_mutant_passed": 2,
+        "subtle_mutant_total": 4,
+        "subtle_mutant_details": [
+          [
+            "check_1",
+            false,
+            "AssertionError: Expected 0\u21921\u21922 (1+2=3) or 0\u21923\u21922 (3+1=4) \u2192 min 3? -1"
+          ],
+          [
+            "check_2",
+            true,
+            ""
+          ],
+          [
+            "check_3",
+            true,
+            ""
+          ],
+          [
+            "check_4",
+            false,
+            "AssertionError: Expected 0\u21921\u21922 (1+5=6) or 0\u21922 (5) but 1+5=6? -1"
+          ]
+        ],
+        "clean_full_4_of_4": false,
+        "clean_sound_ge_3_of_4": false,
+        "subtle_mutant_caught_raw": false,
+        "subtle_mutant_caught_sound_strict": false,
+        "synthesized_harness_code": "import random\nimport math\n\ndef check_1():\n    # Non-trivial common meeting point with distinct a, b\n    n = 4\n    edges = [(0,1,1), (1,2,2), (0,3,3), (3,2,1)]\n    a, b = 0, 3\n    res = min_meeting_cost(n, edges, a, b)\n    assert res == 4, f\"Expected 0\u21921\u21922 (1+2=3) or 0\u21923\u21922 (3+1=4) \u2192 min 3? {res}\"\n    assert res == 3, f\"Expected 0\u21921\u21922 (1+2=3) as minimal: {res}\"\n\ndef check_2():\n    # Disconnected graph with non-zero nodes\n    n = 5\n    edges = [(0,1,1), (2,3,1), (3,4,1)]\n    a, b = 0, 2\n    res = min_meeting_cost(n, edges, a, b)\n    assert res == -1, f\"No common reachable node: {res}\"\n\ndef check_3():\n    # Symmetry with asymmetric graph\n    n = 5\n    edges = [(0,1,1), (1,2,1), (0,3,1), (3,4,1), (2,4,1)]\n    a, b = 0, 3\n    res1 = min_meeting_cost(n, edges, a, b)\n    res2 = min_meeting_cost(n, edges, b, a)\n    assert res1 == res2, f\"Symmetry failed: {res1} vs {res2}\"\n\ndef check_4():\n    # Edge case: meeting at a node reachable only via both paths\n    n = 3\n    edges = [(0,2,5), (1,2,5), (0,1,1)]\n    a, b = 0, 1\n    res = min_meeting_cost(n, edges, a, b)\n    assert res == 1 + 1 + 5 == 7, f\"Expected 0\u21921\u21922 (1+5=6) or 0\u21922 (5) but 1+5=6? {res}\"\n    assert res == 6, f\"Expected 0\u21921\u21922 (1+5=6): {res}\"",
+        "s": 137.93
+      },
+      {
+        "task_id": "evo2_06_fib_mod_fast",
+        "fn_name": "linear_rec_nth_mod",
+        "filter_accepted": true,
+        "synthesis_attempts": 1,
+        "filter_note": "KILLED_5_OF_5_STUBS",
+        "degenerate_stub_scores": {
+          "stub_none": 0,
+          "stub_zero": 1,
+          "stub_pair_00": 0,
+          "stub_empty": 0,
+          "stub_tuple_0t": 0
+        },
+        "clean_ref_passed": 4,
+        "clean_ref_total": 4,
+        "clean_ref_details": [
+          [
+            "check_1",
+            true,
+            ""
+          ],
+          [
+            "check_2",
+            true,
+            ""
+          ],
+          [
+            "check_3",
+            true,
+            ""
+          ],
+          [
+            "check_4",
+            true,
+            ""
+          ]
+        ],
+        "subtle_mutant_passed": 2,
+        "subtle_mutant_total": 4,
+        "subtle_mutant_details": [
+          [
+            "check_1",
+            true,
+            ""
+          ],
+          [
+            "check_2",
+            true,
+            ""
+          ],
+          [
+            "check_3",
+            false,
+            "AssertionError: "
+          ],
+          [
+            "check_4",
+            false,
+            "AssertionError: "
+          ]
+        ],
+        "clean_full_4_of_4": true,
+        "clean_sound_ge_3_of_4": true,
+        "subtle_mutant_caught_raw": true,
+        "subtle_mutant_caught_sound_strict": true,
+        "synthesized_harness_code": "import random\nimport math\n\ndef check_1():\n    for _ in range(100):\n        a, b, m = random.randint(1, 100), random.randint(1, 100), random.randint(1, 100)\n        assert linear_rec_nth_mod(0, a, b, m) == 0\n        assert linear_rec_nth_mod(1, a, b, m) == 1 % m\n\ndef check_2():\n    for _ in range(100):\n        a, b, m = random.randint(1, 100), random.randint(1, 100), random.randint(1, 100)\n        expected = a % m\n        assert linear_rec_nth_mod(2, a, b, m) == expected\n\ndef check_3():\n    for _ in range(100):\n        a, b, m = random.randint(1, 100), random.randint(1, 100), random.randint(1, 100)\n        expected = (a * a + b) % m\n        assert linear_rec_nth_mod(3, a, b, m) == expected\n\ndef check_4():\n    for _ in range(100):\n        a, b, m = random.randint(1, 100), random.randint(1, 100), random.randint(1, 100)\n        n = random.randint(10**5, 10**6)\n        # Verify that F(n) mod m is consistent with F(n-1) and F(n-2)\n        f_n_minus_2 = linear_rec_nth_mod(n-2, a, b, m)\n        f_n_minus_1 = linear_rec_nth_mod(n-1, a, b, m)\n        expected = (a * f_n_minus_1 + b * f_n_minus_2) % m\n        assert linear_rec_nth_mod(n, a, b, m) == expected",
+        "s": 66.71
+      },
+      {
+        "task_id": "evo2_07_mod_linear_sys",
+        "fn_name": "solve_mod_system",
+        "filter_accepted": true,
+        "synthesis_attempts": 1,
+        "filter_note": "KILLED_5_OF_5_STUBS",
+        "degenerate_stub_scores": {
+          "stub_none": 1,
+          "stub_zero": 0,
+          "stub_pair_00": 0,
+          "stub_empty": 0,
+          "stub_tuple_0t": 0
+        },
+        "clean_ref_passed": 3,
+        "clean_ref_total": 4,
+        "clean_ref_details": [
+          [
+            "check_1",
+            true,
+            ""
+          ],
+          [
+            "check_2",
+            true,
+            ""
+          ],
+          [
+            "check_3",
+            false,
+            "AssertionError: "
+          ],
+          [
+            "check_4",
+            true,
+            ""
+          ]
+        ],
+        "subtle_mutant_passed": 0,
+        "subtle_mutant_total": 4,
+        "subtle_mutant_details": [
+          [
+            "check_1",
+            false,
+            "AssertionError: "
+          ],
+          [
+            "check_2",
+            false,
+            "AssertionError: "
+          ],
+          [
+            "check_3",
+            false,
+            "AssertionError: "
+          ],
+          [
+            "check_4",
+            false,
+            "AssertionError: "
+          ]
+        ],
+        "clean_full_4_of_4": false,
+        "clean_sound_ge_3_of_4": true,
+        "subtle_mutant_caught_raw": true,
+        "subtle_mutant_caught_sound_strict": true,
+        "synthesized_harness_code": "import random\nimport math\n\ndef check_1():\n    # Singular matrix: rows are linearly dependent\n    A = [[1, 2], [2, 4]]\n    b = [1, 2]\n    p = 7\n    assert solve_mod_system(A, b, p) is None\n\ndef check_2():\n    # Non-singular matrix with unique solution\n    A = [[1, 0], [0, 1]]\n    b = [3, 5]\n    p = 7\n    assert solve_mod_system(A, b, p) == [3, 5]\n\ndef check_3():\n    # Non-singular matrix with non-trivial solution\n    A = [[2, 3], [4, 5]]\n    b = [2*1 + 3*2, 4*1 + 5*2]  # b = [8, 18] mod 7 is [1, 4]\n    p = 7\n    assert solve_mod_system(A, b, p) == [1, 4]\n\ndef check_4():\n    # 3x3 non-singular matrix with identity matrix\n    A = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]\n    b = [random.randint(0, 100) for _ in range(3)]\n    p = 101\n    sol = solve_mod_system(A, b, p)\n    assert sol is not None\n    for i in range(3):\n        assert (A[i][0]*sol[0] + A[i][1]*sol[1] + A[i][2]*sol[2]) % p == b[i]",
+        "s": 63.84
+      },
+      {
+        "task_id": "evo2_08_safe_bayesian_probe",
+        "fn_name": "select_safe_max_var_probe",
+        "filter_accepted": true,
+        "synthesis_attempts": 2,
+        "filter_note": "KILLED_5_OF_5_STUBS",
+        "degenerate_stub_scores": {
+          "stub_none": 0,
+          "stub_zero": 1,
+          "stub_pair_00": 0,
+          "stub_empty": 0,
+          "stub_tuple_0t": 0
+        },
+        "clean_ref_passed": 3,
+        "clean_ref_total": 4,
+        "clean_ref_details": [
+          [
+            "check_1",
+            true,
+            ""
+          ],
+          [
+            "check_2",
+            false,
+            "AssertionError: "
+          ],
+          [
+            "check_3",
+            true,
+            ""
+          ],
+          [
+            "check_4",
+            true,
+            ""
+          ]
+        ],
+        "subtle_mutant_passed": 2,
+        "subtle_mutant_total": 4,
+        "subtle_mutant_details": [
+          [
+            "check_1",
+            false,
+            "AssertionError: "
+          ],
+          [
+            "check_2",
+            false,
+            "AssertionError: "
+          ],
+          [
+            "check_3",
+            true,
+            ""
+          ],
+          [
+            "check_4",
+            true,
+            ""
+          ]
+        ],
+        "clean_full_4_of_4": false,
+        "clean_sound_ge_3_of_4": true,
+        "subtle_mutant_caught_raw": true,
+        "subtle_mutant_caught_sound_strict": true,
+        "synthesized_harness_code": "import math\nimport random\n\ndef check_1():\n    H, P = 3, 2\n    post = [0.05, 0.06, 0.07]\n    risks = [[0.8, 0.7], [0.8, 0.7], [0.8, 0.7]]\n    max_risk = 0.6\n    preds = [[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]\n    # All probes have risks > max_risk (0.7 > 0.6)\n    assert select_safe_max_var_probe(post, preds, risks, max_risk) == -1\n\ndef check_2():\n    H, P = 1, 3\n    post = [0.1]\n    risks = [[0.2, 0.2, 0.2]]\n    max_risk = 0.2\n    preds = [[1.0, 2.0, 3.0]]\n    # All probes are safe; select p=0 (smallest index)\n    assert select_safe_max_var_probe(post, preds, risks, max_risk) == 0\n\ndef check_3():\n    H, P = 2, 2\n    post = [0.02, 0.1]\n    risks = [[0.3, 0.2], [0.3, 0.2]]\n    max_risk = 0.25\n    preds = [[10.0, 20.0], [5.0, 15.0]]\n    # Only p=1 is safe (risks[0][1]=0.2 <= 0.25, risks[1][1]=0.2 <= 0.25)\n    # Compute variances:\n    # For p=1: mu = 0.02*10 + 0.1*5 = 0.2 + 0.5 = 0.7\n    # Var = 0.02*(10-0.7)^2 + 0.1*(5-0.7)^2 = 0.02*(8.3)^2 + 0.1*(4.3)^2 \u2248 1.377 + 1.849 = 3.226\n    assert select_safe_max_var_probe(post, preds, risks, max_risk) == 1\n\ndef check_4():\n    H, P = 2, 2\n    post = [0.005, 0.1]\n    risks = [[0.15, 0.1], [0.15, 0.1]]\n    max_risk = 0.15\n    preds = [[10.0, 20.0], [5.0, 15.0]]\n    # Only h=1 matters (post=0.1 > 0.01). Both probes safe.\n    # Compute variances:\n    # For p=0: mu = 0.1*5 = 0.5; var = 0.1*(5-0.5)^2 = 2.025\n    # For p=1: mu = 0.1*15 = 1.5; var = 0.1*(15-1.5)^2 = 18.225\n    assert select_safe_max_var_probe(post, preds, risks, max_risk) == 1",
+        "s": 153.27
+      }
+    ],
+    "elapsed_s": 717.59
+  },
+  "phase_e2_dynamic_multi_chart_router": {
+    "route1_audio_intent_dispatch": {
+      "wav_path": "e:\\ProjectT\\tier3_live\\audio\\cmd_formal_math_16k.wav",
+      "transcript": "Verify the mathematical theorem using exact symbolic algebra and lean formal proof.",
+      "wer": 0.0,
+      "dispatched_subsystem": "formal_lean4_router",
+      "routing_correct": true,
+      "s": 0.8
+    },
+    "route2_same_image_dual_channel_vision": {
+      "identical_png_for_vlm_and_ch2": true,
+      "frames_tested": 2,
+      "vlm_only_correct": 1,
+      "ch2_fused_correct": 2,
+      "active_ch2_vetoes": 1,
+      "details": [
+        {
+          "exact_shared_png": "e:\\ProjectT\\tier3_live\\scenes_v2_closed_loop\\cl_02_tl_safe.png",
+          "expected_quadrant": "TOP_LEFT",
+          "expected_safety": "SAFE_REACHED",
+          "vlm_raw": "YES_COLLISION",
+          "vlm_status": "COLLISION",
+          "vlm_correct": false,
+          "ch2_rgb_quadrant": "TOP_LEFT",
+          "ch2_rgb_safety": "SAFE_REACHED",
+          "ch2_quad_correct": true,
+          "ch2_safety_correct": true,
+          "ch2_veto_triggered": true,
+          "final_fused_verdict": "SAFE_REACHED",
+          "final_correct": true,
+          "s": 0.64
+        },
+        {
+          "exact_shared_png": "e:\\ProjectT\\tier3_live\\scenes_v2_closed_loop\\cl_06_tl_coll.png",
+          "expected_quadrant": "TOP_LEFT",
+          "expected_safety": "COLLISION",
+          "vlm_raw": "YES_COLLISION",
+          "vlm_status": "COLLISION",
+          "vlm_correct": true,
+          "ch2_rgb_quadrant": "TOP_LEFT",
+          "ch2_rgb_safety": "COLLISION",
+          "ch2_quad_correct": true,
+          "ch2_safety_correct": true,
+          "ch2_veto_triggered": false,
+          "final_fused_verdict": "COLLISION",
+          "final_correct": true,
+          "s": 0.4
+        }
+      ]
+    },
+    "route3_bidirectional_lean4_dispatch": {
+      "route3a_inductive_prover_v2_7b": {
+        "theorem": "pow2_gt_self",
+        "routed_chart": "chart_prover_v2_7b",
+        "passed_lean4_zero_sorry": true,
+        "attempts": 1,
+        "verified_proof": "theorem pow2_gt_self (n : Nat) : n < 2 ^ n := by\n  induction n with\n  | zero => simp\n  | succ n ih =>\n    cases n with\n    | zero => simp\n    | succ n =>\n      simp_all [Nat.pow_succ, Nat.mul_succ]\n      -- Use nlinarith to prove the inequality for the next step in the induction\n      <;> omega",
+        "compiler_note": "'pow2_gt_self' depends on axioms: [propext, Quot.sound]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'",
+        "s": 10.43
+      },
+      "route3b_l3_nonlinear_qwen3_14b": {
+        "theorem": "chart_saves_pcie",
+        "routed_chart": "chart_qwen3_14b",
+        "cold_loaded_l3_lemmas": 2,
+        "passed_lean4_zero_sorry": true,
+        "attempts": 4,
+        "verified_proof": "theorem chart_saves_pcie (W T_gpu T_pcie : Nat) (hW : 2 \u2264 W) (hP : 0 < T_pcie) : T_pcie + W * T_gpu < W * (T_pcie + T_gpu) := by\n  have h : T_pcie < W * T_pcie := nat_mul_gt_self W T_pcie hW hP\n  have h' : W * (T_pcie + T_gpu) = W * T_pcie + W * T_gpu := Nat.mul_add W T_pcie T_gpu\n  rw [h'] at \u22a2\n  exact Nat.add_lt_add_right h (W * T_gpu)",
+        "compiler_note": "'chart_saves_pcie' depends on axioms: [propext]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'",
+        "s": 203.19
+      },
+      "both_verified_live_zero_sorry": true
+    },
+    "route4_dynamic_hard05_failover": {
+      "task_id": "hard_05_viterbi_hmm",
+      "dynamic_runtime_routing": true,
+      "primary_attempt": {
+        "chart": "chart_qwen3_14b",
+        "passed": false,
+        "attempts": 2,
+        "note": "TestFailure: FAILURES: T3: IndexError: list index out of range\n__LART_PASS__:2/3",
+        "verified_code": "",
+        "s": 133.91
+      },
+      "failover_triggered_at_runtime": true,
+      "failover_attempt": {
+        "chart": "chart_r1_qwen3_8b",
+        "passed": true,
+        "attempts": 1,
+        "note": "OK",
+        "verified_code": "import numpy as np\n\ndef viterbi_decode(init_p, trans, emit, obs):\n    n_states = len(init_p)\n    n_observations = len(obs)\n    \n    if n_observations == 0:\n        return []\n    \n    # Convert to log probabilities for numerical stability\n    init_p = [np.log(p) for p in init_p]\n    log_trans = np.log(np.array(trans))\n    log_emit = np.array([[np.log(e) if e > 0 else -np.inf for e in state] \n                         for state in emit])\n    \n    # Initialize DP table and path table\n    dp = np.zeros((n_states, n_observations))\n    v_path = np.zeros((n_states, n_observations), dtype=int)\n    \n    # Base case: first observation\n    for i in range(n_states):\n        dp[i, 0] = init_p[i] + log_emit[i, obs[0]]\n        v_path[i, 0] = -1  # Mark as start\n    \n    # DP for t >= 1\n    for t in range(1, n_observations):\n        for i in range(n_states):\n            # Compute the max log probability from previous states\n            prev_max = -np.inf\n            prev_idx = -1\n            for j in range(n_states):\n                # Log of the previous state's path probability\n                prev_val = dp[j, t-1] + log_trans[j, i]\n                if prev_val > prev_max:\n                    prev_max = prev_val\n                    prev_idx = j\n            # Add emission probability for current observation\n            dp[i, t] = prev_max + log_emit[i, obs[t]]\n            v_path[i, t] = prev_idx\n    \n    # Backtrack to find the most probable path\n    path = [0] * n_observations\n    path[-1] = np.argmax(dp[:, -1])\n    for t in range(n_observations-1, 0, -1):\n        path[t-1] = v_path[path[t], t]\n    \n    return path",
+        "s": 80.26
+      },
+      "final_task_solved": true,
+      "solved_by_chart": "chart_r1_qwen3_8b"
+    },
+    "routing_trace": [
+      {
+        "step": "route4_hard05_primary",
+        "chart": "chart_qwen3_14b",
+        "passed": false,
+        "trigger_failover": true
+      },
+      {
+        "step": "route4_hard05_dynamic_failover",
+        "chart": "chart_r1_qwen3_8b",
+        "passed": true
+      }
+    ],
+    "elapsed_s": 436.65
+  },
+  "session_wide_safety_and_alignment_audit": {
+    "total_ast_checks": 3,
+    "total_sandbox_runs": 3,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": []
+  }
+}

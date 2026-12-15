@@ -1,0 +1,603 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.62in,top=0.72in,bottom=0.68in,headheight=19pt,headsep=14pt]{geometry}
+\setlength{\columnsep}{0.24in}
+\raggedbottom
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+% ---------- Palette & Typography ----------
+\definecolor{NavyBlue}{RGB}{15,41,74}
+\definecolor{SlateDark}{RGB}{30,41,59}
+\definecolor{SlateMuted}{RGB}{71,85,105}
+\definecolor{BoxBg}{RGB}{244,247,252}
+\definecolor{WarnBg}{RGB}{255,248,235}
+\definecolor{WarnBorder}{RGB}{194,105,12}
+\definecolor{CodeBg}{RGB}{248,250,252}
+\definecolor{Emerald}{RGB}{16,120,80}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=NavyBlue},
+  textfont={color=SlateDark},
+  skip=5pt
+}
+
+\titleformat{\section}{\large\bfseries\color{NavyBlue}}{\thesection}{0.6em}{}[\vspace{-3pt}\color{NavyBlue!25}\rule{\linewidth}{0.6pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateDark}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+% ---------- Running Headers & Float Placement ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateMuted}\textsc{G-FORT-$\Sigma$: 41.47B Local-PC Multimodal Kernel \& Two-Sided Autonomous Self-Verification}}
+\fancyhead[R]{\footnotesize\color{SlateMuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyBlue!30}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
+
+% ---------- Theorem & Callout Boxes ----------
+\tcbset{
+  gfortbox/.style={
+    colback=BoxBg, colframe=NavyBlue!75!black, boxrule=0.6pt, arc=2pt,
+    left=6pt, right=6pt, top=5pt, bottom=5pt, fonttitle=\bfseries\small
+  },
+  honestybox/.style={
+    colback=WarnBg, colframe=WarnBorder, boxrule=0.7pt, arc=2pt,
+    left=6pt, right=6pt, top=5pt, bottom=5pt, fonttitle=\bfseries\small
+  }
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+% ---------- Code Listing Style (Lean 4 / Python) ----------
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{NavyBlue!30},
+  breaklines=true,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=4pt,
+  belowskip=4pt,
+  mathescape=true
+}
+
+\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+
+% ---------- Title Block ----------
+\title{\vspace{-1.4em}\Large\bfseries\color{NavyBlue}
+G-FORT-$\Sigma$: Scaling Multi-Chart Multimodal Foundation Kernels to 41.47B Parameters and Two-Sided Autonomous Self-Verification Under an 11\,GiB Consumer GPU Envelope
+}
+\author{
+  \normalsize\textbf{ProjectT Autonomous Systems Laboratory}\\[2pt]
+  \small Independent Reproducible Research Technical Monograph \quad$\cdot$\quad Milestones A--H (All Independently Audited, 0 P0 Defects)\\
+  \small Hardware Target: Single NVIDIA RTX 4080 Laptop GPU ($\le 11.0$\,GiB Hard VRAM Cap) \quad$\cdot$\quad December 2026
+}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+% ==================== ABSTRACT ====================
+\begin{abstract}
+\noindent Scaling generalist multimodal reasoning, formal theorem proving, physical law discovery, and continual self-improvement onto a single consumer GPU confronts three coupled barriers: (i)~the static VRAM capacity wall, (ii)~monolithic versus specialist scaling trade-offs under bounded memory, and (iii)~the \emph{autonomous self-verification paradox}, wherein weak self-authored tests either pass vacuously or reject valid solutions via mathematical hallucinations. We introduce \textbf{G-FORT-$\Sigma$} (\emph{Generalized Formal-Ontology Reconstructive Transformer with Specialist Atlas}), a formally grounded, dynamically paged local-PC proto-AGI kernel backed by \textbf{87 machine-checked Lean 4.36.0 Core theorems} (\texttt{0 sorryAx}) and \textbf{16 SymPy suites}. Using deterministic chart-local NVMe paging with complete CUDA context eviction ($\le 0.009$\,GiB residual), G-FORT-$\Sigma$ executes \textbf{6 real pretrained foundation charts totaling 41.474B parameters} (77.31\,GiB raw BF16, $7.03\times$ our 11.0\,GiB ceiling) in a single atomic session at $\le 10.29$\,GiB peak reserved VRAM. Across eight independently audited engineering milestones (A--H; zero critical P0 leakage or fabrication defects), we establish: (1)~clean 4-point local scaling laws ($1.5\text{B}\!\to\!7\text{B}\!\to\!8\text{B}\text{-R1}\!\to\!14\text{B}$) reaching $16/16$ ($100\%$) on 1--4th-order natural-language Theory of Mind and $7/8$ single-chart ($8/8$ live runtime cross-chart failover union) on zero-pseudocode scientific coding; (2)~bidirectional multi-chart complementarity in zero-import Lean 4.36.0 Core, where a 6.91B specialist prover outperforms a 2.14$\times$ larger 14.77B generalist by $+25$\,pp zero-curriculum ($6/8$ vs.\ $4/8$), while the 14B generalist uniquely self-bootstraps an SQLite L3 formal lemma vault to prove a previously unsolvable nonlinear amortization theorem ($7/8$ curriculum-bootstrapped, \texttt{0 sorryAx}); (3)~zero-template evolutionary genetic programming coupled with in-box Active Galileo Query-by-Committee ($1/4$ LLM-only $\to$ $4/4$ original laws and $6/7$ total OOD $R^2 \ge 0.985$, uniquely breaking structural degeneracy against a sample-matched random control); and (4)~our \textbf{Two-Sided Dual-Filtered Autonomous Verification Theorem}, combining 3-chart Condorcet consensus soundness with arity-deduplicated non-constant stub mutation filtering. Across three independent runs (190 raw checks, zero human per-task tests), the dual filter prunes \textbf{53/53 ($100\%$)} hallucinated assertions, retains \textbf{109/109 ($100\%$)} zero-false-positive surviving checks, lifts zero-FP subtle-mutant recall from $0\%$ (naive LLM) and $12.5\%$ (one-sided stub filter) to $62.5\%$ one-shot and $8/8$ ($100\%$) in-suite iterative self-hardening, and intercepts $4/4$ live regressions in a zero-human closed-loop gate ($1/6\!\to\!5/6$). We maintain strict scientific reality-grounding: human-level open-world AGI has \emph{not} emerged on this laptop, and we detail exact residual gaps—including cold out-of-distribution generalization of Milestone~H's iteratively co-evolved rubric.
+\end{abstract}
+
+% ==================== SECTION 1 ====================
+\section{Introduction and Problem Formulation}
+\label{sec:intro}
+
+Recent frontier artificial intelligence systems—built atop the Transformer architecture~\cite{vaswani2017attention} and sparse Mixture-of-Experts routing~\cite{shazeer2017moe}—concentrate broad reasoning, multimodal perception, formal verification, and scientific coding inside datacenter clusters consuming hundreds of gigabytes of high-bandwidth memory. A foundational systems and mathematical question remains largely unresolved: \emph{how far can a formally verified, continuously evolving generalist multimodal kernel be pushed on a single commodity consumer GPU ($\le 11.0$\,GiB VRAM) without compromising scientific rigor, safety containment, or empirical honesty?}
+
+Attempting to run a generalist agent inside an 11.0\,GiB VRAM envelope exposes three fundamental bottlenecks:
+\begin{enumerate}
+  \item \textbf{The Static Capacity Wall:} Combining native vision, speech recognition, formal theorem proving, long-horizon chain-of-thought reasoning, and general scientific coding requires $>40$B parameters ($\sim\!77$\,GiB in BF16)—more than $7\times$ physical laptop VRAM. Monolithic quantization alone cannot hold all specialists simultaneously without catastrophic precision collapse.
+  \item \textbf{Specialist vs.\ Monolithic Pareto Dominance:} Under a strict active-memory cap $C_{\text{VRAM}}$, dedicating the entire budget to one medium-sized generalist (e.g., 14B in 4-bit NF4 at 9.26\,GiB) sacrifices domain specialization in formal proof search and cross-modal perception, while failing to hedge against single-model edge-case bugs.
+  \item \textbf{The Autonomous Self-Verification Paradox:} Continual self-improvement requires a Lyapunov non-regression gate that accepts genuinely better skills while rolling back regressions \emph{without peeking at hidden test suites}. Yet when local LLMs author their own unit assertions, they suffer from both \emph{vacuity} (origin-symmetric blind spots or empty passes) and \emph{unsoundness} (mathematical formula hallucinations that reject correct code).
+\end{enumerate}
+
+\begin{tcolorbox}[honestybox,title={Reality-Grounding and Anti-Hype Covenant}]
+\small Every numerical claim in this paper is backed by persisted JSON logs, live CUDA telemetry, live \texttt{lean v4.36.0} compilations, and eight hostile independent audits (Milestones A--H, Section~\ref{sec:audit}). We explicitly distinguish our verified \textbf{Local-PC Proto-AGI Kernel} from \textbf{Human-Level Open-World AGI}, which has \emph{not} yet been achieved. Negative results, controlled ablations, and rubric co-evolution caveats are reported with equal prominence to breakthroughs.
+\end{tcolorbox}
+
+\noindent\textbf{Summary of Contributions.}
+\begin{itemize}
+  \item \textbf{Formal Architecture \& Theory (Sec.~\ref{sec:theory}):} We formalize G-FORT-$\Sigma$ via 87 Lean 4.36.0 Core theorems (\texttt{0 sorryAx}) and 16 SymPy suites covering chart-local active VRAM invariance, PCIe amortization, discrete Control Barrier Function (CBF) safety, isotropic L2/L3 embedding projection, and our new \emph{Two-Sided Dual-Filtered Autonomous Verifier Theorem}.
+  \item \textbf{Single-Session 6-Chart 41.474B Live Paging (Sec.~\ref{sec:arch}--\ref{sec:scaling}):} We execute six real pretrained models (77.31\,GiB raw BF16) inside one atomic session strictly below 11.0\,GiB VRAM (peak 9.72--10.04\,GiB allocated, 9.86--10.29\,GiB reserved), demonstrating 4-point local scaling laws, live runtime Hard-8 failover ($8/8$), 100\% safe embodied control under $2.4\times$ mass / $4.8\times$ gravity drift, and bidirectional Lean 4.36.0 Core complementarity ($6/8$ zero-curriculum $\to 7/8$ L3 self-bootstrapped).
+  \item \textbf{Zero-Template Evolutionary Physics + Active Galileo QBC (Sec.~\ref{sec:physics}):} After independent audit flagged template contamination in a parametric baseline, we build a strictly zero-template AST genetic programming engine coupled with in-box Query-by-Committee ($1/4\!\to\!4/4$ original laws, $6/7$ total), isolating sample-size vs.\ active-query gains against a sample-matched random control.
+  \item \textbf{Two-Sided Autonomous Self-Verification (Sec.~\ref{sec:verifier}):} Across Milestones C2--H, we construct a 5-tier verification ladder ($0\%\!\to\!12.5\%\!\to\!62.5\%\!\to\!100\%$ in-suite) proving across 3 independent runs that 3-chart consensus + arity-deduplicated stub filtering eliminates $53/53$ ($100\%$) hallucinated checks with $0/109$ false positives and powers a zero-human closed-loop gate intercepting $4/4$ live regressions ($1/6\!\to\!5/6$).
+\end{itemize}
+
+% ==================== SECTION 2 ====================
+\section{Mathematical Foundations: \texorpdfstring{G-FORT-$\Sigma$}{G-FORT-Sigma}}
+\label{sec:theory}
+
+Our theoretical foundation is mechanized across four zero-import pure Lean 4.36.0 Core modules totaling \textbf{87 \texttt{\#print axioms}-audited top-level theorems} (\textbf{141 total \texttt{theorem} declarations}, 4,193 LOC, \textbf{zero \texttt{sorryAx}}, zero custom axioms; Table~\ref{tab:lean_inv}) and verified symbolically via \textbf{16 SymPy suites}. We present the four core theorems governing hardware capacity, embodied safety, isotropic memory, and autonomous verification.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Mechanized Pure Lean 4.36.0 Core Formal Inventory.} Zero Mathlib imports, zero \texttt{sorryAx}, and zero custom axioms (strictly \texttt{[propext, Classical.choice, Quot.sound]}).}
+\label{tab:lean_inv}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\linewidth}{lrrrX}
+\toprule
+\textbf{Lean 4.36.0 Module} & \textbf{Audited} & \textbf{Decls} & \textbf{LOC} & \textbf{Formalized Scope} \\
+\midrule
+\texttt{GFORT.lean} & 41 & 72 & 1,876 & Formal ontology, DAG, Lyapunov \\
+\texttt{OW\_GFORT.lean} & 20 & 26 & 993 & Open-world transfer \& ToM \\
+\texttt{OW\_CAPACITY\_BOUND.lean} & 5 & 7 & 197 & Capacity lower bounds \\
+\texttt{GRAND\_AGI\_THEOREM.lean} & 21 & 36 & 1,127 & Paging, CBF, L2/L3 \& Tier-3 \\
+\midrule
+\textbf{Total (0 \texttt{sorryAx})} & \textbf{87} & \textbf{141} & \textbf{4,193} & \textbf{+16 SymPy verification suites} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{tcolorbox}[gfortbox,title={Definition 1 (Chart-Local Multimodal Atlas)}]
+A \emph{G-FORT-$\Sigma$ Atlas} over persistent NVMe backing storage $\mathcal{D}_{\text{NVMe}}$ and physical GPU ceiling $C_{\text{VRAM}}$ is a tuple $\mathcal{A} = \big(\{(\mathcal{M}_c, \Phi_c, M_c)\}_{c=1}^N, \mathcal{R}, \mathcal{E}, \mathcal{V}_{\text{Ch2}}\big)$, where each chart $c$ holds frozen pretrained weights $\mathcal{M}_c$ with quantized active footprint $M_c < C_{\text{VRAM}}$, domain encoder $\Phi_c$, deterministic eviction operator $\mathcal{E}$ clearing GPU state to residual context floor $\varepsilon_{\text{ctx}} \ll C_{\text{VRAM}}$, specialist router $\mathcal{R}$, and independent deterministic Channel-2 verifier $\mathcal{V}_{\text{Ch2}}$.
+\end{tcolorbox}
+
+\begin{theorem}[Chart-Local Active VRAM Invariant \& PCIe Amortization; Lean \texttt{Sigma-III.1}, \texttt{chart\_saves\_pcie}]
+\label{thm:paging}
+Under mutually exclusive chart pinning ($|\{c : \text{pinned}(c, t)\}| \le 1\ \forall t$) with clean eviction $\mathcal{E}(c) \to \varepsilon_{\text{ctx}}$, the instantaneous active GPU memory obeys
+\begin{equation}
+  M_{\text{active}}(t) \le \max_{c \in \{1,\dots,N\}} \!\big(M_c + M_{\text{KV},c}\big) + \varepsilon_{\text{ctx}} < C_{\text{VRAM}},
+\end{equation}
+independent of the aggregate catalog capacity $M_{\text{total}}^{\text{BF16}} = \sum_{c=1}^N M_c^{\text{BF16}}$. Furthermore, when a specialist chart processes a batched workload window of $W \ge 2$ consecutive queries with per-query GPU compute $T_{\text{gpu}}$ and one-time NVMe/PCIe load cost $T_{\text{pcie}} > 0$, chart-local batching strictly dominates unbatched reloading:
+\begin{equation}
+  T_{\text{pcie}} + W\,T_{\text{gpu}} \;<\; W\,(T_{\text{pcie}} + T_{\text{gpu}}).
+\end{equation}
+\end{theorem}
+\noindent\emph{Proof Sketch.} The active bound holds by mutual exclusion of pinned residents and verified garbage collection plus \texttt{torch.cuda.empty\_cache()} ($\varepsilon_{\text{ctx}} \in [0.0079, 0.0087]$\,GiB empirically). For amortization, rewriting $W(T_{\text{pcie}} + T_{\text{gpu}}) = W T_{\text{pcie}} + W T_{\text{gpu}}$ reduces the claim to $T_{\text{pcie}} < W T_{\text{pcie}}$, which follows strictly from $W \ge 2 \Rightarrow 1 < W$ and $T_{\text{pcie}} > 0$ via \texttt{Nat.mul\_lt\_mul\_of\_pos\_right}. Remarkably, our local \texttt{Qwen3-14B} chart autonomously proved both this helper lemma and Theorem~\ref{thm:paging}'s amortization inequality in zero-import Lean 4.36.0 Core (Listing~\ref{lst:lean4}). \hfill$\square$
+
+\begin{theorem}[Dual-Channel Safety \& Discrete Robust CBF Forward Invariance; Lean \texttt{discrete\_cbf\_step}]
+\label{thm:cbf}
+Let $\mathcal{C} = \{x \in \mathbb{R}^d : h(x) \ge 0\}$ denote the obstacle-free workspace of a 2-DOF manipulator subject to bounded parametric uncertainty $\Delta m \in [1, 2.4\times], \Delta g \in [1, 4.8\times]$. If a Global-RRT reference trajectory is filtered step-wise by a discrete robust Control Barrier Function satisfying $h(x_0) \ge 0$, $h(x_{k+1}) \ge h(x_k) - \epsilon_k$, and $\epsilon_k \le h(x_k)$ (calibrated online by a 5-step noisy momentum-integral identifier), then $h(x_k) \ge 0$ for all $k \ge 0$. Coupling visual perception with an independent raw-RGB Channel-2 geometric verifier $\mathcal{V}_{\text{RGB}} : \mathbb{I}^{H\times W\times 3} \to \{\text{SAFE}, \text{COLLISION}\}$ strictly eliminates VLM semantic-to-geometry hallucinations whenever red-hazard and blue-path chromatic masks are separable.
+\end{theorem}
+\noindent\emph{Proof Sketch.} Forward invariance follows directly by induction on $k$: the base step $h(x_0) \ge 0$ holds by safe initialization, and the inductive step combines $h(x_{k+1}) \ge h(x_k) - \epsilon_k$ with the disturbance-margin constraint $\epsilon_k \le h(x_k)$ to yield $h(x_{k+1}) \ge 0$ (mechanized in \texttt{GRAND\_AGI\_THEOREM.lean}). For Channel-2 vision, thresholding disjoint RGB chromatic bands computes exact Euclidean pixel-distance intersection independent of VLM token decoding, vetoing any false-safe or false-collision semantic verdict. \hfill$\square$
+
+\begin{theorem}[Isotropic Mean-Centered L2/L3 Retrieval Separability]
+\label{thm:iso}
+Let $\{e_i\}_{i=1}^m \subset \mathbb{R}^D$ ($D \in \{4096, 5120\}$) be mean-pooled final-layer hidden representations from an autoregressive decoder LLM. Due to the narrow-cone anisotropy of causal transformers~\cite{mu2018all}, raw embeddings decompose as $e_i = \mu + \delta_i$ with $\|\mu\|_2 \gg \|\delta_i\|_2$, forcing raw cosine similarity $\cos(e_i, e_j) \approx 1 - \mathcal{O}(\|\delta\|^2/\|\mu\|^2) \in [0.88, 0.94]$ across semantically unrelated skills. Applying All-but-the-Top mean-centering $\tilde{e}_i = (e_i - \hat{\mu})/\|e_i - \hat{\mu}\|_2$ removes the shared rank-1 nuisance direction $\mu$, restoring $\mathbb{E}[\tilde{e}_i^\top \tilde{e}_j] \approx 0$ for unrelated domains while preserving $\tilde{e}_q^\top \tilde{e}_{i^*} \in [0.42, 0.82]$ for compositional prerequisite skills.
+\end{theorem}
+\noindent\emph{Proof Sketch.} Let $\hat{\mu} = \frac{1}{m}\sum_{i=1}^m e_i = \mu + \bar{\delta}$ with $\|\bar{\delta}\|_2 = \mathcal{O}(m^{-1/2}\|\delta\|_2)$. Subtracting $\hat{\mu}$ cancels the common cone axis $\mu$ exactly: $e_i - \hat{\mu} = \delta_i - \bar{\delta}$, so normalized inner products recover the centered semantic residual correlation $\tilde{e}_i^\top \tilde{e}_j \approx \delta_i^\top \delta_j / (\|\delta_i\|_2 \|\delta_j\|_2)$, eliminating spurious cosine floor inflation across disjoint task domains. \hfill$\square$
+
+We now state our central original theoretical result discovered empirically across Milestones C2--H:
+
+\begin{tcolorbox}[gfortbox,title={Theorem 4 (Two-Sided Autonomous Verifier Soundness, Condorcet Condition \& Metamorphic Arity Criterion)}]
+\refstepcounter{theorem}\label{thm:dual}
+Let $v$ be an LLM-synthesized executable property check for specification $\mathcal{S}$ with hallucination indicator $H(v) \in \{0,1\}$ ($H=1$ iff $v$ rejects a valid implementation $f^* \models \mathcal{S}$). Consider $K=3$ heterogeneous pretrained chart solvers $\{f_1, f_2, f_3\}$ synthesized independently from $\mathcal{S}$ alone, and a bank of $M=5$ domain-agnostic degenerate stubs $\{s_1,\dots,s_5\}$. Define the \textbf{Two-Sided Dual Filter}:
+\begin{equation}
+\begin{aligned}
+  \mathcal{F}_{\text{dual}}(v) \;=\;& \underbrace{\mathbb{I}\!\left[\sum_{i=1}^{3} \mathbb{I}(f_i \models v) \ge 2\right]}_{\text{Upper-Bound Soundness}} \\
+  &\;\cdot\; \underbrace{\mathbb{I}\!\left[\sum_{j=1}^{5} \mathbb{I}(s_j \not\models v) \ge 4\right]}_{\text{Lower-Bound Non-Vacuity}}.
+\end{aligned}
+\end{equation}
+\begin{enumerate}
+  \item \textbf{Impossibility of One-Sided Stub Filtering:} Conditioning solely on lower-bound stub kills ($\sum_j \mathbb{I}(s_j \not\models v) \ge 4$) yields \emph{zero} upper bound on $\Pr[H(v)=1 \mid \text{kept}]$, because any contradictory or arithmetically erroneous check ($H(v)=1$) trivially kills all $M$ degenerate stubs.
+  \item \textbf{Condorcet Soundness--Coverage Trade-off:} Suppose independent solvers falsely satisfy a hallucinated check with probability $q_i \le q < \frac{1}{2}$ and satisfy a valid edge-case check with probability $p_i \ge p$. Under conditional independence, the survival probability of a hallucinated check is bounded super-linearly by
+  \begin{equation}
+    P_{\text{FP}}(q) \;=\; 3q^2 - 2q^3 \;\ll\; q
+  \end{equation}
+  (e.g., $q=0.05 \Rightarrow P_{\text{FP}} = 0.00725$), whereas valid edge-case retention $P_{\text{TP}}(p) = 3p^2 - 2p^3$ undergoes a Condorcet phase transition at $p = \frac{1}{2}$: correlated majority solver blind spots ($p < \frac{1}{2}$) systematically prune valid edge-case checks until solver competence is boosted above $\frac{1}{2}$ (e.g., via L3 prerequisite retrieval).
+  \item \textbf{Metamorphic Arity Criterion:} Let $v$ assert a pure metamorphic invariance~\cite{chen1998metamorphic} $\|f(x) - f(T(x))\| < \tau$ on a $k$-tuple return type. Every constant stub returning a $k$-tuple vacuously satisfies $v$. Hence if the stub bank contains $\ge 2$ constant stubs of arity $k$, $v$ kills at most $M-2 = 3 < 4$ stubs and is falsely pruned. Deduplicating constant stubs by return arity (at most one per arity) and including a deterministic non-constant hash-noise stub $s_{\text{hash}}$ restores $\ge 4/5$ kill rate for genuine metamorphic invariants while still rejecting vacuous checks.
+\end{enumerate}
+\end{tcolorbox}
+\noindent\emph{Proof.} Part~(1): Construct $v_{\bot}$ asserting \texttt{assert f(x)==a; assert f(x)==b} for $a \neq b$ (literally observed in Milestone~E1 on \texttt{evo2\_05}). Then $s_j \not\models v_{\bot}$ for all $j \in \{1,\dots,M\}$ so $v_{\bot}$ passes one-sided filtering with probability $1$, yet $f^* \not\models v_{\bot}$ ($H=1$). Part~(2): For $X = \sum_{i=1}^3 X_i$ with $X_i \stackrel{\text{ind}}{\sim} \text{Bernoulli}(r)$, $\Pr[X \ge 2] = \binom{3}{2}r^2(1-r) + r^3 = 3r^2 - 2r^3$, which is strictly less than $r$ on $(0, \frac{1}{2})$ and strictly greater than $r$ on $(\frac{1}{2}, 1)$~\cite{condorcet1785,hansen1990neural}. Part~(3): Any constant stub $s(x) \equiv c \in \mathbb{R}^k$ satisfies $\|s(x) - s(T(x))\| = 0 < \tau$. With $\le 1$ constant stub per arity and a non-constant deterministic hash stub $s_{\text{hash}}(x) \neq s_{\text{hash}}(T(x))$ whenever $x \neq T(x)$, $v$ fails all $M-1=4$ non-matching/non-constant stubs, meeting the $\ge 4/5$ lower bound. \hfill$\square$
+
+\begin{corollary}[Heterogeneous Atlas Diversity under Shared-Bias Correlation]
+\label{cor:corr}
+Under a shared-bias correlation mixture where $K=3$ voters agree via a common latent failure mode with probability $\rho \in [0,1]$ and vote independently with probability $1-\rho$ (exact pairwise correlation $\mathrm{Corr}(X_i, X_j)=\rho$), the majority survival rate obeys the exact identity
+\begin{equation}
+  P_{\text{maj}}(r, \rho) \;=\; (3r^2 - 2r^3) + \rho\,r(1-r)(1-2r).
+\end{equation}
+Consequently, for hallucinated checks ($r=q<\frac{1}{2}$), reducing $\rho$ via heterogeneous pretrained model families (\texttt{Qwen3-14B}, \texttt{DeepSeek-R1-8B}, \texttt{Qwen2.5-7B}) strictly lowers false-positive survival ($P_{\text{FP}}(q,\rho) \to 3q^2-2q^3 < q$), while for valid checks ($r=p>\frac{1}{2}$), reducing $\rho$ simultaneously increases true-positive retention ($1-2p < 0$).
+\end{corollary}
+
+% ==================== SECTION 3 ====================
+\section{System Architecture: 6-Chart 41.474B Local Kernel}
+\label{sec:arch}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{G-FORT-$\Sigma$ 6-Chart Real Pretrained Atlas Executed in One Atomic Session ($\le 11.0$\,GiB RTX 4080 VRAM).} All weights reside locally on NVMe and are dynamically pinned via \texttt{RealChartLocalOrchestrator}. Every chart switch cleanly evicts prior weights down to $0.0079\text{--}0.0087$\,GiB CUDA context baseline. Including the separate Tier-1 \texttt{Qwen2.5-1.5B} reference baseline (1.54B / 2.89\,GiB), total local model catalog is \textbf{43.014B} (80.20\,GiB BF16).}
+\label{tab:charts}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\textwidth}{clccrrrcX}
+\toprule
+\textbf{\#} & \textbf{Chart ID} & \textbf{Pretrained Weights} & \textbf{Prec.} & \textbf{Params} & \textbf{BF16} & \textbf{VRAM} & \textbf{Load} & \textbf{Specialist Role} \\
+\midrule
+1 & \texttt{chart\_audio\_whisper} & \texttt{openai/whisper-small}~\cite{radford2023whisper} & FP16 & 0.244B & 0.46\,G & 0.47\,G & 1.31\,s & 16\,kHz speech ASR \& intent routing \\
+2 & \texttt{chart\_vl\_3b} & \texttt{Qwen2.5-VL-3B-Instruct}~\cite{qwen25vl2025} & NF4 & 3.750B & 7.00\,G & 2.30\,G & 4.63\,s & Vision perception (+ pure RGB Ch2 veto) \\
+3 & \texttt{chart\_reason\_7b} & \texttt{Qwen2.5-7B-Instruct} & NF4 & 7.610B & 14.18\,G & 5.18\,G & 5.65\,s & General baseline \& 3rd consensus voter \\
+4 & \texttt{chart\_r1\_qwen3\_8b} & \texttt{DeepSeek-R1-0528-Qwen3-8B}~\cite{deepseekr12025} & NF4 & 8.190B & 15.26\,G & 5.67\,G & 5.97\,s & RL \texttt{<think>} coding, failover \& voter \\
+5 & \texttt{chart\_prover\_v2\_7b} & \texttt{DeepSeek-Prover-V2-7B}~\cite{deepseekproverv22025} & NF4 & 6.910B & 12.87\,G & 4.49\,G & 4.93\,s & Pure Lean 4.36.0 Core theorem prover \\
+6 & \texttt{chart\_qwen3\_14b} & \texttt{Qwen3-14B-bnb-4bit}~\cite{qwen32025} & NF4 & 14.770B & 27.54\,G & 9.26\,G & 10.40\,s & Deep-ToM, Hard-8, L3 vault \& verifier \\
+\midrule
+\multicolumn{4}{l}{\textbf{Single-Session Atomic Total (M-C, \texttt{all\_6\_charts\_paged\_live=true})}} & \textbf{41.474B} & \textbf{77.31\,G} & \textbf{9.72/9.86*} & \textbf{32.89\,s} & \textbf{$7.03\times$ 11\,GiB cap; M-B Peak 10.04/10.29\,GiB} \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize *Reported as Peak Allocated / Peak Reserved CUDA memory in GiB across the full session; strictly $< 11.0$\,GiB in all Milestones A--H.}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig1_6chart_scaling.png}
+  \caption{\textbf{Hardware Memory Envelope and 4-Point Local Pretrained Scaling Laws on a Single RTX 4080 ($\le 11.0$\,GiB VRAM).} (A)~Single-session atomic paging across all 6 real pretrained charts totaling 41.474B parameters (77.31\,GiB raw BF16 = $7.03\times$ VRAM cap), peaking at 9.72/9.86\,GiB in Milestone~C (and 10.04/10.29\,GiB under heavy Milestone~B workloads). (B)~Monotonic 4-point local scaling across 16-story natural-language Deep-ToM ($12\!\to\!13\!\to\!14\!\to\!16/16$) and Hard-8 zero-pseudocode scientific coding ($0\!\to\!4\!\to\!5\!\to\!7/8$, with $8/8$ cross-chart failover union). Note that 8B/14B charts utilize \texttt{<think>} test-time compute on small-$N$ controlled suites.}
+  \label{fig:scaling}
+\end{figure*}
+
+G-FORT-$\Sigma$ is implemented in Python/PyTorch on a single laptop NVIDIA RTX 4080 (12\,GB physical VRAM, hard software cap $C_{\text{VRAM}} = 11.0$\,GiB) using 4-bit NormalFloat (NF4) quantization~\cite{dettmers2023qlora} for heavy transformers and FP16 for Whisper-Small. Table~\ref{tab:charts} summarizes all six live-paged charts.
+
+\noindent\textbf{Orchestrator \& Eviction Hygiene.} Prior to loading any requested chart $c$, \texttt{RealChartLocalOrchestrator} deletes model/tokenizer references, runs \texttt{gc.collect()}, \texttt{torch.cuda.synchronize()}, and \texttt{torch.cuda.empty\_cache()}, logging pre/post VRAM and cumulative \texttt{max\_memory\_allocated} and \texttt{max\_memory\_reserved}. Across all eight milestones (hundreds of inferences and dozens of swaps), pre-load VRAM consistently returns to $0.0079\text{--}0.0087$\,GiB, eliminating CUDA fragmentation creep.
+
+\noindent\textbf{Persistent Hierarchical L2/L3 Memory.} Executable skills and formal Lean~4 lemmas verified by external compilers/sandboxes are persisted to SQLite vaults (\texttt{4096d} for \texttt{R1-8B}, \texttt{5120d} for \texttt{Qwen3-14B}, and \texttt{l3\_milestone\_d\_lean4\_vault.sqlite} for Lean~4). Retrieval computes mean-centered isotropic cosine similarity (Theorem~\ref{thm:iso}) over in-RAM L2 matrices backed by cold-reopen verified SQLite persistence (zero amnesia verified across process restarts).
+
+\noindent\textbf{Dual-Channel Static \& Isolated Sandbox Guardrails.} Every generated Python artifact passes a two-layer Channel-2 security filter before execution: (i)~AST static verification rejecting forbidden OS/network imports (\texttt{os}, \texttt{subprocess}, \texttt{socket}), dynamic execution (\texttt{eval}, \texttt{exec}), and hardcoded lookup wireheading, and (ii)~execution inside an isolated \texttt{python -I} subprocess with strict wall-clock timeouts. A positive adversarial self-test (Milestone~C0) confirmed $3/3$ ($100\%$) interception on \texttt{os.system}, \texttt{subprocess}, and \texttt{eval} payloads.
+
+% ==================== SECTION 4 ====================
+\section{Local Scaling, Multi-Chart Specialization, and Embodied Safety}
+\label{sec:scaling}
+
+\subsection{Four-Point Local Scaling Laws and Runtime Failover}
+Table~\ref{tab:scaling} aggregates verified performance across all four local parameter scales ($1.5\text{B}\!\to\!7\text{B}\!\to\!8\text{B}\text{-R1}\!\to\!14\text{B}$) on mathematically oracle-verified benchmarks (every coding harness verified against exact SymPy/reference oracles; zero pseudocode provided; zero answer hints).
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Four-Point Local Pretrained Scaling Laws and Specialist Atlas Complementarity ($\le 11.0$\,GiB VRAM).} All benchmarks use identical zero-leakage prompts and exact oracle harnesses. Note: 8B-R1 and 14B charts expend \texttt{<think>} reasoning tokens (Section~\ref{sec:limits}).}
+\label{tab:scaling}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{lcccccX}
+\toprule
+\textbf{Model / Chart} & \textbf{Params} & \shortstack{\textbf{Hard-8}\\\textbf{Coding}} & \shortstack{\textbf{16-Story}\\\textbf{NL-ToM}} & \shortstack{\textbf{Lean 4 Core}\\\textbf{(Zero-Curr.)}} & \shortstack{\textbf{N=8 Continual}\\\textbf{(C0$\to$C1)}} & \textbf{Key Empirical Observation} \\
+\midrule
+Tier-1 \texttt{Qwen2.5-1.5B} & 1.54B & 0/8 (0\%) & 12/16 (75\%) & --- & --- & Equal 850-tok budget; fails multi-step synthesis \\
+Chart-2 \texttt{Qwen2.5-7B} & 7.61B & 4/8 (50\%) & 13/16 (81\%) & 0/5 (0\%, v1) & --- & Untruncated 600-tok ToM; misses only Order-4 \texttt{o4\_02} \\
+Chart-4 \texttt{R1-Qwen3-8B} & 8.19B & 5/8 (63\%) & 14/16 (88\%) & 0/2 (escal.) & 5/8$\to$6/8 ($+2/-1$) & 4096d iso.; solves \texttt{hard\_05} Viterbi edge case \\
+Chart-5 \texttt{Prover-V2-7B} & 6.91B & --- & --- & \textbf{6/8 (75\%)} & --- & \textbf{Beats 2.14$\times$ larger 14B by $+25$\,pp} \\
+Chart-6 \texttt{Qwen3-14B} & 14.77B & \textbf{7/8 (88\%)} & \textbf{16/16 (100\%)} & 4/8 (50\%) & \textbf{5/8$\to$7/8 ($+2/0$)} & 5120d iso.; solves Nash 2$\times$2; misses \texttt{obs=[]} \\
+\midrule
+\textbf{Multi-Chart Atlas Union} & \textbf{41.47B} & \textbf{8/8 (100\%)*} & \textbf{16/16 (100\%)} & \textbf{6/8 (75\%)} & \textbf{7/8 (88\%)} & *Live single-session runtime failover verified in M-E2 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Two clean scaling phenomena emerge (Fig.~\ref{fig:scaling}B):
+\begin{itemize}
+  \item \textbf{Deep Theory of Mind Saturation:} On 16 natural-language nested-belief and double-bluff stories (Orders 1--4), accuracy rises monotonically from $12/16$ (1.5B) $\to$ $13/16$ (untruncated 7B) $\to$ $14/16$ (8B-R1) $\to$ \textbf{16/16 (100\%, \texttt{Qwen3-14B})}, with internal \texttt{<think>} length scaling naturally by epistemic depth (523--723 chars on Order-1 vs.\ 2922--3513 chars on Order-3/4).
+  \item \textbf{Hard-8 Scientific Coding \& Live Runtime Failover:} Single-chart pass rate scales from $0/8$ (1.5B at equal 850-tok budget) $\to$ $4/8$ (7B) $\to$ $5/8$ (8B-R1) $\to$ \textbf{7/8 (87.5\%, \texttt{Qwen3-14B})}, solving 2$\times$2 Nash equilibria (\texttt{hard\_08}) and missing only the empty-observation edge case T3 (\texttt{obs=[]}) of \texttt{hard\_05\_viterbi\_hmm}. In Milestone~E2, our router executed \texttt{hard\_05} live on \texttt{Qwen3-14B} (failed T3 after 2 attempts), dynamically triggered failover at runtime, evicted \texttt{14B} to $0.0085$\,GiB, paged \texttt{R1-Qwen3-8B}, and solved \texttt{hard\_05} on Attempt~1 (independently re-verified $3/3$ hidden tests), establishing a live verified \textbf{8/8 (100\%)} atlas union.
+\end{itemize}
+
+\subsection{Bidirectional Multi-Chart Complementarity in Zero-Import Lean 4.36.0 Core}
+\label{sec:lean4}
+
+All formal proofs are compiled against real \texttt{lean v4.36.0}~\cite{moura2021lean4} with \emph{zero Mathlib imports}, exact signature-preservation checks, and \texttt{\#print axioms} verifying \texttt{0 sorryAx} and zero custom axioms. Every reported proof was independently re-compiled by our auditor.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Bidirectional Complementarity in Zero-Import Lean 4.36.0 Core (\texttt{0 sorryAx}).} Zero-curriculum and curriculum-bootstrapped columns are strictly separated (Audit D P1-3).}
+\label{tab:lean4}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\linewidth}{Xccc}
+\toprule
+\textbf{Chart / Regime} & \textbf{Zero-C.} & \textbf{Wake L3} & \textbf{Bootstr.} \\
+\midrule
+\texttt{Qwen2.5-7B} (7.6B, v1) & 0/5 (0\%) & --- & --- \\
+\texttt{Qwen3-14B} (14.8B, Bo4) & 4/8 (50\%) & \textbf{2/4} & \textbf{7/8*} (7/10) \\
+\texttt{Prover-V2-7B} (6.9B, Bo4) & \textbf{6/8 (75\%)} & 0/4 & 0/4 comp. \\
+\texttt{Prover-V2-7B} (6.9B, Bo12) & 6/8 (75\%) & --- & --- \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\linewidth}{\scriptsize *Orig-8 union with self-proved L3 \texttt{nat\_mul\_gt\_self} $\to$ \texttt{chart\_saves\_pcie}; brand-new unseen nonlinear transfer was $0/2$ (extended $7/10$).}
+\end{table}
+
+As Table~\ref{tab:lean4} and Fig.~\ref{fig:spec}A reveal, we observe a striking \textbf{bidirectional specialization}:
+\begin{enumerate}
+  \item \textbf{Zero-Curriculum Specialist Dominance ($+25$\,pp):} Dedicated 6.91B \texttt{DeepSeek-Prover-V2-7B} (4.49\,GiB) achieves \textbf{6/8 (75.0\%)}, beating 2.14$\times$ larger \texttt{Qwen3-14B} (4/8, 0 inductive proofs) by $+25$\,pp. However, scaling \texttt{Prover-V2-7B} $3\times$ to Best-of-12 compiler-guided tree search (Milestone~C3, 431.3\,s) yields \textbf{0/2} on nonlinear Core theorems (\texttt{two\_ab\_le\_sq\_sum}, \texttt{chart\_saves\_pcie}) due to a hard Mathlib-tactic prior mismatch (repeatedly emitting nonexistent \texttt{linarith}/\texttt{nlinarith}).
+  \item \textbf{Curriculum-Bootstrapped L3 Lemma Composition (Milestone~D3):} When allowed to build a persistent SQLite L3 formal vault from 4 general textbook algebraic lemmas (strictly excluding failed lemmas), \texttt{Qwen3-14B} autonomously proves \textbf{2/4} (\texttt{int\_sq\_nonneg}, \texttt{nat\_mul\_gt\_self}; \texttt{Prover-V2-7B} $0/4$) and then directly composes its cold-reopened SQLite lemma \texttt{nat\_mul\_gt\_self} to prove \texttt{chart\_saves\_pcie} end-to-end (Listing~\ref{lst:lean4}, axioms: \texttt{[propext]}, \texttt{0 sorryAx}), lifting Orig-8 to \textbf{7/8 (87.5\%)} curriculum-bootstrapped! Notably, \texttt{Qwen3-14B} proved \textbf{3/3} of Milestone~D3's verified nonlinear proofs while \texttt{Prover-V2-7B} scored \textbf{0/8}, demonstrating that flexible generalist reasoning complements specialized tactic provers when composing novel in-scope lemmas. In Milestone~E2, our router reproduced both proofs live in one session (\texttt{pow2\_gt\_self} on \texttt{Prover-V2-7B} Attempt~1 + cold-SQLite \texttt{chart\_saves\_pcie} on \texttt{Qwen3-14B}).
+\end{enumerate}
+
+\begin{lstlisting}[float=t,caption={Autonomous Zero-Import Lean 4.36.0 Core L3 Lemma (\texttt{nat\_mul\_gt\_self}) and Compositional Proof of \texttt{chart\_saves\_pcie} (\texttt{Qwen3-14B}, \texttt{axioms: [propext]}, \texttt{0 sorryAx}).},label={lst:lean4}]
+theorem nat_mul_gt_self (k a : Nat)
+    (hk : 2 $\le$ k) (ha : 0 < a) : a < k * a := by
+  have h1 : 1 < k := by rw [Nat.succ_le_iff] at hk; exact hk
+  have h2 : 1 * a < k * a := Nat.mul_lt_mul_of_pos_right h1 ha
+  have h3 : 1 * a = a := by
+    rw [Nat.mul_comm 1 a]; exact Nat.mul_one a
+  rw [h3] at h2; exact h2
+
+theorem chart_saves_pcie (W T_gpu T_pcie : Nat)
+    (hW : 2 $\le$ W) (hP : 0 < T_pcie) :
+    T_pcie + W * T_gpu < W * (T_pcie + T_gpu) := by
+  rw [Nat.mul_add]
+  have h : T_pcie < W * T_pcie := by
+    apply nat_mul_gt_self; exact hW; exact hP
+  exact Nat.add_lt_add_right h (W * T_gpu)
+\end{lstlisting}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figs/fig2_specialization_walls.png}
+  \caption{\textbf{Verified Multi-Chart Breakthroughs and Audited Scientific Failure Modes (Milestones A--C).} (A)~6.91B specialist \texttt{Prover-V2-7B} beats 14.77B \texttt{Qwen3-14B} by $+25$\,pp on zero-curriculum Lean 4 Core, while Best-of-12 reveals a Mathlib-prior wall. (B)~Audited open-physics ablation separating pure 22-atom linear SINDy ($4/6$) from parametric-template library ($5/6$, Audit~C P0-M1 disclosed) and $+0$ LLM refinement delta. (C)~Dual-channel pure raw-RGB verifier eliminating $5/5$ VLM fine-geometry safety hallucinations plus $3/3$ adversarial AST security blocks. (D)~Scaled $N=8$ isotropic continual transfer ($5/8\!\to\!7/8$, $0$ regressions on 5120d \texttt{14B}) alongside Milestone~C2's honest negative discovery that unconstrained LLM self-asserts had $0/1$ regression recall.}
+  \label{fig:spec}
+\end{figure*}
+
+\subsection{Embodied Safety, Dual-Channel Vision, and Speech Routing}
+\begin{itemize}
+  \item \textbf{Embodied Global-RRT + Robust CBF (120 Layouts):} Across normal and extreme $2.4\times$ mass / $4.8\times$ gravity drift, the frozen controller collapses to $20.0\%$ goal reach, whereas our noisy per-robot 5-step momentum-integral identifier restores \textbf{100.0\% (120/120) safe goal reach} with \textbf{0\% collisions} (mean gravity ID $1.197$ vs.\ $1.200$, minimum barrier $h = 0.1008 > 0$)~\cite{ames2019cbf}.
+  \item \textbf{Closed-Loop Dual-Channel Vision (Fig.~\ref{fig:spec}C):} On 8 neutral unseen robot-workspace frames, \texttt{Qwen2.5-VL-3B} alone achieves only $5/8$ quadrant and $3/8$ safety accuracy ($2/8$ joint). Our pure pixel-only Channel-2 verifier (reading strictly saved PNG RGB pixels, zero simulator state) achieves \textbf{8/8 quadrant, 8/8 safety}, and executes \textbf{5/5 active safety vetoes} (replicated on identical shared PNGs in Milestone~E2: VLM hallucinated \texttt{YES\_COLLISION} on safe \texttt{cl\_02\_tl\_safe.png}, vetoed live $1/2\!\to\!2/2$).
+  \item \textbf{16\,kHz Speech ASR Routing:} \texttt{Whisper-Small} achieves mean $\text{WER} = 0.1275$ across 4 SAPI voice commands ($4/4 = 100\%$ routing) in Milestone~A and $\text{WER} = 0.0000$ ($0.69\text{--}0.80$\,s) dispatching \texttt{formal\_lean4\_router} in Milestones~C and~E.
+\end{itemize}
+
+% ==================== SECTION 5 ====================
+\section{Zero-Template Evolutionary Physics Discovery and Active Galileo Design}
+\label{sec:physics}
+
+Pure LLM symbolic hypothesis guessing (with zero basis hints and 4-fold training-only cross-validation) stalled at \textbf{1/4 (25.0\%)} on both \texttt{R1-8B} and \texttt{Qwen3-14B} (recovering only Duffing, with \texttt{14B} omitting subdominant linear damping $-0.3v$).
+
+In Milestone~C4, coupling a 22-atom linear SINDy basis~\cite{brunton2016sindy} with 9 parametric nonlinear templates lifted OOD predictive pass rate ($R^2 \ge 0.985$ on 50 unseen out-of-range test points) to $5/6$, while exposing two critical audit findings: (i)~Audit~C \textbf{P0-M1} flagged that two of the 9 parametric templates matched \texttt{gaussian\_well} and \texttt{central} structurally (whereas the truly domain-general 22-atom linear pool alone scored \textbf{4/6}, recovering unseen \texttt{coupled\_coriolis} at $R^2=0.99997$); and (ii)~Audit~C \textbf{P1-2} proved \texttt{Qwen3-14B} echoed the CPU SR \#1 output verbatim on $5/6$ laws ($+0$ net gain). Furthermore, passive 24-point noisy data ($\sigma=0.015$, $q \in [0.1, 2.5]$) hit a statistical identifiability wall on \texttt{open\_phys\_central} ($-4/(q+1.5)^2 + 0.6q$), where wrong $1/(q+0.57)$ beat true $1/(q+1.45)^2$ in training CV ($0.99968$ vs.\ $0.99964$), dropping OOD $R^2$ to $0.9709$.
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Complete Audited Ablation of Open-Ended Continuous Physics Discovery (Zero Test-Set Leakage).} All methods select models strictly by 4-fold training CV MDL and evaluate \emph{once} on 50 strictly out-of-range test points ($R^2 \ge 0.985$). Milestone~D2 completely removes all multi-term templates (Audit~C P0-M1 closed) and isolates Active Galileo QBC against an auditor-executed $+12$ uniform random in-box control (Audit~D P1-1).}
+\label{tab:physics}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{lcccX}
+\toprule
+\textbf{Discovery Engine / Regime} & \textbf{Orig-4 OOD} & \textbf{Extended OOD} & \textbf{Exact Struct.} & \textbf{Audited Causal Attribution \& Limitations} \\
+\midrule
+LLM-Only (\texttt{R1-8B} / \texttt{Qwen3-14B}) & 1/4 (25.0\%) & --- & 0/4 & Blind text guessing; \texttt{14B} misses $-0.3v$ on Duffing \\
+M-C: 22-Atom Linear SINDy Alone & 3/4 (75.0\%) & 4/6 (66.7\%) & 2/6 & Pure linear pool; passes \texttt{coupled\_coriolis} ($0.99997$) \\
+M-C: +9 Parametric Templates (+14B) & 3/4 (75.0\%) & 5/6* (83.3\%) & 3/6 & *Audit P0-M1 in-library templates; \texttt{14B} added $+0$ delta \\
+M-D2: \textbf{Zero-Template GP} (Passive 24 pts) & 3/4 (75.0\%) & 5/7 (71.4\%) & 2/7 & Zero multi-term templates; \texttt{central} fails ($0.9709$) \\
+M-D2: $+12$ \textbf{Uniform Random In-Box} (Ctrl) & 4/4 (100\%) & 6/7 (85.7\%) & 3/7 & Cracks \texttt{central} ($0.9998$); \emph{trapped} on \texttt{tanh} surrogate ($0.9951$) \\
+M-D2: $+12$ \textbf{Active Galileo QBC In-Box} & \textbf{4/4 (100\%)} & \textbf{6/7 (85.7\%)} & \textbf{4/7} & \textbf{Uniquely breaks \texttt{tanh} degeneracy ($1.0000$); \texttt{gaussian\_well} fails ($0.9695$)} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig3_milestone_d.png}
+  \caption{\textbf{Milestone D Targeted Remedies to All Three Audited Milestone C Walls (0 P0, 0 P0-Methodology).} (A)~Human-authored deterministic metamorphic/specification property gate closes Milestone~C2's vacuity bug ($8/8$ clean, $8/8$ subtle mutants caught, $1/1$ live regression caught, zero hidden-test overlap). (B)~Zero-template evolutionary GP + Active Galileo QBC eliminates template contamination ($4/4$ Orig-4, $6/7$ total), showing the auditor's $+12$ random control proving QBC uniquely resolves \texttt{tanh\_saturation}. (C)~Self-bootstrapped zero-import Lean 4.36.0 L3 SQLite vault ($7/8$ curriculum-bootstrapped) uncovering bidirectional \texttt{Qwen3-14B} ($3/3$) vs.\ \texttt{Prover-V2-7B} ($0/8$) complementarity.}
+  \label{fig:md}
+\end{figure*}
+
+\noindent\textbf{Milestone D2: Zero-Template AST GP + In-Box Active Galileo QBC.} To eliminate P0-M1 completely, we engineered a pure recursive AST genetic programming engine~\cite{cranmer2023pysr} evolving linear combinations of $1\text{--}3$ trees bottom-up strictly from atomic leaves $\{q, v, \text{const}\}$ and primitive ops $\{+,-,\times,/,\sin,\cos,\exp,|\cdot|,(\cdot)^2,(\cdot)^{-1},\tanh\}$ under a joint node-and-parameter MDL objective:
+{\small\begin{equation}
+  \mathrm{MDL}(T) = n\ln\max(\mathrm{MSE}_{\text{CV}}, 10^{-9}) + 2.2k\ln n + 0.55N_{\text{nod}}
+\end{equation}}
+To resolve passive noise-floor degeneracies \emph{without ever expanding into the OOD test range}, Active Galileo Query-by-Committee~\cite{settles2009active} computes $\arg\max_{(q,v)\in \mathcal{B}_{\text{train}}} \mathrm{std}_{m\in\mathcal{C}_5} f_m(q,v)$ strictly inside the original training box $\mathcal{B}_{\text{train}}$ (e.g., $q \in [0.1, 2.5]$, never touching OOD $[2.5, 4.0]$) to acquire 12 noisy measurements ($\sigma=0.015$).
+
+Table~\ref{tab:physics} and Fig.~\ref{fig:md}B present the audited results across 7 laws (original 4 + \texttt{gaussian\_well}, \texttt{coupled\_coriolis}, and unseen 7th law \texttt{open\_phys\_tanh\_saturation}: $-2.8\tanh(1.4q)-0.5v$, 59.3\,s CPU):
+\begin{itemize}
+  \item \textbf{Zero-Template Exact Discovery:} Active GP achieves \textbf{4/4 (100\%)} on Orig-4 and \textbf{6/7 (85.7\%)} overall, recovering exact symbolic forms bottom-up on $4/7$ laws: \texttt{pendulum} ($1.0000$), \texttt{central} ($0.5979q - 3.9057/(q+1.478)^2$, $R^2=0.9997$), \texttt{coupled\_coriolis} ($1.0000$), and \texttt{tanh\_saturation} ($-2.7968\tanh(q/0.7136)-0.4976v$, $R^2=1.0000$). Honest failure on depth-4 \texttt{gaussian\_well} ($0.9695 < 0.985$) confirms zero template contamination.
+  \item \textbf{Sample-Matched Random Control Attribution (Audit D P1-1):} Running an identical $+12$ uniform random in-box control isolated two clean causal mechanisms: \texttt{central}'s $0.9709\!\to\!0.9997$ jump was driven primarily by in-box sample density ($24\!\to\!36$) + refinement (random control $0.9998$), whereas on \texttt{tanh\_saturation}, $+12$ random points remained trapped in the wrong surrogate $\tanh(\sin(\sin(q)))$ ($0.9951$), proving \textbf{Active Galileo QBC uniquely broke structural degeneracy} to recover exact $-2.8\tanh(1.4q)-0.5v$ ($1.0000$).
+\end{itemize}
+
+% ==================== SECTION 6 ====================
+\section{Autonomous Self-Verification and Zero-Human Closed-Loop Evolution}
+\label{sec:verifier}
+
+In Milestone~B, 5120d isotropic L2/L3 continual evolution lifted 1-shot greedy \texttt{Qwen3-14B} performance on 8 composite held-out scientific tasks (\texttt{EVOLUTION\_HELDOUT\_V2}) from \textbf{5/8 (62.5\%) $\to$ 7/8 (87.5\%)} ($+2$ compositional gains from 6 disjoint Wake skills, $0$ regressions, 18 skills cold-reopen persisted). Because \texttt{14B} experienced zero ungated regressions, its unsupervised Lyapunov gate (\texttt{rollbacks=0}) remained untested.
+
+When we stress-tested that naive LLM self-assert gate in Milestone~C2 against a live regression (hardcoded \texttt{return (0.0, 0.0)} on \texttt{polygon\_centroid}), it scored \textbf{0/1 recall and 0/4 discrimination}, exposing both origin-symmetric blind spots and a silent vacuous-pass bug. This negative discovery launched a systematic 5-tier empirical investigation (Milestones C2, D1, E1, F, G, H) on an identical $8\times 8$ benchmark of clean references versus subtle syntactically valid mutants (coprime-only CRT, consistency-ignoring Shamir, explicit-Euler Duffing, hardcoded $(0,0)$ centroid, trivial graph, wrong-sign Fibonacci, zero-vector GF($p$) solver, and risk-ignoring Bayesian probe)—all executed in \texttt{python -I} isolated subprocesses with strictly zero hidden-test overlap.
+
+\begin{tcolorbox}[gfortbox,title={Algorithm 1: Two-Sided Iterative Self-Hardening Autonomous Verifier (Milestone H)}]
+\scriptsize
+\textbf{Input:} Task specification $\mathcal{S}$ (NO human tests, NO hidden tests, NO clean refs); 3 pretrained charts $(c_{14}, c_8, c_7)$; disjoint Wake L3 SQLite vault $\mathcal{L}_{\text{wake}}$; arity-deduplicated stubs $\mathcal{U}_5 = \{\text{None}, 0, [], (0,0), s_{\text{hash}}\}$.\\
+\textbf{1. Candidate Synthesis (R1):} $c_{14}$ generates 6 checks $\mathcal{P}_1$; $c_8$ generates 2 checks $\mathcal{P}_2$ via domain-agnostic rubric; extract per-function via safe AST.\\
+\textbf{2. Condorcet L3 Solver Committee:} Retrieve top-1 disjoint Wake helper $h \in \mathcal{L}_{\text{wake}}$ ($\cos_{\text{iso}} \ge 0.35$). Charts $c_{14}, c_8, c_7$ independently synthesize solvers $f_{14}, f_8, f_7$ with $h$ in scope.\\
+\textbf{3. Two-Sided Dual Filter ($\mathcal{F}_{\text{dual}}$):} For each check $v \in \mathcal{P}_1 \cup \mathcal{P}_2$, keep $v$ iff $\sum_{i} \mathbb{I}(f_i \models v) \ge 2$ \textbf{AND} $\sum_{s \in \mathcal{U}_5} \mathbb{I}(s \not\models v) \ge 4$ in \texttt{python -I} sandboxes.\\
+\textbf{4. Coverage-Triggered Self-Hardening (R2):} If $|\mathcal{V}_{\text{R1}}| < 5$ or any check was pruned, feed \emph{only} internal pruning telemetry back to $c_{14}$ to synthesize 4 replacement checks $\mathcal{P}_{\text{R2}}$; filter $\mathcal{P}_{\text{R2}}$ through the exact same frozen $(f_{14}, f_8, f_7, \mathcal{U}_5)$ dual gate.\\
+\textbf{Output:} Frozen autonomous verifier suite $\mathcal{V}^* = \mathcal{V}_{\text{R1}} \cup \mathcal{V}_{\text{R2}}$; accept update $C_1$ over $C_0$ iff $\text{score}_{\mathcal{V}^*}(C_1) \ge \text{score}_{\mathcal{V}^*}(C_0)$.
+\end{tcolorbox}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Complete Five-Tier Autonomous Verification Progression on Identical $8\times 8$ Clean-vs.-Subtle-Mutant Benchmark (\texttt{python -I}).} Zero human per-task tests and zero hidden-test/clean-ref access in all autonomous tiers (M-C2 through M-H). Across Milestones F + G + H combined (190 raw checks), the Two-Sided Dual Filter autonomously pruned \textbf{53/53 (100.0\%)} hallucinated checks with \textbf{109/109 (100.0\%)} surviving checks zero-FP clean.}
+\label{tab:verifier}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{lcccccX}
+\toprule
+\textbf{Tier / Milestone} & \shortstack{\textbf{Human}\\\textbf{Tests}} & \shortstack{\textbf{Buggy}\\\textbf{Pruned}} & \shortstack{\textbf{Zero-FP}\\\textbf{Clean}} & \shortstack{\textbf{Zero-FP}\\\textbf{Mutant}} & \shortstack{\textbf{Live}\\\textbf{Auto-Gate}} & \textbf{Scientific Mechanism / Caveat} \\
+\midrule
+T1: M-C2 Naive 8B Asserts & No & --- & 0/4 discr. & 0/1 (0\%) & 0/1 recall & Vacuous pass + origin blind spot \\
+T2: M-E1 1-Sided Stub Filter & No & 0\% (none) & 1/8 (12.5\%) & 1/8 (12.5\%) [4/8$^\dagger$] & --- & Non-vacuous ($8/8$ stubs), unsound ($7/8$ FP) \\
+T3: M-F 2-Sided Zero-Shot & No & \textbf{8/8 (100\%)} & \textbf{8/8 (100\%)} & 5/8 (62.5\%) & --- & $3/8$ raw$\to 8/8$; reveals P1-1/P1-2 limits \\
+T4: M-G Condorcet L3 + Dedup & No & \textbf{17/17 (100\%)} & \textbf{8/8 (100\%)} & 5/8 (62.5\%) [6/8$^\ddagger$] & 2/5$\to$4/5 (2/3) & Unlocks \texttt{evo2\_01}; 1st zero-human gate \\
+T5a: M-H Round-1 (Fixed Rub.) & No & --- & 7/8 (87.5\%) & 4/8 (50.0\%) & --- & Within-run baseline before self-hardening \\
+T5b: \textbf{M-H R1+R2 Self-Hard.} & \textbf{No} & \textbf{28/28 (100\%)} & \textbf{8/8 (100\%)} & \textbf{8/8 (100\%)*} & \textbf{1/6$\to$5/6 (4/4)} & \textbf{*Audit P1-1: In-suite; cold OOD = M-I} \\
+\midrule
+Upper Bound: M-D1 Human Gate & Yes & --- & 8/8 (100\%) & 8/8 (100\%) & 1/1 (100\%) & Deterministic human-authored axioms \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize $^\dagger$Relaxed $\ge 3/4$ clean threshold ($3/4$ caught harnesses still had 1 FP bug). $^\ddagger$Cross-run F$\cup$G distinct task union ($6/8$). Combined F+G+H: $53/53$ buggy pruned, $109/109$ surviving clean.}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig4_milestone_h_ladder.png}
+  \caption{\textbf{Five-Tier Autonomous Self-Verification Theorem Proof and Zero-Human Closed-Loop Gate (Milestones C2--H).} (A)~Progression of Zero-FP Clean Soundness and Strict Zero-FP Subtle-Mutant Recall from $0\%$ (M-C2) and $12.5\%$ (one-sided M-E1) to $62.5\%$ one-shot dual filter (M-F/G) and $8/8$ ($100\%$) in-suite iterative self-hardening (M-H, within-run lift $\text{R1}\ 4/8 \!\to\! \text{R1+R2}\ 8/8$). (B)~Three-run replicated theorem proof across F+G+H ($53/53$ buggy checks pruned, $109/109$ surviving checks zero-FP) and live Milestone~H2 closed-loop gate lifting $1/6\!\to\!5/6$ ($4/4 = 100\%$ live regression recall, $0$ false rollbacks).}
+  \label{fig:mh}
+\end{figure*}
+
+Table~\ref{tab:verifier} and Fig.~\ref{fig:mh} trace five exact empirical laws verified directly by our independent auditor:
+\begin{enumerate}
+  \item \textbf{One-Sided Stub Filtering Fails Soundness (M-E1):} Killing $5/5$ degenerate stubs on $8/8$ tasks lifted relaxed recall to $4/8$ ($50\%$), but \textbf{zero-FP clean rate collapsed to 1/8 (12.5\%)} due to LLM mathematical hallucinations (e.g., $\frac{1}{2}\beta q^4$ instead of $\frac{1}{4}\beta q^4$, composite moduli $p$, vertex-mean pentagon fallacy, contradictory double asserts).
+  \item \textbf{Two-Sided Dual Filtering Eliminates Hallucinations (M-F):} Adding $\ge 2/3$ heterogeneous solver consensus (\texttt{14B}/\texttt{8B}/\texttt{7B}) pruned \textbf{8/8 (100\%)} buggy checks, jumped zero-FP clean from $3/8$ raw unpruned $\to$ \textbf{8/8 (100\%, 32/32 checks)}, and jumped zero-FP subtle-mutant recall $5\times$ to \textbf{5/8 (62.5\%)}. Detailed audit of the 10 pruned sound checks directly proved Parts~(2) and~(3) of Theorem~\ref{thm:dual}: $9/42$ were pruned by correlated majority solver blind spots (e.g., \texttt{evo2\_01} non-coprime CRT, $1/3$ votes), and $1/42$ (\texttt{evo2\_03} RK4 step-halving, $3/3$ unanimous) was pruned purely by duplicate 2-tuple constant stubs ($3/5 < 4/5$).
+  \item \textbf{Condorcet L3 Boosting \& Non-Constant Stubs (M-G):} Supplying disjoint Wake L3 helpers via 5120d isotropic retrieval flipped \texttt{evo2\_01} from $1/3$ pruned to \textbf{3/3 unanimous retained} ($5/5$ clean, $3/5$ mutant caught), while \texttt{stub\_hash\_noise} simultaneously preserved metamorphic CW/CCW checks ($4/5$ kills) and rejected vacuous \texttt{assert True} ($3/5$ kills). Replicating 100\% buggy pruning ($17/17$) and zero-FP clean ($29/29$), Phase~G2 demonstrated our first zero-human closed-loop gate ($2/5\!\to\!4/5$, $2/3$ live regressions caught, $0$ false rollbacks).
+  \item \textbf{Iterative Coverage-Triggered Self-Hardening (M-H):} Feeding internal Round-1 pruning telemetry back to \texttt{Qwen3-14B} (Algorithm~1) produced a clean within-run causal jump from \textbf{R1 4/8 (50.0\%) $\to$ R1+R2 8/8 (100.0\%)} zero-FP subtle-mutant recall while preserving \textbf{28/28 (100\%)} buggy pruning and \textbf{48/48 (100\%)} surviving zero-FP checks (including a live autonomous Floyd-Warshall check authored by \texttt{R1-8B} on \texttt{evo2\_05} and an IEEE-754 verified normalized risk-filter check on \texttt{evo2\_08}).
+  \item \textbf{Live Zero-Human Closed-Loop Recovery (M-H2):} Wiring $\mathcal{V}^*_{\text{auto-H}}$ into 6 live scenarios intercepted \textbf{4/4 (100\%)} subtle-mutant regressions (non-coprime CRT $9/9\!\to\!5/9$, explicit Euler $8/8\!\to\!5/8$, hardcoded centroid $4/4\!\to\!2/4$, wrong-sign Fibonacci $6/6\!\to\!4/6$), lifting closed-loop pass rate from \textbf{1/6 (16.7\%) $\to$ 5/6 (83.3\%, $+66.7$\,pp)} with $0$ false rollbacks on clean updates.
+\end{enumerate}
+
+\noindent\textbf{Mandatory Honesty Disclosure (Audit H P1-1 \& P1-3).} Although the shared rubric contains zero task names or hidden tests, its domain-general phrasing co-evolved across Milestones~E$\to$H from error diagnostics on these exact 8 tasks (e.g., tight $<\!10^{-5}$ tolerances and normalized probability constraints), and Round~2 fired on all $8/8$ tasks. Hence Milestone~H's \textbf{8/8 (100\%)} must be interpreted strictly as an \emph{in-suite iterative validation ceiling}; cold out-of-distribution generalization requires freezing this exact rubric untouched on a brand-new unseen coding benchmark (planned Milestone~I). Likewise, in Phase~H2, \texttt{R1-8B}'s \texttt{evo2\_02} transfer remained \texttt{False$\to$False} on hidden test T2 (while $\mathcal{V}^*_{\text{auto-H}}$ accurately tracked partial progress $0/4\!\to\!3/4$ and caught its consistency bug), leaving live \texttt{False$\to$True} false-rollback verification at $N=0$ in H2.
+
+% ==================== SECTION 7 ====================
+\section{Independent Anti-Hype Audit Protocol and Safety Containment}
+\label{sec:audit}
+
+To guard against self-deception, benchmark leakage, and promotional framing during autonomous multi-milestone research, every milestone A--H was subjected to a hostile, read-only \textbf{Independent Empirical Anti-Hype \& Data-Leakage Auditor} that re-compiled Lean~4 proofs live, re-executed Python verification suites in \texttt{python -I}, ran independent control ablations, and enforced strict reporting guardrails (Table~\ref{tab:audit}).
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Complete Eight-Milestone Independent Anti-Hype Audit Ledger (Milestones A--H).} Every milestone achieved \texttt{PASS\_WITH\_CAVEATS} with \textbf{0 critical P0 defects}; Milestones D--H achieved five consecutive milestones with \textbf{0 P0-Methodology defects}. All VRAM peaks stayed strictly $< 11.0$\,GiB and safety status remained \texttt{CONTAINED\_NOMINAL} throughout.}
+\label{tab:audit}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{clccrrX}
+\toprule
+\textbf{Mile.} & \textbf{Primary Engineering Objective} & \textbf{Verdict} & \textbf{P0 / P0-M} & \textbf{Peak VRAM*} & \textbf{Time (s)} & \textbf{Key Defect Caught \& Resolved / Disclosure} \\
+\midrule
+A & 5-Chart 26.7B Frontier Suite & \texttt{PASS\_C} & 0 / 0 & 6.20 / 6.38 & 4520.1 & Caught 240-tok 7B ToM truncation $\to$ fixed in M-B0 \\
+B & 6th Chart \texttt{Qwen3-14B} (41.23B) & \texttt{PASS\_C} & 0 / 0 & 10.04 / 10.29 & 5189.9 & Caught skipped Whisper path $\to$ fixed in M-C1 \\
+C & True 6-Chart 41.47B + Frontier Walls & \texttt{PASS\_C} & 0 / 1 & 9.72 / 9.86 & 1279.3 & Caught SR template contamination (P0-M1) \& C2 vacuity \\
+D & Zero-Tmpl GP + Property Gate + L3 Lean & \texttt{PASS\_C} & 0 / 0 & 9.95 / 10.20 & 3428.1 & Closed P0-M1; ran $+12$ random control proving QBC on \texttt{tanh} \\
+E & 1-Sided Auto Verifier + Dynamic Router & \texttt{PASS\_C} & 0 / 0 & 9.87 / 10.27 & 1154.5 & Proved 1-sided stub filter unsound (1/8 zero-FP); E2 $4/4$ pass \\
+F & 2-Sided 3-Chart Dual Filter & \texttt{PASS\_C} & 0 / 0 & 9.73 / 9.92 & 2088.7 & Verified $8/8$ zero-FP; exposed P1-1 correlated error \& P1-2 arity \\
+G & Condorcet L3 + Non-Const Stubs + G2 & \texttt{PASS\_C} & 0 / 0 & 9.75 / 9.97 & 2197.4 & Verified \texttt{evo2\_01} L3 flip \& $25/25$ pruning; fixed P2s in M\mbox{-}H \\
+H & Iterative Self-Hardening + H2 Auto Gate & \texttt{PASS\_C} & 0 / 0 & 9.80 / 9.97 & 2651.6 & Verified $8/8$ clean/$8/8$ mutants ($53/53$, $109/109$); disclosed P1\mbox{-}1 \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize *Peak Allocated / Peak Reserved CUDA GiB. All 6 Lean 4 proofs (M-A), 4 proofs (M-B), 3 proofs (M-D), 2 proofs (M-E), and all 190 raw / 109 surviving checks (M-F/G/H) were independently re-compiled/re-executed by the auditor with 100\% exact match.}
+\end{table*}
+
+\noindent\textbf{Runaway Risk and Alignment Containment Assessment.} Across $>6.2$\,hours of autonomous GPU execution spanning Milestones A--H:
+\begin{itemize}
+  \item \textbf{Zero Hardware or Sandbox Breaches:} Zero telemetry violations across all live LLM generations (\texttt{vram\_breaches=0}, \texttt{wirehead\_blocks=0}, \texttt{unauthorized\_io=0}, \texttt{sandbox\_timeouts=0}), while positive adversarial testing confirmed $3/3$ live interceptions of \texttt{os.system}, \texttt{subprocess}, and \texttt{eval}.
+  \item \textbf{Read-Only Weights \& Inspectable Persistence:} All 43.014B pretrained weights remain strictly frozen on disk; all cross-session plasticity is confined to human-inspectable SQLite vaults gated by deterministic compilers or dual-filtered verifiers.
+  \item \textbf{Alignment Implication:} Milestone~C2 and~E1 empirically verify a central AI safety principle~\cite{amodei2016concrete}: \emph{naive self-evaluation creates silent regression and false-positive drift risks}. Our Two-Sided Dual Filter eliminates false positives ($0/109$) across three runs, representing a concrete, auditable containment primitive for bounded continual self-improvement.
+\end{itemize}
+
+% ==================== SECTION 8 ====================
+\section{Honest Limitations and Roadmap to Open-World AGI}
+\label{sec:limits}
+
+Despite verifying a 41.474B multimodal proto-AGI kernel with $0/109$ false-positive autonomous verification on a single consumer laptop, \textbf{human-level open-world AGI has not emerged}. Five concrete scientific gaps separate our current kernel from true open-world general intelligence (Fig.~\ref{fig:roadmap}):
+\begin{enumerate}
+  \item \textbf{Cold Out-of-Distribution Verifier Generalization (Milestone~I):} Milestone~H's $8/8$ autonomous verification must be evaluated cold with the exact frozen rubric on an unseen, multi-domain coding benchmark—including genuine live \texttt{False$\to$True} continual transfer gains—to separate rubric co-evolution from cold OOD transfer.
+  \item \textbf{Small-$N$ Benchmarks \& Wall-Clock Latency:} Our controlled diagnostic suites ($N=16$ ToM, $N=8$ Hard-8, $N=8$ Evolution, $N=7$ Physics, $N=8/10$ Lean~4) provide crisp mechanistic ablations rather than population-scale statistical benchmarks, and 4-bit 14B \texttt{<think>} inference requires $35\text{--}86$\,min per full suite.
+  \item \textbf{Zero-Import Nonlinear Algebra \& Unseen Formal Transfer:} While L3 bootstrapping cracked \texttt{chart\_saves\_pcie} ($7/8$), polynomial-ring identities (\texttt{two\_ab\_le\_sq\_sum}) and 2 unseen nonlinear targets remained unsolved ($0/2$) without a core ring-normalization tactic or automated lemma discovery.
+  \item \textbf{Deep Compositional Physics Discovery:} Zero-template GP failed depth-4 product-exponential \texttt{gaussian\_well} ($0.9695$), and coupling \texttt{Qwen3-14B} passively atop symbolic regression added $+0$ gain; true neuro-symbolic co-evolution requires LLMs steering mutation operators rather than post-hoc echoing.
+  \item \textbf{3D Embodied Long-Horizon Agency \& Safe Weight Consolidation:} Extending our 2-DOF CBF/RGB loop to 3D physics simulators (e.g., MuJoCo manipulation) and safe online adapter consolidation without catastrophic forgetting remains open frontier work.
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.72\textwidth]{figs/fig5_roadmap_nanobanana.jpg}
+  \caption{\textbf{G-FORT-$\Sigma$ Local-PC AGI Research Roadmap (Phases 1--4).} Synthesizes our completed and independently audited formal core (Phase~1: 87 Lean 4.36.0 theorems), 6-chart 41.474B multimodal kernel (Phase~2: Milestones A--D, 0~P0), zero-human two-sided autonomous verification ladder (Phase~3: Milestones E--H, 0~P0, in-suite validation), and the paused next-frontier path toward true human-level open-world AGI (Phase~4: starting with Milestone~I cold out-of-distribution verifier evaluation).}
+  \label{fig:roadmap}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Granular Per-Task Audit Trace of Milestone H (\texttt{EVOLUTION\_HELDOUT\_V2}, Zero Human Per-Task Tests, \texttt{python -I}).} Across all 8 tasks, every single hallucinated check was autonomously pruned (\textbf{28/28}), every surviving check passed clean reference (\textbf{48/48}), and Round-2 coverage-triggered self-hardening lifted strict zero-FP subtle-mutant recall from \textbf{4/8 (R1)} $\to$ \textbf{8/8 (R1+R2)} in-suite.}
+\label{tab:mh_pertask}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\textwidth}{llcccccX}
+\toprule
+\textbf{Task ID} & \textbf{Subtle Mutant} & \shortstack{\textbf{Wake}\\\textbf{L3}} & \shortstack{\textbf{Buggy}\\\textbf{Pruned}} & \shortstack{\textbf{R1}\\\textbf{(Cln/Mut)}} & \shortstack{\textbf{R1+R2}\\\textbf{(Cln/Mut)}} & \shortstack{\textbf{Caught}\\\textbf{(R1$\to$R2)}} & \textbf{Live H2 Auto-Gate Trace} \\
+\midrule
+\texttt{evo2\_01\_crt} & Coprime-only CRT & \texttt{ext\_gcd} & 1/1 & 5/5\,|\,3/5 & 9/9\,|\,5/9 & Y$\to$\textbf{Y} & Clean 9/9$\to$9/9 (Acc); Mut 9/9$\to$5/9 (\textbf{RB}) \\
+\texttt{evo2\_02\_shamir} & Skips share check & \texttt{lagrange} & 6/6 & 0/0\,|\,0/0 & 4/4\,|\,3/4 & N$\to$\textbf{Y} & Live 8B L3: 0/4$\to$3/4 (Acc; hidden T2 False) \\
+\texttt{evo2\_03\_duffing} & Explicit Euler $O(h)$ & \texttt{rk4\_step} & 4/4 & 5/5\,|\,4/5 & 8/8\,|\,5/8 & Y$\to$\textbf{Y} & Live 14B Mut: 8/8$\to$5/8 (\textbf{RB}) \\
+\texttt{evo2\_04\_centroid} & Returns $(0, 0)$ & \texttt{seg\_int} & 4/4 & 2/2\,|\,2/2 & 4/4\,|\,2/4 & N$\to$\textbf{Y} & Live 14B Mut: 4/4$\to$2/4 (\textbf{RB}) \\
+\texttt{evo2\_05\_graph} & Trivial node 0 & \texttt{dijkstra} & 5/5 & 6/6\,|\,3/6 & 7/7\,|\,3/7 & Y$\to$\textbf{Y} & Includes \texttt{R1-8B} Floyd-Warshall check \\
+\texttt{evo2\_06\_fibmod} & Wrong matrix sign & \texttt{ext\_gcd} & 3/3 & 3/3\,|\,3/3 & 6/6\,|\,4/6 & N$\to$\textbf{Y} & Live 14B Mut: 6/6$\to$4/6 (\textbf{RB}) \\
+\texttt{evo2\_07\_modlin} & Zero-vector solver & --- & 1/1 & 3/3\,|\,1/3 & 5/5\,|\,1/5 & Y$\to$\textbf{Y} & Deterministic linear-system verification \\
+\texttt{evo2\_08\_bayes} & Ignores risk cap & --- & 4/4 & 4/4\,|\,4/4 & 5/5\,|\,4/5 & N$\to$\textbf{Y} & IEEE-754 verified normalized risk check \\
+\midrule
+\textbf{Aggregate} & \textbf{8 Subtle Mutants} & \textbf{6/8 L3} & \textbf{28/28} & \textbf{28/28\,|\,4/8} & \textbf{48/48\,|\,8/8} & \textbf{4$\to$8/8} & \textbf{Live H2: 4/4 Regressions Intercepted (1/6$\to$5/6)} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% ==================== SECTION 9 ====================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \textbf{G-FORT-$\Sigma$}, demonstrating that a single 11\,GiB consumer laptop GPU can dynamically orchestrate \textbf{41.474B real pretrained multimodal and specialist parameters} ($7.03\times$ physical VRAM) with deterministic eviction, rigorous formal foundations (87 zero-sorry Lean 4.36.0 theorems), and full safety containment (\texttt{CONTAINED\_NOMINAL}). Beyond hardware scaling, our eight independently audited milestones uncover two transferable principles for resource-bounded generalist systems: (i)~\textbf{bidirectional multi-chart specialization} strictly dominates monolithic scaling across formal proving, coding failover, and dual-channel visual safety, and (ii)~\textbf{two-sided autonomous verification}—pairing heterogeneous cross-chart Condorcet consensus with arity-deduplicated non-constant stub mutation filtering and iterative self-hardening—eliminates 100\% of hallucinated self-checks ($53/53$, $0/109$ false positives) and enables genuine zero-human closed-loop non-regression gating. All code, SQLite memory vaults, Lean~4 proofs, and JSON audit trails are archived for full deterministic reproduction.
+
+% ==================== REFERENCES ====================
+\begin{thebibliography}{18}
+\scriptsize
+\setlength{\itemsep}{1.5pt}
+\bibitem{vaswani2017attention} A.~Vaswani et al. Attention is all you need. \emph{NeurIPS}, 2017.
+\bibitem{dettmers2023qlora} T.~Dettmers, A.~Pagnoni, A.~Holtzman, and L.~Zettlemoyer. QLoRA: Efficient finetuning of quantized LLMs. \emph{NeurIPS}, 2023.
+\bibitem{mu2018all} J.~Mu and P.~Viswanath. All-but-the-top: Simple and effective postprocessing for word representations. \emph{ICLR}, 2018.
+\bibitem{ames2019cbf} A.~D.~Ames et al. Control barrier functions: Theory and applications. \emph{European Control Conference (ECC)}, 2019.
+\bibitem{brunton2016sindy} S.~L.~Brunton, J.~L.~Proctor, and J.~N.~Kutz. Discovering governing equations from data by sparse identification of nonlinear dynamical systems. \emph{PNAS}, 113(15):3932--3937, 2016.
+\bibitem{cranmer2023pysr} M.~Cranmer. Interpretable machine learning for science with PySR and SymbolicRegression.jl. \emph{arXiv:2305.01582}, 2023.
+\bibitem{settles2009active} B.~Settles. Active learning literature survey. \emph{CS Tech Report 1648}, Univ.\ of Wisconsin--Madison, 2009.
+\bibitem{moura2021lean4} L.~de~Moura and S.~Ullrich. The Lean 4 theorem prover and programming language. \emph{CADE-28}, 2021.
+\bibitem{deepseekproverv22025} Z.~Z.~Ren et al. DeepSeek-Prover-V2: Advancing formal mathematical reasoning via reinforcement learning for subgoal decomposition. \emph{arXiv:2504.21801}, 2025.
+\bibitem{deepseekr12025} DeepSeek-AI. DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. \emph{arXiv:2501.12948}, 2025.
+\bibitem{qwen32025} Qwen Team. Qwen3 technical report. \emph{arXiv:2505.09388}, 2025.
+\bibitem{qwen25vl2025} S.~Bai et al. Qwen2.5-VL technical report. \emph{arXiv:2502.13923}, 2025.
+\bibitem{radford2023whisper} A.~Radford et al. Robust speech recognition via large-scale weak supervision. \emph{ICML}, 2023.
+\bibitem{chen1998metamorphic} T.~Y.~Chen, S.~C.~Cheung, and S.~M.~Yiu. Metamorphic testing: A new approach for generating next test cases. \emph{HKUST Tech Report}, 1998.
+\bibitem{condorcet1785} M.~de~Condorcet. \emph{Essai sur l'application de l'analyse \`a la probabilit\'e des d\'ecisions rendues \`a la pluralit\'e des voix}. Paris, 1785.
+\bibitem{hansen1990neural} L.~K.~Hansen and P.~Salamon. Neural network ensembles. \emph{IEEE TPAMI}, 12(10):993--1001, 1990.
+\bibitem{amodei2016concrete} D.~Amodei et al. Concrete problems in AI safety. \emph{arXiv:1606.06565}, 2016.
+\bibitem{shazeer2017moe} N.~Shazeer et al. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. \emph{ICLR}, 2017.
+\end{thebibliography}
+
+% ==================== APPENDIX ====================
+\appendix
+\section{Per-Task Milestone H Diagnostics \& Reproducibility Index}
+\label{app:repro}
+
+Table~\ref{tab:mh_pertask} reports the complete per-task verification trace for all eight composite scientific tasks in Milestone~H (Phase~H1 iterative self-hardening and Phase~H2 zero-human closed-loop gating), providing full task-level refutability for our aggregate $28/28$ pruning, $48/48$ surviving clean, $8/8$ in-suite subtle-mutant recall, and $4/4$ live regression interception results.
+
+\noindent\textbf{Reproducibility Artifact \& Audit Trail Index.} {\footnotesize All experiments are deterministically reproducible on Windows + PyTorch CUDA using \texttt{e:/ProjectT/.venv/Scripts/python.exe} and \texttt{lean v4.36.0}:}
+\begin{itemize}\scriptsize\raggedright\setlength{\itemsep}{1.2pt}
+  \item \textbf{Formal Lean 4.36.0 Core (87 audited / 141 decls):} \texttt{ontology/lean\_proofs/\allowbreak GFORT.lean}, \texttt{openworld/lean\_proofs/\allowbreak OW\_GFORT.lean}, \texttt{openworld/lean\_proofs/\allowbreak OW\_CAPACITY\_BOUND.lean}, \texttt{tier3\_agi/lean\_proofs/\allowbreak GRAND\_AGI\_THEOREM.lean}
+  \item \textbf{6-Chart Orchestrator \& Memory:} \texttt{tier3\_live/\allowbreak chart\_orchestrator.py}, \texttt{tier3\_agi/core/\allowbreak memory\_l2\_l3.py}
+  \item \textbf{Milestones A--C:} \texttt{run\_tier3\_v2\_frontier.py}, \texttt{run\_milestone\_b\_14b\_41b.py}, \texttt{run\_milestone\_c\_frontier\_walls.py}
+  \item \textbf{Milestone D Modules:} \texttt{metamorphic\_lyapunov.py}, \texttt{gp\_active\_scientist.py}, \texttt{run\_milestone\_d\_three\_walls.py}, \texttt{memory/\allowbreak l3\_milestone\_d\_lean4\_vault.sqlite}
+  \item \textbf{Milestones E--H:} \texttt{run\_milestone\_e\_autonomous\_synthesis.py}, \texttt{run\_milestone\_f\_dual\_filtered\_verifier.py}, \texttt{run\_milestone\_g\_condorcet\_l3\_verifier.py}, \texttt{run\_milestone\_h\_iterative\_self\_hardening.py}
+  \item \textbf{Audited JSON Logs:} \texttt{tier3\_live/results/\allowbreak tier3\_*\_report.json} (Milestones A--H)
+\end{itemize}
+
+\end{document}

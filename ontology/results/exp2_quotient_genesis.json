@@ -1,0 +1,159 @@
+{
+  "experiment": "Exp 2: Algebraic Transformer Paradigm Shift (S Orthogonal Genesis + Q 12x Quotient + Zero-Amnesia)",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "elapsed_seconds": 10.53,
+  "timestamp_utc": "2026-12-14T21:04:18.951121+00:00",
+  "witnesses": {
+    "fiber_var_D_only": 0.0,
+    "fiber_var_mixed_O0": 39.666666666666664,
+    "fiber_var_post_S_probe": 0.0,
+    "cmi_probe_bits": 1.000000000000004,
+    "cmi_nuisance_gauge_bits": 0.0
+  },
+  "stage0_base_D": {
+    "D_train": {
+      "exact_acc": 1.0,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "ce_loss": 1.128150506701786e-05
+    },
+    "notD_train": {
+      "exact_acc": 0.0,
+      "acc_a": 0.3333333432674408,
+      "acc_b": 0.6666666865348816,
+      "ce_loss": 38.57651901245117
+    },
+    "D_ood_gauge": {
+      "exact_acc": 0.9182099103927612,
+      "acc_a": 0.9367284178733826,
+      "acc_b": 0.979938268661499,
+      "ce_loss": 0.47593986988067627
+    }
+  },
+  "baseline_naive_finetune": {
+    "D_train": {
+      "exact_acc": 0.0,
+      "acc_a": 0.3333333432674408,
+      "acc_b": 0.6666666865348816,
+      "ce_loss": 10.070313453674316
+    },
+    "notD_train": {
+      "exact_acc": 1.0,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "ce_loss": 0.009118175134062767
+    }
+  },
+  "stage2_post_S_no_Q": {
+    "D_train": {
+      "exact_acc": 1.0,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "ce_loss": 2.271311495860573e-05
+    },
+    "notD_train": {
+      "exact_acc": 1.0,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "ce_loss": 0.026847830042243004
+    },
+    "all_train": {
+      "exact_acc": 1.0,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "ce_loss": 0.013435273431241512
+    },
+    "all_ood_unseen_gauges": {
+      "exact_acc": 0.770061731338501,
+      "acc_a": 0.881944477558136,
+      "acc_b": 0.8780864477157593,
+      "ce_loss": 1.5591394901275635
+    },
+    "nullspace_audit": {
+      "P_perp_H_D_frobenius": 0.0005221925093792379,
+      "P_perp_H_D_max_abs": 1.1444091796875e-05,
+      "DeltaW_H_D_a_frobenius": 0.00025223736884072423,
+      "DeltaW_H_D_b_frobenius": 0.00022413290571421385,
+      "DeltaW_H_D_max_abs": 1.6007665180950426e-05,
+      "U0_orthogonality_err": 1.1737838576664217e-06
+    }
+  },
+  "stage3_GFORT_Q_o_S": {
+    "preS_D_train": {
+      "exact_acc": 1.0,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "ce_loss": 4.574077138386201e-06
+    },
+    "D_train": {
+      "exact_acc": 1.0,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "ce_loss": 7.230805294966558e-06
+    },
+    "notD_train": {
+      "exact_acc": 1.0,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "ce_loss": 0.0487101711332798
+    },
+    "all_train": {
+      "exact_acc": 1.0,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "ce_loss": 0.02435869351029396
+    },
+    "all_ood_unseen_gauges": {
+      "exact_acc": 1.0,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "ce_loss": 0.02435869351029396
+    },
+    "nullspace_audit": {
+      "P_perp_H_D_frobenius": 0.0003996468731202185,
+      "P_perp_H_D_max_abs": 9.5367431640625e-06,
+      "DeltaW_H_D_a_frobenius": 0.00026100545073859394,
+      "DeltaW_H_D_b_frobenius": 0.00014476630894932896,
+      "DeltaW_H_D_max_abs": 1.4058438864594791e-05,
+      "U0_orthogonality_err": 1.1718449286490795e-06
+    },
+    "gauge_orbit_max_logit_diff": 0.0
+  },
+  "lyapunov_gate_audit": {
+    "lambda_mdl": 5,
+    "tau_quantum": 100,
+    "O0_confounded": {
+      "err_score": 5000,
+      "concepts": 432,
+      "active_rank": 24,
+      "L": 7160
+    },
+    "O_mem_proposal": {
+      "err_score": 0,
+      "concepts": 1728,
+      "L": 8640,
+      "delta_L": 1480,
+      "accepted": false
+    },
+    "O1_after_S": {
+      "err_score": 0,
+      "concepts": 864,
+      "active_rank": 32,
+      "L": 4320,
+      "delta_L": -2840,
+      "accepted": true
+    },
+    "O2_after_Q_o_S": {
+      "err_score": 0,
+      "concepts": 72,
+      "active_rank": 28,
+      "L": 360,
+      "delta_L": -3960,
+      "accepted": true,
+      "state_compression_ratio": 12.0
+    },
+    "hardware_d_max": 64,
+    "rank_never_exceeds_d_max": true
+  }
+}

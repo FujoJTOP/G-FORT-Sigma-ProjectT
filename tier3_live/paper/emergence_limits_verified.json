@@ -1,0 +1,19 @@
+{
+  "sympy_verification": {
+    "sympy_version": "1.14.0",
+    "thm_e4_inflection_condition": "u = H * a * N^(-alpha) = 1",
+    "thm_e4_Nc_formula": "N_c(H) = (a * H)^(1 / alpha)",
+    "thm_e4_peak_slope": "alpha / e",
+    "thm_e4_P_at_Nc": "1 / e (~0.3679)",
+    "thm_e4_horizon_doubling_multiplier_alpha034": 7.68,
+    "thm_e5_zero_fp_step_error": "eps_ver = eps * (1 - s*(1 - eps))^B",
+    "thm_e5_unsound_ceiling_err_B_inf": "eps*q / ((1 - eps)*s + eps*q)",
+    "thm_e5_compression_B4_ideal_alpha034": 231156.1,
+    "thm_e5_compression_Beff2_conservative_alpha034": 109.6,
+    "all_symbolic_assertions_passed": true
+  },
+  "figures": [
+    "e:\\ProjectT\\tier3_live\\paper\\figs\\fig_em1_master_emergence_curves.png",
+    "e:\\ProjectT\\tier3_live\\paper\\figs\\fig_em2_capacity_pareto_and_anchors.png"
+  ]
+}

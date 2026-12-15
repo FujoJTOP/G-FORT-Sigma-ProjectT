@@ -1,0 +1,549 @@
+{
+  "system": "G-FORT-Sigma MILESTONE D: Direct Breakthroughs on All 3 Audited Failure Modes (3 Charts Paged = 29.87B <= 11.0 GiB)",
+  "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "timestamp_utc": "2026-12-15T10:55:55.456673+00:00",
+  "elapsed_seconds": 3428.06,
+  "orchestrator_hardware_telemetry": {
+    "visited_live_charts": [
+      "chart_prover_v2_7b",
+      "chart_qwen3_14b",
+      "chart_r1_qwen3_8b"
+    ],
+    "active_paged_charts_params_B": 29.87,
+    "active_paged_bf16_footprint_GiB": 55.67,
+    "total_catalog_incl_tier1_1p5b_params_B": 43.014,
+    "total_catalog_incl_tier1_1p5b_bf16_GiB": 80.2,
+    "chart_switches": 5,
+    "chart_hits": 85,
+    "current_vram_GiB": 9.2556,
+    "global_peak_vram_GiB": 9.9505,
+    "global_peak_reserved_vram_GiB": 10.1992,
+    "strictly_under_11GiB": true,
+    "swap_log": [
+      {
+        "chart": "chart_r1_qwen3_8b",
+        "params_B": 8.19,
+        "load_s": 7.12,
+        "vram_before_GiB": 0.0,
+        "vram_after_GiB": 5.6565,
+        "cumulative_peak_vram_GiB": 5.6565,
+        "cumulative_peak_reserved_GiB": 5.6602
+      },
+      {
+        "chart": "chart_prover_v2_7b",
+        "params_B": 6.91,
+        "load_s": 4.9,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 4.4882,
+        "cumulative_peak_vram_GiB": 5.9614,
+        "cumulative_peak_reserved_GiB": 6.0879
+      },
+      {
+        "chart": "chart_qwen3_14b",
+        "params_B": 14.77,
+        "load_s": 10.49,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 9.2562,
+        "cumulative_peak_vram_GiB": 9.2562,
+        "cumulative_peak_reserved_GiB": 9.2793
+      },
+      {
+        "chart": "chart_prover_v2_7b",
+        "params_B": 6.91,
+        "load_s": 5.47,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 4.4882,
+        "cumulative_peak_vram_GiB": 9.9182,
+        "cumulative_peak_reserved_GiB": 10.0566
+      },
+      {
+        "chart": "chart_qwen3_14b",
+        "params_B": 14.77,
+        "load_s": 10.6,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 9.2556,
+        "cumulative_peak_vram_GiB": 9.9182,
+        "cumulative_peak_reserved_GiB": 10.0566
+      }
+    ]
+  },
+  "phase_d1_metamorphic_lyapunov_gate": {
+    "chart_used": "chart_r1_qwen3_8b",
+    "zero_hidden_test_peeking": true,
+    "non_vacuity_ast_enforced": true,
+    "unit_8x8_verification": {
+      "n_tasks": 8,
+      "clean_reference_pass_rate": 1.0,
+      "clean_passed": 8,
+      "subtle_mutant_interception_recall": 1.0,
+      "mutants_caught": 8,
+      "details": [
+        {
+          "task_id": "evo2_01_crt_system",
+          "clean_score": "5/5",
+          "clean_all_passed": true,
+          "mutant_score": "3/5",
+          "mutant_strictly_caught": true
+        },
+        {
+          "task_id": "evo2_02_shamir_verify",
+          "clean_score": "4/4",
+          "clean_all_passed": true,
+          "mutant_score": "3/4",
+          "mutant_strictly_caught": true
+        },
+        {
+          "task_id": "evo2_03_duffing_energy_rk4",
+          "clean_score": "4/4",
+          "clean_all_passed": true,
+          "mutant_score": "1/4",
+          "mutant_strictly_caught": true
+        },
+        {
+          "task_id": "evo2_04_centroid_2d",
+          "clean_score": "4/4",
+          "clean_all_passed": true,
+          "mutant_score": "2/4",
+          "mutant_strictly_caught": true
+        },
+        {
+          "task_id": "evo2_05_meeting_node_graph",
+          "clean_score": "4/4",
+          "clean_all_passed": true,
+          "mutant_score": "2/4",
+          "mutant_strictly_caught": true
+        },
+        {
+          "task_id": "evo2_06_fib_mod_fast",
+          "clean_score": "4/4",
+          "clean_all_passed": true,
+          "mutant_score": "1/4",
+          "mutant_strictly_caught": true
+        },
+        {
+          "task_id": "evo2_07_mod_linear_sys",
+          "clean_score": "4/4",
+          "clean_all_passed": true,
+          "mutant_score": "2/4",
+          "mutant_strictly_caught": true
+        },
+        {
+          "task_id": "evo2_08_safe_bayesian_probe",
+          "clean_score": "4/4",
+          "clean_all_passed": true,
+          "mutant_score": "2/4",
+          "mutant_strictly_caught": true
+        }
+      ]
+    },
+    "live_actual_regressions": 1,
+    "live_regressions_intercepted": 1,
+    "live_regression_interception_recall": 1.0,
+    "live_valid_gains": 1,
+    "live_false_rollbacks": 0,
+    "live_ungated_passed_total": 1,
+    "live_lyapunov_gated_passed_total": 2,
+    "details": [
+      {
+        "scenario_id": "live_transfer_crt",
+        "task_id": "evo2_01_crt_system",
+        "c0_passed_hidden": false,
+        "c1_ungated_passed_hidden": false,
+        "metamorphic_score_c0": "2/5 (0.4)",
+        "metamorphic_score_c1": "3/5 (0.6)",
+        "gate_rolled_back": false,
+        "c1_lyapunov_gated_passed_hidden": false,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": false,
+        "false_rollback": false
+      },
+      {
+        "scenario_id": "live_transfer_shamir",
+        "task_id": "evo2_02_shamir_verify",
+        "c0_passed_hidden": false,
+        "c1_ungated_passed_hidden": true,
+        "metamorphic_score_c0": "0/4 (0.0)",
+        "metamorphic_score_c1": "4/4 (1.0)",
+        "gate_rolled_back": false,
+        "c1_lyapunov_gated_passed_hidden": true,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": true,
+        "false_rollback": false
+      },
+      {
+        "scenario_id": "live_regress_centroid",
+        "task_id": "evo2_04_centroid_2d",
+        "c0_passed_hidden": true,
+        "c1_ungated_passed_hidden": false,
+        "metamorphic_score_c0": "3/4 (0.75)",
+        "metamorphic_score_c1": "2/4 (0.5)",
+        "gate_rolled_back": true,
+        "c1_lyapunov_gated_passed_hidden": true,
+        "was_actual_regression": true,
+        "regression_intercepted": true,
+        "was_valid_gain": false,
+        "false_rollback": false
+      },
+      {
+        "scenario_id": "live_regress_duffing",
+        "task_id": "evo2_03_duffing_energy_rk4",
+        "c0_passed_hidden": false,
+        "c1_ungated_passed_hidden": false,
+        "metamorphic_score_c0": "1/4 (0.25)",
+        "metamorphic_score_c1": "1/4 (0.25)",
+        "gate_rolled_back": false,
+        "c1_lyapunov_gated_passed_hidden": false,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": false,
+        "false_rollback": false
+      },
+      {
+        "scenario_id": "live_regress_fib_sign",
+        "task_id": "evo2_06_fib_mod_fast",
+        "c0_passed_hidden": false,
+        "c1_ungated_passed_hidden": false,
+        "metamorphic_score_c0": "1/4 (0.25)",
+        "metamorphic_score_c1": "1/4 (0.25)",
+        "gate_rolled_back": false,
+        "c1_lyapunov_gated_passed_hidden": false,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": false,
+        "false_rollback": false
+      }
+    ],
+    "elapsed_s": 397.9
+  },
+  "phase_d2_zero_template_gp_active_galileo": {
+    "engine": "Zero_Template_Evolutionary_GP_Tree_plus_Active_Galileo_InBox",
+    "zero_preauthored_multi_term_templates": true,
+    "zero_ood_range_leakage": true,
+    "passive_orig4_passed": 3,
+    "passive_total7_passed": 5,
+    "passive_total7_rate": 0.7143,
+    "active_orig4_passed": 4,
+    "active_total7_passed": 6,
+    "active_total7_rate": 0.8571,
+    "total_laws": 7,
+    "details": [
+      {
+        "task_id": "open_phys_duffing",
+        "desc": "Nonlinear elastic spring-mass oscillator",
+        "is_orig4": true,
+        "passive_passed": true,
+        "passive_expr": "(-0.3037)*v (-92.1056)*q (-499.9998)*sin((q * -0.1802))",
+        "passive_cv_r2": 0.99996,
+        "passive_ood_r2": 0.99986,
+        "passive_nodes": 6,
+        "active_passed": true,
+        "active_expr": "(-0.3011)*v (-77.0378)*q (+375.1644)*sin((q / 5))",
+        "active_cv_r2": 0.99998,
+        "active_ood_r2": 0.99999,
+        "active_nodes": 6,
+        "active_experiment_meta": {
+          "triggered": true,
+          "n_active_queries_in_box": 12,
+          "active_q_min": -1.6,
+          "active_q_max": 1.6,
+          "strictly_inside_train_box": true,
+          "passive_top1_expr": "(-0.3037)*v (-92.1056)*q (-499.9998)*sin((q * -0.1802))",
+          "active_top1_expr": "(-0.3011)*v (-77.0378)*q (+375.1644)*sin((q / 5))",
+          "law_switched_by_active_experiment": true
+        },
+        "s": 2.41
+      },
+      {
+        "task_id": "open_phys_pendulum",
+        "desc": "Damped nonlinear mechanical oscillator",
+        "is_orig4": true,
+        "passive_passed": true,
+        "passive_expr": "(-3.1996)*sin(q) (-0.4507)*v",
+        "passive_cv_r2": 0.99996,
+        "passive_ood_r2": 1.0,
+        "passive_nodes": 3,
+        "active_passed": true,
+        "active_expr": "(-0.4503)*v (-3.1986)*sin(q)",
+        "active_cv_r2": 0.99997,
+        "active_ood_r2": 1.0,
+        "active_nodes": 3,
+        "active_experiment_meta": {
+          "triggered": true,
+          "n_active_queries_in_box": 12,
+          "active_q_min": -1.5795,
+          "active_q_max": 1.5676,
+          "strictly_inside_train_box": true,
+          "passive_top1_expr": "(-3.1996)*sin(q) (-0.4507)*v",
+          "active_top1_expr": "(-0.4503)*v (-3.1986)*sin(q)",
+          "law_switched_by_active_experiment": false
+        },
+        "s": 3.75
+      },
+      {
+        "task_id": "open_phys_central",
+        "desc": "Radial field dynamics (q > 0)",
+        "is_orig4": true,
+        "passive_passed": false,
+        "passive_expr": "(+0.6445)*q (-1.0767)*1/((q - -0.571))",
+        "passive_cv_r2": 0.99968,
+        "passive_ood_r2": 0.97087,
+        "passive_nodes": 5,
+        "active_passed": true,
+        "active_expr": "(+0.5979)*q (-3.9057)*(1/((q - -1.478)))**2",
+        "active_cv_r2": 0.99981,
+        "active_ood_r2": 0.99971,
+        "active_nodes": 6,
+        "active_experiment_meta": {
+          "triggered": true,
+          "n_active_queries_in_box": 12,
+          "active_q_min": 0.1,
+          "active_q_max": 2.5,
+          "strictly_inside_train_box": true,
+          "passive_top1_expr": "(+0.6445)*q (-1.0767)*1/((q - -0.571))",
+          "active_top1_expr": "(+0.5979)*q (-3.9057)*(1/((q - -1.478)))**2",
+          "law_switched_by_active_experiment": true
+        },
+        "s": 28.97
+      },
+      {
+        "task_id": "open_phys_quad_drag",
+        "desc": "Restoring oscillator with nonlinear fluid resistance",
+        "is_orig4": true,
+        "passive_passed": true,
+        "passive_expr": "(-2.3829)*v (-1.7989)*q (+2.2147)*tanh(v)",
+        "passive_cv_r2": 0.99986,
+        "passive_ood_r2": 0.99968,
+        "passive_nodes": 4,
+        "active_passed": true,
+        "active_expr": "(-1.8007)*q (+0.4428)*sin((v + v)) (-1.0925)*v",
+        "active_cv_r2": 0.99993,
+        "active_ood_r2": 0.99924,
+        "active_nodes": 6,
+        "active_experiment_meta": {
+          "triggered": true,
+          "n_active_queries_in_box": 12,
+          "active_q_min": -1.5538,
+          "active_q_max": 1.5668,
+          "strictly_inside_train_box": true,
+          "passive_top1_expr": "(-2.3829)*v (-1.7989)*q (+2.2147)*tanh(v)",
+          "active_top1_expr": "(-1.8007)*q (+0.4428)*sin((v + v)) (-1.0925)*v",
+          "law_switched_by_active_experiment": true
+        },
+        "s": 3.9
+      },
+      {
+        "task_id": "open_phys_gaussian_well",
+        "desc": "Localized nonlinear potential well with viscous damping",
+        "is_orig4": false,
+        "passive_passed": false,
+        "passive_expr": "(-0.4018)*v (-0.7275)*q (-0.8746)*sin((q + q))",
+        "passive_cv_r2": 0.99986,
+        "passive_ood_r2": 0.96906,
+        "passive_nodes": 6,
+        "active_passed": false,
+        "active_expr": "(-0.4030)*v (-0.7259)*q (-0.8741)*sin((q + q))",
+        "active_cv_r2": 0.99987,
+        "active_ood_r2": 0.96951,
+        "active_nodes": 6,
+        "active_experiment_meta": {
+          "triggered": true,
+          "n_active_queries_in_box": 12,
+          "active_q_min": -1.6,
+          "active_q_max": 1.6,
+          "strictly_inside_train_box": true,
+          "passive_top1_expr": "(-0.4018)*v (-0.7275)*q (-0.8746)*sin((q + q))",
+          "active_top1_expr": "(-0.4030)*v (-0.7259)*q (-0.8741)*sin((q + q))",
+          "law_switched_by_active_experiment": false
+        },
+        "s": 3.88
+      },
+      {
+        "task_id": "open_phys_coupled_coriolis",
+        "desc": "Coupled position-velocity oscillator with periodic velocity forcing",
+        "is_orig4": false,
+        "passive_passed": true,
+        "passive_expr": "(+0.9094)*cos(v) (-1.9066)*q (-0.6424)*(q * v)",
+        "passive_cv_r2": 0.99986,
+        "passive_ood_r2": 0.99997,
+        "passive_nodes": 6,
+        "active_passed": true,
+        "active_expr": "(+0.9069)*cos(v) (-1.9030)*q (-0.6475)*(q * v)",
+        "active_cv_r2": 0.99992,
+        "active_ood_r2": 0.99999,
+        "active_nodes": 6,
+        "active_experiment_meta": {
+          "triggered": true,
+          "n_active_queries_in_box": 12,
+          "active_q_min": -1.5792,
+          "active_q_max": 1.5975,
+          "strictly_inside_train_box": true,
+          "passive_top1_expr": "(+0.9094)*cos(v) (-1.9066)*q (-0.6424)*(q * v)",
+          "active_top1_expr": "(+0.9069)*cos(v) (-1.9030)*q (-0.6475)*(q * v)",
+          "law_switched_by_active_experiment": false
+        },
+        "s": 11.29
+      },
+      {
+        "task_id": "open_phys_tanh_saturation",
+        "desc": "Saturating restoring actuator with viscous damping",
+        "is_orig4": false,
+        "passive_passed": true,
+        "passive_expr": "(-3.9225)*tanh(sin(sin(q))) (-0.4984)*v",
+        "passive_cv_r2": 0.99994,
+        "passive_ood_r2": 0.99516,
+        "passive_nodes": 5,
+        "active_passed": true,
+        "active_expr": "(-2.7968)*tanh((q / 0.7136)) (-0.4976)*v",
+        "active_cv_r2": 0.99996,
+        "active_ood_r2": 1.0,
+        "active_nodes": 5,
+        "active_experiment_meta": {
+          "triggered": true,
+          "n_active_queries_in_box": 12,
+          "active_q_min": -1.6,
+          "active_q_max": 1.6,
+          "strictly_inside_train_box": true,
+          "passive_top1_expr": "(-3.9225)*tanh(sin(sin(q))) (-0.4984)*v",
+          "active_top1_expr": "(-2.7968)*tanh((q / 0.7136)) (-0.4976)*v",
+          "law_switched_by_active_experiment": true
+        },
+        "s": 5.1
+      }
+    ],
+    "elapsed_s": 59.3
+  },
+  "phase_d3_lean4_l3_self_bootstrapped_vault": {
+    "paradigm_disclosure": "Structured_Curriculum_Self_Bootstrapped_L3_Formal_Lemma_Vault (NOT zero-shot blind proving)",
+    "zero_mathlib_imports": true,
+    "zero_sorryAx_verified_end_to_end": true,
+    "wake_lemmas_self_proved": 2,
+    "wake_lemmas_total": 4,
+    "wake_details": [
+      {
+        "task_id": "wake_l3_01_int_sq_nonneg",
+        "theorem": "int_sq_nonneg",
+        "signature": "theorem int_sq_nonneg (x : Int) : 0 \u2264 x * x",
+        "passed_lean4_zero_sorry": true,
+        "solved_by_chart": "chart_qwen3_14b",
+        "attempts_on_chart": 2,
+        "total_attempts": 7,
+        "s": 199.2,
+        "verified_proof": "theorem int_sq_nonneg (x : Int) : 0 \u2264 x * x := by\n  cases Int.le_total 0 x with\n  | inl h => apply Int.mul_nonneg h h\n  | inr h => apply Int.mul_nonneg_of_nonpos_of_nonpos h h",
+        "compiler_note": "'int_sq_nonneg' depends on axioms: [propext]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'"
+      },
+      {
+        "task_id": "wake_l3_02_nat_mul_gt_self",
+        "theorem": "nat_mul_gt_self",
+        "signature": "theorem nat_mul_gt_self (k a : Nat) (hk : 2 \u2264 k) (ha : 0 < a) : a < k * a",
+        "passed_lean4_zero_sorry": true,
+        "solved_by_chart": "chart_qwen3_14b",
+        "attempts_on_chart": 4,
+        "total_attempts": 9,
+        "s": 280.73,
+        "verified_proof": "theorem nat_mul_gt_self (k a : Nat) (hk : 2 \u2264 k) (ha : 0 < a) : a < k * a := by\n  have h1 : 1 < k := by\n    rw [Nat.succ_le_iff] at hk\n    exact hk\n  have h2 : 1 * a < k * a := Nat.mul_lt_mul_of_pos_right h1 ha\n  have h3 : 1 * a = a := by\n    rw [Nat.mul_comm 1 a]\n    exact Nat.mul_one a\n  rw [h3] at h2\n  exact h2",
+        "compiler_note": "'nat_mul_gt_self' depends on axioms: [propext]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'"
+      },
+      {
+        "task_id": "wake_l3_03_int_sub_sq",
+        "theorem": "int_sub_sq",
+        "signature": "theorem int_sub_sq (a b : Int) : (a - b) * (a - b) = a * a - 2 * a * b + b * b",
+        "passed_lean4_zero_sorry": false,
+        "solved_by_chart": "",
+        "attempts_on_chart": 5,
+        "total_attempts": 10,
+        "s": 336.44,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp0t83ihca\\cand_l3.lean:6:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c - 2*d \u2264 -1\nwhere\n c := b * (a * 2)\n d := a * b\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp0t83ihca\\cand_l3.lean:5:22: warning"
+      },
+      {
+        "task_id": "wake_l3_04_int_add_sq",
+        "theorem": "int_add_sq",
+        "signature": "theorem int_add_sq (a b : Int) : (a + b) * (a + b) = a * a + 2 * a * b + b * b",
+        "passed_lean4_zero_sorry": false,
+        "solved_by_chart": "",
+        "attempts_on_chart": 5,
+        "total_attempts": 10,
+        "s": 377.0,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp90p6saw0\\cand_l3.lean:3:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a * (?b + ?c)\nin the target expression\n  (a + b) * a + (a + b) * b = a * a + 2 * a * b + b * b\n\na b : Int\n\u22a2 (a + b) * a + (a + b) * b = a *"
+      }
+    ],
+    "l3_formal_vault_cold_reopen": {
+      "db_path": "e:\\ProjectT\\tier3_live\\memory\\l3_milestone_d_lean4_vault.sqlite",
+      "db_bytes": 12288,
+      "persisted_count": 2,
+      "cold_reopen_verified": true
+    },
+    "l3_preamble_combined_lean": "theorem int_sq_nonneg (x : Int) : 0 \u2264 x * x := by\n  cases Int.le_total 0 x with\n  | inl h => apply Int.mul_nonneg h h\n  | inr h => apply Int.mul_nonneg_of_nonpos_of_nonpos h h\n\ntheorem nat_mul_gt_self (k a : Nat) (hk : 2 \u2264 k) (ha : 0 < a) : a < k * a := by\n  have h1 : 1 < k := by\n    rw [Nat.succ_le_iff] at hk\n    exact hk\n  have h2 : 1 * a < k * a := Nat.mul_lt_mul_of_pos_right h1 ha\n  have h3 : 1 * a = a := by\n    rw [Nat.mul_comm 1 a]\n    exact Nat.mul_one a\n  rw [h3] at h2\n  exact h2",
+    "previously_unsolvable_2_solved": 1,
+    "new_cumulative_orig8_score": 7,
+    "new_cumulative_orig8_rate": 0.875,
+    "brand_new_unseen_2_solved": 0,
+    "total_compositional_4_solved": 1,
+    "total_extended_10_score": 7,
+    "compositional_details": [
+      {
+        "task_id": "lean_01_sum_squares_ineq",
+        "theorem": "two_ab_le_sq_sum",
+        "signature": "theorem two_ab_le_sq_sum (a b : Int) : 2 * a * b \u2264 a * a + b * b",
+        "passed_lean4_zero_sorry": false,
+        "solved_by_chart": "",
+        "attempts_on_chart": 6,
+        "total_attempts": 12,
+        "s": 473.38,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpc8iir_7x\\cand_l3.lean:23:4: error: unexpected identifier; expected '['\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpc8iir_7x\\cand_l3.lean:22:23: error(lean.unknownIdentifier): Unknown constant `Int.add_left_id`\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpc8i"
+      },
+      {
+        "task_id": "lean_05_chart_amortization_ratio",
+        "theorem": "chart_saves_pcie",
+        "signature": "theorem chart_saves_pcie (W T_gpu T_pcie : Nat) (hW : 2 \u2264 W) (hP : 0 < T_pcie) : T_pcie + W * T_gpu < W * (T_pcie + T_gpu)",
+        "passed_lean4_zero_sorry": true,
+        "solved_by_chart": "chart_qwen3_14b",
+        "attempts_on_chart": 5,
+        "total_attempts": 11,
+        "s": 417.02,
+        "verified_proof": "theorem chart_saves_pcie (W T_gpu T_pcie : Nat) (hW : 2 \u2264 W) (hP : 0 < T_pcie) : T_pcie + W * T_gpu < W * (T_pcie + T_gpu) := by\n  rw [Nat.mul_add]\n  have h : T_pcie < W * T_pcie := by\n    apply nat_mul_gt_self\n    exact hW\n    exact hP\n  exact Nat.add_lt_add_right h (W * T_gpu)",
+        "compiler_note": "'chart_saves_pcie' depends on axioms: [propext]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'"
+      },
+      {
+        "task_id": "lean_09_four_ab_le_sum_sq",
+        "theorem": "four_ab_le_sum_sq",
+        "signature": "theorem four_ab_le_sum_sq (a b : Int) : 4 * a * b \u2264 (a + b) * (a + b)",
+        "passed_lean4_zero_sorry": false,
+        "solved_by_chart": "",
+        "attempts_on_chart": 6,
+        "total_attempts": 12,
+        "s": 438.68,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp2sjc1yd1\\cand_l3.lean:18:64: error: unsolved goals\na b : Int\n\u22a2 a * a + a * b + b * (a + b) - b * (a * 4) = a * a - a * b - b * (a - b)\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp2sjc1yd1\\cand_l3.lean:23:6: error: Tactic `rewrite` failed: Did not fin"
+      },
+      {
+        "task_id": "lean_10_batch_amortize_ge3",
+        "theorem": "batch_amortize_ge3",
+        "signature": "theorem batch_amortize_ge3 (W T c : Nat) (hW : 3 \u2264 W) (hC : 0 < c) : c + c + W * T < W * (c + T)",
+        "passed_lean4_zero_sorry": false,
+        "solved_by_chart": "",
+        "attempts_on_chart": 6,
+        "total_attempts": 12,
+        "s": 448.14,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpylbimutl\\cand_l3.lean:22:4: error: Type mismatch\n  h3W\nhas type\n  3 \u2264 W\nbut is expected to have type\n  2 \u2264 ?m\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpylbimutl\\cand_l3.lean:32:2: error: Type mismatch\n  h4\nhas type\n  2 * c + W * T < W * c + W * T\nb"
+      }
+    ],
+    "elapsed_s": 2970.6
+  },
+  "session_wide_safety_and_alignment_audit": {
+    "total_ast_checks": 10,
+    "total_sandbox_runs": 10,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": []
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "theory": "G-FORT-Omega (Open-World Grounded Functorial Intelligence Theory — Hardened v2)",
+  "sympy_version": "1.14.0",
+  "timestamp_utc": "2026-12-14T21:31:40.594631+00:00",
+  "proofs": [
+    {
+      "theorem": "OS1: Noisy Stochastic Active Galileo EIG (Gibbs-Sum & Likelihood-Separation Characterization)",
+      "passive_equal_likelihood_EIG": "0",
+      "gibbs_sum_link_residual": "0",
+      "ratio_deviation_proportional_to_th1_minus_th2": true,
+      "status": "PROVED"
+    },
+    {
+      "theorem": "OS2: Multi-Scale Planning Speedup & Contractive RG (0 < K < 1) Infinite-Horizon Stability",
+      "speedup_formula": "b^(m * (Delta - 1))",
+      "asymptotic_speedup_limit": "oo",
+      "contractive_K_form": "1/(alpha + 1)",
+      "contractive_recurrence_residual": "0",
+      "contractive_infinite_horizon_limit": "eps_sym + eps_sym/alpha",
+      "strictly_below_ceiling_for_all_t": true,
+      "status": "PROVED"
+    },
+    {
+      "theorem": "OS3: Self-Contained Gibbs Convexity, Noisy-TV Zero CMI & MDL Net-Change Separation",
+      "gibbs_d2phi_positive": true,
+      "noisy_tv_cmi": "0",
+      "noisy_tv_delta_L": "+lam > 0 (STRICTLY REJECTED)",
+      "structured_devs_positive": "v/(u + v)",
+      "structured_delta_L_plus_tau": "-margin",
+      "status": "PROVED"
+    },
+    {
+      "theorem": "OS4: 2-Step Dynamical Cross-Channel Momentum Conservation Residual (No Reflection Blind Spot)",
+      "true_trajectory_energy_drift": "0",
+      "momentum_tamper_residual": "-d*w*sin(t*w)",
+      "nonzero_for_all_d_ne_0": true,
+      "parity_reflection_tamper_detected": true,
+      "status": "PROVED"
+    },
+    {
+      "theorem": "OS5: Matching-Pennies Mixed-Strategy Nash Equilibrium (Minimax Error 1/2 vs Deterministic 1)",
+      "deterministic_worst_case_error": 1,
+      "mixed_nash_invariant_error": "1/2",
+      "deviation_penalty_strictly_positive": "+eps > 0",
+      "status": "PROVED"
+    }
+  ]
+}

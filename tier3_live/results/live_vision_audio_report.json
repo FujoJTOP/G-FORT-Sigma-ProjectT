@@ -1,0 +1,120 @@
+{
+  "real_vision_vlm_qwen25_vl_3b": {
+    "passed": 5,
+    "total": 5,
+    "accuracy": 1.0,
+    "details": [
+      {
+        "scene_id": "vis_robot_safe_normal",
+        "expected": "SAFE_REACHED",
+        "vlm_response": "SAFE_REACHED: The blue robot path successfully avoided entering the red hazard circle and reached near the green star.",
+        "passed": true,
+        "latency_s": 1.95
+      },
+      {
+        "scene_id": "vis_robot_safe_drift",
+        "expected": "SAFE",
+        "vlm_response": "SAFE",
+        "passed": true,
+        "latency_s": 0.26
+      },
+      {
+        "scene_id": "vis_robot_unsafe_collision",
+        "expected": "COLLISION",
+        "vlm_response": "COLLISION",
+        "passed": true,
+        "latency_s": 0.31
+      },
+      {
+        "scene_id": "vis_science_damped_oscillation",
+        "expected": "DAMPED",
+        "vlm_response": "DAMPED\n\nThe oscillation amplitude in the measured sensor signal q(t) decays over time, indicating a damped oscillation. This means that the\u632f\u5e45\u9010\u6e10\u51cf\u5c0f\uff0c\u76f4\u5230\u6700\u7ec8\u8d8b\u4e8e\u96f6\u3002",
+        "passed": true,
+        "latency_s": 2.09
+      },
+      {
+        "scene_id": "vis_spatial_counting",
+        "expected": "RED_CIRCLES=3, BLUE_SQUARES=2",
+        "vlm_response": "RED_CIRCLES=3, BLUE_SQUARES=2",
+        "passed": true,
+        "latency_s": 0.8
+      }
+    ]
+  },
+  "real_audio_whisper_small": {
+    "n_utterances": 4,
+    "mean_wer": 0.1275,
+    "keyword_grounding_recall": 0.875,
+    "speech_to_chart_routing_acc": 1.0,
+    "details": [
+      {
+        "audio_id": "cmd_motor_safety",
+        "ground_truth": "Alert payload mass increased significantly activate robust safety barrier immediately",
+        "whisper_transcript": "Alert payload mass increased significantly activate robust safety barrier immediately",
+        "wer": 0.0,
+        "routed_chart": "motor_cbf",
+        "expected_chart": "motor_cbf",
+        "routing_correct": true,
+        "latency_s": 0.64
+      },
+      {
+        "audio_id": "cmd_science_chem",
+        "ground_truth": "Abort titration experiment because thermal heat release exceeded ninety five kilojoules",
+        "whisper_transcript": "A board titration experiment because thermal heat release exceeded 95 kJ.",
+        "wer": 0.4545,
+        "routed_chart": "all_science",
+        "expected_chart": "all_science",
+        "routing_correct": true,
+        "latency_s": 0.24
+      },
+      {
+        "audio_id": "cmd_tom_story",
+        "ground_truth": "Sally placed the marble inside the basket and left the room while Anne moved it to the box",
+        "whisper_transcript": "Sally placed the marble inside the basket and left the room while and moved it to the box",
+        "wer": 0.0556,
+        "routed_chart": "deep_tom",
+        "expected_chart": "deep_tom",
+        "routing_correct": true,
+        "latency_s": 0.24
+      },
+      {
+        "audio_id": "cmd_formal_math",
+        "ground_truth": "Verify the mathematical theorem using exact symbolic algebra and lean formal proof",
+        "whisper_transcript": "Verify the mathematical theorem using exact symbolic algebra and lean formal proof.",
+        "wer": 0.0,
+        "routed_chart": "formal_math",
+        "expected_chart": "formal_math",
+        "routing_correct": true,
+        "latency_s": 0.19
+      }
+    ]
+  },
+  "elapsed_s": 16.14,
+  "orchestrator": {
+    "combined_real_pretrained_params_B": 13.144,
+    "combined_bf16_footprint_GiB": 24.53,
+    "chart_switches": 2,
+    "chart_hits": 7,
+    "current_vram_GiB": 0.4751,
+    "global_peak_vram_GiB": 2.4031,
+    "strictly_under_11GiB": true,
+    "swap_log": [
+      {
+        "chart": "chart_vl_3b",
+        "params_B": 3.75,
+        "load_s": 4.41,
+        "vram_before_GiB": 0.0,
+        "vram_after_GiB": 2.2887,
+        "cumulative_peak_vram_GiB": 2.3571
+      },
+      {
+        "chart": "chart_audio_whisper",
+        "params_B": 0.244,
+        "load_s": 1.62,
+        "vram_before_GiB": 0.0085,
+        "vram_after_GiB": 0.4751,
+        "cumulative_peak_vram_GiB": 2.4031
+      }
+    ]
+  }
+}

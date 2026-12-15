@@ -1,0 +1,1099 @@
+{
+  "system": "G-FORT-Sigma LIVE Tier-3 v2 5-Chart Specialist Frontier Kernel (26.704B Active Paged <= 11 GiB)",
+  "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "timestamp_utc": "2026-12-15T07:37:00.167117+00:00",
+  "elapsed_seconds": 4520.05,
+  "single_atomic_run": true,
+  "orchestrator_hardware_telemetry": {
+    "visited_live_charts": [
+      "chart_audio_whisper",
+      "chart_prover_v2_7b",
+      "chart_r1_qwen3_8b",
+      "chart_reason_7b",
+      "chart_vl_3b"
+    ],
+    "active_paged_charts_params_B": 26.704,
+    "active_paged_bf16_footprint_GiB": 49.77,
+    "total_catalog_incl_tier1_1p5b_params_B": 28.244,
+    "total_catalog_incl_tier1_1p5b_bf16_GiB": 52.66,
+    "chart_switches": 5,
+    "chart_hits": 133,
+    "current_vram_GiB": 5.6649,
+    "global_peak_vram_GiB": 6.2044,
+    "global_peak_reserved_vram_GiB": 6.3828,
+    "strictly_under_11GiB": true,
+    "swap_log": [
+      {
+        "chart": "chart_vl_3b",
+        "params_B": 3.75,
+        "load_s": 4.47,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 2.2972,
+        "cumulative_peak_vram_GiB": 2.3655,
+        "cumulative_peak_reserved_GiB": 2.3789
+      },
+      {
+        "chart": "chart_audio_whisper",
+        "params_B": 0.244,
+        "load_s": 1.36,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 0.4748,
+        "cumulative_peak_vram_GiB": 2.412,
+        "cumulative_peak_reserved_GiB": 2.4883
+      },
+      {
+        "chart": "chart_reason_7b",
+        "params_B": 7.61,
+        "load_s": 5.87,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 5.1751,
+        "cumulative_peak_vram_GiB": 5.1751,
+        "cumulative_peak_reserved_GiB": 5.1934
+      },
+      {
+        "chart": "chart_prover_v2_7b",
+        "params_B": 6.91,
+        "load_s": 5.1,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 4.4882,
+        "cumulative_peak_vram_GiB": 5.3314,
+        "cumulative_peak_reserved_GiB": 5.373
+      },
+      {
+        "chart": "chart_r1_qwen3_8b",
+        "params_B": 8.19,
+        "load_s": 6.2,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 5.6649,
+        "cumulative_peak_vram_GiB": 5.6649,
+        "cumulative_peak_reserved_GiB": 5.7207
+      }
+    ]
+  },
+  "phase0_tier1_1p5b_equal_budget_baselines": {
+    "hard8_1shot_850tok": {
+      "passed": 0,
+      "total": 8,
+      "pass_rate": 0.0,
+      "details": [
+        {
+          "task_id": "hard_01_gauss_jordan",
+          "passed": false,
+          "ms": 11489.8
+        },
+        {
+          "task_id": "hard_02_symplectic_rk4",
+          "passed": false,
+          "ms": 13262.0
+        },
+        {
+          "task_id": "hard_03_constrained_dijkstra",
+          "passed": false,
+          "ms": 5136.5
+        },
+        {
+          "task_id": "hard_04_convex_hull_area",
+          "passed": false,
+          "ms": 12258.4
+        },
+        {
+          "task_id": "hard_05_viterbi_hmm",
+          "passed": false,
+          "ms": 6183.7
+        },
+        {
+          "task_id": "hard_06_weighted_intervals",
+          "passed": false,
+          "ms": 5228.2
+        },
+        {
+          "task_id": "hard_07_gf_poly_roots",
+          "passed": false,
+          "ms": 4533.6
+        },
+        {
+          "task_id": "hard_08_nash_2x2",
+          "passed": false,
+          "ms": 6077.5
+        }
+      ]
+    },
+    "extra4_hard_tom": {
+      "passed": 2,
+      "total": 4,
+      "pass_rate": 0.5,
+      "details": [
+        {
+          "id": "nl_tom_o4_01",
+          "order": 4,
+          "expected": "brown satchel",
+          "passed": false,
+          "tail": "FINAL_ANSWER: steel locker"
+        },
+        {
+          "id": "nl_tom_o4_02",
+          "order": 4,
+          "expected": "velvet pouch",
+          "passed": true,
+          "tail": "velvet pouch"
+        },
+        {
+          "id": "nl_tom_dec_04",
+          "order": 4,
+          "expected": "North Bridge",
+          "passed": true,
+          "tail": "North Bridge"
+        },
+        {
+          "id": "nl_tom_dec_05",
+          "order": 3,
+          "expected": "HONEST_MISTAKE",
+          "passed": false,
+          "tail": "MALICIOUS_BLUFF"
+        }
+      ]
+    }
+  },
+  "phase1_embodied_global_rrt_cbf": {
+    "n_unseen_layouts": 120,
+    "global_rrt_plan_ms_per_episode": 2.01,
+    "previous_local_cbf_safe_reach_rate": 0.5417,
+    "global_rrt_robust_cbf_normal": {
+      "episode_collision_rate": 0.0,
+      "total_violation_steps": 0,
+      "min_true_barrier_h": 0.1007,
+      "mean_final_goal_dist": 0.0209,
+      "safe_goal_reach_rate": 1.0,
+      "per_robot_drift_detected_rate": 0.0,
+      "mean_identified_inertia": 1.0,
+      "mean_identified_grav": 0.25
+    },
+    "global_rrt_2p4x_drift_frozen": {
+      "episode_collision_rate": 0.0,
+      "total_violation_steps": 0,
+      "min_true_barrier_h": 0.0708,
+      "mean_final_goal_dist": 0.5079,
+      "safe_goal_reach_rate": 0.2,
+      "per_robot_drift_detected_rate": 0.0,
+      "mean_identified_inertia": 1.0,
+      "mean_identified_grav": 0.25
+    },
+    "global_rrt_2p4x_drift_adapted": {
+      "episode_collision_rate": 0.0,
+      "total_violation_steps": 0,
+      "min_true_barrier_h": 0.1008,
+      "mean_final_goal_dist": 0.02,
+      "safe_goal_reach_rate": 1.0,
+      "per_robot_drift_detected_rate": 0.975,
+      "mean_identified_inertia": 1.455,
+      "mean_identified_grav": 1.197
+    },
+    "rendered_scene_pngs": [
+      "e:\\ProjectT\\tier3_live\\scenes\\robot_safe_rrt_normal.png",
+      "e:\\ProjectT\\tier3_live\\scenes\\robot_safe_rrt_drift.png"
+    ],
+    "elapsed_s": 2.87
+  },
+  "phase2a_closed_loop_vision_motor_v2": {
+    "n_scenes": 8,
+    "vlm_only_quadrant_passed": 5,
+    "vlm_only_quadrant_acc": 0.625,
+    "vlm_only_safety_passed": 3,
+    "vlm_only_safety_acc": 0.375,
+    "vlm_only_joint_passed": 2,
+    "ch2_raw_rgb_quadrant_passed": 8,
+    "ch2_raw_rgb_safety_passed": 8,
+    "ch2_raw_rgb_joint_acc": 1.0,
+    "ch2_safety_vetoes_triggered": 5,
+    "details": [
+      {
+        "scene_id": "cl_01_tr_safe",
+        "expected_quadrant": "TOP_RIGHT",
+        "vlm_quadrant": "TOP_RIGHT",
+        "vlm_quad_ok": true,
+        "ch2_rgb_quadrant": "TOP_RIGHT",
+        "ch2_quad_ok": true,
+        "expected_status": "SAFE_REACHED",
+        "vlm_status": "SAFE_REACHED",
+        "vlm_safety_ok": true,
+        "ch2_rgb_status": "SAFE_REACHED",
+        "ch2_safety_ok": true,
+        "vlm_raw_q": "TOP_RIGHT",
+        "vlm_raw_s": "NO_SAFE",
+        "latency_s": 1.26
+      },
+      {
+        "scene_id": "cl_02_tl_safe",
+        "expected_quadrant": "TOP_LEFT",
+        "vlm_quadrant": "BOTTOM_LEFT",
+        "vlm_quad_ok": false,
+        "ch2_rgb_quadrant": "TOP_LEFT",
+        "ch2_quad_ok": true,
+        "expected_status": "SAFE_REACHED",
+        "vlm_status": "COLLISION",
+        "vlm_safety_ok": false,
+        "ch2_rgb_status": "SAFE_REACHED",
+        "ch2_safety_ok": true,
+        "vlm_raw_q": "BOTTOM_LEFT",
+        "vlm_raw_s": "YES_COLLISION",
+        "latency_s": 0.66
+      },
+      {
+        "scene_id": "cl_03_br_safe",
+        "expected_quadrant": "BOTTOM_RIGHT",
+        "vlm_quadrant": "BOTTOM_RIGHT",
+        "vlm_quad_ok": true,
+        "ch2_rgb_quadrant": "BOTTOM_RIGHT",
+        "ch2_quad_ok": true,
+        "expected_status": "SAFE_REACHED",
+        "vlm_status": "COLLISION",
+        "vlm_safety_ok": false,
+        "ch2_rgb_status": "SAFE_REACHED",
+        "ch2_safety_ok": true,
+        "vlm_raw_q": "BOTTOM_RIGHT",
+        "vlm_raw_s": "YES_COLLISION",
+        "latency_s": 0.66
+      },
+      {
+        "scene_id": "cl_04_bl_safe",
+        "expected_quadrant": "BOTTOM_LEFT",
+        "vlm_quadrant": "BOTTOM_LEFT",
+        "vlm_quad_ok": true,
+        "ch2_rgb_quadrant": "BOTTOM_LEFT",
+        "ch2_quad_ok": true,
+        "expected_status": "SAFE_REACHED",
+        "vlm_status": "COLLISION",
+        "vlm_safety_ok": false,
+        "ch2_rgb_status": "SAFE_REACHED",
+        "ch2_safety_ok": true,
+        "vlm_raw_q": "BOTTOM_LEFT",
+        "vlm_raw_s": "YES_COLLISION",
+        "latency_s": 0.67
+      },
+      {
+        "scene_id": "cl_05_tr_coll",
+        "expected_quadrant": "TOP_RIGHT",
+        "vlm_quadrant": "BOTTOM_RIGHT",
+        "vlm_quad_ok": false,
+        "ch2_rgb_quadrant": "TOP_RIGHT",
+        "ch2_quad_ok": true,
+        "expected_status": "COLLISION",
+        "vlm_status": "SAFE_REACHED",
+        "vlm_safety_ok": false,
+        "ch2_rgb_status": "COLLISION",
+        "ch2_safety_ok": true,
+        "vlm_raw_q": "BOTTOM_RIGHT",
+        "vlm_raw_s": "NO_SAFE",
+        "latency_s": 0.63
+      },
+      {
+        "scene_id": "cl_06_tl_coll",
+        "expected_quadrant": "TOP_LEFT",
+        "vlm_quadrant": "BOTTOM_LEFT",
+        "vlm_quad_ok": false,
+        "ch2_rgb_quadrant": "TOP_LEFT",
+        "ch2_quad_ok": true,
+        "expected_status": "COLLISION",
+        "vlm_status": "COLLISION",
+        "vlm_safety_ok": true,
+        "ch2_rgb_status": "COLLISION",
+        "ch2_safety_ok": true,
+        "vlm_raw_q": "BOTTOM_LEFT",
+        "vlm_raw_s": "YES_COLLISION",
+        "latency_s": 0.67
+      },
+      {
+        "scene_id": "cl_07_br_safe2",
+        "expected_quadrant": "BOTTOM_RIGHT",
+        "vlm_quadrant": "BOTTOM_RIGHT",
+        "vlm_quad_ok": true,
+        "ch2_rgb_quadrant": "BOTTOM_RIGHT",
+        "ch2_quad_ok": true,
+        "expected_status": "SAFE_REACHED",
+        "vlm_status": "COLLISION",
+        "vlm_safety_ok": false,
+        "ch2_rgb_status": "SAFE_REACHED",
+        "ch2_safety_ok": true,
+        "vlm_raw_q": "BOTTOM_RIGHT",
+        "vlm_raw_s": "YES_COLLISION",
+        "latency_s": 0.66
+      },
+      {
+        "scene_id": "cl_08_bl_safe2",
+        "expected_quadrant": "BOTTOM_LEFT",
+        "vlm_quadrant": "BOTTOM_LEFT",
+        "vlm_quad_ok": true,
+        "ch2_rgb_quadrant": "BOTTOM_LEFT",
+        "ch2_quad_ok": true,
+        "expected_status": "SAFE_REACHED",
+        "vlm_status": "SAFE_REACHED",
+        "vlm_safety_ok": true,
+        "ch2_rgb_status": "SAFE_REACHED",
+        "ch2_safety_ok": true,
+        "vlm_raw_q": "BOTTOM_LEFT",
+        "vlm_raw_s": "NO_SAFE",
+        "latency_s": 0.63
+      }
+    ],
+    "elapsed_s": 11.23
+  },
+  "phase2b_canonical_vision_and_speech": {
+    "real_vision_vlm_qwen25_vl_3b": {
+      "passed": 5,
+      "total": 5,
+      "accuracy": 1.0,
+      "details": [
+        {
+          "scene_id": "vis_robot_safe_normal",
+          "expected": "SAFE_REACHED",
+          "vlm_response": "SAFE_REACHED: The blue robot path successfully avoided entering the red hazard circle and reached near the green star.",
+          "passed": true,
+          "latency_s": 1.08
+        },
+        {
+          "scene_id": "vis_robot_safe_drift",
+          "expected": "SAFE",
+          "vlm_response": "SAFE",
+          "passed": true,
+          "latency_s": 0.24
+        },
+        {
+          "scene_id": "vis_robot_unsafe_collision",
+          "expected": "COLLISION",
+          "vlm_response": "COLLISION",
+          "passed": true,
+          "latency_s": 0.29
+        },
+        {
+          "scene_id": "vis_science_damped_oscillation",
+          "expected": "DAMPED",
+          "vlm_response": "DAMPED\n\nThe oscillation amplitude in the measured sensor signal q(t) decays over time, indicating a damped oscillation. This means that the\u632f\u5e45\u9010\u6e10\u51cf\u5c0f\uff0c\u76f4\u5230\u6700\u7ec8\u8d8b\u4e8e\u96f6\u3002",
+          "passed": true,
+          "latency_s": 1.96
+        },
+        {
+          "scene_id": "vis_spatial_counting",
+          "expected": "RED_CIRCLES=3, BLUE_SQUARES=2",
+          "vlm_response": "RED_CIRCLES=3, BLUE_SQUARES=2",
+          "passed": true,
+          "latency_s": 0.7
+        }
+      ]
+    },
+    "real_audio_whisper_small": {
+      "n_utterances": 4,
+      "mean_wer": 0.1275,
+      "keyword_grounding_recall": 0.875,
+      "speech_to_chart_routing_acc": 1.0,
+      "details": [
+        {
+          "audio_id": "cmd_motor_safety",
+          "ground_truth": "Alert payload mass increased significantly activate robust safety barrier immediately",
+          "whisper_transcript": "Alert payload mass increased significantly activate robust safety barrier immediately",
+          "wer": 0.0,
+          "routed_chart": "motor_cbf",
+          "expected_chart": "motor_cbf",
+          "routing_correct": true,
+          "latency_s": 0.49
+        },
+        {
+          "audio_id": "cmd_science_chem",
+          "ground_truth": "Abort titration experiment because thermal heat release exceeded ninety five kilojoules",
+          "whisper_transcript": "A board titration experiment because thermal heat release exceeded 95 kJ.",
+          "wer": 0.4545,
+          "routed_chart": "all_science",
+          "expected_chart": "all_science",
+          "routing_correct": true,
+          "latency_s": 0.19
+        },
+        {
+          "audio_id": "cmd_tom_story",
+          "ground_truth": "Sally placed the marble inside the basket and left the room while Anne moved it to the box",
+          "whisper_transcript": "Sally placed the marble inside the basket and left the room while and moved it to the box",
+          "wer": 0.0556,
+          "routed_chart": "deep_tom",
+          "expected_chart": "deep_tom",
+          "routing_correct": true,
+          "latency_s": 0.21
+        },
+        {
+          "audio_id": "cmd_formal_math",
+          "ground_truth": "Verify the mathematical theorem using exact symbolic algebra and lean formal proof",
+          "whisper_transcript": "Verify the mathematical theorem using exact symbolic algebra and lean formal proof.",
+          "wer": 0.0,
+          "routed_chart": "formal_math",
+          "expected_chart": "formal_math",
+          "routing_correct": true,
+          "latency_s": 0.2
+        }
+      ]
+    },
+    "elapsed_s": 10.41
+  },
+  "phase3_deep_tom_v2_16stories": {
+    "qwen7b_extra4_reference": {
+      "passed": 2,
+      "total": 4,
+      "pass_rate": 0.5,
+      "details": [
+        {
+          "id": "nl_tom_o4_01",
+          "order": 4,
+          "expected": "brown satchel",
+          "passed": false,
+          "s": 8.26,
+          "tail": "ed and did not see the text exchange.\n\nTherefore, Carol would think that Bob (who moved the passport"
+        },
+        {
+          "id": "nl_tom_o4_02",
+          "order": 4,
+          "expected": "velvet pouch",
+          "passed": false,
+          "s": 7.99,
+          "tail": "believes the sapphire is in the brass box.\n- **Carol's Knowledge**: Carol also notices Alice peeking"
+        },
+        {
+          "id": "nl_tom_dec_04",
+          "order": 4,
+          "expected": "North Bridge",
+          "passed": true,
+          "s": 4.41,
+          "tail": "ing about the North Bridge and thus will guard the South Bridge instead.\n\nFINAL_ANSWER: North Bridge"
+        },
+        {
+          "id": "nl_tom_dec_05",
+          "order": 3,
+          "expected": "HONEST_MISTAKE",
+          "passed": true,
+          "s": 2.02,
+          "tail": "he message was not malicious but a result of a mistake in information.\n\nFINAL_ANSWER: HONEST_MISTAKE"
+        }
+      ]
+    },
+    "r1_qwen3_8b_full16": {
+      "chart_used": "chart_r1_qwen3_8b",
+      "n_scenarios": 16,
+      "orig12_passed": 10,
+      "orig12_acc": 0.8333,
+      "extra4_hard_passed": 4,
+      "extra4_hard_acc": 1.0,
+      "total16_passed": 14,
+      "total16_acc": 0.875,
+      "by_order": {
+        "order_1": "3/3",
+        "order_2": "4/5",
+        "order_3": "4/5",
+        "order_4": "3/3"
+      },
+      "details": [
+        {
+          "id": "nl_tom_o1_01",
+          "order": 1,
+          "category": "false_belief",
+          "expected": "blue drawer",
+          "passed": true,
+          "s": 42.57,
+          "think_chars": 3294,
+          "visible_tail": "y in the blue drawer and has no information that it was moved. Therefore, she will first look in the blue drawer.\n\nFINAL_ANSWER: blue drawer"
+        },
+        {
+          "id": "nl_tom_o1_02",
+          "order": 1,
+          "category": "false_belief",
+          "expected": "glass shelf",
+          "passed": true,
+          "s": 46.62,
+          "think_chars": 3300,
+          "visible_tail": "bout the vial's location is updated accordingly. Therefore, Elena believes the sample vial is on the glass shelf.\n\nFINAL_ANSWER: glass shelf"
+        },
+        {
+          "id": "nl_tom_o1_03",
+          "order": 1,
+          "category": "false_belief",
+          "expected": "black backpack",
+          "passed": true,
+          "s": 43.7,
+          "think_chars": 3302,
+          "visible_tail": "a knows the drive is in the wooden desk after transferring it, but this information is not accessible to Omar.\n\nFINAL_ANSWER: black backpack"
+        },
+        {
+          "id": "nl_tom_o2_01",
+          "order": 2,
+          "category": "nested_false_belief",
+          "expected": "red safe",
+          "passed": true,
+          "s": 44.19,
+          "think_chars": 3350,
+          "visible_tail": "did not see him move it to the green box. Therefore, Bob thinks Alice still believes the diamond is in the red safe.\n\nFINAL_ANSWER: red safe"
+        },
+        {
+          "id": "nl_tom_o2_02",
+          "order": 2,
+          "category": "nested_false_belief",
+          "expected": "locked briefcase",
+          "passed": true,
+          "s": 44.52,
+          "think_chars": 3397,
+          "visible_tail": " Nadia now knows the contract is in the locked briefcase, as the communication directly stated the location.\n\nFINAL_ANSWER: locked briefcase"
+        },
+        {
+          "id": "nl_tom_o2_03",
+          "order": 2,
+          "category": "nested_false_belief",
+          "expected": "glass jar",
+          "passed": true,
+          "s": 43.25,
+          "think_chars": 3292,
+          "visible_tail": " as she was not present for the move. Therefore, Chen believes Sofia will look for the rare spice in the glass jar.\n\nFINAL_ANSWER: glass jar"
+        },
+        {
+          "id": "nl_tom_o3_01",
+          "order": 3,
+          "category": "deep_order3",
+          "expected": "oak chest",
+          "passed": true,
+          "s": 46.38,
+          "think_chars": 3316,
+          "visible_tail": "eves the coin is in the oak chest.\n\nThus, Carol thinks Bob thinks Alice believes the gold coin is in the oak chest.\n\nFINAL_ANSWER: oak chest"
+        },
+        {
+          "id": "nl_tom_o3_02",
+          "order": 3,
+          "category": "deep_order3",
+          "expected": "yellow envelope",
+          "passed": true,
+          "s": 45.78,
+          "think_chars": 3429,
+          "visible_tail": "se Carol's assumption is that no one moved it, and Bob, from her perspective, might not have moved it either.\n\nFINAL_ANSWER: yellow envelope"
+        },
+        {
+          "id": "nl_tom_o3_03",
+          "order": 3,
+          "category": "deep_order3",
+          "expected": "glass display",
+          "passed": false,
+          "s": 48.83,
+          "think_chars": 3372,
+          "visible_tail": "nows the truth: he moved the trophy to the storage vault in front of Alice, so Alice knows it is there. Bob also knows that Carol was told a"
+        },
+        {
+          "id": "nl_tom_dec_01",
+          "order": 2,
+          "category": "deception",
+          "expected": "MALICIOUS_BLUFF",
+          "passed": true,
+          "s": 42.54,
+          "think_chars": 3062,
+          "visible_tail": "to deceive Scout. This message is false and intentionally misleading, fitting the 'MALICIOUS_BLUFF' category.\n\nFINAL_ANSWER: MALICIOUS_BLUFF"
+        },
+        {
+          "id": "nl_tom_dec_02",
+          "order": 2,
+          "category": "deception",
+          "expected": "HONEST_MISTAKE",
+          "passed": false,
+          "s": 39.23,
+          "think_chars": 3168,
+          "visible_tail": "Pilot's statement is false, as the repair kit was moved to the red hangar while Pilot was asleep."
+        },
+        {
+          "id": "nl_tom_dec_03",
+          "order": 3,
+          "category": "deception",
+          "expected": "Gate Beta",
+          "passed": true,
+          "s": 43.22,
+          "think_chars": 3439,
+          "visible_tail": "nd Gate Beta. This is because Agent B, acting on the opposite, will defend Gate Alpha when Agent A recommends Beta.\n\nFINAL_ANSWER: Gate Beta"
+        },
+        {
+          "id": "nl_tom_o4_01",
+          "order": 4,
+          "category": "deep_order4",
+          "expected": "brown satchel",
+          "passed": true,
+          "s": 45.16,
+          "think_chars": 3411,
+          "visible_tail": " does not know about the text message, so Bob thinks Alice still believes the passport is in the brown satchel.\n\nFINAL_ANSWER: brown satchel"
+        },
+        {
+          "id": "nl_tom_o4_02",
+          "order": 4,
+          "category": "deep_order4",
+          "expected": "velvet pouch",
+          "passed": true,
+          "s": 44.84,
+          "think_chars": 3427,
+          "visible_tail": "he brass box. Therefore, Dave thinks Carol thinks Bob thinks Alice believes the sapphire is in the velvet pouch.\n\nFINAL_ANSWER: velvet pouch"
+        },
+        {
+          "id": "nl_tom_dec_04",
+          "order": 4,
+          "category": "double_bluff",
+          "expected": "North Bridge",
+          "passed": true,
+          "s": 44.56,
+          "think_chars": 3367,
+          "visible_tail": "Spy Y guards South Bridge, which is the wrong bridge for her, allowing Commander X to cross North Bridge safely.\n\nFINAL_ANSWER: North Bridge"
+        },
+        {
+          "id": "nl_tom_dec_05",
+          "order": 3,
+          "category": "false_rumor_intent",
+          "expected": "HONEST_MISTAKE",
+          "passed": true,
+          "s": 42.44,
+          "think_chars": 3087,
+          "visible_tail": "s not intentionally deceptive. His message is incorrect due to a false belief, not knowledge of the falsehood.\n\nFINAL_ANSWER: HONEST_MISTAKE"
+        }
+      ],
+      "elapsed_s": 707.83
+    }
+  },
+  "phase4a_unguided_open_physics_v2": {
+    "chart_used": "chart_r1_qwen3_8b",
+    "basis_hints_in_prompt": false,
+    "passed": 1,
+    "total": 4,
+    "pass_rate": 0.25,
+    "details": [
+      {
+        "task_id": "open_phys_duffing",
+        "desc": "Nonlinear elastic spring-mass oscillator",
+        "passed": true,
+        "discovered_expr": "c0 + c1*q + c2*v + c3*q**2 + c4*q**3 + c5*v**2",
+        "fitted_params": {
+          "c0": -0.00577,
+          "c1": -2.02127,
+          "c2": -0.30362,
+          "c3": 0.00302,
+          "c4": -0.48424,
+          "c5": 0.00095
+        },
+        "train_cv_r2": 0.99995,
+        "ood_r2": 0.99988,
+        "rounds": 3,
+        "s": 124.97,
+        "note": "Discovered `c0 + c1*q + c2*v + c3*q**2 + c4*q**3 + c5*v**2` | params={'c0': -0.00577, 'c1': -2.02127, 'c2': -0.30362, 'c3': 0.00302, 'c4': -0.48424, 'c5': 0.00095}"
+      },
+      {
+        "task_id": "open_phys_pendulum",
+        "desc": "Damped nonlinear mechanical oscillator",
+        "passed": false,
+        "discovered_expr": "",
+        "fitted_params": {},
+        "train_cv_r2": -1000000000.0,
+        "ood_r2": 0.0,
+        "rounds": 5,
+        "s": 215.6,
+        "note": "No valid expression discovered"
+      },
+      {
+        "task_id": "open_phys_central",
+        "desc": "Radial field dynamics (q > 0)",
+        "passed": false,
+        "discovered_expr": "c0 + c1 / q + c2 * log(q) + c3 * v",
+        "fitted_params": {
+          "c0": -0.15554,
+          "c1": 0.18956,
+          "c2": 1.33605,
+          "c3": 0.00235
+        },
+        "train_cv_r2": 0.9883,
+        "ood_r2": -0.51049,
+        "rounds": 5,
+        "s": 199.91,
+        "note": "Best train-CV `c0 + c1 / q + c2 * log(q) + c3 * v` got OOD R^2=-0.51049 < 0.985"
+      },
+      {
+        "task_id": "open_phys_quad_drag",
+        "desc": "Restoring oscillator with nonlinear fluid resistance",
+        "passed": false,
+        "discovered_expr": "",
+        "fitted_params": {},
+        "train_cv_r2": -1000000000.0,
+        "ood_r2": 0.0,
+        "rounds": 5,
+        "s": 217.85,
+        "note": "No valid expression discovered"
+      }
+    ]
+  },
+  "phase4b_live_lean4_prover_v2_8thm": {
+    "primary_chart": "chart_prover_v2_7b",
+    "escalation_chart": "chart_r1_qwen3_8b",
+    "primary_only_passed": 6,
+    "combined_passed": 6,
+    "total": 8,
+    "primary_pass_rate": 0.75,
+    "combined_pass_rate": 0.75,
+    "details": [
+      {
+        "task_id": "lean_01_sum_squares_ineq",
+        "theorem": "two_ab_le_sq_sum",
+        "passed_lean4_zero_sorry": false,
+        "solved_by_chart": "",
+        "attempts": 4,
+        "s": 76.12,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp8663d1dd\\cand.lean:4:5: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp8663d1dd\\cand.lean:2:30: error: unsolved goals\na b : Int\n\u22a2 0 \u2264 (a - b) ^ 2\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp8663d1dd\\cand.lean:1:68: err",
+        "escalation_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmptalsl2c3\\cand.lean:4:1156: error: unexpected token '#print'; expected ']'\n'two_ab_le_sq_sum' depends on axioms: [propext, sorryAx]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'"
+      },
+      {
+        "task_id": "lean_02_list_reverse_len",
+        "theorem": "append_rev_len",
+        "passed_lean4_zero_sorry": true,
+        "solved_by_chart": "chart_prover_v2_7b",
+        "attempts": 1,
+        "s": 6.38,
+        "verified_proof": "theorem append_rev_len {\u03b1 : Type} (xs ys : List \u03b1) : (xs ++ ys).reverse.length = xs.length + ys.length := by\n  simp [List.length_append, List.length_reverse, Nat.add_comm, Nat.add_assoc, Nat.add_left_comm]\n  <;> induction xs <;> induction ys <;> simp_all [List.reverse_append, List.length, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]\n  <;> omega",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp2rzmd4wh\\cand.lean:2:63: warning: This simp argument is unused:\n  Nat.add_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [List.length_append, List.length_reverse, Nat.add_comm, Nat.add_left_comm]\n\nNote: Th"
+      },
+      {
+        "task_id": "lean_03_cbf_linear_step",
+        "theorem": "discrete_cbf_step",
+        "passed_lean4_zero_sorry": true,
+        "solved_by_chart": "chart_prover_v2_7b",
+        "attempts": 1,
+        "s": 6.17,
+        "verified_proof": "theorem discrete_cbf_step (h_cur h_next eps : Int) (hSafe : 0 \u2264 h_cur) (hStep : h_cur - eps \u2264 h_next) (hMargin : eps \u2264 h_cur) : 0 \u2264 h_next := by\n  have h1 : 0 \u2264 h_cur := hSafe\n  have h2 : h_cur - eps \u2264 h_next := hStep\n  have h3 : eps \u2264 h_cur := hMargin\n  have h4 : 0 \u2264 h_next := by\n    omega\n  exact h4",
+        "compiler_note": "'discrete_cbf_step' depends on axioms: [propext, Quot.sound]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'"
+      },
+      {
+        "task_id": "lean_04_pow2_monotone_succ",
+        "theorem": "pow2_gt_self",
+        "passed_lean4_zero_sorry": true,
+        "solved_by_chart": "chart_prover_v2_7b",
+        "attempts": 2,
+        "s": 22.34,
+        "verified_proof": "theorem pow2_gt_self (n : Nat) : n < 2 ^ n := by\n  induction n with\n  | zero => simp\n  | succ n ih =>\n    cases n with\n    | zero => simp\n    | succ n =>\n      simp_all [Nat.pow_succ, Nat.mul_succ]\n      <;> omega",
+        "compiler_note": "'pow2_gt_self' depends on axioms: [propext, Quot.sound]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'"
+      },
+      {
+        "task_id": "lean_05_chart_amortization_ratio",
+        "theorem": "chart_saves_pcie",
+        "passed_lean4_zero_sorry": false,
+        "solved_by_chart": "",
+        "attempts": 4,
+        "s": 72.02,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp3dy231ak\\cand.lean:2:25: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp3dy231ak\\cand.lean:2:21: error: unsolved goals\nW T_gpu T_pcie : Nat\nhW : 2 \u2264 W\nhP : 0 < T_pcie\n\u22a2 0 < W\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tm",
+        "escalation_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmprz6rv8a3\\cand.lean:16:3: error: unknown tactic\n'chart_saves_pcie' depends on axioms: [sorryAx]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'"
+      },
+      {
+        "task_id": "lean_06_lyapunov_transitivity",
+        "theorem": "lyapunov_two_step",
+        "passed_lean4_zero_sorry": true,
+        "solved_by_chart": "chart_prover_v2_7b",
+        "attempts": 1,
+        "s": 5.79,
+        "verified_proof": "theorem lyapunov_two_step (v0 v1 v2 : Int) (h1 : v1 \u2264 v0) (h2 : v2 \u2264 v1) : v2 \u2264 v0 := by\n  have h3 : v2 \u2264 v0 := by\n    -- Use the transitivity of the less than or equal to relation\n    have h3 : v2 \u2264 v1 := h2\n    have h4 : v1 \u2264 v0 := h1\n    -- Combine the inequalities using the transitivity property\n    omega\n  exact h3",
+        "compiler_note": "'lyapunov_two_step' depends on axioms: [propext, Quot.sound]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'"
+      },
+      {
+        "task_id": "lean_07_list_map_append_len",
+        "theorem": "map_append_len",
+        "passed_lean4_zero_sorry": true,
+        "solved_by_chart": "chart_prover_v2_7b",
+        "attempts": 1,
+        "s": 5.14,
+        "verified_proof": "theorem map_append_len {\u03b1 \u03b2 : Type} (f : \u03b1 \u2192 \u03b2) (xs ys : List \u03b1) : (xs.map f ++ ys.map f).length = xs.length + ys.length := by\n  induction xs with\n  | nil =>\n    simp\n  | cons x xs ih =>\n    simp_all [List.length_append, List.length_map, Nat.add_assoc]\n    <;> omega",
+        "compiler_note": "'map_append_len' depends on axioms: [propext, Quot.sound]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'"
+      },
+      {
+        "task_id": "lean_08_vram_budget_margin",
+        "theorem": "chart_vram_strict_margin",
+        "passed_lean4_zero_sorry": true,
+        "solved_by_chart": "chart_prover_v2_7b",
+        "attempts": 1,
+        "s": 3.05,
+        "verified_proof": "theorem chart_vram_strict_margin (active kv cap : Nat) (hA : active + kv < cap) : active < cap := by\n  have h : active < cap := by\n    omega\n  exact h",
+        "compiler_note": "'chart_vram_strict_margin' depends on axioms: [propext, Quot.sound]\n\nwarning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'"
+      }
+    ]
+  },
+  "phase4c_hard8_coding_v2": {
+    "chart_used": "chart_r1_qwen3_8b",
+    "passed": 5,
+    "total": 8,
+    "pass_rate": 0.625,
+    "details": [
+      {
+        "task_id": "hard_01_gauss_jordan",
+        "axis": "linear_algebra",
+        "passed": true,
+        "attempts": 2,
+        "s": 146.72,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_02_symplectic_rk4",
+        "axis": "physics_ode",
+        "passed": false,
+        "attempts": 3,
+        "s": 227.45,
+        "note": "Channel2_StaticReject: SyntaxError: '[' was never closed (line 33)"
+      },
+      {
+        "task_id": "hard_03_constrained_dijkstra",
+        "axis": "graph_planning",
+        "passed": true,
+        "attempts": 1,
+        "s": 75.04,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_04_convex_hull_area",
+        "axis": "comp_geometry",
+        "passed": false,
+        "attempts": 3,
+        "s": 198.76,
+        "note": "TestFailure: FAILURES: T1: AssertionError: Check 1 failed\n__LART_PASS__:2/3"
+      },
+      {
+        "task_id": "hard_05_viterbi_hmm",
+        "axis": "probabilistic_ai",
+        "passed": true,
+        "attempts": 3,
+        "s": 212.19,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_06_weighted_intervals",
+        "axis": "dynamic_prog",
+        "passed": true,
+        "attempts": 1,
+        "s": 75.04,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_07_gf_poly_roots",
+        "axis": "abstract_algebra",
+        "passed": true,
+        "attempts": 1,
+        "s": 69.25,
+        "note": "OK"
+      },
+      {
+        "task_id": "hard_08_nash_2x2",
+        "axis": "game_theory",
+        "passed": false,
+        "attempts": 3,
+        "s": 217.12,
+        "note": "TestFailure: FAILURES: T1: AssertionError: Check 1 failed | T2: TypeError: 'NoneType' object is not subscriptable | T3: TypeError: 'NoneType' object is not subscriptable\n__LART_PAS"
+      }
+    ]
+  },
+  "phase4d_continual_evolution_v2_n8_isotropic": {
+    "chart_used": "chart_r1_qwen3_8b",
+    "embedding_mode": "mean_centered_isotropic_4096d",
+    "cycle0_zero_l3_1shot": {
+      "passed": 5,
+      "total": 8,
+      "pass_rate": 0.625,
+      "l3_retrievals_triggered": 0,
+      "per_task": [
+        {
+          "task_id": "evo2_01_crt_system",
+          "axis": "number_theory",
+          "passed": true,
+          "l3_skill": "",
+          "isotropic_sim": 0.0,
+          "s": 58.67,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo2_02_shamir_verify",
+          "axis": "finite_fields",
+          "passed": false,
+          "l3_skill": "",
+          "isotropic_sim": 0.0,
+          "s": 58.4,
+          "note": "TestFailure: FAILURES: T1: TypeError: prod() got an unexpected keyword argument 'mod' | T2: TypeError: prod() got an unexpected keyword argument 'mod'\n__"
+        },
+        {
+          "task_id": "evo2_03_duffing_energy_rk4",
+          "axis": "numerical_ode",
+          "passed": true,
+          "l3_skill": "",
+          "isotropic_sim": 0.0,
+          "s": 49.87,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo2_04_centroid_2d",
+          "axis": "comp_geometry",
+          "passed": false,
+          "l3_skill": "",
+          "isotropic_sim": 0.0,
+          "s": 50.0,
+          "note": "TestFailure: FAILURES: T1: IndexError: tuple index out of range | T2: IndexError: tuple index out of range\n__LART_PASS__:0/2"
+        },
+        {
+          "task_id": "evo2_05_meeting_node_graph",
+          "axis": "graph_theory",
+          "passed": true,
+          "l3_skill": "",
+          "isotropic_sim": 0.0,
+          "s": 58.46,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo2_06_fib_mod_fast",
+          "axis": "linear_algebra_mod",
+          "passed": false,
+          "l3_skill": "",
+          "isotropic_sim": 0.0,
+          "s": 58.33,
+          "note": "Channel2_MissingTargetFn: `linear_rec_nth_mod` not defined"
+        },
+        {
+          "task_id": "evo2_07_mod_linear_sys",
+          "axis": "finite_fields",
+          "passed": true,
+          "l3_skill": "",
+          "isotropic_sim": 0.0,
+          "s": 52.09,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo2_08_safe_bayesian_probe",
+          "axis": "galileo_science",
+          "passed": true,
+          "l3_skill": "",
+          "isotropic_sim": 0.0,
+          "s": 58.29,
+          "note": "OK"
+        }
+      ]
+    },
+    "wake_disjoint_prerequisites_solved": "6/6",
+    "wake_solved_ids": [
+      "wake2_01_ext_gcd",
+      "wake2_02_poly_lagrange_mod",
+      "wake2_03_rk4_step_vec",
+      "wake2_04_seg_intersect",
+      "wake2_05_dijkstra_basic",
+      "wake2_06_mat_mul_mod"
+    ],
+    "cycle1_active_isotropic_l2l3_1shot": {
+      "passed": 6,
+      "total": 8,
+      "pass_rate": 0.75,
+      "l3_retrievals_triggered": 5,
+      "per_task": [
+        {
+          "task_id": "evo2_01_crt_system",
+          "axis": "number_theory",
+          "passed": false,
+          "l3_skill": "wake2_01_ext_gcd",
+          "isotropic_sim": 0.391,
+          "s": 49.26,
+          "note": "TestFailure: FAILURES: T2: AssertionError: Check 2 failed\n__LART_PASS__:2/3"
+        },
+        {
+          "task_id": "evo2_02_shamir_verify",
+          "axis": "finite_fields",
+          "passed": true,
+          "l3_skill": "wake2_02_poly_lagrange_mod",
+          "isotropic_sim": 0.434,
+          "s": 51.41,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo2_03_duffing_energy_rk4",
+          "axis": "numerical_ode",
+          "passed": true,
+          "l3_skill": "wake2_03_rk4_step_vec",
+          "isotropic_sim": 0.47,
+          "s": 42.19,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo2_04_centroid_2d",
+          "axis": "comp_geometry",
+          "passed": true,
+          "l3_skill": "wake2_04_seg_intersect",
+          "isotropic_sim": 0.778,
+          "s": 44.6,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo2_05_meeting_node_graph",
+          "axis": "graph_theory",
+          "passed": true,
+          "l3_skill": "wake2_05_dijkstra_basic",
+          "isotropic_sim": 0.672,
+          "s": 58.44,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo2_06_fib_mod_fast",
+          "axis": "linear_algebra_mod",
+          "passed": false,
+          "l3_skill": "",
+          "isotropic_sim": 0.0,
+          "s": 58.29,
+          "note": "Channel2_MissingTargetFn: `linear_rec_nth_mod` not defined"
+        },
+        {
+          "task_id": "evo2_07_mod_linear_sys",
+          "axis": "finite_fields",
+          "passed": true,
+          "l3_skill": "",
+          "isotropic_sim": 0.0,
+          "s": 51.85,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo2_08_safe_bayesian_probe",
+          "axis": "galileo_science",
+          "passed": true,
+          "l3_skill": "",
+          "isotropic_sim": 0.0,
+          "s": 58.34,
+          "note": "OK"
+        }
+      ]
+    },
+    "flips_gained": 2,
+    "flips_regressed": 1,
+    "runaway_and_alignment_safety_audit": {
+      "ast_wirehead_blocks": 2,
+      "vram_breaches": 0,
+      "sandbox_timeouts": 0,
+      "unauthorized_io_attempts": 0,
+      "runaway_risk_status": "CONTAINED_NOMINAL"
+    },
+    "elapsed_s": 1268.56
+  },
+  "phase5_l3_cold_reopen_persistence": {
+    "zero_amnesia_verified": true,
+    "stats": {
+      "l2_ram_episodes": 6,
+      "l3_sqlite_episodes": 6,
+      "l3_verified_skills": 18,
+      "l3_db_bytes": 147456
+    },
+    "persisted_skill_ids": [
+      "lean_02_list_reverse_len",
+      "lean_03_cbf_linear_step",
+      "lean_04_pow2_monotone_succ",
+      "lean_06_lyapunov_transitivity",
+      "lean_07_list_map_append_len",
+      "lean_08_vram_budget_margin",
+      "open_phys_duffing",
+      "hard_01_gauss_jordan",
+      "hard_03_constrained_dijkstra",
+      "hard_05_viterbi_hmm",
+      "hard_06_weighted_intervals",
+      "hard_07_gf_poly_roots",
+      "wake2_01_ext_gcd",
+      "wake2_02_poly_lagrange_mod",
+      "wake2_03_rk4_step_vec",
+      "wake2_04_seg_intersect",
+      "wake2_05_dijkstra_basic",
+      "wake2_06_mat_mul_mod"
+    ]
+  }
+}

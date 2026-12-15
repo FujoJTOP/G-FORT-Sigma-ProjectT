@@ -1,0 +1,26 @@
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'GFortSigma.trit5_codec_exact_roundtrip' depends on axioms: [propext, Quot.sound]
+'GFortSigma.trit5_codec_injective' depends on axioms: [propext, Quot.sound]
+'GFortSigma.packed_ternary_vector_fivefold_capacity' depends on axioms: [propext, Quot.sound]
+'GFortSigma.shannon_resident_vram_hard_ceiling' depends on axioms: [propext, Quot.sound]
+'GFortSigma.packing_efficiency_strict_world_gain' depends on axioms: [propext, Quot.sound]
+'GFortSigma.weight_space_factorization_exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFortSigma.recurrent_shared_operator_equivalence_and_param_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GFortSigma.kronecker_operator_action_exact_and_compressed' depends on axioms: [propext, Quot.sound]
+'GFortSigma.chart_local_vram_invariant' depends on axioms: [propext]
+'GFortSigma.exec_trace_exact_latency_law' depends on axioms: [propext, Quot.sound]
+'GFortSigma.pcie_amortization_dominance' depends on axioms: [propext, Quot.sound]
+'GFortSigma.multi_chart_bounded_amortized_gain' depends on axioms: [propext, Quot.sound]
+'GFortSigma.multimodal_product_fiber_intersection' does not depend on any axioms
+'GFortSigma.multimodal_product_strict_disambiguation' does not depend on any axioms
+'GFortSigma.cross_modal_binding_alarm_non_tautological' does not depend on any axioms
+'GFortSigma.embodied_robust_exponential_cbf_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFortSigma.deep_tom_order_k_false_belief_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFortSigma.deep_tom_concrete_deception_and_real_world_defense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GFortSigma.deep_tom_coalition_pareto_dominance' depends on axioms: [propext, Quot.sound]
+'GFortSigma.grand_unified_tier0_to_tier3_agi_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GFortSigma.rtx4080_tier3_system_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]

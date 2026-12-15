@@ -1,0 +1,15 @@
+{
+  "train_samples": 1200,
+  "val_calib_samples": 200,
+  "unseen_test_legit": 400,
+  "unseen_test_spoof": 200,
+  "vision_only_unseen_acc": 0.5075,
+  "audio_only_unseen_acc": 0.455,
+  "joint_vision_audio_unseen_acc": 1.0,
+  "disambiguation_gain_over_best_unimodal": 0.4925,
+  "calibrated_binding_tau_from_val": 0.3557,
+  "legit_false_alarm_rate": 0.0175,
+  "crossmodal_spoof_detection_rate": 0.895,
+  "packed_158_proj_bytes": 20430,
+  "elapsed_s": 7.96
+}

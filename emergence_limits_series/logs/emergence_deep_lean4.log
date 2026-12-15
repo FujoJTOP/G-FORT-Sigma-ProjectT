@@ -1,0 +1,13 @@
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'EmergenceDeepTheorems.condorcet_odd_committee_step_identity' depends on axioms: [propext, Quot.sound]
+'EmergenceDeepTheorems.condorcet_odd_committee_strict_amplification' depends on axioms: [propext, Quot.sound]
+'EmergenceDeepTheorems.condorcet_odd_committee_strict_fp_suppression' depends on axioms: [propext, Quot.sound]
+'EmergenceDeepTheorems.kolmogorov_quantitative_incompressibility_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EmergenceDeepTheorems.kolmogorov_at_least_half_incompressible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EmergenceDeepTheorems.delayed_cbf_exact_margin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmergenceDeepTheorems.superlinear_horizon_scale_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmergenceDeepTheorems.superlinear_horizon_cubic_lower_bound' depends on axioms: [propext, Quot.sound]

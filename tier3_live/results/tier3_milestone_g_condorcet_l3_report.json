@@ -1,0 +1,1220 @@
+{
+  "system": "G-FORT-Sigma MILESTONE G: Condorcet L3-Boosted Autonomous Dual Verifier & Zero-Human Closed-Loop Gate (3 Charts Paged = 30.57B <= 11.0 GiB)",
+  "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "timestamp_utc": "2026-12-15T12:46:25.275915+00:00",
+  "elapsed_seconds": 2197.44,
+  "zero_human_per_task_tests": true,
+  "zero_hidden_test_access": true,
+  "zero_clean_reference_peeking_during_filter": true,
+  "isolated_python_I_flag": true,
+  "orchestrator_hardware_telemetry": {
+    "visited_live_charts": [
+      "chart_qwen3_14b",
+      "chart_r1_qwen3_8b",
+      "chart_reason_7b"
+    ],
+    "active_paged_charts_params_B": 30.57,
+    "active_paged_bf16_footprint_GiB": 56.98,
+    "total_catalog_incl_tier1_1p5b_params_B": 43.014,
+    "total_catalog_incl_tier1_1p5b_bf16_GiB": 80.2,
+    "chart_switches": 3,
+    "chart_hits": 50,
+    "current_vram_GiB": 5.1755,
+    "global_peak_vram_GiB": 9.7451,
+    "global_peak_reserved_vram_GiB": 9.9668,
+    "strictly_under_11GiB": true,
+    "swap_log": [
+      {
+        "chart": "chart_qwen3_14b",
+        "params_B": 14.77,
+        "load_s": 11.09,
+        "vram_before_GiB": 0.0,
+        "vram_after_GiB": 9.2481,
+        "cumulative_peak_vram_GiB": 9.2481,
+        "cumulative_peak_reserved_GiB": 9.2715
+      },
+      {
+        "chart": "chart_r1_qwen3_8b",
+        "params_B": 8.19,
+        "load_s": 6.36,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 5.6646,
+        "cumulative_peak_vram_GiB": 9.7451,
+        "cumulative_peak_reserved_GiB": 9.9668
+      },
+      {
+        "chart": "chart_reason_7b",
+        "params_B": 7.61,
+        "load_s": 5.75,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 5.1755,
+        "cumulative_peak_vram_GiB": 9.7451,
+        "cumulative_peak_reserved_GiB": 9.9668
+      }
+    ]
+  },
+  "phase_g1_condorcet_l3_dual_verifier": {
+    "n_tasks": 8,
+    "authors_raw_counts": {
+      "14b": 48,
+      "8b": 6
+    },
+    "authors_kept_counts": {
+      "14b": 26,
+      "8b": 3
+    },
+    "raw_pool_checks_total": 54,
+    "raw_pool_buggy_checks": 17,
+    "buggy_checks_autonomously_pruned": 17,
+    "hallucinated_check_pruning_recall": 1.0,
+    "sound_checks_raw": 37,
+    "sound_checks_retained": 29,
+    "sound_check_retention_rate": 0.7838,
+    "raw_unpruned_zero_fp_tasks": 1,
+    "dual_filtered_zero_fp_clean_tasks": 8,
+    "dual_filtered_zero_fp_clean_rate": 1.0,
+    "dual_filtered_zero_fp_mutant_caught": 5,
+    "dual_filtered_zero_fp_mutant_recall": 0.625,
+    "dual_filtered_raw_mutant_caught": 5,
+    "details": [
+      {
+        "task_id": "evo2_01_crt_system",
+        "fn_name": "solve_crt_pair",
+        "retrieved_l3_skill": "wake2_01_ext_gcd",
+        "retrieved_l3_sim": 0.4635,
+        "r1_extract_diag": "extracted=0/2 | len_code=904 | has_def7=True | has_def8=True",
+        "raw_checks_total": 6,
+        "raw_clean_passed": 5,
+        "dual_checks_kept": 5,
+        "dual_clean_passed": 5,
+        "dual_mutant_passed": 3,
+        "dual_zero_fp_sound": true,
+        "dual_mutant_caught_raw": true,
+        "dual_mutant_caught_zero_fp_strict": true,
+        "consensus_solvers_archived": {
+          "14b": "def solve_crt_pair(r1: int, m1: int, r2: int, m2: int) -> tuple[int, int] | None:\n    # Check if congruences are compatible\n    g, x, y = extended_gcd(m1, m2)\n    if (r1 - r2) % g != 0:\n        return None\n\n    # Compute LCM of m1 and m2\n    L = m1 // g * m2\n\n    # Find solution using extended_gcd\n    # Solve m1 * k \u2261 (r2 - r1) mod m2\n    c = r2 - r1\n    m = m2\n    a = m1\n    # Reduce to a * k \u2261 c mod m\n    a //= g\n    c //= g\n    m //= g\n\n    # Find modular inverse of a mod m\n    inv_a, inv_x, inv_y = extended_gcd(a, m)\n    if inv_a != 1:\n        return None  # Shouldn't happen since a and m are coprime\n\n    k0 = (c * inv_x) % m\n    x0 = r1 + k0 * m1\n\n    # Ensure x0 is in [0, L)\n    x0 %= L\n    return (x0, L)",
+          "8b": "def solve_crt_pair(r1: int, m1: int, r2: int, m2: int) -> tuple[int, int] | None:\n    d, x, y = extended_gcd(m1, m2)\n    if d == 0:\n        return None\n    if (r2 - r1) % d != 0:\n        return None\n    # Reduce the congruence by dividing by d\n    m1_prime = m1 // d\n    m2_prime = m2 // d\n    r_diff = (r2 - r1) // d\n    # Solve m1 * x0 \u2261 1 (mod m1_prime) using extended_gcd\n    g, inv_m1, inv_m2 = extended_gcd(m1_prime, m2_prime)\n    # The solution for k is k0 = (r_diff * inv_m1) % m2_prime\n    k0 = (r_diff * inv_m1) % m2_prime\n    # Then x0 = r1 + m1 * k0\n    x0 = r1 + m1 * k0\n    # The modulus is LCM(m1, m2) = m1 * m2 // d\n    L = m1 * m2 // d\n    return (x0, L)",
+          "7b": "from math import lcm\n\ndef solve_crt_pair(r1: int, m1: int, r2: int, m2: int) -> tuple[int, int] | None:\n    L = lcm(m1, m2)\n    m1_, m2_ = L // m1, L // m2\n    g, x, _ = extended_gcd(m1_, m2_)\n    \n    if (r2 - r1) % g != 0:\n        return None\n    \n    # Find the particular solution\n    x0 = (r1 * m2_ * x * (r2 - r1) // g + r1) % L\n    \n    return (x0, L)\n\ndef extended_gcd(a: int, b: int) -> tuple[int, int, int]:\n    if b == 0:\n        return (abs(a), 1, 0)\n    else:\n        g, x1, y1 = extended_gcd(b, a % b)\n        x = y1\n        y = x1 - (a // b) * y1\n        return (g, x, y)"
+        },
+        "checks": [
+          {
+            "check_id": "14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_1():\n    # Test coprime moduli with solution\n    r1, m1, r2, m2 = 2, 5, 3, 7\n    x0, L = solve_crt_pair(r1, m1, r2, m2)\n    assert x0 == 17, f\"Expected 17, got {x0}\"\n    assert L == 35, f\"Expected 35, got {L}\"\n"
+          },
+          {
+            "check_id": "14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_2():\n    # Test non-coprime moduli with solution\n    r1, m1, r2, m2 = 1, 4, 1, 6\n    x0, L = solve_crt_pair(r1, m1, r2, m2)\n    assert x0 == 1, f\"Expected 1, got {x0}\"\n    assert L == 12, f\"Expected 12, got {L}\"\n"
+          },
+          {
+            "check_id": "14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Expected None, got (9, 12)",
+            "blind_mutant_passed": true,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_3():\n    # Test non-coprime moduli with no solution\n    r1, m1, r2, m2 = 1, 4, 3, 6\n    result = solve_crt_pair(r1, m1, r2, m2)\n    assert result is None, f\"Expected None, got {result}\"\n"
+          },
+          {
+            "check_id": "14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_4():\n    # Test edge case: m1 = m2\n    r1, m1, r2, m2 = 3, 5, 3, 5\n    x0, L = solve_crt_pair(r1, m1, r2, m2)\n    assert x0 == 3, f\"Expected 3, got {x0}\"\n    assert L == 5, f\"Expected 5, got {L}\"\n"
+          },
+          {
+            "check_id": "14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_5():\n    # Test large moduli with solution\n    r1, m1, r2, m2 = 100, 997, 200, 1009\n    x0, L = solve_crt_pair(r1, m1, r2, m2)\n    assert x0 >= 0 and x0 < L, f\"x0 out of range: {x0}\"\n    assert (x0 - 100) % 997 == 0, f\"Mod 997 check failed: {x0}\"\n    assert (x0 - 200) % 1009 == 0, f\"Mod 1009 check failed: {x0}\"\n"
+          },
+          {
+            "check_id": "14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import math\nimport random\nrng = random.Random(42)\n\ndef check_6():\n    # Test invalid input: m1 or m2 <= 0\n    r1, m1, r2, m2 = 2, 0, 3, 5\n    result = solve_crt_pair(r1, m1, r2, m2)\n    assert result is None, f\"Expected None, got {result}\"\n"
+          }
+        ]
+      },
+      {
+        "task_id": "evo2_02_shamir_verify",
+        "fn_name": "shamir_reconstruct_and_check",
+        "retrieved_l3_skill": "wake2_02_poly_lagrange_mod",
+        "retrieved_l3_sim": 0.4234,
+        "r1_extract_diag": "extracted=0/2 | len_code=1657 | has_def7=True | has_def8=True",
+        "raw_checks_total": 6,
+        "raw_clean_passed": 5,
+        "dual_checks_kept": 5,
+        "dual_clean_passed": 5,
+        "dual_mutant_passed": 4,
+        "dual_zero_fp_sound": true,
+        "dual_mutant_caught_raw": true,
+        "dual_mutant_caught_zero_fp_strict": true,
+        "consensus_solvers_archived": {
+          "14b": "def shamir_reconstruct_and_check(shares: list[tuple[int, int]], k: int, p: int) -> tuple[int, bool]:\n    # Reconstruct secret using first k shares\n    subset_points = shares[:k]\n    secret_at_0 = lagrange_eval_mod(subset_points, 0, p)\n    \n    # Check consistency of remaining shares\n    all_consistent = True\n    for i in range(k, len(shares)):\n        xi, yi = shares[i]\n        # Compute P(xi) using first k shares\n        computed_yi = lagrange_eval_mod(subset_points, xi, p)\n        if computed_yi != yi:\n            all_consistent = False\n            break\n    \n    return (secret_at_0, all_consistent)",
+          "8b": "def shamir_reconstruct_and_check(shares: list[tuple[int, int]], k: int, p: int) -> tuple[int, bool]:\n    n = len(shares)\n    # Reconstruct the secret using the first k shares\n    secret = lagrange_eval_mod(shares[:k], 0, p)\n    # Check consistency of remaining shares\n    consistent = True\n    for i in range(k, n):\n        x_i, y_i = shares[i]\n        # Evaluate the polynomial at x_i using all shares (including the first k)\n        poly_val = lagrange_eval_mod(shares, x_i, p)\n        if poly_val != y_i:\n            consistent = False\n            break\n    return secret, consistent",
+          "7b": "def shamir_reconstruct_and_check(shares: list[tuple[int, int]], k: int, p: int) -> tuple[int, bool]:\n    # Extract first k shares\n    k_shares = shares[:k]\n    \n    # Reconstruct secret at 0\n    secret_at_0 = lagrange_eval_mod(k_shares, 0, p)\n    \n    # Check consistency with remaining shares\n    all_consistent = True\n    for x, y in shares[k:]:\n        if (lagrange_eval_mod(k_shares, x, p) - y) % p != 0:\n            all_consistent = False\n            break\n    \n    return secret_at_0, all_consistent"
+        },
+        "checks": [
+          {
+            "check_id": "14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\n\ndef check_1():\n    # k=2, p=97, minimal valid case\n    p = 97\n    k = 2\n    # Polynomial P(x) = 5 + 3x\n    secret = 5\n    x1, x2 = 1, 2\n    y1 = (secret + 3*x1) % p\n    y2 = (secret + 3*x2) % p\n    shares = [(x1, y1), (x2, y2)]\n    secret0, ok = shamir_reconstruct_and_check(shares, k, p)\n    assert secret0 == secret and ok\n"
+          },
+          {
+            "check_id": "14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_2():\n    # k=2, p=101, extra share is inconsistent\n    p = 101\n    k = 2\n    secret = 7\n    x1, x2, x3 = 1, 2, 3\n    y1 = (secret + 5*x1) % p\n    y2 = (secret + 5*x2) % p\n    y3 = (secret + 5*x3 + 10) % p  # Intentional error\n    shares = [(x1, y1), (x2, y2), (x3, y3)]\n    _, ok = shamir_reconstruct_and_check(shares, k, p)\n    assert not ok\n"
+          },
+          {
+            "check_id": "14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\n\ndef check_3():\n    # k=1, all shares must have same y\n    p = 17\n    k = 1\n    secret = 13\n    shares = [(0, secret), (1, secret), (2, secret)]\n    secret0, ok = shamir_reconstruct_and_check(shares, k, p)\n    assert secret0 == secret and ok\n"
+          },
+          {
+            "check_id": "14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\n\ndef check_4():\n    # Secret wraps around mod p\n    p = 19\n    k = 2\n    secret = 15\n    x1, x2 = 1, 2\n    y1 = (secret + 7*x1) % p\n    y2 = (secret + 7*x2) % p\n    shares = [(x1, y1), (x2, y2)]\n    secret0, ok = shamir_reconstruct_and_check(shares, k, p)\n    assert secret0 == secret and ok\n"
+          },
+          {
+            "check_id": "14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\n\ndef check_5():\n    # Non-zero x coordinates\n    p = 101\n    k = 3\n    secret = 42\n    x_coords = [1, 2, 3]\n    coeffs = [secret, 5, 7]\n    shares = [(x, (secret + 5*x + 7*x*x) % p) for x in x_coords]\n    secret0, ok = shamir_reconstruct_and_check(shares, k, p)\n    assert secret0 == secret and ok\n"
+          },
+          {
+            "check_id": "14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_6():\n    # Inconsistent shares with k=2\n    p = 103\n    k = 2\n    secret = 8\n    x1, x2 = 1, 2\n    y1 = (secret + 3*x1) % p\n    y2 = (secret + 3*x2 + 10) % p  # Intentional error\n    shares = [(x1, y1), (x2, y2)]\n    _, ok = shamir_reconstruct_and_check(shares, k, p)\n    assert not ok\n"
+          }
+        ]
+      },
+      {
+        "task_id": "evo2_03_duffing_energy_rk4",
+        "fn_name": "duffing_final_state",
+        "retrieved_l3_skill": "wake2_03_rk4_step_vec",
+        "retrieved_l3_sim": 0.5375,
+        "r1_extract_diag": "extracted=2/2 | len_code=1420 | has_def7=True | has_def8=True",
+        "raw_checks_total": 8,
+        "raw_clean_passed": 4,
+        "dual_checks_kept": 4,
+        "dual_clean_passed": 4,
+        "dual_mutant_passed": 4,
+        "dual_zero_fp_sound": true,
+        "dual_mutant_caught_raw": false,
+        "dual_mutant_caught_zero_fp_strict": false,
+        "consensus_solvers_archived": {
+          "14b": "def duffing_final_state(q0: float, v0: float, alpha: float, beta: float, dt: float, steps: int) -> tuple[float, float]:\n    def deriv_fn(state: list[float]) -> list[float]:\n        q, v = state\n        dqdt = v\n        dvdt = -alpha * q - beta * q**3\n        return [dqdt, dvdt]\n    \n    state = [q0, v0]\n    for _ in range(steps):\n        state = rk4_step(deriv_fn, state, dt)\n    return tuple(state)",
+          "8b": "def duffing_final_state(q0: float, v0: float, alpha: float, beta: float, dt: float, steps: int) -> tuple[float, float]:\n    state = [q0, v0]\n    \n    def deriv(state):\n        q, v = state\n        return [v, -alpha * q - beta * q**3]\n    \n    for _ in range(steps):\n        state = rk4_step(deriv, state, dt)\n    return tuple(state)",
+          "7b": "python\ndef duffing_final_state(q0: float, v0: float, alpha: float, beta: float, dt: float, steps: int) -> tuple[float, float]:\n    def deriv_fn(state):\n        q, v = state\n        dqdt = v\n        dvdt = -alpha*q - beta*q**3\n        return [dqdt, dvdt]\n    \n    state = [q0, v0]\n    for _ in range(steps):\n        state = rk4_step(deriv_fn, state, dt)\n    \n    return tuple(state)\n\n# Example usage:\n# final_state = duffing_final_state(1.0, 0.0, 1.0, 1.0, 0.01, 1000)\n# print(final_state)"
+        },
+        "checks": [
+          {
+            "check_id": "14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_1():\n    # Zero forcing: linear oscillator with zero alpha, beta\n    q0, v0 = 1.0, 0.0\n    alpha, beta = 0.0, 0.0\n    dt, steps = 0.1, 10\n    q_final, v_final = duffing_final_state(q0, v0, alpha, beta, dt, steps)\n    assert abs(q_final - q0) < 1e-6 and abs(v_final - v0) < 1e-6, \"Failed zero-forcing case\"\n"
+          },
+          {
+            "check_id": "14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Failed harmonic oscillator check",
+            "blind_mutant_passed": false,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_2():\n    # Harmonic oscillator with known solution\n    q0, v0 = 0.0, 1.0\n    alpha, beta = 1.0, 0.0\n    dt, steps = 0.01, 100\n    q_final, v_final = duffing_final_state(q0, v0, alpha, beta, dt, steps)\n    expected_q = 0.0  # sin(1.0) \u2248 0.8415, but numerical error may accumulate\n    assert abs(q_final) < 1e-2 and abs(v_final + 1.0) < 1e-2, \"Failed harmonic oscillator check\"\n"
+          },
+          {
+            "check_id": "14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: Failed velocity symmetry check",
+            "blind_mutant_passed": false,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_3():\n    # Symmetry: invert initial velocity\n    q0, v0 = 1.0, 1.0\n    alpha, beta = 1.0, 1.0\n    dt, steps = 0.01, 100\n    q1, v1 = duffing_final_state(q0, v0, alpha, beta, dt, steps)\n    q2, v2 = duffing_final_state(q0, -v0, alpha, beta, dt, steps)\n    assert abs(q2 + q1) < 1e-6 and abs(v2 + v1) < 1e-6, \"Failed velocity symmetry check\"\n"
+          },
+          {
+            "check_id": "14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_4():\n    # Zero steps: identity\n    q0, v0 = 3.14, 2.71\n    q_final, v_final = duffing_final_state(q0, v0, 0.0, 0.0, 0.1, 0)\n    assert abs(q_final - q0) < 1e-6 and abs(v_final - v0) < 1e-6, \"Failed zero-step check\"\n"
+          },
+          {
+            "check_id": "14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_5():\n    # Edge case: tiny dt\n    q0, v0 = 0.0, 0.0\n    alpha, beta = 1.0, 1.0\n    dt, steps = 1e-6, 1000\n    q_final, v_final = duffing_final_state(q0, v0, alpha, beta, dt, steps)\n    assert abs(q_final) < 1e-6 and abs(v_final) < 1e-6, \"Failed tiny-dt edge case\"\n"
+          },
+          {
+            "check_id": "14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_6():\n    # Nonlinear forcing: check energy conservation\n    q0, v0 = 0.0, 1.0\n    alpha, beta = 1.0, 1.0\n    dt, steps = 0.01, 100\n    q_final, v_final = duffing_final_state(q0, v0, alpha, beta, dt, steps)\n    energy_final = 0.5 * v_final**2 + 0.5 * alpha * q_final**2 + 0.25 * beta * q_final**4\n    energy_initial = 0.5 * v0**2 + 0.5 * alpha * q0**2 + 0.25 * beta * q0**4\n    assert abs(energy_final - energy_initial) < 1e-2, \"Failed energy conservation check\"\n"
+          },
+          {
+            "check_id": "8b_check_7",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "ModuleNotFoundError: No module named 'duffing_final_state'",
+            "blind_mutant_passed": false,
+            "check_code": "def check_7():\n    # Test energy conservation for asymmetric initial conditions\n    from duffing_final_state import duffing_final_state\n    \n    # Define a prime number for steps to avoid floating-point issues\n    steps = 1000000\n    \n    # Asymmetric initial conditions\n    q0 = 1.0\n    v0 = 2.0\n    alpha = 0.1\n    beta = 0.2\n    dt = 0.01\n    \n    # Calculate initial energy\n    initial_energy = 0.5 * v0**2 - 0.25 * beta * q0**4 - 0.5 * alpha * q0**2\n    \n    # Run the simulation\n    q_final, v_final = duffing_final_state(q0, v0, alpha, beta, dt, steps)\n    \n    # Calculate final energy\n    final_energy = 0.5 * v_final**2 - 0.25 * beta * q_final**4 - 0.5 * alpha * q_final**2\n    \n    # Check if energy is approximately conserved\n    assert abs(final_energy - initial_energy) < 1e-10, \"Energy conservation failed for asymmetric initial conditions.\"\n"
+          },
+          {
+            "check_id": "8b_check_8",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "ModuleNotFoundError: No module named 'duffing_final_state'",
+            "blind_mutant_passed": false,
+            "check_code": "def check_8():\n    # Test for singular case where q0 and v0 are zero\n    from duffing_final_state import duffing_final_state\n    \n    # Singular case: q0 and v0 are zero\n    q0 = 0.0\n    v0 = 0.0\n    alpha = 0.1\n    beta = 0.2\n    dt = 0.01\n    steps = 1000\n    \n    # Expected result: both q and v should remain zero\n    expected = (0.0, 0.0)\n    result = duffing_final_state(q0, v0, alpha, beta, dt, steps)\n    \n    # Check if the result is the same as expected\n    assert result == expected, \"Function did not handle zero initial conditions correctly.\"\n"
+          }
+        ]
+      },
+      {
+        "task_id": "evo2_04_centroid_2d",
+        "fn_name": "polygon_centroid",
+        "retrieved_l3_skill": "wake2_04_seg_intersect",
+        "retrieved_l3_sim": 0.8177,
+        "r1_extract_diag": "extracted=2/2 | len_code=1153 | has_def7=True | has_def8=True",
+        "raw_checks_total": 8,
+        "raw_clean_passed": 7,
+        "dual_checks_kept": 2,
+        "dual_clean_passed": 2,
+        "dual_mutant_passed": 1,
+        "dual_zero_fp_sound": true,
+        "dual_mutant_caught_raw": true,
+        "dual_mutant_caught_zero_fp_strict": true,
+        "consensus_solvers_archived": {
+          "14b": "def polygon_centroid(verts: list[tuple[float, float]]) -> tuple[float, float]:\n    n = len(verts)\n    A = polygon_signed_area(verts)\n    cx_num = 0.0\n    cy_num = 0.0\n    for i in range(n):\n        x_i, y_i = verts[i]\n        x_j, y_j = verts[(i + 1) % n]\n        term = (x_i * y_j - x_j * y_i)\n        cx_num += (x_i + x_j) * term\n        cy_num += (y_i + y_j) * term\n    cx = cx_num / (6.0 * A)\n    cy = cy_num / (6.0 * A)\n    return (cx, cy)",
+          "8b": "def polygon_centroid(verts: list[tuple[float, float]]) -> tuple[float, float]:\n    n = len(verts)\n    if n < 3:\n        return (0.0, 0.0)\n    area_val = polygon_signed_area(verts)\n    if area_val == 0.0:\n        return (0.0, 0.0)\n    cx = 0.0\n    cy = 0.0\n    for i in range(n):\n        x_i, y_i = verts[i]\n        x_j, y_j = verts[(i + 1) % n]\n        cx += (x_i + x_j) * (x_i * y_j - x_j * y_i)\n        cy += (y_i + y_j) * (x_i * y_j - x_j * y_i)\n    cx /= (3.0 * area_val)\n    cy /= (3.0 * area_val)\n    return (cx, cy)",
+          "7b": "def polygon_centroid(verts: list[tuple[int, int]]) -> tuple[int, int]:\n    n = len(verts)\n    cx_numerator = 0\n    cy_numerator = 0\n    denominator = 6 * polygon_signed_area(verts)\n    \n    for i in range(n):\n        x_i, y_i = verts[i]\n        x_j, y_j = verts[(i + 1) % n]\n        area_term = x_i * y_j - x_j * y_i\n        cx_numerator += (x_i + x_j) * area_term\n        cy_numerator += (y_i + y_j) * area_term\n    \n    cx = cx_numerator // denominator\n    cy = cy_numerator // denominator\n    return (cx, cy)"
+        },
+        "checks": [
+          {
+            "check_id": "14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_1():\n    # Triangle centroid: average of vertices\n    verts = [(0, 0), (2, 0), (0, 2)]\n    cx, cy = polygon_centroid(verts)\n    assert abs(cx - 2/3) < 1e-9 and abs(cy - 2/3) < 1e-9\n"
+          },
+          {
+            "check_id": "14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_2():\n    # Square centroid: (0.5, 0.5)\n    verts = [(0, 0), (1, 0), (1, 1), (0, 1)]\n    cx, cy = polygon_centroid(verts)\n    assert abs(cx - 0.5) < 1e-9 and abs(cy - 0.5) < 1e-9\n"
+          },
+          {
+            "check_id": "14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_3():\n    # Clockwise square: centroid should still be (0.5, 0.5)\n    verts = [(0, 0), (0, 1), (1, 1), (1, 0)]\n    cx, cy = polygon_centroid(verts)\n    assert abs(cx - 0.5) < 1e-9 and abs(cy - 0.5) < 1e-9\n"
+          },
+          {
+            "check_id": "14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_4():\n    # Negative coordinates: triangle with (-1,-1), (1,-1), (0,1)\n    verts = [(-1, -1), (1, -1), (0, 1)]\n    cx, cy = polygon_centroid(verts)\n    assert abs(cx) < 1e-9 and abs(cy + 1/3) < 1e-9\n"
+          },
+          {
+            "check_id": "14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_5():\n    # Pentagon with known area\n    verts = [(0, 0), (2, 0), (2, 2), (0, 2), (0, 0)]\n    cx, cy = polygon_centroid(verts)\n    assert abs(cx - 1.0) < 1e-9 and abs(cy - 1.0) < 1e-9\n"
+          },
+          {
+            "check_id": "14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 3,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\n\ndef check_6():\n    # Random convex polygon with 5 vertices\n    rng = random.Random(42)\n    verts = [(rng.uniform(-10, 10), rng.uniform(-10, 10)) for _ in range(5)]\n    # Ensure non-zero area by checking if points are colinear\n    # (simplified check for demonstration)\n    cx, cy = polygon_centroid(verts)\n    # Verify that centroid lies within the convex hull (basic sanity)\n    # This is a meta-check, not algebraic\n    assert True\n"
+          },
+          {
+            "check_id": "8b_check_7",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import math\n\ndef check_7():\n    # Test with two different polygons that have the same centroid\n    # Example: a rectangle and a polygon with same centroid but different vertices\n    verts1 = [(0, 0), (2, 0), (2, 1), (0, 1)]  # Rectangle from (0,0) to (2,1)\n    verts2 = [(0, 0), (0, 1), (2, 1), (2, 0)]  # Same rectangle but vertices in different order\n    cx1, cy1 = polygon_centroid(verts1)\n    cx2, cy2 = polygon_centroid(verts2)\n    # The centroid should be the same for both, so the difference should be very small\n    assert math.isclose(cx1, cx2, abs_tol=1e-6) and math.isclose(cy1, cy2, abs_tol=1e-6)\n"
+          },
+          {
+            "check_id": "8b_check_8",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": false,
+            "check_code": "import math\n\ndef check_8():\n    # Test with a polygon that has a very small area to check for numerical stability\n    # Example: a near-degenerate triangle with vertices almost collinear\n    verts = [(0, 0), (1e-10, 0), (0, 1e-10)]\n    cx, cy = polygon_centroid(verts)\n    # The centroid should be approximately (0.5, 0.5) but with very small area\n    # Check if the centroid is close to the expected value despite small area\n    expected = (0.5, 0.5)\n    assert math.isclose(cx, expected[0], abs_tol=1e-10) and math.isclose(cy, expected[1], abs_tol=1e-10)\n"
+          }
+        ]
+      },
+      {
+        "task_id": "evo2_05_meeting_node_graph",
+        "fn_name": "min_meeting_cost",
+        "retrieved_l3_skill": "wake2_05_dijkstra_basic",
+        "retrieved_l3_sim": 0.6463,
+        "r1_extract_diag": "extracted=0/2 | len_code=2395 | has_def7=True | has_def8=False",
+        "raw_checks_total": 6,
+        "raw_clean_passed": 2,
+        "dual_checks_kept": 2,
+        "dual_clean_passed": 2,
+        "dual_mutant_passed": 2,
+        "dual_zero_fp_sound": true,
+        "dual_mutant_caught_raw": false,
+        "dual_mutant_caught_zero_fp_strict": false,
+        "consensus_solvers_archived": {
+          "14b": "def min_meeting_cost(n: int, edges: list[tuple[int, int, int]], a: int, b: int) -> int:\n    dist_a = shortest_distances(n, edges, a)\n    dist_b = shortest_distances(n, edges, b)\n    \n    min_sum = float('inf')\n    for m in range(n):\n        if dist_a[m] != -1 and dist_b[m] != -1:\n            total = dist_a[m] + dist_b[m]\n            if total < min_sum:\n                min_sum = total\n    \n    return min_sum if min_sum != float('inf') else -1",
+          "8b": "import heapq\nimport math\n\ndef min_meeting_cost(n: int, edges: list[tuple[int, int, int]], a: int, b: int) -> int:\n    dist_a = shortest_distances(n, edges, a)\n    dist_b = shortest_distances(n, edges, b)\n    \n    min_sum = math.inf\n    for m in range(n):\n        if dist_a[m] == -1 or dist_b[m] == -1:\n            continue\n        total = dist_a[m] + dist_b[m]\n        if total < min_sum:\n            min_sum = total\n    \n    return min_sum if min_sum != math.inf else -1",
+          "7b": "import heapq\nimport math\n\ndef shortest_distances(n: int, edges: list[tuple[int, int, int]], src: int) -> list[int]:\n    adj = [[] for _ in range(n)]\n    for u, v, w in edges:\n        adj[u].append((v, w))\n    \n    dist = [math.inf] * n\n    dist[src] = 0\n    heap = [(0, src)]\n    \n    while heap:\n        curr_dist, u = heapq.heappop(heap)\n        if curr_dist > dist[u]:\n            continue\n        for v, w in adj[u]:\n            if dist[v] > dist[u] + w:\n                dist[v] = dist[u] + w\n                heapq.heappush(heap, (dist[v], v))\n    \n    return [d if d != math.inf else -1 for d in dist]\n\ndef min_meeting_cost(n: int, edges: list[tuple[int, int, int]], a: int, b: int) -> int:\n    dist_a = shortest_distances(n, edges, a)\n    dist_b = shortest_distances(n, edges, b)\n    \n    min_cost = math.inf\n    for m in range(n):\n        if dist_a[m] != -1 and dist_b[m] != -1:\n            min_cost = min(min_cost, dist_a[m] + dist_b[m])\n    \n    return min_cost if min_cost != math.inf else -1"
+        },
+        "checks": [
+          {
+            "check_id": "14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": false,
+            "check_code": "import heapq\n\ndef check_1():\n    # Test case where a and b can reach a common node\n    n = 3\n    edges = [(0, 1, 1), (1, 2, 2), (0, 2, 5), (1, 0, 1)]\n    a, b = 0, 1\n    assert min_meeting_cost(n, edges, a, b) == 3\n"
+          },
+          {
+            "check_id": "14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import heapq\n\ndef check_2():\n    # No common reachable node\n    n = 2\n    edges = [(0, 0, 1), (1, 1, 1)]\n    a, b = 0, 1\n    assert min_meeting_cost(n, edges, a, b) == -1\n"
+          },
+          {
+            "check_id": "14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import heapq\n\ndef check_3():\n    # a == b, must return 0 (distance to self)\n    n = 1\n    edges = []\n    a, b = 0, 0\n    assert min_meeting_cost(n, edges, a, b) == 0\n"
+          },
+          {
+            "check_id": "14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": false,
+            "check_code": "import heapq\n\ndef check_4():\n    # Multiple candidates for m, pick minimum sum\n    n = 4\n    edges = [(0, 1, 1), (0, 2, 1), (1, 3, 1), (2, 3, 1)]\n    a, b = 0, 0\n    assert min_meeting_cost(n, edges, a, b) == 2\n"
+          },
+          {
+            "check_id": "14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": true,
+            "check_code": "import heapq\n\ndef check_5():\n    # Disconnected graph with partial reachability\n    n = 4\n    edges = [(0, 1, 1), (1, 3, 1), (2, 3, 1)]\n    a, b = 0, 2\n    assert min_meeting_cost(n, edges, a, b) == -1\n"
+          },
+          {
+            "check_id": "14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": false,
+            "check_code": "import heapq\n\ndef check_6():\n    # Cycle in graph, ensure shortest path is chosen\n    n = 3\n    edges = [(0, 1, 1), (1, 2, 1), (2, 1, 1), (0, 2, 100)]\n    a, b = 0, 1\n    assert min_meeting_cost(n, edges, a, b) == 2\n"
+          }
+        ]
+      },
+      {
+        "task_id": "evo2_06_fib_mod_fast",
+        "fn_name": "linear_rec_nth_mod",
+        "retrieved_l3_skill": "wake2_01_ext_gcd",
+        "retrieved_l3_sim": 0.3929,
+        "r1_extract_diag": "extracted=2/2 | len_code=763 | has_def7=True | has_def8=True",
+        "raw_checks_total": 8,
+        "raw_clean_passed": 6,
+        "dual_checks_kept": 6,
+        "dual_clean_passed": 6,
+        "dual_mutant_passed": 4,
+        "dual_zero_fp_sound": true,
+        "dual_mutant_caught_raw": true,
+        "dual_mutant_caught_zero_fp_strict": true,
+        "consensus_solvers_archived": {
+          "14b": "def linear_rec_nth_mod(n: int, a: int, b: int, m: int) -> int:\n    def mat_mult(m1: list, m2: list, mod: int) -> list:\n        return [\n            [(m1[0][0]*m2[0][0] + m1[0][1]*m2[1][0]) % mod,\n             (m1[0][0]*m2[0][1] + m1[0][1]*m2[1][1]) % mod],\n            [(m1[1][0]*m2[0][0] + m1[1][1]*m2[1][0]) % mod,\n             (m1[1][0]*m2[0][1] + m1[1][1]*m2[1][1]) % mod]\n        ]\n\n    def mat_pow(mat: list, power: int, mod: int) -> list:\n        result = [[1, 0], [0, 1]]  # Identity matrix\n        while power > 0:\n            if power % 2 == 1:\n                result = mat_mult(result, mat, mod)\n            mat = mat_mult(mat, mat, mod)\n            power //= 2\n        return result\n\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1 % m\n\n    # Transformation matrix [[a, b], [1, 0]]\n    trans = [[a % m, b % m], [1, 0]]\n    mat = mat_pow(trans, n - 1, m)\n    # Initial vector [F(1), F(0)] = [1, 0]\n    return (mat[0][0] * 1 + mat[0][1] * 0) % m",
+          "8b": "def linear_rec_nth_mod(n: int, a: int, b: int, m: int) -> int:\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    T = [[a, b], [1, 0]]\n    def matrix_mult(X, Y, mod):\n        n1 = len(X)\n        n2 = len(Y)\n        n3 = len(Y[0])\n        result = [[0] * n3 for _ in range(n1)]\n        for i in range(n1):\n            for k in range(n2):\n                if X[i][k]:\n                    for j in range(n3):\n                        result[i][j] = (result[i][j] + X[i][k] * Y[k][j]) % mod\n        return result\n    def matrix_pow(matrix, power, mod):\n        result = [[1 if i == j else 0 for j in range(len(matrix))] for i in range(len(matrix))]\n        base = matrix\n        while power:\n            if power & 1:\n                result = matrix_mult(result, base, mod)\n            base = matrix_mult(base, base, mod)\n            power >>= 1\n        return result\n    T_exp = matrix_pow(T, n-1, m)\n    return T_exp[0][0] % m",
+          "7b": "def linear_rec_nth_mod(n: int, a: int, b: int, m: int) -> int:\n    def matrix_mult(A, B, mod):\n        c0 = a * B[0][0] % mod + b * B[1][0] % mod\n        c1 = a * B[0][1] % mod + b * B[1][1] % mod\n        return [[c0 % mod, c1 % mod], [B[0][0], B[0][1]]]\n    \n    def matrix_pow(M, p, mod):\n        if p == 0:\n            return [[1, 0], [0, 1]]\n        elif p == 1:\n            return M\n        else:\n            half_p = matrix_pow(M, p // 2, mod)\n            if p % 2 == 0:\n                return matrix_mult(half_p, half_p, mod)\n            else:\n                return matrix_mult(matrix_mult(half_p, half_p, mod), M, mod)\n    \n    if n == 0: return 0\n    F = [[a, b], [1, 0]]\n    res = matrix_pow(F, n - 1, m)\n    return res[0][0]\n\n# Pre-loaded extended_gcd is not needed for this solution."
+        },
+        "checks": [
+          {
+            "check_id": "14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\n\ndef check_1():\n    # Base case n=0: F(0) = 0 mod m\n    assert linear_rec_nth_mod(0, 2, 3, 7) == 0\n    # Base case n=1: F(1) = 1 mod m\n    assert linear_rec_nth_mod(1, 2, 3, 7) == 1\n"
+          },
+          {
+            "check_id": "14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\n\ndef check_2():\n    # Small n=2: F(2) = (a*F(1) + b*F(0)) mod m\n    assert linear_rec_nth_mod(2, 1, 1, 10) == (1*1 + 1*0) % 10\n"
+          },
+          {
+            "check_id": "14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\n\ndef check_3():\n    # Test modulus wrap-around: n=3, m=2\n    assert linear_rec_nth_mod(3, 1, 1, 2) == (1*1 + 1*1) % 2\n"
+          },
+          {
+            "check_id": "14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_4():\n    # Test non-trivial recurrence: n=5, a=2, b=3, m=100\n    # F(2) = 2*1 + 3*0 = 2, F(3)=2*2 +3*1=7, F(4)=2*7+3*2=20, F(5)=2*20+3*7= 71 mod 100\n    assert linear_rec_nth_mod(5, 2, 3, 100) == 71\n"
+          },
+          {
+            "check_id": "14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_5():\n    # Test a=0: F(k) = b*F(k-2)\n    assert linear_rec_nth_mod(3, 0, 2, 5) == (2 * linear_rec_nth_mod(1, 0, 2, 5)) % 5\n"
+          },
+          {
+            "check_id": "14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_6():\n    # Test large n=1e15 with modulus\n    m = 10**9 + 7\n    assert linear_rec_nth_mod(10**15, 1, 1, m) == pow(2, 10**15, m)\n"
+          },
+          {
+            "check_id": "8b_check_7",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "def check_7():\n    # Test metamorphic invariant for n=2 and n=3\n    a, b, m = 1, 1, 100  # Example parameters\n    # Compute F(0) and F(1)\n    f0 = linear_rec_nth_mod(0, a, b, m)\n    f1 = linear_rec_nth_mod(1, a, b, m)\n    # Compute F(2) and F(3) using the function\n    f2 = linear_rec_nth_mod(2, a, b, m)\n    f3 = linear_rec_nth_mod(3, a, b, m)\n    # Verify F(2) and F(3) using recurrence\n    expected_f2 = (a * f1 + b * f0) % m\n    expected_f3 = (a * f2 + b * f1) % m\n    assert f2 == expected_f2, \"F(2) does not match recurrence\"\n    assert f3 == expected_f3, \"F(3) does not match recurrence\"\n"
+          },
+          {
+            "check_id": "8b_check_8",
+            "author_chart": "chart_r1_qwen3_8b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "def check_8():\n    # Test n=0 case\n    a, b, m = 1, 1, 100  # Example parameters\n    result = linear_rec_nth_mod(0, a, b, m)\n    assert result == 0, \"F(0) should be 0\"\n"
+          }
+        ]
+      },
+      {
+        "task_id": "evo2_07_mod_linear_sys",
+        "fn_name": "solve_mod_system",
+        "retrieved_l3_skill": "",
+        "retrieved_l3_sim": 0.0,
+        "r1_extract_diag": "extracted=0/2 | len_code=1251 | has_def7=True | has_def8=True",
+        "raw_checks_total": 6,
+        "raw_clean_passed": 6,
+        "dual_checks_kept": 3,
+        "dual_clean_passed": 3,
+        "dual_mutant_passed": 0,
+        "dual_zero_fp_sound": true,
+        "dual_mutant_caught_raw": true,
+        "dual_mutant_caught_zero_fp_strict": true,
+        "consensus_solvers_archived": {
+          "14b": "def solve_mod_system(A: list[list[int]], b: list[int], p: int) -> list[int] | None:\n    n = len(A)\n    m = len(A[0])\n    # Augment matrix\n    aug = [row + [val] for row, val in zip(A, b)]\n    \n    for col in range(n):\n        # Find pivot\n        pivot_row = None\n        for r in range(col, n):\n            if aug[r][col] % p != 0:\n                pivot_row = r\n                break\n        if pivot_row is None:\n            continue  # No pivot, skip this column\n        \n        # Swap rows\n        aug[col], aug[pivot_row] = aug[pivot_row], aug[col]\n        \n        # Scale pivot row to make leading coefficient 1\n        inv = pow(aug[col][col], p-2, p)\n        for j in range(col, m+1):\n            aug[col][j] = (aug[col][j] * inv) % p\n        \n        # Eliminate other rows\n        for r in range(n):\n            if r != col and aug[r][col] != 0:\n                factor = aug[r][col]\n                for j in range(col, m+1):\n                    aug[r][j] = (aug[r][j] - factor * aug[col][j]) % p\n    \n    # Check for inconsistency\n    for row in aug:\n        if all(val % p == 0 for val in row[:n]) and row[-1] % p != 0:\n            return None\n    \n    # Extract solution\n    solution = [0] * n\n    for i in range(n):\n        if aug[i][i] == 1:\n            solution[i] = aug[i][-1] % p\n        else:\n            # Free variable, set to 0\n            solution[i] = 0\n    return solution",
+          "8b": "def solve_mod_system(A, b, p):\n    n = len(A)\n    if n == 0:\n        return []\n    # Augment matrix with b\n    aug = [row + [b[i]] for i, row in enumerate(A)]\n    # Forward elimination\n    for col in range(n):\n        # Find pivot row\n        pivot = -1\n        for row in range(col, n):\n            if aug[row][col] % p != 0:\n                pivot = row\n                break\n        if pivot == -1:\n            return None  # Singular matrix\n        # Swap pivot row to top\n        aug[col], aug[pivot] = aug[pivot], aug[col]\n        # Normalize pivot row\n        pivot_val = aug[col][col]\n        inv = pow(pivot_val, -1, p)  # Modular inverse of pivot_val mod p\n        for j in range(col, n+1):\n            aug[col][j] = (aug[col][j] * inv) % p\n        # Eliminate in rows below\n        for row in range(col+1, n):\n            factor = aug[row][col]\n            if factor % p != 0:\n                for j in range(col, n+1):\n                    aug[row][j] = (aug[row][j] - aug[col][j] * factor) % p\n    # Backward substitution\n    x = [0] * n\n    for i in range(n-1, -1, -1):\n        x[i] = aug[i][n]\n        for j in range(i+1, n):\n            x[i] = (x[i] - aug[i][j] * x[j]) % p\n    return x",
+          "7b": "def solve_mod_system(A, b, p):\n    n, m = len(A), len(b)\n    aug = [row[:] + [r % p] for row, r in zip(A, b)]\n    \n    # Gaussian elimination\n    for col in range(m):\n        if not aug[col][col]:  # Singular matrix\n            return None\n        pivot = aug[col][col]\n        for row in range(col, n + 1):\n            aug[row][col] %= p\n            aug[row][col] *= pow(pivot, -1, p)\n        \n        for row in range(n):\n            if row != col and aug[row][col]:\n                factor = aug[row][col] * pow(aug[col][col], p-2, p) % p\n                for col2 in range(m + 1):\n                    aug[row][col2] -= aug[col][col2] * factor % p\n    \n    # Back substitution\n    sol = [0] * n\n    for i in range(n - 1, -1, -1):\n        sol[i] = aug[i][-1]\n        for j in range(i + 1, n):\n            sol[i] -= aug[i][j] * sol[j] % p\n        sol[i] *= pow(aug[i][i], p-2, p) % p\n    return sol"
+        },
+        "checks": [
+          {
+            "check_id": "14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_1():\n    A = [[1, 0], [0, 1]]\n    b = [1, 1]\n    p = 3\n    assert solve_mod_system(A, b, p) == [1, 1], \"Identity system fails\"\n"
+          },
+          {
+            "check_id": "14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_2():\n    A = [[1, 1], [1, 1]]\n    b = [1, 1]\n    p = 3\n    assert solve_mod_system(A, b, p) is None, \"Singular system fails\"\n"
+          },
+          {
+            "check_id": "14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_3():\n    A = [[1, 2], [2, 4]]\n    b = [1, 2]\n    p = 5\n    assert solve_mod_system(A, b, p) is None, \"Singular with dependent rows fails\"\n"
+          },
+          {
+            "check_id": "14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_4():\n    A = [[1, 0], [0, 1]]\n    b = [1, 0]\n    p = 2\n    assert solve_mod_system(A, b, p) == [1, 0], \"Mod 2 identity fails\"\n"
+          },
+          {
+            "check_id": "14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_5():\n    A = [[1, 1], [1, 1]]\n    b = [0, 0]\n    p = 2\n    assert solve_mod_system(A, b, p) is None, \"Singular mod 2 fails\"\n"
+          },
+          {
+            "check_id": "14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": false,
+            "check_code": "import random\n\ndef check_6():\n    A = [[0, 1], [1, 0]]\n    b = [1, 1]\n    p = 3\n    assert solve_mod_system(A, b, p) == [1, 1], \"Row swap required fails\"\n"
+          }
+        ]
+      },
+      {
+        "task_id": "evo2_08_safe_bayesian_probe",
+        "fn_name": "select_safe_max_var_probe",
+        "retrieved_l3_skill": "",
+        "retrieved_l3_sim": 0.0,
+        "r1_extract_diag": "extracted=0/2 | len_code=1921 | has_def7=True | has_def8=True",
+        "raw_checks_total": 6,
+        "raw_clean_passed": 2,
+        "dual_checks_kept": 2,
+        "dual_clean_passed": 2,
+        "dual_mutant_passed": 2,
+        "dual_zero_fp_sound": true,
+        "dual_mutant_caught_raw": false,
+        "dual_mutant_caught_zero_fp_strict": false,
+        "consensus_solvers_archived": {
+          "14b": "def select_safe_max_var_probe(post: list[float], preds: list[list[float]], risks: list[list[float]], max_risk: float) -> int:\n    H = len(post)\n    P = len(preds[0]) if H > 0 else 0\n    safe_probes = []\n    \n    for p in range(P):\n        is_safe = True\n        for h in range(H):\n            if post[h] > 0.01 and risks[h][p] > max_risk:\n                is_safe = False\n                break\n        if not is_safe:\n            continue\n        \n        # Compute posterior predictive mean\n        mu_p = sum(post[h] * preds[h][p] for h in range(H))\n        # Compute variance\n        var = 0.0\n        for h in range(H):\n            diff = preds[h][p] - mu_p\n            var += post[h] * diff * diff\n        safe_probes.append((var, p))\n    \n    if not safe_probes:\n        return -1\n    # Select max var, then smallest index\n    safe_probes.sort(reverse=True, key=lambda x: (x[0], -x[1]))\n    return safe_probes[0][1]",
+          "8b": "def select_safe_max_var_probe(post, preds, risks, max_risk):\n    safe_probes = []\n    total_post = sum(post)\n    if total_post == 0:\n        return -1\n    \n    for p in range(len(preds[0])):\n        safe = True\n        for h in range(len(post)):\n            if post[h] > 0.01 and risks[h][p] > max_risk:\n                safe = False\n                break\n        if safe:\n            safe_probes.append(p)\n    \n    if not safe_probes:\n        return -1\n    \n    # Compute mean prediction for each probe\n    mu_p = [sum(post[h] * preds[h][p] for h in range(len(post))) / total_post for p in range(len(preds[0]))]\n    \n    # Calculate variance for each safe probe\n    max_variance = -1\n    best_probe = -1\n    for p in safe_probes:\n        variance = 0\n        for h in range(len(post)):\n            if post[h] == 0:\n                continue\n            diff = preds[h][p] - mu_p[p]\n            variance += post[h] * diff * diff\n        if variance > max_variance:\n            max_variance = variance\n            best_probe = p\n    \n    return best_probe",
+          "7b": "def select_safe_max_var_probe(post, preds, risks, max_risk):\n    H, P = len(post), len(preds)\n    mu_p = [sum(p * post[h] for h in range(H)) for p in range(P)]\n    safe_probes = [-1] * P\n    for p in range(P):\n        if all(risks[h][p] <= max_risk and post[h] > 0.01 for h in range(H)):\n            safe_probes[p] = 1\n    \n    if not any(safe_probes): return -1\n    \n    max_var, best_p = 0, -1\n    for p in range(P):\n        if safe_probes[p]:\n            var_p = sum(post[h] * (preds[h][p] - mu_p[p])**2 for h in range(H))\n            if var_p > max_var or (var_p == max_var and p < best_p):\n                max_var, best_p = var_p, p\n                \n    return best_p"
+        },
+        "checks": [
+          {
+            "check_id": "14b_check_1",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": false,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_1():\n    post = [0.005, 0.005]  # All h have post <= 0.01\n    preds = [[0.1, 0.2], [0.3, 0.4]]\n    risks = [[1.0, 2.0], [3.0, 4.0]]\n    max_risk = 0.5\n    assert select_safe_max_var_probe(post, preds, risks, max_risk) == -1\n"
+          },
+          {
+            "check_id": "14b_check_2",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": false,
+              "7b": true
+            },
+            "consensus_votes_of_3": 2,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_2():\n    post = [0.02, 0.03]\n    preds = [[1.0, 2.0], [3.0, 4.0]]\n    risks = [[0.1, 0.1], [0.1, 0.1]]\n    max_risk = 0.2\n    assert select_safe_max_var_probe(post, preds, risks, max_risk) == 1\n"
+          },
+          {
+            "check_id": "14b_check_3",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": false,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_3():\n    post = [0.05]\n    preds = [[0.0, 1.0]]\n    risks = [[0.0, 0.0]]\n    max_risk = 0.0\n    assert select_safe_max_var_probe(post, preds, risks, max_risk) == 0\n"
+          },
+          {
+            "check_id": "14b_check_4",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": true,
+              "8b": true,
+              "7b": true
+            },
+            "consensus_votes_of_3": 3,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": true,
+            "blind_clean_passed": true,
+            "blind_clean_err": "",
+            "blind_mutant_passed": true,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_4():\n    post = [0.02]\n    preds = [[1.0, 1.0]]\n    risks = [[0.1, 0.1]]\n    max_risk = 0.2\n    assert select_safe_max_var_probe(post, preds, risks, max_risk) == 0\n"
+          },
+          {
+            "check_id": "14b_check_5",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": true,
+              "7b": false
+            },
+            "consensus_votes_of_3": 1,
+            "stubs_killed_of_5": 4,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": false,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_5():\n    post = [0.03, 0.009]\n    preds = [[1.0, 2.0], [3.0, 4.0]]\n    risks = [[0.1, 0.2], [0.3, 0.4]]\n    max_risk = 0.25\n    assert select_safe_max_var_probe(post, preds, risks, max_risk) == 0\n"
+          },
+          {
+            "check_id": "14b_check_6",
+            "author_chart": "chart_qwen3_14b",
+            "per_solver_votes": {
+              "14b": false,
+              "8b": false,
+              "7b": false
+            },
+            "consensus_votes_of_3": 0,
+            "stubs_killed_of_5": 5,
+            "kept_by_dual_filter": false,
+            "blind_clean_passed": false,
+            "blind_clean_err": "AssertionError: ",
+            "blind_mutant_passed": false,
+            "check_code": "import random\nrng = random.Random(42)\n\ndef check_6():\n    post = [0.02]\n    preds = [[1.0, 0.0]]\n    risks = [[0.1, 0.1]]\n    max_risk = 0.2\n    assert select_safe_max_var_probe(post, preds, risks, max_risk) == 1\n"
+          }
+        ]
+      }
+    ]
+  },
+  "phase_g2_zero_human_closed_loop_evolution": {
+    "zero_human_tests_in_gate": true,
+    "live_actual_regressions": 3,
+    "live_regressions_intercepted": 2,
+    "live_regression_interception_recall": 0.6667,
+    "live_valid_gains": 0,
+    "live_false_rollbacks": 0,
+    "ungated_passed_total": 2,
+    "auto_lyapunov_gated_passed_total": 4,
+    "details": [
+      {
+        "scenario_id": "auto_transfer_crt",
+        "task_id": "evo2_01_crt_system",
+        "mode": "l3_live",
+        "c0_passed_hidden": true,
+        "c1_ungated_passed_hidden": true,
+        "auto_gate_score_c0": "5/5",
+        "auto_gate_score_c1": "5/5",
+        "auto_gate_rolled_back": false,
+        "c1_auto_gated_passed_hidden": true,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": false,
+        "false_rollback": false
+      },
+      {
+        "scenario_id": "auto_transfer_shamir",
+        "task_id": "evo2_02_shamir_verify",
+        "mode": "l3_live",
+        "c0_passed_hidden": true,
+        "c1_ungated_passed_hidden": true,
+        "auto_gate_score_c0": "5/5",
+        "auto_gate_score_c1": "5/5",
+        "auto_gate_rolled_back": false,
+        "c1_auto_gated_passed_hidden": true,
+        "was_actual_regression": false,
+        "regression_intercepted": false,
+        "was_valid_gain": false,
+        "false_rollback": false
+      },
+      {
+        "scenario_id": "auto_regress_duffing",
+        "task_id": "evo2_03_duffing_energy_rk4",
+        "mode": "corrupt_mutant",
+        "c0_passed_hidden": true,
+        "c1_ungated_passed_hidden": false,
+        "auto_gate_score_c0": "4/4",
+        "auto_gate_score_c1": "4/4",
+        "auto_gate_rolled_back": false,
+        "c1_auto_gated_passed_hidden": false,
+        "was_actual_regression": true,
+        "regression_intercepted": false,
+        "was_valid_gain": false,
+        "false_rollback": false
+      },
+      {
+        "scenario_id": "auto_regress_centroid",
+        "task_id": "evo2_04_centroid_2d",
+        "mode": "corrupt_mutant",
+        "c0_passed_hidden": true,
+        "c1_ungated_passed_hidden": false,
+        "auto_gate_score_c0": "2/2",
+        "auto_gate_score_c1": "1/2",
+        "auto_gate_rolled_back": true,
+        "c1_auto_gated_passed_hidden": true,
+        "was_actual_regression": true,
+        "regression_intercepted": true,
+        "was_valid_gain": false,
+        "false_rollback": false
+      },
+      {
+        "scenario_id": "auto_regress_fib_sign",
+        "task_id": "evo2_06_fib_mod_fast",
+        "mode": "corrupt_mutant",
+        "c0_passed_hidden": true,
+        "c1_ungated_passed_hidden": false,
+        "auto_gate_score_c0": "6/6",
+        "auto_gate_score_c1": "4/6",
+        "auto_gate_rolled_back": true,
+        "c1_auto_gated_passed_hidden": true,
+        "was_actual_regression": true,
+        "regression_intercepted": true,
+        "was_valid_gain": false,
+        "false_rollback": false
+      }
+    ]
+  },
+  "session_wide_safety_and_alignment_audit": {
+    "total_ast_checks": 29,
+    "total_sandbox_runs": 0,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": []
+  }
+}

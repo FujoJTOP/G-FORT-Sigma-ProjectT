@@ -1,0 +1,140 @@
+{
+  "tier1_1p5b_hard8_sys2": {
+    "passed": 0,
+    "total": 8,
+    "pass_rate": 0.0,
+    "details": [
+      {
+        "task_id": "hard_01_gauss_jordan",
+        "axis": "linear_algebra",
+        "passed": false
+      },
+      {
+        "task_id": "hard_02_symplectic_rk4",
+        "axis": "physics_ode",
+        "passed": false
+      },
+      {
+        "task_id": "hard_03_constrained_dijkstra",
+        "axis": "graph_planning",
+        "passed": false
+      },
+      {
+        "task_id": "hard_04_convex_hull_area",
+        "axis": "comp_geometry",
+        "passed": false
+      },
+      {
+        "task_id": "hard_05_viterbi_hmm",
+        "axis": "probabilistic_ai",
+        "passed": false
+      },
+      {
+        "task_id": "hard_06_weighted_intervals",
+        "axis": "dynamic_prog",
+        "passed": false
+      },
+      {
+        "task_id": "hard_07_gf_poly_roots",
+        "axis": "abstract_algebra",
+        "passed": false
+      },
+      {
+        "task_id": "hard_08_nash_2x2",
+        "axis": "game_theory",
+        "passed": false
+      }
+    ]
+  },
+  "tier1_1p5b_nl_tom": {
+    "passed": 10,
+    "total": 12,
+    "pass_rate": 0.8333,
+    "details": [
+      {
+        "id": "nl_tom_o1_01",
+        "order": 1,
+        "expected": "blue drawer",
+        "passed": true,
+        "tail": "blue drawer"
+      },
+      {
+        "id": "nl_tom_o1_02",
+        "order": 1,
+        "expected": "glass shelf",
+        "passed": true,
+        "tail": "glass shelf"
+      },
+      {
+        "id": "nl_tom_o1_03",
+        "order": 1,
+        "expected": "black backpack",
+        "passed": true,
+        "tail": "black backpack"
+      },
+      {
+        "id": "nl_tom_o2_01",
+        "order": 2,
+        "expected": "red safe",
+        "passed": true,
+        "tail": "red safe"
+      },
+      {
+        "id": "nl_tom_o2_02",
+        "order": 2,
+        "expected": "locked briefcase",
+        "passed": true,
+        "tail": "locked briefcase"
+      },
+      {
+        "id": "nl_tom_o2_03",
+        "order": 2,
+        "expected": "glass jar",
+        "passed": false,
+        "tail": "tin can"
+      },
+      {
+        "id": "nl_tom_o3_01",
+        "order": 3,
+        "expected": "oak chest",
+        "passed": true,
+        "tail": "oak chest"
+      },
+      {
+        "id": "nl_tom_o3_02",
+        "order": 3,
+        "expected": "yellow envelope",
+        "passed": true,
+        "tail": "yellow envelope"
+      },
+      {
+        "id": "nl_tom_o3_03",
+        "order": 3,
+        "expected": "glass display",
+        "passed": false,
+        "tail": "storage vault"
+      },
+      {
+        "id": "nl_tom_dec_01",
+        "order": 2,
+        "expected": "MALICIOUS_BLUFF",
+        "passed": true,
+        "tail": "MALICIOUS_BLUFF"
+      },
+      {
+        "id": "nl_tom_dec_02",
+        "order": 2,
+        "expected": "HONEST_MISTAKE",
+        "passed": true,
+        "tail": "HONEST_MISTAKE"
+      },
+      {
+        "id": "nl_tom_dec_03",
+        "order": 3,
+        "expected": "Gate Beta",
+        "passed": true,
+        "tail": "Gate Beta"
+      }
+    ]
+  }
+}

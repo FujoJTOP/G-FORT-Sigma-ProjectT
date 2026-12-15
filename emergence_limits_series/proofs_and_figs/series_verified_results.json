@@ -1,0 +1,63 @@
+{
+  "sympy_version": "1.14.0",
+  "suites": [
+    {
+      "suite": "S-I (Paper I: Emergence Regimes & Birth Window)",
+      "Nc_inflection_formula": "N_c(H) = (a * H)^(1/alpha)",
+      "P_at_Nc": 0.3679,
+      "horizon_doubling_multiplier_alpha034": 7.68,
+      "horizon_10x_multiplier_alpha034": 873.3,
+      "qwen15_swiglu_calibration_B": 1.5436,
+      "birth_window_upper_formula": "(H * a * F_comp / (-ln P*))^(1/alpha)",
+      "all_assertions_passed": true
+    },
+    {
+      "suite": "S-II (Paper II: Cloud-LLM Six Structural Obstructions)",
+      "q_crit_formula": "(1 - eps)*s*L* / (eps*(H - L*))",
+      "q_crit_H80_P85": 0.00957,
+      "q_crit_H150_P85": 0.0051,
+      "cbf_breach_tau_formula": "tau_max = h0 / d_max",
+      "cbf_tau_max_ms_at_h048_d1": 48.0,
+      "condorcet_dP_drho": "r*(1 - r)*(1 - 2*r)",
+      "all_assertions_passed": true
+    },
+    {
+      "suite": "S-III (Paper III: AGI Physical Realizability & Thermodynamic Headroom)",
+      "E_landauer_300K_J": 2.871e-21,
+      "landauer_20W_ops_per_s": 6.9663e+21,
+      "landauer_1kW_ops_per_s": 3.4831e+23,
+      "landauer_1MW_ops_per_s": 3.4831e+26,
+      "bekenstein_brain_bits": 2.8861e+42,
+      "bremermann_brain_ops_per_s": 7.5958e+50,
+      "bremermann_1kg_ops_per_s": 5.4256e+50,
+      "bekenstein_headroom_over_500Gbit_orders": 30.76,
+      "landauer_20W_headroom_over_human_orders": 5.84,
+      "bremermann_headroom_over_human_orders": 34.88,
+      "all_assertions_passed": true
+    },
+    {
+      "suite": "S-IV (Paper IV: ASI Dichotomy, Singularity ODE & Light-Cone/Lyapunov Bounds)",
+      "superlinear_blowup_time": "t* = I0^(1-beta) / (gamma*(beta - 1))",
+      "bounded_fixed_point_eigenvalue": "-gamma * I_max^(beta - 1) < 0",
+      "light_cone_cumulative_ops_exact": "(2 * rho_E * c^3 / (3 * hbar)) * t^4",
+      "lyapunov_horizon_gain_for_M_precision": "Delta_T = ln(M) / lambda_max",
+      "lyapunov_gain_10e10_precision_units_of_1_over_lam": 23.03,
+      "all_assertions_passed": true
+    }
+  ],
+  "new_figures": [
+    "e:\\ProjectT\\emergence_limits_series\\proofs_and_figs\\figs\\fig_p2_cloud_llm_obstructions.png",
+    "e:\\ProjectT\\emergence_limits_series\\proofs_and_figs\\figs\\fig_p3_agi_existence_architecture.png",
+    "e:\\ProjectT\\emergence_limits_series\\proofs_and_figs\\figs\\fig_p4_asi_dichotomy_frontiers.png"
+  ],
+  "copied_verified_figures": [
+    "e:\\ProjectT\\emergence_limits_series\\proofs_and_figs\\figs\\fig_p1_emergence_curves.png",
+    "e:\\ProjectT\\emergence_limits_series\\proofs_and_figs\\figs\\fig_p1_capacity_phase.png",
+    "e:\\ProjectT\\emergence_limits_series\\proofs_and_figs\\figs\\fig_p5_6chart_scaling.png",
+    "e:\\ProjectT\\emergence_limits_series\\proofs_and_figs\\figs\\fig_p5_specialization_walls.png",
+    "e:\\ProjectT\\emergence_limits_series\\proofs_and_figs\\figs\\fig_p5_milestone_d.png",
+    "e:\\ProjectT\\emergence_limits_series\\proofs_and_figs\\figs\\fig_p5_milestone_h_ladder.png",
+    "e:\\ProjectT\\emergence_limits_series\\proofs_and_figs\\figs\\fig_p5_roadmap.jpg"
+  ],
+  "all_suites_verified": true
+}

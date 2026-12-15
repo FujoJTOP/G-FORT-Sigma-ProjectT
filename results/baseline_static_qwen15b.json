@@ -1,0 +1,26 @@
+{
+  "model": "Static Qwen2.5-1.5B-Instruct (uncompressed 28L, 1.54B)",
+  "vram_mib": 3653.2,
+  "anchor": {
+    "passed": 4,
+    "total": 6,
+    "pass_rate": 0.6667,
+    "by_axis": {
+      "anchor": 0.6667
+    },
+    "elapsed_seconds": 23.8
+  },
+  "heldout": {
+    "passed": 6,
+    "total": 20,
+    "pass_rate": 0.3,
+    "by_axis": {
+      "algorithmic": 0.5,
+      "symbolic": 0.0,
+      "debugging": 0.25,
+      "compositional": 0.5,
+      "ood_reasoning": 0.25
+    },
+    "elapsed_seconds": 125.8
+  }
+}

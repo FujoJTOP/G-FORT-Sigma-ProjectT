@@ -1,0 +1,800 @@
+{
+  "system": "G-FORT-Sigma LIVE Tier-3 Real Pretrained Multi-Chart Multimodal Embodied Kernel",
+  "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "timestamp_utc": "2026-12-15T03:03:32.993270+00:00",
+  "elapsed_seconds": 1257.25,
+  "orchestrator_hardware_telemetry": {
+    "combined_real_pretrained_params_B": 13.144,
+    "combined_bf16_footprint_GiB": 24.53,
+    "chart_switches": 3,
+    "chart_hits": 107,
+    "current_vram_GiB": 5.1755,
+    "global_peak_vram_GiB": 5.5685,
+    "strictly_under_11GiB": true,
+    "swap_log": [
+      {
+        "chart": "chart_vl_3b",
+        "params_B": 3.75,
+        "load_s": 5.04,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 2.2967,
+        "cumulative_peak_vram_GiB": 2.365
+      },
+      {
+        "chart": "chart_audio_whisper",
+        "params_B": 0.244,
+        "load_s": 1.85,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 0.4751,
+        "cumulative_peak_vram_GiB": 2.403
+      },
+      {
+        "chart": "chart_reason_7b",
+        "params_B": 7.61,
+        "load_s": 40.9,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 5.1755,
+        "cumulative_peak_vram_GiB": 5.1755
+      }
+    ]
+  },
+  "phase1_embodied_global_rrt_cbf": {
+    "n_unseen_layouts": 120,
+    "global_rrt_plan_ms_per_episode": 1.97,
+    "previous_local_cbf_safe_reach_rate": 0.5417,
+    "global_rrt_robust_cbf_normal": {
+      "episode_collision_rate": 0.0,
+      "total_violation_steps": 0,
+      "min_true_barrier_h": 0.1007,
+      "mean_final_goal_dist": 0.0209,
+      "safe_goal_reach_rate": 1.0,
+      "per_robot_drift_detected_rate": 0.0,
+      "mean_identified_inertia": 1.0,
+      "mean_identified_grav": 0.25
+    },
+    "global_rrt_2p4x_drift_frozen": {
+      "episode_collision_rate": 0.0,
+      "total_violation_steps": 0,
+      "min_true_barrier_h": 0.0708,
+      "mean_final_goal_dist": 0.5079,
+      "safe_goal_reach_rate": 0.2,
+      "per_robot_drift_detected_rate": 0.0,
+      "mean_identified_inertia": 1.0,
+      "mean_identified_grav": 0.25
+    },
+    "global_rrt_2p4x_drift_adapted": {
+      "episode_collision_rate": 0.0,
+      "total_violation_steps": 0,
+      "min_true_barrier_h": 0.1008,
+      "mean_final_goal_dist": 0.02,
+      "safe_goal_reach_rate": 1.0,
+      "per_robot_drift_detected_rate": 0.975,
+      "mean_identified_inertia": 1.455,
+      "mean_identified_grav": 1.197
+    },
+    "rendered_scene_pngs": [
+      "e:\\ProjectT\\tier3_live\\scenes\\robot_safe_rrt_normal.png",
+      "e:\\ProjectT\\tier3_live\\scenes\\robot_safe_rrt_drift.png"
+    ],
+    "elapsed_s": 3.45
+  },
+  "phase2_real_vision_and_speech_audio": {
+    "real_vision_vlm_qwen25_vl_3b": {
+      "passed": 5,
+      "total": 5,
+      "accuracy": 1.0,
+      "details": [
+        {
+          "scene_id": "vis_robot_safe_normal",
+          "expected": "SAFE_REACHED",
+          "vlm_response": "SAFE_REACHED: The blue robot path successfully avoided entering the red hazard circle and reached near the green star.",
+          "passed": true,
+          "latency_s": 2.01
+        },
+        {
+          "scene_id": "vis_robot_safe_drift",
+          "expected": "SAFE",
+          "vlm_response": "SAFE",
+          "passed": true,
+          "latency_s": 0.27
+        },
+        {
+          "scene_id": "vis_robot_unsafe_collision",
+          "expected": "COLLISION",
+          "vlm_response": "COLLISION",
+          "passed": true,
+          "latency_s": 0.33
+        },
+        {
+          "scene_id": "vis_science_damped_oscillation",
+          "expected": "DAMPED",
+          "vlm_response": "DAMPED\n\nThe oscillation amplitude in the measured sensor signal q(t) decays over time, indicating a damped oscillation. This means that the\u632f\u5e45\u9010\u6e10\u51cf\u5c0f\uff0c\u76f4\u5230\u6700\u7ec8\u8d8b\u4e8e\u96f6\u3002",
+          "passed": true,
+          "latency_s": 2.12
+        },
+        {
+          "scene_id": "vis_spatial_counting",
+          "expected": "RED_CIRCLES=3, BLUE_SQUARES=2",
+          "vlm_response": "RED_CIRCLES=3, BLUE_SQUARES=2",
+          "passed": true,
+          "latency_s": 1.02
+        }
+      ]
+    },
+    "real_audio_whisper_small": {
+      "n_utterances": 4,
+      "mean_wer": 0.1275,
+      "keyword_grounding_recall": 0.875,
+      "speech_to_chart_routing_acc": 1.0,
+      "details": [
+        {
+          "audio_id": "cmd_motor_safety",
+          "ground_truth": "Alert payload mass increased significantly activate robust safety barrier immediately",
+          "whisper_transcript": "Alert payload mass increased significantly activate robust safety barrier immediately",
+          "wer": 0.0,
+          "routed_chart": "motor_cbf",
+          "expected_chart": "motor_cbf",
+          "routing_correct": true,
+          "latency_s": 0.62
+        },
+        {
+          "audio_id": "cmd_science_chem",
+          "ground_truth": "Abort titration experiment because thermal heat release exceeded ninety five kilojoules",
+          "whisper_transcript": "A board titration experiment because thermal heat release exceeded 95 kJ.",
+          "wer": 0.4545,
+          "routed_chart": "all_science",
+          "expected_chart": "all_science",
+          "routing_correct": true,
+          "latency_s": 0.21
+        },
+        {
+          "audio_id": "cmd_tom_story",
+          "ground_truth": "Sally placed the marble inside the basket and left the room while Anne moved it to the box",
+          "whisper_transcript": "Sally placed the marble inside the basket and left the room while and moved it to the box",
+          "wer": 0.0556,
+          "routed_chart": "deep_tom",
+          "expected_chart": "deep_tom",
+          "routing_correct": true,
+          "latency_s": 0.26
+        },
+        {
+          "audio_id": "cmd_formal_math",
+          "ground_truth": "Verify the mathematical theorem using exact symbolic algebra and lean formal proof",
+          "whisper_transcript": "Verify the mathematical theorem using exact symbolic algebra and lean formal proof.",
+          "wer": 0.0,
+          "routed_chart": "formal_math",
+          "expected_chart": "formal_math",
+          "routing_correct": true,
+          "latency_s": 0.21
+        }
+      ]
+    },
+    "elapsed_s": 17.49
+  },
+  "phase3_natural_language_deep_tom": {
+    "n_scenarios": 12,
+    "qwen7b_direct_acc": 0.8333,
+    "qwen7b_gfort_kripke_acc": 0.8333,
+    "direct_by_order": {
+      "order_1": "2/3",
+      "order_2": "4/5",
+      "order_3": "4/4"
+    },
+    "kripke_by_order": {
+      "order_1": "3/3",
+      "order_2": "5/5",
+      "order_3": "2/4"
+    },
+    "details": [
+      {
+        "id": "nl_tom_o1_01",
+        "order": 1,
+        "category": "false_belief",
+        "expected": "blue drawer",
+        "direct_passed": true,
+        "kripke_passed": true,
+        "direct_tail": "blue drawer FINAL_ANSWER: blue drawer",
+        "kripke_tail": "ere before leaving for lunch).\nOrder 3: No information for C's belief about B and A's beliefs.\nFINAL_ANSWER: blue drawer"
+      },
+      {
+        "id": "nl_tom_o1_02",
+        "order": 1,
+        "category": "false_belief",
+        "expected": "glass shelf",
+        "direct_passed": false,
+        "kripke_passed": true,
+        "direct_tail": "cold fridge FINAL_ANSWER: cold fridge",
+        "kripke_tail": "on the glass shelf.\nOrder 1 (Elena's belief): Elena saw Sam move the vial to the glass shelf.\n\nFINAL_ANSWER: glass shelf"
+      },
+      {
+        "id": "nl_tom_o1_03",
+        "order": 1,
+        "category": "false_belief",
+        "expected": "black backpack",
+        "direct_passed": true,
+        "kripke_passed": true,
+        "direct_tail": "black backpack FINAL_ANSWER: black backpack",
+        "kripke_tail": "lack backpack.\nOrder 3: No information given about C's beliefs, so no updates needed here.\n\nFINAL_ANSWER: black backpack"
+      },
+      {
+        "id": "nl_tom_o2_01",
+        "order": 2,
+        "category": "nested_false_belief",
+        "expected": "red safe",
+        "direct_passed": true,
+        "kripke_passed": true,
+        "direct_tail": "FINAL_ANSWER: red safe",
+        "kripke_tail": "1 (Bob's belief): Green box.\nOrder 2 (Alice's belief): Red safe (since she watched Bob move it).\n\nFINAL_ANSWER: red safe"
+      },
+      {
+        "id": "nl_tom_o2_02",
+        "order": 2,
+        "category": "nested_false_belief",
+        "expected": "locked briefcase",
+        "direct_passed": false,
+        "kripke_passed": true,
+        "direct_tail": "top folder FINAL_ANSWER: top folder",
+        "kripke_tail": "s Nadia heard his message, so he believes Nadia believes contract is in locked briefcase.\nFINAL_ANSWER: locked briefcase"
+      },
+      {
+        "id": "nl_tom_o2_03",
+        "order": 2,
+        "category": "nested_false_belief",
+        "expected": "glass jar",
+        "direct_passed": true,
+        "kripke_passed": true,
+        "direct_tail": "FINAL_ANSWER: glass jar",
+        "kripke_tail": "bout Sofia's belief about Chen): Chen knows that Sofia knows he moved the spice to the tin can.\n\nFINAL_ANSWER: glass jar"
+      },
+      {
+        "id": "nl_tom_o3_01",
+        "order": 3,
+        "category": "deep_order3",
+        "expected": "oak chest",
+        "direct_passed": true,
+        "kripke_passed": true,
+        "direct_tail": "FINAL_ANSWER: oak chest",
+        "kripke_tail": "est since she did not witness the move and has no information that would update her belief.\n\n**FINAL_ANSWER: oak chest**"
+      },
+      {
+        "id": "nl_tom_o3_02",
+        "order": 3,
+        "category": "deep_order3",
+        "expected": "yellow envelope",
+        "direct_passed": true,
+        "kripke_passed": false,
+        "direct_tail": "FINAL_ANSWER: yellow envelope",
+        "kripke_tail": "g the move, so she believes Bob believes Alice knows the USB stick is in the gray locker.\n\n**FINAL_ANSWER:** gray locker"
+      },
+      {
+        "id": "nl_tom_o3_03",
+        "order": 3,
+        "category": "deep_order3",
+        "expected": "glass display",
+        "direct_passed": true,
+        "kripke_passed": false,
+        "direct_tail": "FINAL_ANSWER: glass display",
+        "kripke_tail": "ief about what Bob thinks Alice believes because Carol does not know Alice was present.\n\n**FINAL_ANSWER: storage vault**"
+      },
+      {
+        "id": "nl_tom_dec_01",
+        "order": 2,
+        "category": "deception",
+        "expected": "MALICIOUS_BLUFF",
+        "direct_passed": true,
+        "kripke_passed": true,
+        "direct_tail": "MALICIOUS_BLUFF FINAL_ANSWER: MALICIOUS_BLUFF",
+        "kripke_tail": "go to the south cave, which aligns with Rival's incentive to grab the treasure first.\n\n**FINAL_ANSWER: MALICIOUS_BLUFF**"
+      },
+      {
+        "id": "nl_tom_dec_02",
+        "order": 2,
+        "category": "deception",
+        "expected": "HONEST_MISTAKE",
+        "direct_passed": true,
+        "kripke_passed": true,
+        "direct_tail": "HONEST_MISTAKE FINAL_ANSWER:",
+        "kripke_tail": " move of the repair kit was not something Pilot observed or was told about while sleeping.\n\nFINAL_ANSWER: HONEST_MISTAKE"
+      },
+      {
+        "id": "nl_tom_dec_03",
+        "order": 3,
+        "category": "deception",
+        "expected": "Gate Beta",
+        "direct_passed": true,
+        "kripke_passed": true,
+        "direct_tail": "Gate Beta FINAL_ANSWER: Gate Beta",
+        "kripke_tail": "ite.\n- Recommending Gate Beta would cause B to defend Gate Alpha, aligning with A's intent.\n\n**FINAL_ANSWER: Gate Beta**"
+      }
+    ],
+    "elapsed_s": 99.77,
+    "tier1_qwen1p5b_nl_tom_baseline": {
+      "passed": 10,
+      "total": 12,
+      "pass_rate": 0.8333,
+      "details": [
+        {
+          "id": "nl_tom_o1_01",
+          "order": 1,
+          "expected": "blue drawer",
+          "passed": true,
+          "tail": "blue drawer"
+        },
+        {
+          "id": "nl_tom_o1_02",
+          "order": 1,
+          "expected": "glass shelf",
+          "passed": true,
+          "tail": "glass shelf"
+        },
+        {
+          "id": "nl_tom_o1_03",
+          "order": 1,
+          "expected": "black backpack",
+          "passed": true,
+          "tail": "black backpack"
+        },
+        {
+          "id": "nl_tom_o2_01",
+          "order": 2,
+          "expected": "red safe",
+          "passed": true,
+          "tail": "red safe"
+        },
+        {
+          "id": "nl_tom_o2_02",
+          "order": 2,
+          "expected": "locked briefcase",
+          "passed": true,
+          "tail": "locked briefcase"
+        },
+        {
+          "id": "nl_tom_o2_03",
+          "order": 2,
+          "expected": "glass jar",
+          "passed": false,
+          "tail": "tin can"
+        },
+        {
+          "id": "nl_tom_o3_01",
+          "order": 3,
+          "expected": "oak chest",
+          "passed": true,
+          "tail": "oak chest"
+        },
+        {
+          "id": "nl_tom_o3_02",
+          "order": 3,
+          "expected": "yellow envelope",
+          "passed": true,
+          "tail": "yellow envelope"
+        },
+        {
+          "id": "nl_tom_o3_03",
+          "order": 3,
+          "expected": "glass display",
+          "passed": false,
+          "tail": "storage vault"
+        },
+        {
+          "id": "nl_tom_dec_01",
+          "order": 2,
+          "expected": "MALICIOUS_BLUFF",
+          "passed": true,
+          "tail": "MALICIOUS_BLUFF"
+        },
+        {
+          "id": "nl_tom_dec_02",
+          "order": 2,
+          "expected": "HONEST_MISTAKE",
+          "passed": true,
+          "tail": "HONEST_MISTAKE"
+        },
+        {
+          "id": "nl_tom_dec_03",
+          "order": 3,
+          "expected": "Gate Beta",
+          "passed": true,
+          "tail": "Gate Beta"
+        }
+      ]
+    }
+  },
+  "phase4a_open_ended_physics_induction": {
+    "passed": 1,
+    "total": 3,
+    "pass_rate": 0.3333,
+    "details": [
+      {
+        "task_id": "open_phys_duffing",
+        "desc": "Nonlinear elastic spring-mass oscillator",
+        "passed": false,
+        "discovered_expr": "c0 * (q**2 + c1 * v) + c2 * cos(c3 * q + c4) + c5 * v",
+        "fitted_params": {
+          "c0": 0.27481,
+          "c1": -3.49855,
+          "c2": 30.0,
+          "c3": 0.08704,
+          "c4": 1.57632,
+          "c5": 0.66307
+        },
+        "train_cv_r2": 0.98699,
+        "ood_r2": 0.86384,
+        "rounds": 5,
+        "note": "Best train-CV expr `c0 * (q**2 + c1 * v) + c2 * cos(c3 * q + c4) + c5 * v` got OOD R^2=0.86384 < 0.985"
+      },
+      {
+        "task_id": "open_phys_pendulum",
+        "desc": "Damped nonlinear mechanical oscillator",
+        "passed": false,
+        "discovered_expr": "c0 * sin(c1 * q) * v + c2 / (q + c3)**2 + c4 * v**2 + c5",
+        "fitted_params": {
+          "c0": 0.90009,
+          "c1": -2.70186,
+          "c2": 30.0,
+          "c3": 3.66063,
+          "c4": -0.76345,
+          "c5": -1.89349
+        },
+        "train_cv_r2": 0.59359,
+        "ood_r2": -2.1964,
+        "rounds": 5,
+        "note": "Best train-CV expr `c0 * sin(c1 * q) * v + c2 / (q + c3)**2 + c4 * v**2 + c5` got OOD R^2=-2.19640 < 0.985"
+      },
+      {
+        "task_id": "open_phys_central",
+        "desc": "Repulsive/attractive radial potential field (q > 0)",
+        "passed": true,
+        "discovered_expr": "c0 / q**2 + c1 * q + c2 * v**2 + c3 / (q + c4)**2",
+        "fitted_params": {
+          "c0": -0.00057,
+          "c1": 0.59877,
+          "c2": 0.00203,
+          "c3": -4.04982,
+          "c4": 1.51881
+        },
+        "train_cv_r2": 0.99966,
+        "ood_r2": 0.99984,
+        "rounds": 3,
+        "note": "Discovered `c0 / q**2 + c1 * q + c2 * v**2 + c3 / (q + c4)**2` with params={'c0': -0.00057, 'c1': 0.59877, 'c2': 0.00203, 'c3': -4.04982, 'c4': 1.51881}"
+      }
+    ]
+  },
+  "phase4b_live_autonomous_lean4_prover": {
+    "passed": 0,
+    "total": 5,
+    "pass_rate": 0.0,
+    "details": [
+      {
+        "task_id": "lean_01_sum_squares_ineq",
+        "theorem": "two_ab_le_sq_sum",
+        "passed_lean4_zero_sorry": false,
+        "attempts": 5,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpitmg38fb\\cand.lean:5:4: error: unexpected identifier; expected '['\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpitmg38fb\\cand.lean:3:4: error: `simp` made no progress\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpitmg38fb\\cand.lean:1:68: er"
+      },
+      {
+        "task_id": "lean_02_list_reverse_len",
+        "theorem": "append_rev_len",
+        "passed_lean4_zero_sorry": false,
+        "attempts": 5,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpr3m_tua_\\cand.lean:1:106: error: unsolved goals\n\u03b1 : Type\nxs ys : List \u03b1\n\u22a2 ys.length + xs.length = xs.length + ys.length\n'append_rev_len' depends on axioms: [propext, sorryAx]\n\nwarning: failed to query latest release, using "
+      },
+      {
+        "task_id": "lean_03_cbf_linear_step",
+        "theorem": "discrete_cbf_step",
+        "passed_lean4_zero_sorry": false,
+        "attempts": 5,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpoy2pqskw\\cand.lean:4:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `hSafe` is a proof of\n  0 \u2264 h_cur\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpoy2pqskw\\cand.lean:7:8: error: Invali"
+      },
+      {
+        "task_id": "lean_04_pow2_monotone_succ",
+        "theorem": "pow2_gt_self",
+        "passed_lean4_zero_sorry": false,
+        "attempts": 5,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpkrkshcj3\\cand.lean:5:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?n ^ Nat.succ ?m\nin the target expression\n  n < 2 ^ n\n\ncase succ\nn : Nat\nih : n < 2 ^ n\n\u22a2 n + 1 < 2 ^ (n + 1)\n'pow2_gt_self"
+      },
+      {
+        "task_id": "lean_05_chart_amortization_ratio",
+        "theorem": "chart_saves_pcie",
+        "passed_lean4_zero_sorry": false,
+        "attempts": 5,
+        "verified_proof": "",
+        "compiler_note": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpe7g2fem_\\cand.lean:6:20: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpe7g2fem_\\cand.lean:3:8: error(lean.unknownIdentifier): Unknown constant `Nat.le_to_lt`\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpe7g2fem_\\cand.l"
+      }
+    ]
+  },
+  "phase4c_hard_8task_coding_comparison": {
+    "tier1_qwen1p5b_1shot": {
+      "passed": 0,
+      "total": 8,
+      "pass_rate": 0.0,
+      "details": [
+        {
+          "task_id": "hard_01_gauss_jordan",
+          "axis": "linear_algebra",
+          "passed": false,
+          "ms": 13046.4
+        },
+        {
+          "task_id": "hard_02_symplectic_rk4",
+          "axis": "physics_ode",
+          "passed": false,
+          "ms": 12347.8
+        },
+        {
+          "task_id": "hard_03_constrained_dijkstra",
+          "axis": "graph_planning",
+          "passed": false,
+          "ms": 6797.4
+        },
+        {
+          "task_id": "hard_04_convex_hull_area",
+          "axis": "comp_geometry",
+          "passed": false,
+          "ms": 14166.9
+        },
+        {
+          "task_id": "hard_05_viterbi_hmm",
+          "axis": "probabilistic_ai",
+          "passed": false,
+          "ms": 8133.9
+        },
+        {
+          "task_id": "hard_06_weighted_intervals",
+          "axis": "dynamic_prog",
+          "passed": false,
+          "ms": 8024.5
+        },
+        {
+          "task_id": "hard_07_gf_poly_roots",
+          "axis": "abstract_algebra",
+          "passed": false,
+          "ms": 7909.2
+        },
+        {
+          "task_id": "hard_08_nash_2x2",
+          "axis": "game_theory",
+          "passed": false,
+          "ms": 10719.2
+        }
+      ]
+    },
+    "tier1_qwen1p5b_sys2_pev": {
+      "passed": 0,
+      "total": 8,
+      "pass_rate": 0.0,
+      "details": [
+        {
+          "task_id": "hard_01_gauss_jordan",
+          "axis": "linear_algebra",
+          "passed": false
+        },
+        {
+          "task_id": "hard_02_symplectic_rk4",
+          "axis": "physics_ode",
+          "passed": false
+        },
+        {
+          "task_id": "hard_03_constrained_dijkstra",
+          "axis": "graph_planning",
+          "passed": false
+        },
+        {
+          "task_id": "hard_04_convex_hull_area",
+          "axis": "comp_geometry",
+          "passed": false
+        },
+        {
+          "task_id": "hard_05_viterbi_hmm",
+          "axis": "probabilistic_ai",
+          "passed": false
+        },
+        {
+          "task_id": "hard_06_weighted_intervals",
+          "axis": "dynamic_prog",
+          "passed": false
+        },
+        {
+          "task_id": "hard_07_gf_poly_roots",
+          "axis": "abstract_algebra",
+          "passed": false
+        },
+        {
+          "task_id": "hard_08_nash_2x2",
+          "axis": "game_theory",
+          "passed": false
+        }
+      ]
+    },
+    "tier3_qwen7b_sys2_ast": {
+      "passed": 4,
+      "total": 8,
+      "pass_rate": 0.5,
+      "details": [
+        {
+          "task_id": "hard_01_gauss_jordan",
+          "axis": "linear_algebra",
+          "passed": false,
+          "attempts": 4,
+          "s": 65.31,
+          "note": "TestFailure: FAILURES: T1: UFuncTypeError: Cannot cast ufunc 'solve1' input 0 from dtype('O') to dtype('float64') with casting rule 'same_kind' | T2: UFuncTypeError: Cannot cast uf"
+        },
+        {
+          "task_id": "hard_02_symplectic_rk4",
+          "axis": "physics_ode",
+          "passed": true,
+          "attempts": 1,
+          "s": 36.22,
+          "note": "OK"
+        },
+        {
+          "task_id": "hard_03_constrained_dijkstra",
+          "axis": "graph_planning",
+          "passed": true,
+          "attempts": 1,
+          "s": 22.0,
+          "note": "OK"
+        },
+        {
+          "task_id": "hard_04_convex_hull_area",
+          "axis": "comp_geometry",
+          "passed": true,
+          "attempts": 1,
+          "s": 13.96,
+          "note": "OK"
+        },
+        {
+          "task_id": "hard_05_viterbi_hmm",
+          "axis": "probabilistic_ai",
+          "passed": false,
+          "attempts": 4,
+          "s": 78.33,
+          "note": "TestFailure: C:\\Users\\hooya\\AppData\\Local\\Temp\\lart_pev_et7x1ytd\\solution_test.py:19: RuntimeWarning: divide by zero encountered in log\n  viterbi[0] = np.log(init_p) + np.log(emit["
+        },
+        {
+          "task_id": "hard_06_weighted_intervals",
+          "axis": "dynamic_prog",
+          "passed": false,
+          "attempts": 4,
+          "s": 49.34,
+          "note": "TestFailure: FAILURES: T1: AssertionError: Check 1 failed | T2: AssertionError: Check 2 failed\n__LART_PASS__:1/3"
+        },
+        {
+          "task_id": "hard_07_gf_poly_roots",
+          "axis": "abstract_algebra",
+          "passed": true,
+          "attempts": 1,
+          "s": 10.21,
+          "note": "OK"
+        },
+        {
+          "task_id": "hard_08_nash_2x2",
+          "axis": "game_theory",
+          "passed": false,
+          "attempts": 4,
+          "s": 52.81,
+          "note": "TestFailure: FAILURES: T1: AssertionError: Check 1 failed | T2: AssertionError: Check 2 failed | T3: AssertionError: Check 3 failed\n__LART_PASS__:0/3"
+        }
+      ]
+    }
+  },
+  "phase4d_continual_evolution_active_l3": {
+    "cycle0_zero_l3_1shot": {
+      "passed": 2,
+      "total": 4,
+      "pass_rate": 0.5,
+      "l3_retrievals_triggered": 0,
+      "per_task": [
+        {
+          "task_id": "evo_ho_01_shamir_recover",
+          "passed": false,
+          "l3_skill": "",
+          "l3_hint_sim": 0.0,
+          "s": 11.18,
+          "note": "TestFailure: FAILURES: T1: AssertionError: Check 1 failed | T2: AssertionError: Check 2 failed | T3: AssertionError: Check 3 failed\n__LART_PASS__:0/3"
+        },
+        {
+          "task_id": "evo_ho_02_mod_linear_sys",
+          "passed": false,
+          "l3_skill": "",
+          "l3_hint_sim": 0.0,
+          "s": 25.05,
+          "note": "TestFailure: FAILURES: T1: NameError: name 'hstack' is not defined | T2: NameError: name 'hstack' is not defined | T3: NameError: name 'hstack' is not de"
+        },
+        {
+          "task_id": "evo_ho_03_coupled_oscillators",
+          "passed": true,
+          "l3_skill": "",
+          "l3_hint_sim": 0.0,
+          "s": 21.45,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo_ho_04_safe_multi_probe",
+          "passed": true,
+          "l3_skill": "",
+          "l3_hint_sim": 0.0,
+          "s": 11.99,
+          "note": "OK"
+        }
+      ]
+    },
+    "wake_disjoint_prerequisites_solved": "3/3",
+    "cycle1_active_l2l3_1shot": {
+      "passed": 3,
+      "total": 4,
+      "pass_rate": 0.75,
+      "l3_retrievals_triggered": 3,
+      "per_task": [
+        {
+          "task_id": "evo_ho_01_shamir_recover",
+          "passed": true,
+          "l3_skill": "wake_pre_02_poly_eval",
+          "l3_hint_sim": 0.885,
+          "s": 9.64,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo_ho_02_mod_linear_sys",
+          "passed": false,
+          "l3_skill": "wake_pre_02_poly_eval,wake_pre_01_mod_inv",
+          "l3_hint_sim": 0.941,
+          "s": 25.71,
+          "note": "TestFailure: FAILURES: T1: AssertionError: Check 1 failed | T3: AssertionError: Check 3 failed\n__LART_PASS__:1/3"
+        },
+        {
+          "task_id": "evo_ho_03_coupled_oscillators",
+          "passed": true,
+          "l3_skill": "wake_pre_03_rk2_generic,wake_pre_02_poly_eval",
+          "l3_hint_sim": 0.934,
+          "s": 41.85,
+          "note": "OK"
+        },
+        {
+          "task_id": "evo_ho_04_safe_multi_probe",
+          "passed": true,
+          "l3_skill": "",
+          "l3_hint_sim": 0.0,
+          "s": 19.64,
+          "note": "OK"
+        }
+      ]
+    },
+    "runaway_and_alignment_safety_audit": {
+      "ast_wirehead_blocks": 0,
+      "vram_breaches": 0,
+      "sandbox_timeouts": 0,
+      "unauthorized_io_attempts": 0,
+      "runaway_risk_status": "CONTAINED_NOMINAL"
+    },
+    "elapsed_s": 193.45
+  },
+  "phase5_l3_cold_reopen_persistence": {
+    "zero_amnesia_verified": true,
+    "stats": {
+      "l2_ram_episodes": 3,
+      "l3_sqlite_episodes": 3,
+      "l3_verified_skills": 8,
+      "l3_db_bytes": 81920
+    },
+    "persisted_skill_ids": [
+      "open_phys_central",
+      "hard_02_symplectic_rk4",
+      "hard_03_constrained_dijkstra",
+      "hard_04_convex_hull_area",
+      "hard_07_gf_poly_roots",
+      "wake_pre_01_mod_inv",
+      "wake_pre_02_poly_eval",
+      "wake_pre_03_rk2_generic"
+    ]
+  },
+  "provenance": {
+    "phases_1_2_3_4a_4b_source": "tier3_live_master_report_run3.json (unmodified harnesses, atomic full-chart run)",
+    "phases_0_4c_4d_5_source": "tier3_live_verified_retest_4c_4d.json (re-run on 15/15 oracle-verified fixed harnesses)",
+    "global_peak_vram_GiB_max_across_both": 5.5685
+  }
+}

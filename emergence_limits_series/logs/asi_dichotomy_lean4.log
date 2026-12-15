@@ -1,0 +1,11 @@
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'ASIDichotomy.type1_bounded_physical_asi_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ASIDichotomy.type1_asi_concrete_witness' does not depend on any axioms
+'ASIDichotomy.asi_cantor_turing_diagonal_impossibility' depends on axioms: [propext]
+'ASIDichotomy.asi_tarski_self_certification_impossibility' does not depend on any axioms
+'ASIDichotomy.asi_reflexive_strategic_omniscience_impossibility' depends on axioms: [propext]
+'ASIDichotomy.asi_bekenstein_finite_state_collision' depends on axioms: [propext, Quot.sound]
+'ASIDichotomy.asi_causal_probe_query_lower_bound' depends on axioms: [propext, Quot.sound]
+'ASIDichotomy.asi_kolmogorov_incompressibility_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ASIDichotomy.asi_finite_energy_no_singularity_explosion' depends on axioms: [propext, Quot.sound]
+'ASIDichotomy.grand_asi_dichotomy_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
