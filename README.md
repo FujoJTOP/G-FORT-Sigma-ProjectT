@@ -2,6 +2,8 @@
 **Generalized Formal-Ontology Reconstructive Transformer with Specialist Atlas**
 *A Formally Grounded, Dynamically Paged 41.47B Local-PC Proto-AGI Kernel Under an 11 GiB Consumer GPU Envelope*
 
+**Official Website:** [https://fujojtop.github.io/G-FORT-Sigma-ProjectT/](https://fujojtop.github.io/G-FORT-Sigma-ProjectT/) · **Permanent Archive:** [doi:10.5281/zenodo.25253463](https://doi.org/10.5281/zenodo.25253463)
+
 > **Scientific Honesty Covenant:** Every numerical claim in this repository is backed by persisted JSON logs, live CUDA telemetry on a single NVIDIA RTX 4080 Laptop GPU ($\le 11.0$\,GiB VRAM), live zero-import `lean v4.36.0` compilations (`0 sorryAx`), and eleven consecutive independent Anti-Hype & Data-Leakage Audits (Milestones A–K: `0 P0` fabrication/leakage defects across all 11 milestones; K1 noisy-sensor `P0-M1` fixed and verified). **Human-level open-world AGI has NOT yet emerged on this machine** — this repository documents our verified **Local-PC Proto-AGI Kernel (Regime II)** and ongoing autonomous research (Milestone L: integrating `Qwen4-35B-A3B` Chart 7).
 
 ---
