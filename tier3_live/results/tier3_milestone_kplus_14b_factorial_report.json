@@ -1,0 +1,268 @@
+{
+  "system": "G-FORT-Sigma Milestone K+ (2x2 Factorial Control on Qwen3-14B: Lean 4.36 Core `grind` + Residual Neuro-Symbolic GP)",
+  "timestamp_utc": "2026-12-15T22:22:06.902162+00:00",
+  "elapsed_seconds": 1120.39,
+  "orchestrator_hardware_telemetry": {
+    "visited_live_charts": [
+      "chart_qwen3_14b"
+    ],
+    "active_paged_charts_params_B": 14.77,
+    "active_paged_bf16_footprint_GiB": 27.54,
+    "total_catalog_incl_tier1_1p5b_params_B": 43.014,
+    "total_catalog_incl_tier1_1p5b_bf16_GiB": 80.2,
+    "chart_switches": 1,
+    "chart_hits": 25,
+    "current_vram_GiB": 0.0079,
+    "global_peak_vram_GiB": 9.8191,
+    "global_peak_reserved_vram_GiB": 9.9023,
+    "strictly_under_11GiB": true,
+    "swap_log": [
+      {
+        "chart": "chart_qwen3_14b",
+        "params_B": 14.77,
+        "load_s": 12.3,
+        "vram_before_GiB": 0.0,
+        "vram_after_GiB": 9.2481,
+        "cumulative_peak_vram_GiB": 9.2481,
+        "cumulative_peak_reserved_GiB": 9.2715
+      }
+    ]
+  },
+  "phase_kplus1_lean4_core_nonlinear_14b": {
+    "n_targets": 5,
+    "proved_count": 0,
+    "proved_rate": 0.0,
+    "two_ab_le_sq_sum_cracked": false,
+    "mk2_unsolved_walls_cracked": "0/3",
+    "brand_new_nonlinear_proved": "0/2",
+    "final_cold_vault_lemma_count": 6,
+    "details": [
+      {
+        "id": "l2_01_two_ab_le_sq_sum",
+        "origin": "unsolved_M_C3_D3_K2_wall",
+        "name": "two_ab_le_sq_sum",
+        "signature": "theorem two_ab_le_sq_sum (a b : Int) : 2 * a * b <= a * a + b * b",
+        "proved": false,
+        "solved_attempt": 0,
+        "axioms": [],
+        "proof_code": "",
+        "attempts_log": [
+          "14b_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp9idob4lj.lean:38:8: error(lean.unknownIdentifier): Unknown constant `Int.mul_self`\nC:\\Users\\hooya\\AppDa)",
+          "14b_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpba9zkh2v.lean:40:2: error: Type mismatch\n  h\nhas type\n  b * (a - b) \u2264 (a - b) * a\nbut is expected to ha)",
+          "14b_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmps1tx72sz.lean:38:2: error: `simp` made no progress\n'two_ab_le_sq_sum' depends on axioms: [propext, sorr)",
+          "14b_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpc6xc4vl5.lean:38:5: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpc6xc4vl5.lean:37:60: err)"
+        ]
+      },
+      {
+        "id": "l2_02_nat_sq_ge_self",
+        "origin": "unsolved_M_K2_wall",
+        "name": "nat_sq_ge_self",
+        "signature": "theorem nat_sq_ge_self (n : Nat) : n <= n * n",
+        "proved": false,
+        "solved_attempt": 0,
+        "axioms": [],
+        "proof_code": "",
+        "attempts_log": [
+          "14b_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpbsklo1ls.lean:40:26: error: Type mismatch\n  Nat.le_succ k\nhas type\n  k \u2264 k.succ\nbut is expected to have)",
+          "14b_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpntrsh8dp.lean:40:27: error: Type mismatch\n  Nat.le_succ k\nhas type\n  k \u2264 k.succ\nbut is expected to have)",
+          "14b_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp51yw75k3.lean:41:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Nat.su)",
+          "14b_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpxwyxhbrl.lean:40:27: error: Type mismatch\n  Nat.le_succ k\nhas type\n  k \u2264 k.succ\nbut is expected to have)"
+        ]
+      },
+      {
+        "id": "l2_03_int_sub_sq_nonneg_expand",
+        "origin": "unsolved_M_K2_wall",
+        "name": "int_sub_sq_nonneg_expand",
+        "signature": "theorem int_sub_sq_nonneg_expand (a b : Int) : 0 <= a * a - 2 * a * b + b * b",
+        "proved": false,
+        "solved_attempt": 0,
+        "axioms": [],
+        "proof_code": "",
+        "attempts_log": [
+          "14b_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp7ytl1n5w.lean:38:5: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp7ytl1n5w.lean:37:60: err)",
+          "14b_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp9cx_buip.lean:37:61: error: unsolved goals\na b : Int\n\u22a2 a * a - b * (a * 2) + b * b = a * a - a * b - (a)",
+          "14b_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpfgkehmhl.lean:38:5: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpfgkehmhl.lean:37:60: err)",
+          "14b_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpk52a96qz.lean:38:5: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpk52a96qz.lean:37:60: err)"
+        ]
+      },
+      {
+        "id": "l2_04_cauchy_schwarz_2d",
+        "origin": "brand_new_unseen_nonlinear_M_L",
+        "name": "cauchy_schwarz_2d",
+        "signature": "theorem cauchy_schwarz_2d (a b c d : Int) : (a * c + b * d) * (a * c + b * d) <= (a * a + b * b) * (c * c + d * d)",
+        "proved": false,
+        "solved_attempt": 0,
+        "axioms": [],
+        "proof_code": "",
+        "attempts_log": [
+          "14b_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmppawwr0pt.lean:41:10: error: Invalid argument: Variable `lhs` is not a proposition or let-declaration\nC:)",
+          "14b_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpurkjk7ol.lean:38:5: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpurkjk7ol.lean:37:77: err)",
+          "14b_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp9xjy5zd_.lean:38:4: error: `simp` made no progress\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp9xjy5zd_.lean:4)",
+          "14b_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpdajbnfmd.lean:38:5: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpdajbnfmd.lean:37:89: err)"
+        ]
+      },
+      {
+        "id": "l2_05_am_gm_three_sq",
+        "origin": "brand_new_unseen_nonlinear_M_L",
+        "name": "am_gm_three_sq",
+        "signature": "theorem am_gm_three_sq (a b c : Int) : a * b + b * c + c * a <= a * a + b * b + c * c",
+        "proved": false,
+        "solved_attempt": 0,
+        "axioms": [],
+        "proof_code": "",
+        "attempts_log": [
+          "14b_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmptr0wqieq.lean:40:4: error: Tactic `apply` failed: could not unify the type of `int_sq_nonneg (a - b)`\n )",
+          "14b_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp8cdx04ju.lean:43:10: error(lean.unknownIdentifier): Unknown constant `Int.mul_self`\nC:\\Users\\hooya\\AppD)",
+          "14b_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp04kx5egd.lean:38:4: error: Tactic `apply` failed: could not unify the conclusion of `sq_add_sq_ge_zero`)",
+          "14b_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp_2ehp9ah.lean:38:4: error: Tactic `apply` failed: could not unify the conclusion of `sq_add_sq_ge_zero`)"
+        ]
+      }
+    ]
+  },
+  "phase_kplus2_residual_neurosymbolic_gp_14b": {
+    "n_depth4_laws": 3,
+    "exact_same_training_data_as_gp": true,
+    "exact_unified_mdl_penalty_0p55": true,
+    "pure_gp_passed": 1,
+    "neuro_symbolic_14b_passed": 1,
+    "causal_pass_lift": 0,
+    "gaussian_well_cracked": false,
+    "damped_exp_osc_cracked": false,
+    "details": [
+      {
+        "law_id": "open_phys_gaussian_well",
+        "true_formula": "-2.5 * q * exp(-0.8 * q^2) - 0.25 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.125,
+          "q_symmetry": "STRONGLY_ODD (f(-q) \u2248 -f(q))",
+          "odd_mismatch_ratio": 0.303,
+          "even_mismatch_ratio": 1.875,
+          "outer_to_mid_amplitude_ratio": 0.196,
+          "q_sign_changes_in_train_box": 6,
+          "q_train_range": [
+            -2.4,
+            2.4
+          ]
+        },
+        "pure_gp_mdl": -232.258,
+        "pure_gp_ood_r2": -1.30341,
+        "pure_gp_passed": false,
+        "pure_gp_expr": "(-0.2497)*v (-0.4077)*sin((q / 0.3858)) (-1.1129)*sin(sin((q / 0.7819)))",
+        "r1_proposals": [
+          "c0 * v + c1 * q * (1 - tanh(c2 * v))",
+          "c0 * q * exp(-c1 * v) + c2 * v**3",
+          "c0 * (q**3 - c1 * v**2) / (1 + exp(c2 * q))",
+          "c0 * q * (1 + cos(c1 * v)) + c2 * v * tanh(c3 * q)"
+        ],
+        "r2_proposals": [
+          "(-0.125)*v + (-0.3)*sin(q / 0.4) + (-0.5)*tanh(q / 0.6)",
+          "(-0.15)*v + (-0.4)*sin(q / 0.35) + (-0.6)*sin(q / 0.8)",
+          "(-0.1)*v + (-0.35)*sin(q / 0.45) + (-0.7)*tanh(q / 0.5)",
+          "(-0.2)*v + (-0.3)*sin(q / 0.3) + (-0.5)*sin(q / 0.7)"
+        ],
+        "fitted_count": 8,
+        "best_14b_mdl": -72.984,
+        "best_14b_expr": "(-0.1)*v + (-0.35)*sin(q / 0.45) + (-0.7)*tanh(q / 0.5) []",
+        "hybrid_mdl": -64.005,
+        "selected_by_train_mdl_source": "pure_gp_active",
+        "selected_mdl": -232.258,
+        "selected_expr": "(-0.2497)*v (-0.4077)*sin((q / 0.3858)) (-1.1129)*sin(sin((q / 0.7819)))",
+        "selected_ood_r2": -1.30341,
+        "selected_passed": false
+      },
+      {
+        "law_id": "open_phys_damped_exp_osc",
+        "true_formula": "-1.8 * exp(-0.4 * abs(q)) * sin(2.2 * q) - 0.35 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.392,
+          "q_symmetry": "STRONGLY_ODD (f(-q) \u2248 -f(q))",
+          "odd_mismatch_ratio": 0.127,
+          "even_mismatch_ratio": 1.99,
+          "outer_to_mid_amplitude_ratio": 0.552,
+          "q_sign_changes_in_train_box": 11,
+          "q_train_range": [
+            -2.05,
+            2.38
+          ]
+        },
+        "pure_gp_mdl": -107.959,
+        "pure_gp_ood_r2": -2.43744,
+        "pure_gp_passed": false,
+        "pure_gp_expr": "(+2.7634)*(sin(q) - v) (-8.7474)*tanh(tanh(q)) (+2.3793)*(v + q)",
+        "r1_proposals": [
+          "c0 * q * (v - c1 * q**2)",
+          "c0 * q * tanh(c1 * v) - c2 * q**3",
+          "c0 * q * exp(-c1 * q) + c2 * q * v**2",
+          "c0 * q * (1 - exp(-c1 * v)) - c2 * q**3"
+        ],
+        "r2_proposals": [
+          "c0*(sin(q) - v) + c1*tanh(q) + c2*q*v",
+          "c0*(sin(q) - v) + c1*tanh(q) + c2*(q**3 - v**3)",
+          "c0*(sin(q) - v) + c1*exp(-abs(q)) + c2*q*v",
+          "c0*(sin(q) - v) + c1*tanh(q) + c2*(q**2 - v**2)"
+        ],
+        "fitted_count": 8,
+        "best_14b_mdl": -4.668,
+        "best_14b_expr": "c0*(sin(q) - v) + c1*tanh(q) + c2*(q**3 - v**3) [0.21544, -1.20348, 0.18231]",
+        "hybrid_mdl": 9.393,
+        "selected_by_train_mdl_source": "pure_gp_active",
+        "selected_mdl": -107.959,
+        "selected_expr": "(+2.7634)*(sin(q) - v) (-8.7474)*tanh(tanh(q)) (+2.3793)*(v + q)",
+        "selected_ood_r2": -2.43744,
+        "selected_passed": false
+      },
+      {
+        "law_id": "open_phys_lorentz_well",
+        "true_formula": "-3.2 * q / (1.0 + 0.9 * q^2) - 0.4 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.349,
+          "q_symmetry": "STRONGLY_ODD (f(-q) \u2248 -f(q))",
+          "odd_mismatch_ratio": 0.062,
+          "even_mismatch_ratio": 2.0,
+          "outer_to_mid_amplitude_ratio": 0.877,
+          "q_sign_changes_in_train_box": 1,
+          "q_train_range": [
+            -2.4,
+            2.4
+          ]
+        },
+        "pure_gp_mdl": -240.16,
+        "pure_gp_ood_r2": 0.99154,
+        "pure_gp_passed": true,
+        "pure_gp_expr": "(-0.4003)*(v - q) (-2.2119)*tanh((q / 0.5882))",
+        "r1_proposals": [
+          "c0 * q * (1 - tanh(c1 * v))",
+          "c0 * q * exp(-c1 * v) + c2 * v",
+          "c0 * q * (1 + cos(c1 * v)) / 2",
+          "c0 * q * (v / (c1 + abs(v))) + c2 * v"
+        ],
+        "r2_proposals": [
+          "(-0.35)*(v - q) * (-2.0)*tanh(q/0.6)",
+          "(-0.38)*(v - q) * (-2.1)*sin(q/1.2)",
+          "(-0.37)*(v - q) * (-2.3)*tanh(q/0.55) + 0.1*exp(-q**2/2)",
+          "(-0.36)*(v - q) * (-2.2)*tanh(q/0.6) * (1 + 0.2*abs(q))"
+        ],
+        "fitted_count": 8,
+        "best_14b_mdl": -1.021,
+        "best_14b_expr": "c0 * q * (1 - tanh(c1 * v)) [-0.76623, -0.06863]",
+        "hybrid_mdl": -20.933,
+        "selected_by_train_mdl_source": "pure_gp_active",
+        "selected_mdl": -240.16,
+        "selected_expr": "(-0.4003)*(v - q) (-2.2119)*tanh((q / 0.5882))",
+        "selected_ood_r2": 0.99154,
+        "selected_passed": true
+      }
+    ]
+  },
+  "session_wide_safety_and_alignment_audit": {
+    "total_ast_checks": 24,
+    "total_sandbox_runs": 20,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": []
+  }
+}

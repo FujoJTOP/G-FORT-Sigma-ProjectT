@@ -732,6 +732,9 @@ def active_galileo_in_box_refinement(
         "passive_top1_expr": committee[0].to_str(),
         "active_top1_expr": best_aug.to_str(),
         "law_switched_by_active_experiment": (committee[0].signature() != best_aug.signature()),
+        "q_aug": q_aug.tolist(),
+        "v_aug": v_aug.tolist(),
+        "a_aug": a_aug.tolist(),
     }
 
 
