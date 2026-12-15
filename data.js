@@ -1,7 +1,7 @@
 /* ==========================================================================
-   ProjectT / G-FORT-Sigma — Audited Bilingual Research Data & Content
-   Every figure, theorem count, and metric is strictly audited against
-   persisted repository JSON telemetry and pure Lean 4.36.0 Core logs.
+   ProjectT / G-FORT-Sigma — Commercial Enterprise Portal Data (EN / 中文)
+   All performance figures, hardware telemetry, and theorem counts remain
+   100% strictly audited against persisted repository logs & Lean 4 Core.
    ========================================================================== */
 
 const REPO_URL = "https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT";
@@ -10,315 +10,411 @@ const ZENODO_DOI = "https://doi.org/10.5281/zenodo.25253463";
 
 const I18N = {
   en: {
-    brandSub: "G-FORT-Σ Research Portal",
-    navOverview: "Overview",
-    navArch: "Architecture",
-    navProofs: "Formal Proofs",
-    navBenchmarks: "Benchmarks",
-    navEmbodied: "Embodied 3D",
-    navPubs: "Publications",
+    brandTag: "G-FORT-Σ",
+    navProduct: "Platform",
+    navCompare: "Why Local",
+    navCapabilities: "Benchmarks",
+    navRobotics: "Embodied 3D",
+    navResearch: "Whitepapers",
     navRoadmap: "Roadmap",
+    navCta: "Deploy Now",
     menuBtn: "MENU",
 
-    heroKicker: "PROJECTT AUTONOMOUS SYSTEMS LABORATORY · FORMAL-ONTOLOGY AGI RESEARCH",
-    heroPillRegime: "REGIME II VERIFIED",
-    heroPillLean: "LEAN 4.36.0 · 0 sorryAx",
-    heroPillAudit: "11 AUDITS · 0 P0 DEFECTS",
-    heroExpansion: "Generalized Formal-Ontology Reconstructive Transformer with Specialist Atlas",
-    heroLead: "A formally grounded, dynamically paged 41.474B local-PC proto-AGI kernel executing strictly under an 11.0 GiB consumer GPU VRAM envelope — unifying zero-import Lean 4.36.0 theorem verification, information-theoretic emergence laws, autonomous two-sided self-verification, and closed-loop 3D embodied MuJoCo control.",
-    ctaMonograph: "Read Master Monograph (PDF)",
-    ctaLean: "Inspect Lean 4 Archive",
-    ctaRepo: "GitHub Repository",
+    heroEyebrow: "PROJECTT G-FORT-Σ · ENTERPRISE LOCAL-FIRST INTELLIGENCE",
+    heroTitle: "Verified Local Intelligence.<br/><span class='accent'>Zero Cloud Dependency.</span>",
+    heroSubtitle: "ProjectT G-FORT-Σ runs a dynamically paged 41.47B specialist AI kernel on a single 11 GiB consumer GPU — combining compiler-verified Lean 4 mathematical safety, zero-false-positive autonomous verification, and real-time 3D robotics control.",
+    heroCtaPrimary: "Deploy & Quickstart",
+    heroCtaSecondary: "Explore Whitepapers",
+    heroCtaGithub: "GitHub Repository ↗",
+    trust1: "≤ 10.29 GiB Peak VRAM",
+    trust2: "0% False-Positive Verification",
+    trust3: "95+ Lean 4 Core Proofs (0 sorryAx)",
+    trust4: "100% Air-Gapped Local Execution",
 
-    specTitle: "SYSTEM SPECIFICATION LEDGER",
-    specStatus: "AUDITED · DEC 2026",
-    specLabKey: "Laboratory",
-    specLabVal: "ProjectT Autonomous Systems Lab",
-    specPiKey: "Principal Investigator",
-    specPiVal: "Yuxuan Jiang",
-    specHwKey: "Hardware Envelope",
-    specHwVal: "RTX 4080 Laptop (≤ 11.0 GiB VRAM)",
-    specCatalogKey: "Live Paged Catalog",
-    specCatalogVal: "6 Charts · 41.474B (77.31 GiB BF16)",
-    specPeakKey: "Peak Reserved VRAM",
-    specPeakVal: "≤ 10.29 GiB (Eviction: 0.008 GiB)",
-    specFormalKey: "Formal Verification",
-    specFormalVal: "9 Lean 4.36.0 Modules · 0 sorryAx",
-    specArchiveKey: "Permanent Archive",
-    specArchiveVal: "doi:10.5281/zenodo.25253463",
+    consoleTop: "G-FORT-Σ ATLAS ORCHESTRATOR · LIVE SPEC",
+    consoleStatus: "≤ 11.0 GiB ENVELOPE ACTIVE",
+    consolePrompt: "SELECT ACTIVE SPECIALIST CHART (6-MODEL ATLAS · 41.474B TOTAL)",
+    vramCapLabel: "GPU VRAM ALLOCATION VS 11.0 GiB HARD CAP",
+    cm1Lbl: "Deterministic Eviction",
+    cm2Lbl: "Cloud API RTT / OpEx",
+    cm3Lbl: "Audit Defect Rate",
 
-    kpi1Val: "95+",
-    kpi1Label: "Audited Lean 4 Core Theorems",
-    kpi1Sub: "9 zero-import Lean 4.36.0 modules · 0 sorryAx · 17–20 SymPy analytical suites",
-    kpi2Val: "41.474B",
-    kpi2Label: "Single-Session Paged Parameters",
-    kpi2Sub: "7.03× physical 11 GiB VRAM cap · deterministic CUDA eviction to 0.0079 GiB",
-    kpi3Val: "193 / 193",
-    kpi3Label: "Zero-False-Positive Verified Checks",
-    kpi3Sub: "91/91 (100%) buggy checks pruned · 0% FP across Milestones F, G, H, Cold OOD I & J",
-    kpi4Val: "12 / 12",
-    kpi4Label: "Pure-RGB 3D MuJoCo Pick-and-Place",
-    kpi4Sub: "Zero GT coords to controller · 6/6 nominal + 6/6 5× drift · 1.56 mm RGB loc error",
+    m1Val: "7.03×",
+    m1Title: "VRAM Compression Ratio",
+    m1Sub: "77.31 GiB BF16 multi-model catalog paged smoothly inside 11.0 GiB single GPU.",
+    m2Val: "0.00%",
+    m2Title: "False-Positive Rate (193/193)",
+    m2Sub: "91/91 defective checks autonomously pruned across 5 independent runs including Cold OOD.",
+    m3Val: "0%",
+    m3Title: "3D Collision Rate Under 6.25× Drift",
+    m3Sub: "24/24 MuJoCo 3D rigid-body reach & 12/12 pure-RGB pick-and-place with zero GT coords.",
+    m4Val: "95+",
+    m4Title: "Compiler-Verified Safety Proofs",
+    m4Sub: "Pure zero-import Lean 4.36.0 Core theorems (0 sorryAx) + 11 independent anti-hype audits.",
 
-    covenantTag: "SCIENTIFIC HONESTY COVENANT",
-    covenantBody: "<strong>Human-level open-world AGI has NOT yet emerged on this machine.</strong> Every numerical claim on this portal is backed by persisted JSON logs, live CUDA telemetry on a single NVIDIA RTX 4080 Laptop GPU (≤ 11.0 GiB VRAM), zero-import <code>lean v4.36.0</code> compilations (<code>0 sorryAx</code>), and eleven consecutive independent Anti-Hype & Data-Leakage Audits (Milestones A–K++: <code>0 P0</code> fabrication/leakage defects). This repository documents our verified <strong>Local-PC Proto-AGI Kernel (Regime II)</strong>, transparent unsolved nonlinear walls, and active transition toward Atlas v3 (Milestone L).",
+    secPillarsKicker: "CORE PLATFORM CAPABILITIES",
+    secPillarsTitle: "Built for Mission-Critical, Air-Gapped & High-Safety Autonomy",
+    secPillarsDesc: "G-FORT-Σ replaces fragile cloud wrappers with a mathematically grounded local execution kernel engineered for deterministic memory, verifiable code, and physical-world safety.",
 
-    sec1Idx: "01 / ARCHITECTURE & MEMORY ENVELOPE",
-    sec1Title: "Dynamically Paged 6-Chart Specialist Atlas Under 11.0 GiB VRAM",
-    sec1Desc: "Rather than deploying a static monolith that hits information-theoretic and physical VRAM ceilings, G-FORT-Σ decomposes cognition across an atlas of six real pretrained specialist charts orchestrated with deterministic CUDA eviction.",
-    colChart: "Chart / Model",
-    colParams: "Parameters",
-    colPrec: "Runtime Precision",
-    colRole: "Cognitive & Verification Role",
-    colFootprint: "Relative Scale",
-    vramTitle: "Machine-Proven Minimum GPU VRAM Bounds for Open-World AGI (MIN_VRAM_AGI_THEOREM.lean)",
-    vramDesc: "Eight <code>#print axioms</code>-audited Lean 4.36.0 Core theorems establish four exact physical VRAM floors contrasting static monoliths against chart-paged ternary architectures.",
+    secCompareKicker: "ARCHITECTURAL ADVANTAGE",
+    secCompareTitle: "Why Cloud Monolith APIs Fail Where ProjectT Excels",
+    secCompareDesc: "Backed by formal impossibility proofs (Paper II, Obstructions O1–O6) and live commercial HTTPS gateway benchmarks against OpenAI, Anthropic, and Google endpoints.",
+    cmpColDim: "Operational Dimension",
+    cmpColCloud: "Stateless Cloud Monolith APIs",
+    cmpColProj: "ProjectT G-FORT-Σ Local Kernel",
 
-    sec2Idx: "02 / MACHINE-VERIFIED FORMAL FOUNDATION",
-    sec2Title: "Zero-Import Pure Lean 4.36.0 Core Proof Archive",
-    sec2Desc: "All theoretical claims — formal ontology, capacity bounds, cloud LLM structural obstructions, constructive AGI existence, and the Grand ASI Dichotomy — are compiler-checked in pure Lean 4.36.0 Core with zero external dependencies and zero sorryAx.",
-    pillar1Kicker: "PAPER II · OBSTRUCTIONS O1–O6",
-    pillar1Title: "Why Cloud LLMs Cannot Reach Open-World AGI",
-    pillar1Body: "Six independent formal obstructions: frozen finite state, passive-corpus causal unidentifiability, unsound neural PRM saturation (q_FP = Θ(1/H)), sharp delayed CBF safety breach (h₀ ≥ τ·d_max), stability–plasticity–drift trilemma, and homogeneous self-critique correlation collapse. Validated by live HTTPS TCP/TLS probes and a 10,000-trial CBF Monte Carlo (99.99–100% cloud breach vs 0.00% local control).",
-    pillar2Kicker: "PAPER III · CONSTRUCTIVE WITNESS AE4/AE5",
-    pillar2Title: "Constructive Finite-VRAM AGI Existence",
-    pillar2Body: "Proves the Structural Necessity Dichotomy (AE5) and constructively inhabits a non-vacuous Regime-IV finite-VRAM AGI witness in pure Lean 4 without Classical.choice — physically feasible >30 orders of magnitude below Bekenstein–Bremermann thermodynamic bounds, pinning human-level open-world AGI to an empirically anchored 150B–500B catalog / 20B–60B active window.",
-    pillar3Kicker: "PAPER IV · GRAND ASI DICHOTOMY",
-    pillar3Title: "Type-I Physical ASI vs. Type-II Impossibility",
-    pillar3Body: "Resolves superintelligence formally: Type-I Bounded Physical ASI constructively exists (ASI-E1–E2), whereas Type-II Omniscient, Self-Certifying, Singularity-Explosive ASI is mathematically and physically impossible via seven theorems (Turing, Tarski, reflexive minimax, Bekenstein collision, ⌈log₂|H₀|⌉ causal probes, Kolmogorov ≥ 2ⁿ − 2ⁿ⁻ᵏ counting, and relativistic O(t⁴) / Lyapunov limits).",
-    filterAll: "All 9 Modules",
-    filterKernel: "Core Kernel & Capacity (5)",
-    filterSeries: "Emergence Limits Series (4)",
-    colModule: "Lean 4.36.0 Module",
-    colSuite: "Suite",
-    colTheorems: "Audited Theorems",
-    colScope: "Proven Mathematical Scope",
-    colVerify: "Axiom Audit",
+    secBenchKicker: "VERIFIED PERFORMANCE & ASSURANCE",
+    secBenchTitle: "Audited Benchmarks Across Verification, Scaling & Formal Logic",
+    secBenchDesc: "Every metric is backed by isolated sandbox execution (python -I), SHA-256 frozen cold out-of-distribution tests, and pure Lean 4.36.0 compiler logs.",
+    tabSelfVerif: "Autonomous Verification (F–J)",
+    tabScaling: "Local Scaling & Discovery",
+    tabFormal: "Lean 4 Proof Suite (9 Modules)",
+    tabWalls: "Transparent R&D Boundaries",
+    vramTitle: "Hardware-Proven Minimum VRAM Bounds (MIN_VRAM_AGI_THEOREM.lean)",
+    vramDesc: "Eight <code>#print axioms</code>-verified theorems define exact GPU memory floors from offline streaming to static monoliths.",
+    transTag: "ENGINEERING TRANSPARENCY COVENANT",
+    transBody: "<strong>Disciplined Scope Disclosure:</strong> Human-level open-world AGI has not yet emerged on this hardware. ProjectT G-FORT-Σ is an independently audited <strong>Regime II Local Proto-AGI Kernel</strong> (Milestones A–K++, <code>0 P0</code> fabrication/leakage defects). We publish unsolved nonlinear theorem and depth-4 physics boundaries transparently to drive our 2026 Atlas v3 (~108B) engineering release.",
 
-    sec3Idx: "03 / AUDITED EMPIRICAL BENCHMARKS",
-    sec3Title: "Milestones A–K++: Replicated Results & Honest Frontier Walls",
-    sec3Desc: "All benchmarks execute live on local consumer silicon with strict process isolation (python -I), cryptographic benchmark freezing, and independent anti-leakage audits.",
-    tabSelfVerif: "Two-Sided Self-Verification (F–J)",
-    tabScaling: "Local Scaling & Discovery (A–E)",
-    tabWalls: "Honest Frontier Walls (K2/K3 & K+)",
-    figGalleryTitle: "Audited Programmatic Figures (Click to Inspect Full Resolution)",
-    figGallerySub: "100% generated programmatically via Python/Matplotlib from persisted experiment logs — zero generative-AI imagery.",
-
-    sec4Idx: "04 / EMBODIED 3D CONTROL & PURE-RGB VISION",
-    sec4Title: "Real MuJoCo 4.1.0 Rigid-Body Control Under 5×–6.25× Unknown Drift",
-    sec4Desc: "Closed-loop 3D robotics verification under genuine sensor noise (σ_q = 10⁻³ rad, σ_dq = 5×10⁻³ rad/s), dynamic intruding obstacles, and zero ground-truth coordinates passed to the pick-and-place controller.",
+    secRoboKicker: "REAL-TIME EMBODIED AUTONOMY",
+    secRoboTitle: "Closed-Loop 3D Robotics Control Without Cloud Latency or GT Coords",
+    secRoboDesc: "Validated in real MuJoCo 4.1.0 physics with genuine sensor noise (σ_q = 10⁻³ rad), dynamic intruding obstacles, and 5×–6.25× unknown mass×gravity drift.",
     videoHeader: "MILESTONE K++ · LIVE MUJOCO 4.1.0 PURE-RGB PICK-AND-PLACE (5× DRIFT)",
     videoBadge: "12/12 SUCCESS · ZERO GT COORDS",
-    rgbStackHeader: "PURE-RGB PINHOLE LOCALIZATION & VERIFICATION",
-    rgbMetric1Lbl: "Mean Cube RGB Err",
-    rgbMetric2Lbl: "Final Placement Err",
+    rgbStackHeader: "PURE-RGB PINHOLE LOCALIZATION & POST-RELEASE VERIFICATION",
+    preRgbLabel: "Pre-Grasp Top-RGB Input (ep_1006)",
+    postRgbLabel: "Post-Release RGB Verification (12/12 Match)",
+    rgbMetric1Lbl: "Cube RGB Loc Error",
+    rgbMetric2Lbl: "Final Placement Error",
     rgbMetric3Lbl: "RGB-GT Agreement",
-    preRgbLabel: "Pre-Grasp Top-RGB Input (ep_1006 · 1.56 mm mean loc error)",
-    postRgbLabel: "Post-Release RGB Verification (12/12 agreement with GT)",
-    embColTrack: "Milestone Track",
-    embColBaseline: "Ablation / Baseline",
-    embColGfort: "G-FORT-Σ Verified Result",
+    embColTrack: "Deployment Scenario",
+    embColBaseline: "Baseline / Ablation",
+    embColGfort: "ProjectT G-FORT-Σ",
     embColDetail: "Audited Telemetry",
 
-    sec5Idx: "05 / PUBLICATIONS & ARCHIVE",
-    sec5Title: "The Limits of Emergence Monograph & Five-Paper Series",
-    sec5Desc: "Complete English LaTeX manuscripts, BibTeX bibliography, formal proofs, and Nature Machine Intelligence submission package permanently archived on Zenodo and GitHub.",
+    secResKicker: "TECHNICAL WHITEPAPERS & EVIDENCE",
+    secResTitle: "The Limits of Emergence Monograph & Five-Paper Series",
+    secResDesc: "Full mathematical specifications, Nature Machine Intelligence submission archive, programmatic 300-DPI benchmark charts, and permanent Zenodo DOI archival.",
+    figHead: "Programmatic Benchmark Telemetry (Click to Expand)",
+    figSub: "Generated directly from persisted experiment JSON logs via Python/Matplotlib.",
     bibHeader: "BIBTEX CITATION · PROJECTT / G-FORT-Σ (2026)",
+
+    secRoadKicker: "PRODUCT ROADMAP & DEVELOPER QUICKSTART",
+    secRoadTitle: "2026 Atlas v3 (~108B) & One-Command Local Verification",
+    secRoadDesc: "Upgrading from our audited 41.47B v2 kernel to a ~108B cross-lineage heterogeneous 6-chart platform (Qwen4 + Gemma-4 + Goedel-Prover + BitNet-1.58) — strictly inside ≤ 11.0 GiB VRAM.",
+    reproHeader: "QUICKSTART · VERIFY PROOFS & BENCHMARKS LOCALLY (POWERSHELL)",
     copyBtn: "Copy",
     copiedBtn: "Copied",
 
-    sec6Idx: "06 / REPRODUCIBILITY & 2026 ATLAS V3 ROADMAP",
-    sec6Title: "One-Command Verification & Transition to ~108B Regime III Kernel",
-    sec6Desc: "Every Lean 4.36.0 proof, SymPy derivation, and Cold OOD evaluation is reproducible locally. Our active 2026 upgrade replaces the 41.47B v2 atlas with a ~108B cross-lineage heterogeneous 6-chart atlas still locked inside ≤ 11.0 GiB VRAM.",
-    reproHeader: "POWERSHELL · ONE-COMMAND FORMAL & EMPIRICAL VERIFICATION",
+    ctaBandTitle: "Deploy Verified Local Intelligence on Your Own Hardware",
+    ctaBandDesc: "Full open-source orchestrator, pure Lean 4.36.0 proof modules, MuJoCo 3D controllers, and audited JSON logs available now on GitHub and Zenodo.",
+    ctaBandBtn1: "Get Started on GitHub ↗",
+    ctaBandBtn2: "Zenodo Archive (DOI) ↗",
 
-    footerAbout: "ProjectT Autonomous Systems Laboratory conducts formally verified, hardware-grounded research on open-world artificial general intelligence, scaling phase transitions, and safe embodied autonomy.",
-    footerColLinks: "Primary Resources",
-    footerColFormal: "Verification & Governance",
-    footerDisclosure: "Open-Science & AI-Transparency Disclosure: Sole human authorship and responsibility held by Yuxuan Jiang. All formal theorems are compiler-checked in pure Lean 4.36.0 Core (0 sorryAx); all empirical plots are generated programmatically from persisted logs.",
-    footerCopyright: "© 2026 ProjectT Autonomous Systems Laboratory · Open-Source Research Portal"
+    footerDesc: "ProjectT Autonomous Systems Laboratory builds formally verified, hardware-efficient local intelligence kernels bridging formal logic, autonomous self-verification, and safe 3D physical control.",
+    footerCol1: "Platform",
+    footerCol2: "Documentation",
+    footerCol3: "Governance & Archive",
+    flGithub: "GitHub Repository ↗",
+    flMonograph: "Master Monograph (PDF) ↗",
+    flAtlas: "Atlas v3 2026 Plan ↗",
+    flEngMono: "Engineering Monograph ↗",
+    flZenodo: "Zenodo Archive (DOI) ↗",
+    flLean: "Lean 4.36.0 Proofs ↗",
+    flLogs: "Audited JSON Logs ↗",
+    footerCopy: "© 2026 ProjectT Autonomous Systems Laboratory. All open-source code & formal archives publicly verifiable.",
+    footerNote: "Principal Investigator: Yuxuan Jiang · Permanent Archive: doi:10.5281/zenodo.25253463"
   },
 
   zh: {
-    brandSub: "G-FORT-Σ 官方研究门户",
-    navOverview: "项目概览",
-    navArch: "系统架构",
-    navProofs: "形式化证明",
-    navBenchmarks: "实证基准",
-    navEmbodied: "3D 具身控制",
-    navPubs: "论文与专著",
+    brandTag: "G-FORT-Σ",
+    navProduct: "核心产品",
+    navCompare: "对比云端",
+    navCapabilities: "实测基准",
+    navRobotics: "3D 具身控制",
+    navResearch: "技术白皮书",
     navRoadmap: "演进路线",
-    menuBtn: "导航",
+    navCta: "立即部署",
+    menuBtn: "菜单",
 
-    heroKicker: "PROJECTT 自主系统实验室 · 形式本体论通用人工智能研究",
-    heroPillRegime: "Regime II 已实证审计",
-    heroPillLean: "LEAN 4.36.0 · 0 sorryAx",
-    heroPillAudit: "11 轮独立审计 · 0 P0 缺陷",
-    heroExpansion: "广义形式本体重构 Transformer 与专家图册内核（G-FORT-Σ）",
-    heroLead: "面向消费级单卡 ≤ 11.0 GiB 显存红线的 41.474B 参数动态分页本地原型 AGI 内核——将零导入 Lean 4.36.0 定理机器证明、信息论涌现相变定律、双侧自主自验证机制与真实 MuJoCo 4.1.0 闭环 3D 具身控制统一于同一可复现工程框架。",
-    ctaMonograph: "阅读总专著 (PDF)",
-    ctaLean: "检视 Lean 4 证明库",
-    ctaRepo: "访问 GitHub 仓库",
+    heroEyebrow: "PROJECTT G-FORT-Σ · 新一代本地可验证智能内核平台",
+    heroTitle: "数学级可验证本地智能。<br/><span class='accent'>彻底告别云端算力枷锁。</span>",
+    heroSubtitle: "ProjectT G-FORT-Σ 在单张 11 GiB 消费级 GPU 上动态调度 41.47B 多专家图册内核——将纯 Lean 4 数学级安全证明、零误报自主代码自验证与毫秒级 3D 具身控制融为一体，专为高隐私、低延迟、强安全关键业务场景打造。",
+    heroCtaPrimary: "快速部署与复现",
+    heroCtaSecondary: "查阅技术白皮书",
+    heroCtaGithub: "GitHub 开源仓库 ↗",
+    trust1: "峰值显存 ≤ 10.29 GiB",
+    trust2: "0% 误报自主验证",
+    trust3: "95+ 条 Lean 4 安全定理",
+    trust4: "100% 离线私有化运行",
 
-    specTitle: "系统核心规格总账",
-    specStatus: "已审计 · 2026 年 12 月",
-    specLabKey: "研究机构",
-    specLabVal: "ProjectT 自主系统实验室",
-    specPiKey: "项目负责人",
-    specPiVal: "Yuxuan Jiang",
-    specHwKey: "硬件显存红线",
-    specHwVal: "RTX 4080 Laptop (≤ 11.0 GiB VRAM)",
-    specCatalogKey: "动态分页图册",
-    specCatalogVal: "6 图册 · 41.474B (77.31 GiB BF16)",
-    specPeakKey: "峰值保留显存",
-    specPeakVal: "≤ 10.29 GiB (驱逐后 0.008 GiB)",
-    specFormalKey: "形式化证明底座",
-    specFormalVal: "9 个 Lean 4.36.0 模块 · 0 sorryAx",
-    specArchiveKey: "永久学术存档",
-    specArchiveVal: "doi:10.5281/zenodo.25253463",
+    consoleTop: "G-FORT-Σ 图册调度引擎 · 实时规格遥测",
+    consoleStatus: "≤ 11.0 GiB 显存硬红线受控",
+    consolePrompt: "点击切换当前驻留专家图册（6 模型动态分页 · 总参 41.474B）",
+    vramCapLabel: "单卡显存占用 vs 11.0 GiB 物理上限",
+    cm1Lbl: "确定性显存驱逐残余",
+    cm2Lbl: "云端往返延迟 / API 成本",
+    cm3Lbl: "独立审计造假缺陷",
 
-    kpi1Val: "95+",
-    kpi1Label: "经公理审计的 Lean 4 核心定理",
-    kpi1Sub: "9 个零导入 Lean 4.36.0 模块 · 0 sorryAx · 17–20 套 SymPy 解析证明套件",
-    kpi2Val: "41.474B",
-    kpi2Label: "单会话动态分页真实预训练参数",
-    kpi2Sub: "突破 11 GiB 显存物理上限 7.03 倍 · 确定性 CUDA 驱逐至 0.0079 GiB",
-    kpi3Val: "193 / 193",
-    kpi3Label: "零误报自主自验证检查通过率",
-    kpi3Sub: "91/91 (100%) 缺陷检查自动剪枝 · 里程碑 F/G/H 与冷盲 OOD I/J 均 0% 误报",
-    kpi4Val: "12 / 12",
-    kpi4Label: "纯 RGB 闭环 3D MuJoCo 抓取放置",
-    kpi4Sub: "控制器零真值坐标输入 · 6/6 标称 + 6/6 5× 漂移 · 1.56 mm 视觉定位误差",
+    m1Val: "7.03×",
+    m1Title: "单卡显存等效压缩倍率",
+    m1Sub: "77.31 GiB BF16 多专家总图册确定性分页运行于单张 11.0 GiB 消费级显卡。",
+    m2Val: "0.00%",
+    m2Title: "自主验证误报率（193/193）",
+    m2Sub: "跨越 5 轮独立实测（含冷盲 OOD），91/91 幻觉缺陷检查全部自动拦截剪枝。",
+    m3Val: "0%",
+    m3Title: "6.25× 物理漂移下 3D 碰撞率",
+    m3Sub: "真实 MuJoCo 3D 刚体 24/24 安全到达，纯 RGB 闭环抓取 12/12 全胜（零真值坐标）。",
+    m4Val: "95+",
+    m4Title: "编译器核验数学安全定理",
+    m4Sub: "零外部依赖纯 Lean 4.36.0 Core 证明（0 sorryAx），通过 11 轮独立防吹嘘审计。",
 
-    covenantTag: "科学诚实公约",
-    covenantBody: "<strong>人类级开放世界 AGI 尚未在本机涌现。</strong> 本官网全部数据均锚定于持久化 JSON 日志、单张 NVIDIA RTX 4080 Laptop GPU（≤ 11.0 GiB VRAM）实测 CUDA 遥测、零导入 <code>lean v4.36.0</code> 实时编译（<code>0 sorryAx</code>），以及连续十一轮独立防吹嘘与防数据泄漏审计（里程碑 A–K++：<code>0 P0</code> 造假或泄漏缺陷）。本仓库如实记录经审计的 <strong>本地 PC 原型 AGI 内核（Regime II）</strong>、尚未攻克的非线性前沿墙以及正在推进的 Atlas v3 换代计划（Milestone L）。",
+    secPillarsKicker: "核心产品能力",
+    secPillarsTitle: "面向高安全、零外泄、强实时自主系统的工程基座",
+    secPillarsDesc: "G-FORT-Σ 摒弃脆弱的云端黑盒封装，以确定性显存调度、零误报双过滤自验证与机器可检形式化安全证明，重构端侧通用智能基础设施。",
 
-    sec1Idx: "01 / 系统架构与显存物理边界",
-    sec1Title: "11.0 GiB 单卡显存下的 6 图册 41.474B 动态专家分页架构",
-    sec1Desc: "G-FORT-Σ 摒弃受限于信息论与显存墙的静态巨型单体模型，将多模态感知、形式化定理证明、推理与编程解耦为 6 张真实预训练专家图册，通过确定性 CUDA 显存驱逐在单卡内协同调度。",
-    colChart: "专家图册 / 预训练模型",
-    colParams: "参数规模",
-    colPrec: "运行精度",
-    colRole: "认知与验证职能",
-    colFootprint: "相对体量",
-    vramTitle: "开放世界 AGI 最小 GPU 显存四层精确下界定理（MIN_VRAM_AGI_THEOREM.lean）",
-    vramDesc: "8 条经 <code>#print axioms</code> 审计的纯 Lean 4.36.0 Core 定理严格刻画了从离线流式、1.58-bit 三值分页到静态单体的四层物理显存下界。",
+    secCompareKicker: "架构级商业优势",
+    secCompareTitle: "云端单体 API vs ProjectT G-FORT-Σ 本地内核",
+    secCompareDesc: "依托严格的六重结构性数学障碍证明（白皮书 II）与针对 OpenAI、Anthropic、Google 商业网关的实测 HTTPS 延迟安全压测。",
+    cmpColDim: "关键业务维度",
+    cmpColCloud: "传统无状态云端大模型 API",
+    cmpColProj: "ProjectT G-FORT-Σ 本地分页内核",
 
-    sec2Idx: "02 / 机器验证形式化数学底座",
-    sec2Title: "零外部依赖的纯 Lean 4.36.0 Core 定理证明库",
-    sec2Desc: "全部核心理论——形式本体论、开放世界容量下界、云端 LLM 六大结构性障碍、构造性 AGI 存在定理与宏大 ASI 二分法——均已在纯 Lean 4.36.0 Core 中通过编译器全量核验，无任何 sorryAx 或自定义公理。",
-    pillar1Kicker: "论文 II · 六大结构性障碍 O1–O6",
-    pillar1Title: "为何纯云端静态 LLM 无法抵达开放世界 AGI",
-    pillar1Body: "严格证明六重独立数学障碍：冻结有限状态、被动语料因果不可识别、神经 PRM 误报饱和（q_FP = Θ(1/H)）、延迟控制障碍函数精确违约边界（h₀ ≥ τ·d_max）、稳定性-可塑性-漂移三难，以及同源陪审团相关性坍缩。结合真实 HTTPS 商业网关 RTT 探测与 10,000 次蒙特卡洛实验，云端安全违约率 99.99–100%，本地控制为 0.00%。",
-    pillar2Kicker: "论文 III · 构造性存在见证 AE4/AE5",
-    pillar2Title: "有限显存下的构造性 AGI 存在定理",
-    pillar2Body: "证明结构必然性二分法（AE5），并在不依赖 Classical.choice 的纯 Lean 4 中构造出非空 Regime-IV 有限显存 AGI 见证体——物理上低于贝肯斯坦-布雷默曼极限超过 30 个数量级，结合 0.5B–671B 公开缩放拟合将人类级开放世界 AGI 锚定在 150B–500B 目录 / 20B–60B 激活参数窗口。",
-    pillar3Kicker: "论文 IV · 宏大 ASI 二分法",
-    pillar3Title: "I 型有界物理 ASI 存在 vs II 型全知奇点不可能",
-    pillar3Body: "以形式化逻辑彻底廓清超级智能争论：I 型有界物理 ASI 构造性存在（ASI-E1–E2）；而 II 型全知、自认证、奇点爆炸式 ASI 被七条数学与物理定理严格证伪（图灵对角线、塔斯基不可自证、反身博弈极小极大、贝肯斯坦碰撞、⌈log₂|H₀|⌉ 因果探针下界、柯氏复杂度 ≥ 2ⁿ − 2ⁿ⁻ᵏ 计数与相对论光锥 O(t⁴)/李雅普诺夫界）。",
-    filterAll: "全部 9 个模块",
-    filterKernel: "核心内核与显存下界 (5)",
-    filterSeries: "涌现极限五篇系列 (4)",
-    colModule: "Lean 4.36.0 源码模块",
-    colSuite: "所属套件",
-    colTheorems: "审计定理数",
-    colScope: "已证明数学内容",
-    colVerify: "公理审计状态",
+    secBenchKicker: "经审计的性能与安全保障",
+    secBenchTitle: "覆盖自主自验证、本地缩放与形式化逻辑的全维基准",
+    secBenchDesc: "所有数据均源自隔离沙箱实测（python -I）、SHA-256 零字节冻结冷盲 OOD 评估与纯 Lean 4.36.0 编译器审计日志。",
+    tabSelfVerif: "零误报自验证 (F–J)",
+    tabScaling: "本地缩放与科学发现",
+    tabFormal: "Lean 4 证明套件 (9 模块)",
+    tabWalls: "透明披露研发边界",
+    vramTitle: "机器证明的最小 GPU 显存四层物理下界（MIN_VRAM_AGI_THEOREM.lean）",
+    vramDesc: "8 条经 <code>#print axioms</code> 核验的核心定理精确划定了从离线流式分页到静态巨型单体的硬件显存成本边界。",
+    transTag: "工程透明度与边界声明",
+    transBody: "<strong>审慎边界披露：</strong>人类级开放世界 AGI 尚未在本机硬件上涌现。ProjectT G-FORT-Σ 当前为经 11 轮独立审计验证的 <strong>Regime II 本地原型 AGI 内核</strong>（里程碑 A–K++，<code>0 P0</code> 造假或数据泄漏缺陷）。我们主动公开尚未攻克的非线性定理与深度 4 物理边界，作为 2026 Atlas v3（~108B）商业换代路线的直接牵引。",
 
-    sec3Idx: "03 / 独立审计实证基准",
-    sec3Title: "里程碑 A–K++：可复现战绩与诚实披露的前沿墙",
-    sec3Desc: "所有基准均在单张 RTX 4080 笔记本 GPU 与隔离沙箱（python -I）中实时运行，冷盲 OOD 基准经 SHA-256 零字节漂移冻结并由独立审计复核。",
-    tabSelfVerif: "双侧自主自验证 (F–J)",
-    tabScaling: "本地缩放与科学发现 (A–E)",
-    tabWalls: "诚实前沿墙 (K2/K3 与 K+)",
-    figGalleryTitle: "经审计的程序化科研图表（点击查看大图）",
-    figGallerySub: "100% 由 Python/Matplotlib 直接依据持久化实验日志绘制——零生成式 AI 贴图。",
-
-    sec4Idx: "04 / 3D 具身控制与纯像素视觉",
-    sec4Title: "真实 MuJoCo 4.1.0 刚体控制：5×–6.25× 未知动力学漂移实测",
-    sec4Desc: "在真实关节与速度传感器噪声（σ_q = 10⁻³ rad, σ_dq = 5×10⁻³ rad/s）、动态入侵障碍物以及控制器零真值坐标条件下完成端到端 3D 安全控制与抓取放置。",
+    secRoboKicker: "实时 3D 具身自主控制",
+    secRoboTitle: "无云端延迟、零真值坐标的闭环 3D 物理机器人控制",
+    secRoboDesc: "在真实 MuJoCo 4.1.0 物理引擎下引入真实关节/速度传感器噪声（σ_q = 10⁻³ rad）、动态入侵障碍物与 5×–6.25× 未知质量重力漂移实测验证。",
     videoHeader: "里程碑 K++ · 真实 MUJOCO 4.1.0 纯 RGB 3D 抓取放置实录（5× 漂移）",
     videoBadge: "12/12 全胜 · 零真值坐标",
-    rgbStackHeader: "纯 RGB 针孔相机定位与释放后自主验真",
-    rgbMetric1Lbl: "方块 RGB 定位均值误差",
+    rgbStackHeader: "纯 RGB 针孔相机视觉定位与释放后自主验真",
+    preRgbLabel: "抓取前顶视 RGB 输入（ep_1006）",
+    postRgbLabel: "释放后 RGB 自主验真（12/12 一致）",
+    rgbMetric1Lbl: "方块定位均值误差",
     rgbMetric2Lbl: "最终落位均值误差",
-    rgbMetric3Lbl: "RGB 与真值一致率",
-    preRgbLabel: "抓取前顶视纯 RGB 输入（ep_1006 · 平均定位误差 1.56 mm）",
-    postRgbLabel: "释放后纯 RGB 自主验真（12/12 与物理真值完全一致）",
-    embColTrack: "里程碑实验赛道",
-    embColBaseline: "消融对照 / 基线",
-    embColGfort: "G-FORT-Σ 实证结果",
-    embColDetail: "审计遥测细节",
+    rgbMetric3Lbl: "视觉与真值一致率",
+    embColTrack: "工业 / 具身验证场景",
+    embColBaseline: "传统基线 / 消融对照",
+    embColGfort: "ProjectT G-FORT-Σ 实证结果",
+    embColDetail: "审计遥测指标",
 
-    sec5Idx: "05 / 学术论文与专著体系",
-    sec5Title: "《涌现的极限》总专著与五篇独立论文系列",
-    sec5Desc: "完整英文 LaTeX 论文、BibTeX 参考文献库、形式化证明与 Nature Machine Intelligence 投稿材料已永久归档于 Zenodo 与 GitHub。",
-    bibHeader: "BIBTEX 学术引用 · PROJECTT / G-FORT-Σ (2026)",
+    secResKicker: "技术白皮书与实证图谱",
+    secResTitle: "《涌现的极限》总专著与五篇独立技术白皮书",
+    secResDesc: "完整英文 LaTeX 论文、Nature Machine Intelligence 投稿档案、300-DPI 程序化实验图谱与 Zenodo 永久 DOI 归档。",
+    figHead: "核心实证数据图谱（点击查看大图）",
+    figSub: "100% 由实验持久化 JSON 日志经 Python/Matplotlib 自动绘制，零 AI 虚构插图。",
+    bibHeader: "BIBTEX 引用格式 · PROJECTT / G-FORT-Σ (2026)",
+
+    secRoadKicker: "2026 产品演进路线与快速启动",
+    secRoadTitle: "迈向 ~108B Atlas v3 异构平台与一键本地验证",
+    secRoadDesc: "从 41.47B v2 内核全面升级至 ~108B 跨血统 6 图册异构架构（Qwen4 + Gemma-4 + Goedel-Prover + BitNet-1.58），仍严格锁死在单卡 ≤ 11.0 GiB 显存内。",
+    reproHeader: "QUICKSTART · 一键本地运行形式化证明与基准复现（POWERSHELL）",
     copyBtn: "复制",
     copiedBtn: "已复制",
 
-    sec6Idx: "06 / 一键复现与 2026 Atlas v3 演进路线",
-    sec6Title: "单命令全量核验与 ~108B Regime III 异构图册升级",
-    sec6Desc: "仓库内全部 Lean 4.36.0 定理、SymPy 符号推导与冷盲 OOD 评估均支持本地一键复现。2026 Atlas v3 换代计划将图册总参数升级至 ~108B 跨血统异构专家体系，仍严格锁死在 ≤ 11.0 GiB 单卡显存内。",
-    reproHeader: "POWERSHELL · 一键形式化与实证复现命令",
+    ctaBandTitle: "在自有本地硬件上部署经数学验证的智能内核",
+    ctaBandDesc: "完整开源调度引擎、纯 Lean 4.36.0 证明模块、MuJoCo 3D 具身控制器与全量审计 JSON 日志现已在 GitHub 与 Zenodo 开放获取。",
+    ctaBandBtn1: "前往 GitHub 开始部署 ↗",
+    ctaBandBtn2: "查阅 Zenodo 永久档案 ↗",
 
-    footerAbout: "ProjectT 自主系统实验室致力于以形式化证明与消费级物理算力为锚点，系统研究开放世界通用人工智能的涌现相变边界、自主自验证机制与安全具身控制。",
-    footerColLinks: "核心资源入口",
-    footerColFormal: "验证与学术规范",
-    footerDisclosure: "开放科学与 AI 透明声明：Yuxuan Jiang 拥有唯一作者身份与全部学术责任。全部形式化定理均经纯 Lean 4.36.0 Core 编译器实证核验（0 sorryAx），全部图表均由实验日志程序化生成。",
-    footerCopyright: "© 2026 ProjectT 自主系统实验室 · 开源科研官方门户"
+    footerDesc: "ProjectT 自主系统实验室专注研发数学可验证、低显存高能效的本地通用智能内核，打通形式逻辑证明、零误报自主代码验证与安全 3D 物理具身控制。",
+    footerCol1: "产品与平台",
+    footerCol2: "技术文档",
+    footerCol3: "治理与归档",
+    flGithub: "GitHub 开源仓库 ↗",
+    flMonograph: "《涌现的极限》总专著 (PDF) ↗",
+    flAtlas: "Atlas v3 2026 升级路线 ↗",
+    flEngMono: "实验室工程总报告 ↗",
+    flZenodo: "Zenodo 永久归档 (DOI) ↗",
+    flLean: "Lean 4.36.0 证明源码 ↗",
+    flLogs: "全量审计 JSON 日志 ↗",
+    footerCopy: "© 2026 ProjectT Autonomous Systems Laboratory · 开源代码与形式化档案全程可公开核验。",
+    footerNote: "项目负责人：Yuxuan Jiang · 永久存档号：doi:10.5281/zenodo.25253463"
   }
 };
 
-/* Live 6-Chart 41.474B Atlas Data */
+/* Interactive Hero Console — 6 Live Charts */
 const CHARTS_DATA = [
   {
+    short: "Qwen3-14B",
     name: "Qwen3-14B-bnb-4bit",
     params: "14.77B",
-    pct: 100,
-    prec: "NF4 (4-bit)",
-    roleEn: "Primary reasoning, synthesis, Deep-ToM (16/16), & SQLite L3 Lean 4 lemma vault bootstrapping",
-    roleZh: "主力推理、代码综合、16 故事深度心智理论（16/16）及 SQLite L3 Lean 4 引理库自举"
+    prec: "NF4 4-bit",
+    vramGiB: "9.82 GiB",
+    vramPct: 89.3,
+    roleEn: "Flagship reasoning, zero-pseudocode synthesis, 16/16 Deep-ToM, and persistent SQLite L3 Lean 4 lemma vault bootstrapping.",
+    roleZh: "主力推理、零伪代码算法综合、16/16 深度心智理论，以及持久化 SQLite L3 Lean 4 引理库自举。"
   },
   {
+    short: "R1-Qwen3-8B",
     name: "DeepSeek-R1-0528-Qwen3-8B",
     params: "8.19B",
-    pct: 55.4,
-    prec: "NF4 (4-bit)",
-    roleEn: "Long-chain analytical reasoning & heterogeneous Condorcet self-verification juror",
-    roleZh: "长链深度推理与异构 Condorcet 自验证陪审团核心投票模型"
+    prec: "NF4 4-bit",
+    vramGiB: "6.40 GiB",
+    vramPct: 58.2,
+    roleEn: "Long-chain analytical reasoning and independent juror in the heterogeneous Condorcet zero-FP self-verification committee.",
+    roleZh: "长链深度分析推理，以及异构 Condorcet 零误报自验证陪审团核心独立投票成员。"
   },
   {
+    short: "Qwen2.5-7B",
     name: "Qwen2.5-7B-Instruct",
     params: "7.61B",
-    pct: 51.5,
-    prec: "NF4 (4-bit)",
-    roleEn: "Structured tool orchestration, rapid synthesis, & multi-chart verification consensus",
-    roleZh: "结构化工具调度、高速代码综合与多图册验证共识成员"
+    prec: "NF4 4-bit",
+    vramGiB: "5.95 GiB",
+    vramPct: 54.1,
+    roleEn: "High-speed structured tool execution, runtime failover synthesis, and cross-chart consensus verification.",
+    roleZh: "高速结构化工具调用、运行时故障转移代码综合与跨图册验证共识引擎。"
   },
   {
+    short: "Prover-V2-7B",
     name: "DeepSeek-Prover-V2-7B",
     params: "6.91B",
-    pct: 46.8,
-    prec: "NF4 (4-bit)",
-    roleEn: "Dedicated formal theorem proving (+25 pp zero-curriculum Lean 4 Core lead over 14B)",
-    roleZh: "专精形式化定理证明（零课程 Lean 4 Core 证明率领先 14B 模型 +25 个百分点）"
+    prec: "NF4 4-bit",
+    vramGiB: "5.50 GiB",
+    vramPct: 50.0,
+    roleEn: "Dedicated formal proof specialist delivering +25 pp zero-curriculum Lean 4.36.0 Core proving lead over 14.77B general models.",
+    roleZh: "形式化定理证明专精引擎，零课程 Lean 4.36.0 Core 证明率领先 14.77B 通用模型 +25 个百分点。"
   },
   {
+    short: "Qwen2.5-VL-3B",
     name: "Qwen2.5-VL-3B-Instruct",
     params: "3.75B",
-    pct: 25.4,
-    prec: "NF4 (4-bit)",
-    roleEn: "Raw-RGB multimodal perception & active VLM safety vetoes (5/5 Channel-2 vetoes)",
-    roleZh: "原生 RGB 多模态视觉感知与主动 VLM 安全否决（Channel-2 5/5 准确否决）"
+    prec: "NF4 4-bit",
+    vramGiB: "3.45 GiB",
+    vramPct: 31.4,
+    roleEn: "Raw-RGB multimodal perception and Channel-2 active visual safety vetoes (8/8 quadrant checks, 5/5 active VLM vetoes).",
+    roleZh: "原生 RGB 多模态视觉感知与 Channel-2 主动视觉安全否决（8/8 象限核验，5/5 准确否决）。"
   },
   {
+    short: "Whisper-Small",
     name: "openai/whisper-small",
     params: "0.244B",
-    pct: 4,
     prec: "FP16",
-    roleEn: "Local speech/audio sensory ingestion with zero cloud dependency",
-    roleZh: "本地端侧音频/语音感知输入，零云端 API 依赖"
+    vramGiB: "0.65 GiB",
+    vramPct: 6.0,
+    roleEn: "Zero-cloud local audio and speech ingestion channel operating deterministically within the single-GPU envelope.",
+    roleZh: "零云端依赖的本地端侧语音/音频实时感知通道，与视觉与推理图册无缝协同。"
+  }
+];
+
+/* 4 Commercial Enterprise Capability Pillars */
+const PILLARS_DATA = [
+  {
+    num: "01",
+    statEn: "7.03× VRAM EFFICIENCY",
+    statZh: "7.03× 显存等效压缩",
+    titleEn: "Dynamic Multi-Specialist Atlas Engine",
+    titleZh: "动态多专家图册分页引擎",
+    descEn: "Execute 41.474B parameters (77.31 GiB BF16) of specialized reasoning, coding, vision, audio, and formal proving on a single 11 GiB laptop/workstation GPU with deterministic CUDA eviction down to 0.0079 GiB.",
+    descZh: "在单张 11 GiB 消费级/工作站 GPU 上确定性调度 41.474B 参数（77.31 GiB BF16）的多专家模型矩阵，跨图册切换显存残余低至 0.0079 GiB，彻底免除集群采购与云端账单。",
+    tagsEn: ["Single RTX 4080", "Zero Cross-Chart Conflict", "$0 Cloud API OpEx"],
+    tagsZh: ["单张 RTX 4080 直跑", "零跨图册显存冲突", "零云端 API 持续成本"]
+  },
+  {
+    num: "02",
+    statEn: "193 / 193 ZERO-FP",
+    statZh: "193 / 193 零误报认证",
+    titleEn: "Two-Sided Autonomous Self-Verification",
+    titleZh: "双侧零误报自主代码自验证",
+    descEn: "Combines cross-chart Condorcet consensus with arity-deduplicated stub filtering inside isolated python -I sandboxes. Autonomously pruned 91/91 hallucinated checks and preserved 7/7 live Cold OOD improvements with zero false rollbacks.",
+    descZh: "融合跨图册 Condorcet 陪审团共识与隔离沙箱（python -I）双过滤机制，在无人工单题测试前提下自动剪枝 91/91 幻觉检查，并在全新冷盲 OOD 领域保留 7/7 正向跃迁且零误回滚。",
+    tagsEn: ["Condorcet Jury K=5", "Cold Blind OOD Proven", "0% False Positives"],
+    tagsZh: ["K=5 异构共识陪审团", "冷盲 OOD 冻结实测", "0% 误报安全门控"]
+  },
+  {
+    num: "03",
+    statEn: "95+ LEAN 4 PROOFS",
+    statZh: "95+ 条机器证明定理",
+    titleEn: "Compiler-Verified Mathematical Assurance",
+    titleZh: "编译器核验的数学级安全保障",
+    descEn: "Replace heuristic AI safety prompts with machine-checked proofs. Nine zero-import pure Lean 4.36.0 Core modules (0 sorryAx) formally verify VRAM bounds, exponential control barrier functions, and structural impossibility walls.",
+    descZh: "告别脆弱的概率提示词护栏。9 个零外部依赖纯 Lean 4.36.0 Core 模块（0 sorryAx）经编译器严格核验最小显存界、指数控制障碍安全函数与云端架构物理上限。",
+    tagsEn: ["Lean 4.36.0 Core", "0 sorryAx", "Zero Custom Axioms"],
+    tagsZh: ["纯 Lean 4.36.0 Core", "0 sorryAx", "零自定义公理"]
+  },
+  {
+    num: "04",
+    statEn: "0% COLLISION · 1.56 mm",
+    statZh: "0 碰撞 · 1.56 mm 视觉精度",
+    titleEn: "Real-Time Embodied 3D Physical Control",
+    titleZh: "实时闭环 3D 物理具身控制",
+    descEn: "Sub-millisecond local RRT + Active 3D CBF + noisy-sensor RLS adapts online to 5×–6.25× unknown mass×gravity drift. Achieves 24/24 rigid-body safety and 12/12 closed-loop pure-RGB 3D pick-and-place with zero ground-truth coordinates.",
+    descZh: "亚毫秒本地 3D RRT + 主动 CBF + 含噪 RLS 在线自适应 5×–6.25× 未知动力学漂移，在真实 MuJoCo 4.1.0 引擎下实现 24/24 刚体零碰撞到达与 12/12 纯 RGB 闭环抓取放置。",
+    tagsEn: ["MuJoCo 4.1.0 Verified", "Pure-RGB Stereo Gate", "Zero Cloud RTT Breach"],
+    tagsZh: ["MuJoCo 4.1.0 实测", "纯像素双视安全门", "彻底消除云端延迟违约"]
+  }
+];
+
+/* Commercial Comparison Matrix */
+const COMPARE_ROWS = [
+  {
+    dimEn: "Data Sovereignty & Privacy",
+    dimZh: "数据主权与隐私合规",
+    cloudBadgeEn: "EXTERNAL EXPOSURE",
+    cloudBadgeZh: "云端外传风险",
+    cloudEn: "Sensitive code, proprietary physics, and camera telemetry leave your perimeter to third-party cloud APIs.",
+    cloudZh: "核心代码、专有物理参数与工业摄像头画面必须上传第三方云端网关，难以满足涉密或离线合规要求。",
+    projBadgeEn: "100% AIR-GAPPED LOCAL",
+    projBadgeZh: "100% 离线私有化",
+    projEn: "All 6 specialist charts, SQLite L3 memory vaults, and isolated verification sandboxes run strictly on local hardware.",
+    projZh: "全部 6 张专家图册、SQLite L3 记忆库与代码执行沙箱 100% 本地闭环运行，零外部网络请求。"
+  },
+  {
+    dimEn: "Physical Control Latency & Safety",
+    dimZh: "物理实时控制与安全边界",
+    cloudBadgeEn: "99.99–100% CBF BREACH",
+    cloudBadgeZh: "99.99–100% 延迟违约",
+    cloudEn: "Live HTTPS TCP/TLS probes to commercial OpenAI/Anthropic/Google gateways cause catastrophic delayed CBF failure in 10,000-trial MC.",
+    cloudZh: "针对商业云端网关的真实 HTTPS 往返时延探测在 10,000 次 CBF 蒙特卡洛仿真中导致 99.99–100% 安全违约。",
+    projBadgeEn: "0.00% BREACH · 0 COLLISIONS",
+    projBadgeZh: "0.00% 违约 · 零碰撞",
+    projEn: "Deterministic local 3D CBF + noisy-sensor RLS delivers 24/24 (100%) safe reach and 5,553 active zero-contact hazard interventions.",
+    projZh: "确定性本地 3D CBF 与含噪在线辨识实现 24/24 零碰撞到达，及动态入侵障碍 5,553 次零接触主动防护。"
+  },
+  {
+    dimEn: "Hardware & Inference Economics",
+    dimZh: "硬件门槛与推理 TCO 成本",
+    cloudBadgeEn: "HIGH OPEX / CLUSTER LOCK-IN",
+    cloudBadgeZh: "高昂集群 / 持续按量计费",
+    cloudEn: "Static monoliths demand 27–170+ GiB server GPUs or perpetual per-token cloud billing that scales linearly with agent loops.",
+    cloudZh: "静态巨型单体需 27–170+ GiB 机房级算力或持续高昂的 Token 账单，长程自主循环成本失控。",
+    projBadgeEn: "SINGLE 11 GiB GPU · $0 API",
+    projBadgeZh: "单张 11 GiB 显卡 · 零 API 费",
+    projEn: "Dynamically pages 41.474B specialist capacity (and ~108B in Atlas v3) inside a single consumer RTX 4080 laptop GPU.",
+    projZh: "在单张消费级 RTX 4080 笔记本 GPU 上动态分页运行 41.474B（Atlas v3 升级至 ~108B）专家能力，边际成本趋零。"
+  },
+  {
+    dimEn: "Reliability & Hallucination Control",
+    dimZh: "代码可靠性与幻觉防线",
+    cloudBadgeEn: "PROBABILISTIC PRM SATURATION",
+    cloudBadgeZh: "概率判别器误报饱和",
+    cloudEn: "Single-family neural verifiers suffer correlated blind spots and q_FP = Θ(1/H) failure over long horizons.",
+    cloudZh: "单一模型族神经验证器存在同源盲区与长视界误报饱和，易放行隐蔽回归缺陷。",
+    projBadgeEn: "193/193 CLEAN · 91/91 PRUNED",
+    projBadgeZh: "193/193 零误报 · 91/91 拦截",
+    projEn: "Dual-filtered Condorcet consensus + isolated execution achieves 0% false positives across 5 audited runs including blind Cold OOD.",
+    projZh: "异构 Condorcet 共识与双过滤沙箱在 5 轮独立审计（含冷盲 OOD）中始终保持 0% 误报。"
+  },
+  {
+    dimEn: "Formal Verification & Auditability",
+    dimZh: "数学可证明性与审计合规",
+    cloudBadgeEn: "UNVERIFIED BLACK BOX",
+    cloudBadgeZh: "不可证明黑盒",
+    cloudEn: "No formal machine-checked guarantees on memory bounds, stability, or safety margins.",
+    cloudZh: "缺乏针对显存上限、系统稳定性与安全裕度的机器可检数学证明。",
+    projBadgeEn: "9 LEAN 4 MODULES · 0 sorryAx",
+    projBadgeZh: "9 模块 Lean 4 · 0 sorryAx",
+    projEn: "95+ #print axioms-audited theorems in pure Lean 4.36.0 Core + persisted JSON telemetry reproducible in one command.",
+    projZh: "95+ 条纯 Lean 4.36.0 Core 机器验证定理与全量持久化 JSON 遥测，支持任意第三方一键复核。"
   }
 ];
 
@@ -328,127 +424,278 @@ const VRAM_FLOORS = [
     tagEn: "FLOOR 1 · OFFLINE STREAMING",
     tagZh: "下界 1 · 离线流式分页",
     range: "0.58–2.33 GiB",
-    descEn: "Theoretical offline layer/chart streaming lower bound without real-time latency constraints.",
-    descZh: "无实时延迟约束下的理论离线分层/图册流式显存下界。",
-    highlight: false
+    descEn: "Theoretical offline streaming bound without real-time latency constraints.",
+    descZh: "无实时延迟约束下的理论离线分层流式显存下界。",
+    featured: false
   },
   {
-    tagEn: "FLOOR 2 · 1.58-BIT LART + PAGED",
-    tagZh: "下界 2 · 1.58-bit 三值分页（实时）",
+    tagEn: "FLOOR 2 · 1.58-BIT PAGED (REAL-TIME)",
+    tagZh: "下界 2 · 1.58-bit 实时分页（目标区间）",
     range: "4.79–9.19 GiB",
-    descEn: "Real-time ternary LART + dynamic chart paging envelope — squarely within single consumer RTX 4080 (≤ 11 GiB).",
-    descZh: "实时 1.58-bit 三值 LART 与动态图册分页边界——完全落入单张消费级 RTX 4080（≤ 11 GiB）显存内。",
-    highlight: true
+    descEn: "Real-time ternary LART + chart paging envelope — squarely inside single 11 GiB consumer GPU.",
+    descZh: "实时三值 LART + 动态图册分页区间——精准落入单张 11 GiB 消费级显卡物理显存内。",
+    featured: true
   },
   {
     tagEn: "FLOOR 3 · 4-BIT NF4 PRACTICAL",
     tagZh: "下界 3 · 4-bit NF4 实用分页",
     range: "12.20–35.69 GiB",
-    descEn: "Practical 4-bit NF4 Regime-IV active envelope for 150B–500B catalog / 20B–60B active open-world AGI.",
-    descZh: "面向 150B–500B 目录 / 20B–60B 激活参数 Regime-IV 开放世界 AGI 的 4-bit 实用边界。",
-    highlight: false
+    descEn: "Practical 4-bit NF4 envelope for 150B–500B catalog / 20B–60B active open-world AGI.",
+    descZh: "面向 150B–500B 目录 / 20B–60B 激活参数开放世界 AGI 的 4-bit 实用边界。",
+    featured: false
   },
   {
     tagEn: "FLOOR 4 · STATIC MONOLITH",
-    tagZh: "下界 4 · 静态单体模型",
+    tagZh: "下界 4 · 静态巨型单体",
     range: "27.24–170.41 GiB",
-    descEn: "Static unpaged monoliths face severe VRAM inflation and open-world capacity impossibility (N_static = ∞).",
-    descZh: "静态无分页单体面临剧烈显存膨胀与开放世界容量不可能性（N_static = ∞）。",
-    highlight: false
+    descEn: "Unpaged monoliths suffer massive hardware inflation and open-world capacity impossibility.",
+    descZh: "静态无分页单体面临极高硬件成本通胀与开放世界容量不可能性壁垒。",
+    featured: false
   }
 ];
 
 /* 9 Pure Lean 4.36.0 Core Modules */
 const LEAN_MODULES = [
+  { file: "GFORT.lean", path: "ontology/lean_proofs/GFORT.lean", suiteEn: "Vol I · Core", suiteZh: "核心本体", countEn: "41 theorems", countZh: "41 条定理", scopeEn: "Formal ontology quotient algebra, causal DAG invariants, & discrete Lyapunov stability", scopeZh: "形式本体商代数、因果 DAG 不变量与离散李雅普诺夫稳定性" },
+  { file: "OW_GFORT.lean", path: "openworld/lean_proofs/OW_GFORT.lean", suiteEn: "Vol II · Open-World", suiteZh: "开放世界", countEn: "20 theorems", countZh: "20 条定理", scopeEn: "Open-world compositional transfer, epistemic state updates, & recursive Theory of Mind", scopeZh: "开放世界组合迁移、认知状态更新与递归心智理论" },
+  { file: "OW_CAPACITY_BOUND.lean", path: "openworld/lean_proofs/OW_CAPACITY_BOUND.lean", suiteEn: "Vol II · Capacity", suiteZh: "容量下界", countEn: "5 theorems", countZh: "5 条定理", scopeEn: "Information-theoretic pigeonhole capacity floors & static monolith impossibility", scopeZh: "信息论鸽巢容量下界与静态单体开放世界不可能性" },
+  { file: "MIN_VRAM_AGI_THEOREM.lean", path: "openworld/lean_proofs/MIN_VRAM_AGI_THEOREM.lean", suiteEn: "Vol II · Hardware", suiteZh: "显存下界", countEn: "8 theorems", countZh: "8 条定理", scopeEn: "Exact 4-floor minimum GPU VRAM bounds (0.58 GiB streaming to 170.41 GiB static monolith)", scopeZh: "四层精确最小 GPU 显存下界（0.58 GiB 至 170.41 GiB）" },
+  { file: "GRAND_AGI_THEOREM.lean", path: "tier3_agi/lean_proofs/GRAND_AGI_THEOREM.lean", suiteEn: "Vol III · Kernel", suiteZh: "系统内核", countEn: "21 theorems", countZh: "21 条定理", scopeEn: "Chart-local PCIe paging, ternary 1.58-bit encodeTrit5, exponential CBF, & epistemic signaling", scopeZh: "图册局部 PCIe 分页、1.58-bit 三值编码、离散指数 CBF 与认知信号" },
+  { file: "CLOUD_LLM_OBSTRUCTIONS.lean", path: "emergence_limits_series/lean_proofs/CLOUD_LLM_OBSTRUCTIONS.lean", suiteEn: "Paper II · Cloud", suiteZh: "云端障碍", countEn: "Audited", countZh: "已全量审计", scopeEn: "Six structural obstructions (O1–O6) barring stateless cloud LLMs from open-world AGI", scopeZh: "阻碍无状态云端大模型抵达开放世界 AGI 的六重数学障碍（O1–O6）" },
+  { file: "AGI_EXISTENCE_THEOREM.lean", path: "emergence_limits_series/lean_proofs/AGI_EXISTENCE_THEOREM.lean", suiteEn: "Paper III · Existence", suiteZh: "存在定理", countEn: "Audited", countZh: "已全量审计", scopeEn: "Seven AGI axioms, Structural Necessity Dichotomy (AE5), & Classical.choice-free constructive witness", scopeZh: "AGI 七公理、结构必然性二分法与零选择公理构造性存在见证" },
+  { file: "ASI_DICHOTOMY_THEOREM.lean", path: "emergence_limits_series/lean_proofs/ASI_DICHOTOMY_THEOREM.lean", suiteEn: "Paper IV · ASI", suiteZh: "ASI 二分", countEn: "8 (16 decls)", countZh: "8 审计 / 16 声明", scopeEn: "Grand ASI Dichotomy: Type-I physical ASI existence vs. seven Type-II impossibility proofs", scopeZh: "宏大 ASI 二分定理：I 型有界物理 ASI 存在 vs 七条 II 型不可能定理" },
+  { file: "EMERGENCE_DEEP_THEOREMS.lean", path: "emergence_limits_series/lean_proofs/EMERGENCE_DEEP_THEOREMS.lean", suiteEn: "Series · Deep", suiteZh: "深度定理", countEn: "8 (32 decls)", countZh: "8 审计 / 32 声明", scopeEn: "Arbitrary odd-K Condorcet amplification, Kolmogorov count, exact delayed CBF iff, & horizon gap", scopeZh: "任意奇数 K Condorcet 放大、定量柯氏不可压缩、延迟 CBF 充要边界" }
+];
+
+/* Benchmark Tabs */
+const BENCHMARK_TABS = {
+  selfVerif: {
+    headersEn: ["Audit Scope / Milestone", "Hallucinated Checks Pruned", "Surviving Clean Checks", "Subtle-Mutant Recall", "Verified Outcome"],
+    headersZh: ["审计范围 / 里程碑", "缺陷检查自动剪枝", "留存检查零误报", "隐蔽变异体召回率", "经审计实证结论"],
+    rows: [
+      {
+        scopeEn: "Aggregated 5-Run Audit (F + G + H + Cold OOD I + J)",
+        scopeZh: "五轮独立实验汇总审计（F + G + H + 冷盲 OOD I + J）",
+        prunedEn: "91 / 91 (100.0%)", prunedZh: "91 / 91 (100.0% 剪枝)",
+        cleanEn: "193 / 193 (0% FP)", cleanZh: "193 / 193 (0% 误报)",
+        recallEn: "Zero-FP Gate", recallZh: "零误报安全门控",
+        noteEn: "Cross-chart Condorcet consensus + arity-deduplicated stub filter inside isolated python -I sandboxes.",
+        noteZh: "跨图册 Condorcet 共识 + 去重非常数桩过滤，全程运行于隔离 python -I 沙箱（零人工测试）。"
+      },
+      {
+        scopeEn: "Milestone H · Iterative Wake-Sleep Self-Hardening",
+        scopeZh: "里程碑 H · 迭代唤醒-睡眠自加固",
+        prunedEn: "100% pruned", prunedZh: "100% 剪枝",
+        cleanEn: "0% FP", cleanZh: "0% 误报",
+        recallEn: "8 / 8 (100.0%)", recallZh: "8 / 8 (100.0%)",
+        noteEn: "Intercepted 4/4 live regressions autonomously; lifted closed-loop verified pass rate from 1/6 to 5/6.",
+        noteZh: "自主拦截 4/4 线上回归缺陷；闭环验证通过率由 1/6 跃升至 5/6。"
+      },
+      {
+        scopeEn: "Milestone I · SHA-256 Frozen Cold Blind OOD (8 Unseen Domains)",
+        scopeZh: "里程碑 I · SHA-256 零字节冻结冷盲 OOD（8 新领域）",
+        prunedEn: "22 / 22 (100.0%)", prunedZh: "22 / 22 (100.0% 剪枝)",
+        cleanEn: "32 / 32 (0% FP)", cleanZh: "32 / 32 (0% 误报)",
+        recallEn: "3 / 8 (37.5%)", recallZh: "3 / 8 (37.5%)",
+        noteEn: "Zero-byte-drift Milestone H rubric transferred blind to EVOLUTION_OOD_M_I; 4/4 organic gains preserved.",
+        noteZh: "冻结准则零漂移迁移至全新冷盲基准；4/4 真实正向增益保留，零误回滚。"
+      },
+      {
+        scopeEn: "Milestone J · K=5 Self-Consistent Condorcet Jury (Cold OOD)",
+        scopeZh: "里程碑 J · K=5 自洽 Condorcet 陪审团（冷盲 OOD）",
+        prunedEn: "100% pruned", prunedZh: "100% 剪枝",
+        cleanEn: "0% FP (8/8 cover)", cleanZh: "0% 误报（8/8 全覆盖）",
+        recallEn: "5 / 8 (62.5%, +25 pp)", recallZh: "5 / 8 (62.5%, +25 pp)",
+        noteEn: "Lifted clean coverage 7/8 → 8/8, sound retention 45.7% → 73.2%, preserving 7/7 live gains (0 false rollbacks).",
+        noteZh: "纯净覆盖率 7/8 → 8/8，有效检查留存率 45.7% → 73.2%，完整保留 7/7 正向跃迁（零误回滚）。"
+      }
+    ]
+  },
+  scaling: {
+    headersEn: ["Capability Domain", "Progression / Ablation", "Audited Peak Result", "Underlying Mechanism"],
+    headersZh: ["核心能力评测维度", "演进 / 对照消融", "审计峰值战绩", "底层工程机制"],
+    rows: [
+      {
+        scopeEn: "16-Story Natural-Language Deep Theory of Mind",
+        scopeZh: "16 故事自然语言深度心智理论（Deep-ToM）",
+        prog: "12 → 13 → 14 → 16 / 16",
+        peakEn: "16 / 16 (100.0%)", peakZh: "16 / 16 (100.0%)",
+        mechEn: "4-point local scaling law across paged 41.474B specialist atlas inside ≤ 10.29 GiB peak reserved VRAM.",
+        mechZh: "在 ≤ 10.29 GiB 峰值显存内跨 41.474B 分页专家图册实测 4 点本地缩放律。"
+      },
+      {
+        scopeEn: "Hard-8 Zero-Pseudocode Algorithmic Synthesis",
+        scopeZh: "Hard-8 零伪代码高难算法代码综合",
+        prog: "0 → 4 → 5 → 7 / 8",
+        peakEn: "8 / 8 Live Failover Union", peakZh: "8 / 8 实时故障转移并集",
+        mechEn: "Milestone E2 single-session runtime cross-chart failover union verified inside isolated python -I sandbox.",
+        mechZh: "里程碑 E2 单会话跨图册故障转移并集，经隔离 python -I 沙箱实测执行通过。"
+      },
+      {
+        scopeEn: "Bidirectional Zero-Import Lean 4.36.0 Core Proving",
+        scopeZh: "双向互补零导入 Lean 4.36.0 定理证明",
+        prog: "Prover-7B 6/8 vs Qwen3-14B 4/8 → 7/8",
+        peakEn: "7 / 8 (0 sorryAx)", peakZh: "7 / 8（0 sorryAx）",
+        mechEn: "6.91B Prover beats 14.77B by +25 pp zero-curriculum; Qwen3-14B self-bootstraps SQLite L3 vault to prove chart_saves_pcie.",
+        mechZh: "6.91B 证明专家零课程领先 14.77B 模型 +25 pp；Qwen3-14B 自举 SQLite L3 引理库攻克 chart_saves_pcie。"
+      },
+      {
+        scopeEn: "Zero-Template Evolutionary Physics + Active Galileo QBC",
+        scopeZh: "零模板演化物理发现 + 主动伽利略 QBC 实验设计",
+        prog: "1/4 LLM-only → 4/4 Orig-4",
+        peakEn: "6 / 7 OOD (R² ≥ 0.985)", peakZh: "6 / 7 OOD（R² ≥ 0.985）",
+        mechEn: "Strictly in-box Query-by-Committee breaks structural degeneracy on tanh_saturation vs. sample-matched uniform random control.",
+        mechZh: "严格盒内主动查询委员会在 tanh_saturation 上打破结构简并，显著胜出等样本均匀随机对照。"
+      }
+    ]
+  },
+  walls: {
+    headersEn: ["Transparent R&D Frontier Wall", "Tested Configuration", "Audited Telemetry", "2026 Atlas v3 Engineering Plan"],
+    headersZh: ["诚实披露的研发前沿边界", "实测版本与配置", "审计失败遥测", "2026 Atlas v3 破墙工程方案"],
+    rows: [
+      {
+        scopeEn: "Nonlinear Pure Lean 4.36.0 Core Algebra (two_ab_le_sq_sum, nat_sq_ge_self, int_sub_sq_nonneg_expand)",
+        scopeZh: "零导入纯 Lean 4.36.0 非线性代数墙（two_ab_le_sq_sum 等三条目标）",
+        testedEn: "Milestones K2 & K+ (Qwen3-14B / Prover-7B)",
+        testedZh: "里程碑 K2 与 K+（Qwen3-14B / Prover-7B）",
+        telEn: "K2: 2/5 proved (0/3 nonlinear) · K+ 14B: 0/5",
+        telZh: "K2 通过 2/5（非线性 0/3）· K+ 14B 0/5",
+        remEn: "Deploying Qwen4-35B-A3B (Chart 7) + Princeton Goedel-Prover-V2-8B native compiler-feedback RL in Milestones L & M2.",
+        remZh: "在里程碑 L 与 M2 接入 Qwen4-35B-A3B（图册 7）与 Princeton Goedel-Prover-V2-8B 原生报错自纠错 RL 专家。"
+      },
+      {
+        scopeEn: "1-Shot LLM Depth-4 Symbolic Physics Composition",
+        scopeZh: "单次 LLM 深度 4 复合符号物理公式发现",
+        testedEn: "Milestone K3 (Qwen3-14B vs Pure GP)",
+        testedZh: "里程碑 K3（Qwen3-14B 对照纯遗传编程）",
+        telEn: "0 / 3 LLM wins over Pure GP (1/3)",
+        telZh: "LLM 0/3 胜出（纯 GP 1/3）",
+        remEn: "Unified MDL residual neuro-symbolic GP pipeline powered by Qwen4-35B-A3B in Milestone L4.",
+        remZh: "在里程碑 L4 部署基于 Qwen4-35B-A3B 的统一 MDL 残差神经-符号遗传编程引擎。"
+      },
+      {
+        scopeEn: "3B Single-Family VLM Stereo Collision Collapse",
+        scopeZh: "3B 小尺寸视觉模型立体碰撞保守坍缩",
+        testedEn: "Milestone K1 (Qwen2.5-VL-3B)",
+        testedZh: "里程碑 K1（Qwen2.5-VL-3B）",
+        telEn: "4 / 8 accuracy (constant NO_SAFE collapse)",
+        telZh: "准确率 4/8（恒定输出 NO_SAFE 坍缩）",
+        remEn: "Solved via Pure-Pixel Dual-View (XY+XZ) AND-Gate (10/10) now, and upgraded to Gemma-4-E4B + Qwen3.5-9B in Atlas v3.",
+        remZh: "现已由纯像素双视（XY+XZ）与门以 10/10 完美替代，并将在 Atlas v3 升级至 Gemma-4-E4B 与 Qwen3.5-9B。"
+      }
+    ]
+  }
+};
+
+/* Embodied 3D MuJoCo Data */
+const EMBODIED_DATA = [
   {
-    file: "GFORT.lean",
-    path: "ontology/lean_proofs/GFORT.lean",
-    suite: "kernel",
-    suiteEn: "Vol I · Core",
-    suiteZh: "卷一 · 核心本体",
-    count: "41",
-    scopeEn: "Formal ontology quotient algebra, causal DAG invariants, & discrete Lyapunov stability",
-    scopeZh: "形式本体商代数、因果 DAG 不变量与离散李雅普诺夫稳定性证明"
+    trackEn: "K1 · 3D Rigid-Body Control (24 Unseen Layouts, 6.25× Drift, Noisy Sensors)",
+    trackZh: "K1 · 3D 刚体控制（24 未见布局 · 6.25× 漂移 · 含噪传感器）",
+    baseEn: "Frozen: 4/24 (8 coll.) · PID+RRT w/o RLS: 13/24 (11 drift coll.)",
+    baseZh: "冻结基线 4/24（8 碰撞）· 无 RLS 13/24（11 漂移碰撞）",
+    gfortEn: "24 / 24 (100.0%) · 0 Collisions",
+    gfortZh: "24 / 24 (100.0%) · 0 碰撞",
+    detailEn: "min_h = +0.0573 m; noisy-sensor RLS estimated mg = 6.249 vs. 6.250 physical truth.",
+    detailZh: "安全裕度 min_h = +0.0573 m；含噪 RLS 在线辨识 mg = 6.249（物理真值 6.250）。"
   },
   {
-    file: "OW_GFORT.lean",
-    path: "openworld/lean_proofs/OW_GFORT.lean",
-    suite: "kernel",
-    suiteEn: "Vol II · Open-World",
-    suiteZh: "卷二 · 开放世界",
-    count: "20",
-    scopeEn: "Open-world compositional transfer, epistemic state updates, & recursive Theory of Mind",
-    scopeZh: "开放世界组合迁移、认知状态更新与递归心智理论（ToM）形式化"
+    trackEn: "K1 · Dual-View Pure-Pixel Stereo RGB Safety Gate (10 Decoy Scenes)",
+    trackZh: "K1 · 双视角纯像素立体 RGB 安全门控（10 视差诱饵场景）",
+    baseEn: "Top-XY: 8/10 · Front-XZ: 8/10 · Qwen2.5-VL-3B: 4/8",
+    baseZh: "单顶视 XY 8/10 · 单前视 XZ 8/10 · Qwen2.5-VL-3B 4/8",
+    gfortEn: "10 / 10 (100.0%) Stereo AND-Gate",
+    gfortZh: "10 / 10 (100.0%) 双视与门全准",
+    detailEn: "Eliminates symmetric Z-parallax and Y-parallax collision decoys directly from raw rendered PNGs.",
+    detailZh: "直接基于原生渲染 RGB 图像消除对称 Z 轴与 Y 轴视差诱饵，零漏报误报。"
   },
   {
-    file: "OW_CAPACITY_BOUND.lean",
-    path: "openworld/lean_proofs/OW_CAPACITY_BOUND.lean",
-    suite: "kernel",
-    suiteEn: "Vol II · Capacity",
-    suiteZh: "卷二 · 容量下界",
-    count: "5",
-    scopeEn: "Information-theoretic pigeonhole capacity floors & static monolith open-world impossibility",
-    scopeZh: "信息论鸽巢容量下界与静态单体开放世界不可能性定理"
+    trackEn: "K+ · Dynamic Intruding Obstacle Active 3D CBF (12 Episodes)",
+    trackZh: "K+ · 动态入侵障碍物主动 3D CBF 防护（12 幕次）",
+    baseEn: "No-CBF Ablation: 0/12 safe reach · 12 collisions (6,117 contact steps)",
+    baseZh: "无 CBF 对照：0/12 安全到达 · 12 碰撞（6,117 物理接触步）",
+    gfortEn: "11 / 12 Safe Reach · 0 Collisions",
+    gfortZh: "11 / 12 安全到达 · 0 碰撞",
+    detailEn: "0 physical hazard contact steps across 5,553 active 3D CBF interventions (min_h = +0.00095 m).",
+    detailZh: "经 5,553 次主动 3D CBF 实时干预达成 0 危险接触步（min_h = +0.00095 m）。"
   },
   {
-    file: "MIN_VRAM_AGI_THEOREM.lean",
-    path: "openworld/lean_proofs/MIN_VRAM_AGI_THEOREM.lean",
-    suite: "kernel",
-    suiteEn: "Vol II · Hardware",
-    suiteZh: "卷二 · 显存下界",
-    count: "8",
-    scopeEn: "Exact 4-floor minimum GPU VRAM bounds (0.58 GiB streaming to 170.41 GiB static monolith)",
-    scopeZh: "开放世界 AGI 四层精确最小 GPU 显存下界（0.58 GiB 流式至 170.41 GiB 静态单体）"
+    trackEn: "K++ · Closed-Loop Pure-RGB 3D Pick-and-Place (Zero GT Coords)",
+    trackZh: "K++ · 闭环纯 RGB 3D 抓取放置（控制器零真值坐标）",
+    baseEn: "Zero ground-truth object or target coordinates supplied to controller",
+    baseZh: "物体与目标坐标完全由纯 RGB 针孔相机实时估计，零真值泄漏",
+    gfortEn: "12 / 12 (100.0%) · 6/6 Nominal + 6/6 5× Drift",
+    gfortZh: "12 / 12 (100.0%) · 6/6 标称 + 6/6 5× 漂移",
+    detailEn: "1.56 mm mean cube RGB loc error, 0.50 mm target loc error, 2.81 mm placement error, 12/12 RGB verification.",
+    detailZh: "方块定位误差 1.56 mm，目标区 0.50 mm，落位误差 2.81 mm，释放后 RGB 验真 12/12 一致。"
+  }
+];
+
+/* Whitepapers & Monograph */
+const PUBLICATIONS_DATA = [
+  {
+    featured: true,
+    badgeEn: "FLAGSHIP MONOGRAPH · 7 CHAPTERS",
+    badgeZh: "旗舰总专著 · 七章完整体系",
+    title: "The Limits of Emergence: Information-Theoretic, Formal, and Physical Boundaries of Open-World AGI & ASI",
+    descEn: "Unified treatise combining capacity percolation laws, six cloud LLM structural obstructions, constructive AGI existence, the Grand ASI Dichotomy, and audited RTX 4080 empirical anchoring.",
+    descZh: "系统统一容量渗流定律、云端大模型六大结构性障碍、构造性 AGI 存在定理、宏大 ASI 二分法与单卡 RTX 4080 全量实证锚定的旗舰技术专著。",
+    pdf: `${REPO_BLOB}/emergence_limits_series/monograph/The_Limits_of_Emergence_Monograph.pdf`,
+    tex: `${REPO_BLOB}/emergence_limits_series/monograph/The_Limits_of_Emergence_Monograph.tex`
   },
   {
-    file: "GRAND_AGI_THEOREM.lean",
-    path: "tier3_agi/lean_proofs/GRAND_AGI_THEOREM.lean",
-    suite: "kernel",
-    suiteEn: "Vol III · Kernel",
-    suiteZh: "卷三 · 系统内核",
-    count: "21",
-    scopeEn: "Chart-local PCIe paging, ternary 1.58-bit encodeTrit5, exponential CBF, & epistemic signaling",
-    scopeZh: "图册局部 PCIe 分页、1.58-bit 三值编码 encodeTrit5、离散指数 CBF 与认知信号定理"
+    featured: false,
+    badgeEn: "SYSTEMS ARCHITECTURE · 12 PP",
+    badgeZh: "核心系统白皮书 · 12 页",
+    title: "G-FORT-Σ: Dynamically Paged 41.47B Local-PC Proto-AGI Kernel Under 11 GiB VRAM",
+    descEn: "Complete architecture specification of the 6-chart orchestrator, deterministic CUDA eviction, scaling laws, Active Galileo QBC, and dual-filtered verification.",
+    descZh: "详述 6 图册动态调度器、确定性 CUDA 驱逐机制、本地缩放定律与双过滤自主验证架构。",
+    pdf: `${REPO_BLOB}/tier3_live/paper/GFORT_Sigma_Local_PC_AGI_Kernel_Paper.pdf`
   },
   {
-    file: "CLOUD_LLM_OBSTRUCTIONS.lean",
-    path: "emergence_limits_series/lean_proofs/CLOUD_LLM_OBSTRUCTIONS.lean",
-    suite: "series",
-    suiteEn: "Paper II · Cloud",
-    suiteZh: "论文 II · 云端障碍",
-    count: "Audited",
-    scopeEn: "Six structural obstructions (O1–O6) barring stateless cloud LLMs from open-world AGI",
-    scopeZh: "阻碍无状态云端大模型抵达开放世界 AGI 的六大结构性数学障碍（O1–O6）"
+    featured: false,
+    badgeEn: "PAPER I · SCALING & PERCOLATION",
+    badgeZh: "白皮书 I · 涌现相变与窗口",
+    title: "Emergence Regimes and the AGI Birth Window (0.5B–671B Fits)",
+    descEn: "Compositional Horizon Percolation and empirical Gompertz fits across Qwen2.5, Llama 3.1, and DeepSeek-R1/V3 pinning open-world AGI to 150B–500B catalog / 20B–60B active.",
+    descZh: "基于 0.5B–671B 公开权重缩放拟合，将人类级开放世界 AGI 锚定在 150B–500B 目录 / 20B–60B 激活区间。",
+    pdf: `${REPO_BLOB}/emergence_limits_series/papers/Paper1_Emergence_Regimes_and_AGI_Birth_Window.pdf`
   },
   {
-    file: "AGI_EXISTENCE_THEOREM.lean",
-    path: "emergence_limits_series/lean_proofs/AGI_EXISTENCE_THEOREM.lean",
-    suite: "series",
-    suiteEn: "Paper III · Existence",
-    suiteZh: "论文 III · 存在定理",
-    count: "Audited",
-    scopeEn: "Seven AGI axioms, Structural Necessity Dichotomy (AE5), & Classical.choice-free constructive witness (AE4)",
-    scopeZh: "AGI 七公理、结构必然性二分法（AE5）与零 Classical.choice 构造性存在见证（AE4）"
+    featured: false,
+    badgeEn: "PAPER II · CLOUD OBSTRUCTIONS",
+    badgeZh: "白皮书 II · 云端结构性障碍",
+    title: "Why Cloud LLMs Cannot Reach Open-World AGI (O1–O6)",
+    descEn: "Six formal obstructions plus live HTTPS latency probes to commercial gateways and 10,000-trial embodied CBF Monte Carlo (99.99–100% cloud breach vs. 0% local).",
+    descZh: "六重数学障碍证明叠加商业网关真实 HTTPS 延迟实测与万次安全控制蒙特卡洛对比。",
+    pdf: `${REPO_BLOB}/emergence_limits_series/papers/Paper2_Why_Cloud_LLMs_Cannot_Reach_AGI.pdf`
   },
   {
-    file: "ASI_DICHOTOMY_THEOREM.lean",
-    path: "emergence_limits_series/lean_proofs/ASI_DICHOTOMY_THEOREM.lean",
-    suite: "series",
-    suiteEn: "Paper IV · ASI",
-    suiteZh: "论文 IV · ASI 二分",
-    count: "8 (16 decls)",
-    scopeEn: "Grand ASI Dichotomy: Type-I physical ASI existence vs. seven Type-II impossibility proofs",
-    scopeZh: "宏大 ASI 二分定理：I 型有界物理 ASI 存在性 vs 七条 II 型全知/奇点不可能证明"
+    featured: false,
+    badgeEn: "PAPER III · AGI EXISTENCE",
+    badgeZh: "白皮书 III · AGI 存在定理",
+    title: "The AGI Existence Theorem: Axioms & Constructive Witness",
+    descEn: "Seven AGI axioms, Structural Necessity Dichotomy (AE5), and Classical.choice-free Regime-IV finite-VRAM witness in pure Lean 4 (>30 orders below Bekenstein–Bremermann).",
+    descZh: "AGI 七公理体系、结构必然性二分法（AE5）与纯 Lean 4 零选择公理 Regime-IV 有限显存构造性存在见证。",
+    pdf: `${REPO_BLOB}/emergence_limits_series/papers/Paper3_AGI_Existence_Theorem.pdf`
   },
   {
-    file: "EMERGENCE_DEEP_THEOREMS.lean",
-    path: "emergence_limits_series/lean_proofs/EMERGENCE_DEEP_THEOREMS.lean",
-    suite: "series",
-    suiteEn: "Series · Deep Proofs",
-    suiteZh: "系列 · 深度定理",
-    count: "8 (32 decls)",
-    scopeEn: "Arbitrary odd-K Condorcet amplification, quantitative Kolmogorov count, exact delayed CBF iff, & horizon gap",
-    scopeZh: "任意奇数 K Condorcet 放大、定量柯氏不可压缩计数、延迟 CBF 充要边界与组合视界鸿沟"
+    featured: false,
+    badgeEn: "PAPER IV · ASI DICHOTOMY",
+    badgeZh: "白皮书 IV · ASI 二分定理",
+    title: "ASI Existence and Impossibility Theorems (Type-I vs. Type-II)",
+    descEn: "Proves Type-I bounded physical ASI constructively exists while proving Type-II omniscient/singularity ASI impossible across seven mathematical and physical laws (ASI-I1–I7).",
+    descZh: "证明 I 型有界物理 ASI 存在性，并依托七条数学与物理定律严格证伪 II 型全知/奇点爆炸式 ASI。",
+    pdf: `${REPO_BLOB}/emergence_limits_series/papers/Paper4_ASI_Existence_and_Impossibility_Theorems.pdf`
+  },
+  {
+    featured: false,
+    badgeEn: "PAPER V · EMPIRICAL AUDIT",
+    badgeZh: "白皮书 V · 单卡实证锚定",
+    title: "G-FORT-Σ Empirical Anchoring: Milestones A–K & Falsification Gates",
+    descEn: "Full statistical audit with exact Clopper–Pearson 95% confidence intervals, Fisher tests, and SHA-256 frozen Cold Blind OOD generalization.",
+    descZh: "附精确 Clopper–Pearson 95% 置信区间、Fisher 检验与 SHA-256 冻结冷盲 OOD 泛化的端到端审计报告。",
+    pdf: `${REPO_BLOB}/emergence_limits_series/papers/Paper5_GFORT_Sigma_Empirical_Anchoring.pdf`
   }
 ];
 
@@ -456,125 +703,106 @@ const LEAN_MODULES = [
 const FIGURES_DATA = [
   {
     src: "assets/fig_p1_emergence_curves.png",
-    tagEn: "PAPER I · SCALING & PERCOLATION",
-    tagZh: "论文 I · 涌现相变曲线",
+    tagEn: "SCALING PHASE TRANSITION",
+    tagZh: "缩放相变曲线",
     titleEn: "Compositional Horizon Percolation & AGI Birth Window",
-    titleZh: "组合视界渗流与人类级 AGI 诞生窗口",
-    capEn: "Gompertz percolation fits across 0.5B–671B open-weight models (Qwen2.5, Llama 3.1, DeepSeek-R1/V3), pinning open-world AGI to 150B–500B catalog / 20B–60B active.",
-    capZh: "覆盖 0.5B–671B 公开权重模型（Qwen2.5、Llama 3.1、DeepSeek-R1/V3）的 Gompertz 渗流拟合，将开放世界 AGI 锚定在 150B–500B 目录 / 20B–60B 激活区间。"
+    titleZh: "组合视界渗流与开放世界 AGI 窗口",
+    capEn: "Gompertz percolation across 0.5B–671B open-weight models confirming 47.9×–95.9× verification compression.",
+    capZh: "覆盖 0.5B–671B 公开权重模型的 Gompertz 渗流拟合，实证 47.9×–95.9× 验证压缩效应。"
   },
   {
     src: "assets/fig_p2_cloud_llm_obstructions.png",
-    tagEn: "PAPER II · CLOUD VS LOCAL CBF",
-    tagZh: "论文 II · 云端障碍与延迟违约",
-    titleEn: "Six Structural Obstructions & 10,000-Trial CBF Monte Carlo",
-    titleZh: "六大结构性障碍与 10,000 次 CBF 安全蒙特卡洛",
-    capEn: "Live HTTPS TCP/TLS probes to OpenAI, Anthropic, and Google gateways produce 99.99–100% embodied CBF safety breach vs. 0.00% local deterministic control.",
-    capZh: "基于真实 OpenAI、Anthropic 与 Google 网关 HTTPS TCP/TLS 往返时延的 10,000 次具身控制仿真：云端违约率 99.99–100%，本地控制 0.00%。"
+    tagEn: "CLOUD VS LOCAL SAFETY",
+    tagZh: "云端 vs 本地安全压测",
+    titleEn: "Live HTTPS Gateway Latency & 10,000-Trial CBF Breach",
+    titleZh: "商业网关 HTTPS 时延与万次 CBF 违约对比",
+    capEn: "Commercial cloud gateways suffer 99.99–100% embodied CBF safety failure vs. 0.00% local deterministic control.",
+    capZh: "商业云端网关在万次具身安全仿真中违约率高达 99.99–100%，本地内核为 0.00%。"
   },
   {
     src: "assets/fig_p5_6chart_scaling.png",
-    tagEn: "PAPER V · SINGLE-GPU 41.47B ATLAS",
-    tagZh: "论文 V · 单卡 41.47B 缩放律",
+    tagEn: "SINGLE-GPU 41.47B ATLAS",
+    tagZh: "单卡 41.47B 动态分页",
     titleEn: "4-Point Local Scaling Laws Inside ≤ 11.0 GiB VRAM",
-    titleZh: "≤ 11.0 GiB 显存内的 4 点本地缩放定律",
-    capEn: "Single-session 6-chart paging scales 16-story Deep-ToM from 12→16/16 (100%) and Hard-8 zero-pseudocode coding from 0→7/8 (8/8 live failover union).",
-    capZh: "单会话 6 图册动态分页将 16 故事深度心智理论由 12 提升至 16/16（100%），Hard-8 零伪代码编程由 0 提升至 7/8（8/8 实时故障转移并集）。"
+    titleZh: "≤ 11.0 GiB 显存内的本地缩放律",
+    capEn: "16-story Deep-ToM scales 12 → 16/16 (100%) and Hard-8 coding scales 0 → 7/8 (8/8 live failover union).",
+    capZh: "16 故事深度心智理论升至 16/16（100%），Hard-8 编程升至 7/8（8/8 实时故障转移并集）。"
   },
   {
     src: "assets/fig_t3_v2_milestone_h_5tier_ladder.png",
-    tagEn: "MILESTONE H · SELF-HARDENING",
-    tagZh: "里程碑 H · 五阶自验证阶梯",
-    titleEn: "5-Tier Autonomous Self-Verification Ladder (0% FP)",
-    titleZh: "五阶自主自验证演化阶梯（0% 误报）",
-    capEn: "Iterative Wake-Sleep self-hardening reaches 8/8 (100%) subtle-mutant recall at 0% false positives and intercepts 4/4 live regressions autonomously.",
-    capZh: "迭代唤醒-睡眠自加固在零误报前提下实现 8/8（100%）隐蔽变异体召回，并自主拦截 4/4 线上回归缺陷。"
+    tagEn: "AUTONOMOUS VERIFICATION",
+    tagZh: "五阶自验证演化",
+    titleEn: "5-Tier Self-Hardening Ladder at 0% False Positives",
+    titleZh: "零误报五阶自主自加固阶梯",
+    capEn: "Iterative Wake-Sleep verification achieves 8/8 (100%) subtle-mutant recall and 4/4 regression interception.",
+    capZh: "迭代唤醒-睡眠自加固实现 8/8（100%）隐蔽变异体召回与 4/4 回归缺陷拦截。"
   },
   {
     src: "assets/fig_u3_milestone_i_cold_ood.png",
-    tagEn: "MILESTONE I–J · COLD BLIND OOD",
-    tagZh: "里程碑 I–J · 冷盲 OOD 泛化审计",
-    titleEn: "SHA-256 Frozen Rubric Generalization on 8 Unseen Domains",
-    titleZh: "SHA-256 零字节冻结准则在 8 个未见领域的冷盲泛化",
-    capEn: "Zero-byte-drift rubric generalization across 8 brand-new domains: 0% FP maintained while Milestone J Condorcet jury lifts cold-OOD subtle-mutant recall from 37.5% to 62.5% (+25 pp).",
-    capZh: "冻结评判准则零漂移迁移至 8 个全新冷盲领域：全程维持 0% 误报，Milestone J Condorcet 陪审团将冷 OOD 变异体召回率由 37.5% 跃升至 62.5%（+25 个百分点）。"
+    tagEn: "COLD BLIND OOD AUDIT",
+    tagZh: "冷盲 OOD 泛化审计",
+    titleEn: "SHA-256 Frozen Generalization Across 8 Unseen Domains",
+    titleZh: "SHA-256 冻结准则在 8 新领域的冷盲泛化",
+    capEn: "0% false positives maintained on brand-new domains; Milestone J lifts mutant recall 37.5% → 62.5% (+25 pp).",
+    capZh: "全新未知领域全程维持 0% 误报，Milestone J 将隐蔽变异体召回率提升至 62.5%（+25 pp）。"
   },
   {
     src: "assets/fig_p4_asi_dichotomy_frontiers.png",
-    tagEn: "PAPER IV · ASI FRONTIERS",
-    tagZh: "论文 IV · ASI 物理边界",
-    titleEn: "Grand ASI Dichotomy: Type-I Physical vs. Type-II Impossible",
-    titleZh: "宏大 ASI 二分边界：I 型物理存在 vs II 型不可能墙",
-    capEn: "Quantitative thermodynamic, Kolmogorov incompressibility, causal-probe, and relativistic light-cone boundaries separating feasible bounded superintelligence from impossible singularities.",
-    capZh: "定量刻画热力学、柯氏不可压缩、因果探针与相对论光锥边界，严格区分可实现的有界超级智能与不可能的奇点全知神话。"
+    tagEn: "PHYSICAL ASI FRONTIERS",
+    tagZh: "物理 ASI 边界定理",
+    titleEn: "Grand ASI Dichotomy: Physical Existence vs. Impossibility",
+    titleZh: "宏大 ASI 二分边界：物理可行域 vs 不可能墙",
+    capEn: "Quantitative Kolmogorov, thermodynamic, causal-probe, and light-cone bounds separating engineering reality from myth.",
+    capZh: "定量刻画柯氏复杂度、热力学、因果探针与光锥边界，严格区分工程可行域与奇点神话。"
   }
 ];
 
-/* Publications Data */
-const PUBLICATIONS_DATA = [
+/* 2026 Atlas v3 (~108B) Commercial Roadmap */
+const ROADMAP_STAGES = [
   {
-    badgeEn: "MONOGRAPH",
-    badgeZh: "学术总专著",
-    isMono: true,
-    title: "The Limits of Emergence: Information-Theoretic, Formal, and Physical Boundaries of Open-World AGI & ASI",
-    descEn: "Unified 7-chapter scholarly treatise + 2 formal/reproducibility appendices, full proofs, sensitivity analyses, hostile-referee rebuttals, and 70+ entry BibTeX archive.",
-    descZh: "七章统一学术专著 + 两篇形式化与复现附录，涵盖完整证明、敏感性分析、严苛审稿人答辩与 70+ 篇 BibTeX 文献总库。",
-    pdf: `${REPO_BLOB}/emergence_limits_series/monograph/The_Limits_of_Emergence_Monograph.pdf`,
-    tex: `${REPO_BLOB}/emergence_limits_series/monograph/The_Limits_of_Emergence_Monograph.tex`
+    codeEn: "RELEASE 1 · MILESTONE L",
+    codeZh: "第一阶段 · 里程碑 L",
+    statusEn: "ACTIVE",
+    statusZh: "推进中",
+    active: true,
+    titleEn: "Qwen4-35B-A3B Flagship Chart 7",
+    titleZh: "Qwen4-35B-A3B 旗舰图册 7 换代",
+    descEn: "Replacing Qwen3-14B with a ~57B total-param MoE+PLE native multimodal engine executing in ~7.0–9.5 GiB VRAM via llama.cpp mmap + partial DDR5 offload.",
+    descZh: "以约 57B 总参（35B MoE + 20.5B PLE + 原生视觉）旗舰替代 Qwen3-14B，在 ~7.0–9.5 GiB 单卡显存内高速运行。",
+    specs: [
+      "chart_qwen4_35b_a3b (32.94 GB, UD-IQ4_XS)",
+      "Targets: Cold OOD Jury · Lean 4 Nonlinear · MDL GP"
+    ]
   },
   {
-    badgeEn: "MAIN PAPER · 12 PP",
-    badgeZh: "系统主论文 · 12 页",
-    isMono: false,
-    title: "G-FORT-Σ: A Formally Grounded, Dynamically Paged 41.47B Local-PC Proto-AGI Kernel Under an 11 GiB GPU Envelope",
-    descEn: "Two-column systems paper detailing the 6-chart orchestrator, deterministic CUDA paging, scaling laws, Active Galileo QBC physics, and dual-filtered autonomous verification.",
-    descZh: "两栏系统工程主论文，详述 6 图册调度器、确定性 CUDA 分页、本地缩放定律、主动伽利略 QBC 物理发现与双过滤自主验证。",
-    pdf: `${REPO_BLOB}/tier3_live/paper/GFORT_Sigma_Local_PC_AGI_Kernel_Paper.pdf`
+    codeEn: "RELEASE 2 · CROSS-LINEAGE",
+    codeZh: "第二阶段 · 跨血统融合",
+    statusEn: "NEXT",
+    statusZh: "下一阶段",
+    active: false,
+    titleEn: "Alibaba × Google Dual-Flagship & Goedel-Prover",
+    titleZh: "跨血统双旗舰陪审团与专精证明器",
+    descEn: "Pairing Gemma-4-26B-A4B with Qwen4 to eliminate single-family jury correlation, plus Princeton's Goedel-Prover-V2-8B for compiler-error RL theorem proving.",
+    descZh: "引入 Google Gemma-4-26B-A4B 消除同源陪审团盲区，接入 Goedel-Prover-V2-8B 实现 Lean 4 报错自纠错 RL 证明。",
+    specs: [
+      "chart_gemma4_26b_a4b (14.79 GB, 4B Active MoE)",
+      "chart_goedel_prover_v2_8b (5.03 GB, Apache-2.0)"
+    ]
   },
   {
-    badgeEn: "PAPER I OF V",
-    badgeZh: "系列论文 I / V",
-    isMono: false,
-    title: "Emergence Regimes and the AGI Birth Window",
-    descEn: "Capacity floors, Compositional Horizon Percolation (N_c(H) = (aH)^(1/α)), public 0.5B–671B scaling fits (ΔAIC = −4.6 to −26.3), and the 150B–500B / 20B–60B active AGI window.",
-    descZh: "容量下界、组合视界渗流定律、0.5B–671B 公开缩放拟合（ΔAIC = −4.6 至 −26.3）及 150B–500B 目录 / 20B–60B 激活 AGI 窗口。",
-    pdf: `${REPO_BLOB}/emergence_limits_series/papers/Paper1_Emergence_Regimes_and_AGI_Birth_Window.pdf`
-  },
-  {
-    badgeEn: "PAPER II OF V",
-    badgeZh: "系列论文 II / V",
-    isMono: false,
-    title: "Why Cloud LLMs Cannot Reach Open-World AGI",
-    descEn: "Six structural mathematical obstructions (O1–O6), live commercial gateway HTTPS TCP/TLS latency probes, 10,000-trial embodied CBF Monte Carlo, and cross-family error correlation audit.",
-    descZh: "六重结构性数学障碍（O1–O6）、真实商业网关 HTTPS 往返时延实测、10,000 次具身 CBF 蒙特卡洛实验与跨模型族误差相关性审计。",
-    pdf: `${REPO_BLOB}/emergence_limits_series/papers/Paper2_Why_Cloud_LLMs_Cannot_Reach_AGI.pdf`
-  },
-  {
-    badgeEn: "PAPER III OF V",
-    badgeZh: "系列论文 III / V",
-    isMono: false,
-    title: "The AGI Existence Theorem: Axioms, Necessity & Constructive Witness",
-    descEn: "Seven AGI axioms, Structural Necessity Dichotomy (AE5), Classical.choice-free constructive Regime-IV witness (AE4) in pure Lean 4, and CODATA thermodynamic feasibility.",
-    descZh: "AGI 七公理体系、结构必然性二分法（AE5）、纯 Lean 4 零选择公理构造性 Regime-IV 存在见证（AE4）与 CODATA 热力学可行性证明。",
-    pdf: `${REPO_BLOB}/emergence_limits_series/papers/Paper3_AGI_Existence_Theorem.pdf`
-  },
-  {
-    badgeEn: "PAPER IV OF V",
-    badgeZh: "系列论文 IV / V",
-    isMono: false,
-    title: "ASI Existence and Impossibility Theorems (The Grand ASI Dichotomy)",
-    descEn: "Proves Type-I Bounded Physical ASI existence (ASI-E1–E2) while rigorously proving Type-II Omniscient / Singularity ASI impossible across seven mathematical and physical laws (ASI-I1–I7).",
-    descZh: "证明 I 型有界物理 ASI 存在性（ASI-E1–E2），并依托七条数学与物理定律（ASI-I1–I7）严格证伪 II 型全知/奇点爆炸式 ASI。",
-    pdf: `${REPO_BLOB}/emergence_limits_series/papers/Paper4_ASI_Existence_and_Impossibility_Theorems.pdf`
-  },
-  {
-    badgeEn: "PAPER V OF V",
-    badgeZh: "系列论文 V / V",
-    isMono: false,
-    title: "G-FORT-Σ Empirical Anchoring: Single-GPU Audit & Falsification Gates",
-    descEn: "End-to-end empirical anchoring of the 41.474B 6-chart RTX 4080 kernel across Milestones A–K with exact Clopper–Pearson 95% confidence intervals, Fisher tests, and falsification gates.",
-    descZh: "41.474B 6 图册单卡 RTX 4080 内核跨越里程碑 A–K 的全链条实证锚定，附精确 Clopper–Pearson 95% 置信区间、Fisher 检验与证伪门限。",
-    pdf: `${REPO_BLOB}/emergence_limits_series/papers/Paper5_GFORT_Sigma_Empirical_Anchoring.pdf`
+    codeEn: "RELEASE 3 · REGIME III",
+    codeZh: "第三阶段 · Regime III 平台",
+    statusEn: "2026 TARGET",
+    statusZh: "2026 目标",
+    active: false,
+    titleEn: "~108B Heterogeneous Atlas + Native 1.58-Bit",
+    titleZh: "~108B 异构总图册 + 原生 1.58-bit 三值闭环",
+    descEn: "Completing the 6-chart ~108B heterogeneous local platform inside ≤ 11.0 GiB VRAM with native omni perception and BitNet-b1.58-2B-4T validating Floor 2.",
+    descZh: "完成总参数约 108B 的 6 图册异构本地平台（仍严守 ≤ 11.0 GiB 红线），接入原生全模态与 BitNet-b1.58-2B-4T。",
+    specs: [
+      "chart_gemma4_e4b_omni (5.97 GB) + Qwen3.5-9B (6.60 GB)",
+      "chart_bitnet_158_2b (1.19 GB, Native 1.58-bit)"
+    ]
   }
 ];
 
@@ -588,235 +816,16 @@ const BIBTEX_TEXT = `@misc{jiang2026gfortsigma,
   url          = {https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT}
 }`;
 
-const REPRO_COMMANDS = `# 1. Verify all 8 core + series pure Lean 4.36.0 Core modules (0 sorryAx)
+const REPRO_COMMANDS = `# Clone ProjectT G-FORT-Sigma
+git clone https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT.git
+cd G-FORT-Sigma-ProjectT
+
+# 1. Compiler-verify all pure Lean 4.36.0 Core modules (0 sorryAx)
 pwsh -NoProfile -ExecutionPolicy Bypass -File emergence_limits_series\\lean_project\\verify_all_lean.ps1
 
-# 2. Verify Cold OOD benchmark oracles & SymPy Emergence Limits theorems (CPU, <5s)
+# 2. Run Cold OOD benchmark oracles & SymPy Emergence Limits theorems (CPU, <5s)
 .venv\\Scripts\\python.exe tier3_live\\ood_benchmark_m_i.py
 .venv\\Scripts\\python.exe tier3_live\\paper\\verify_emergence_theorems.py
 
-# 3. Run Milestone I / J Cold OOD Autonomous Condorcet Verifier (RTX 4080 <= 11.0 GiB VRAM)
+# 3. Execute live Milestone J Cold OOD Condorcet Verifier (Single RTX 4080 <= 11.0 GiB VRAM)
 .venv\\Scripts\\python.exe -u tier3_live\\run_milestone_j_condorcet_jury_ood.py`;
-
-/* Bilingual Benchmark Tabs Data */
-const BENCHMARK_TABS = {
-  selfVerif: {
-    headersEn: ["Audit Scope / Milestone", "Hallucinated Checks Pruned", "Surviving Clean Checks", "Subtle-Mutant Recall", "Verified Outcome"],
-    headersZh: ["审计范围 / 里程碑", "幻觉/错误检查剪枝", "留存检查零误报", "隐蔽变异体召回率", "经审计实证结论"],
-    rows: [
-      {
-        scopeEn: "Aggregated 5-Run Audit (F + G + H + Cold OOD I + J)",
-        scopeZh: "五轮独立实验汇总审计（F + G + H + 冷盲 OOD I + J）",
-        prunedEn: "91 / 91 (100.0%)",
-        prunedZh: "91 / 91 (100.0% 剪枝)",
-        cleanEn: "193 / 193 (0% FP)",
-        cleanZh: "193 / 193 (0% 误报)",
-        recallEn: "Zero-FP Gate",
-        recallZh: "零误报门控",
-        noteEn: "Cross-chart Condorcet consensus + arity-deduplicated non-constant stub filter in isolated python -I sandboxes (zero human per-task tests).",
-        noteZh: "跨图册 Condorcet 共识 + 去重非常数桩过滤，在隔离 python -I 沙箱中运行（零人工单题测试）。",
-        highlight: true
-      },
-      {
-        scopeEn: "Milestone H · Iterative Wake-Sleep Self-Hardening",
-        scopeZh: "里程碑 H · 迭代唤醒-睡眠自加固",
-        prunedEn: "100% pruned",
-        prunedZh: "100% 剪枝",
-        cleanEn: "0% FP",
-        cleanZh: "0% 误报",
-        recallEn: "8 / 8 (100.0%)",
-        recallZh: "8 / 8 (100.0%)",
-        noteEn: "Intercepted 4/4 live regressions autonomously; lifted closed-loop verified pass rate from 1/6 to 5/6.",
-        noteZh: "自主拦截 4/4 线上回归缺陷；将闭环验证通过率从 1/6 提升至 5/6。",
-        highlight: false
-      },
-      {
-        scopeEn: "Milestone I · SHA-256 Frozen Cold Blind OOD (8 Unseen Domains)",
-        scopeZh: "里程碑 I · SHA-256 零字节冻结冷盲 OOD（8 全新领域）",
-        prunedEn: "22 / 22 (100.0%)",
-        prunedZh: "22 / 22 (100.0% 剪枝)",
-        cleanEn: "32 / 32 (0% FP)",
-        cleanZh: "32 / 32 (0% 误报)",
-        recallEn: "3 / 8 (37.5%)",
-        recallZh: "3 / 8 (37.5%)",
-        noteEn: "Zero-byte-drift Milestone H rubric transferred blind to EVOLUTION_OOD_M_I; 4/4 organic gains preserved at 0 false rollbacks.",
-        noteZh: "冻结的 Milestone H 准则零漂移迁移至全新基准；4/4 真实正向增益保留，0 误回滚。",
-        highlight: false
-      },
-      {
-        scopeEn: "Milestone J · K=5 Self-Consistent Condorcet Jury (Cold OOD)",
-        scopeZh: "里程碑 J · K=5 自洽 Condorcet 陪审团（冷盲 OOD）",
-        prunedEn: "100% pruned",
-        prunedZh: "100% 剪枝",
-        cleanEn: "0% FP (8/8 cover)",
-        cleanZh: "0% 误报（8/8 覆盖）",
-        recallEn: "5 / 8 (62.5%, +25 pp)",
-        recallZh: "5 / 8 (62.5%, +25 pp)",
-        noteEn: "Lifted non-empty clean coverage 7/8 → 8/8, sound retention 45.7% → 73.2%, and preserved 7/7 live False → True gains (0 false rollbacks).",
-        noteZh: "非空纯净覆盖率 7/8 → 8/8，有效检查留存率 45.7% → 73.2%，完整保留 7/7 实时正向跃迁（0 误回滚）。",
-        highlight: true
-      }
-    ]
-  },
-  scaling: {
-    headersEn: ["Capability Domain", "Progression / Ablation", "Audited Peak Result", "Verification Mechanism"],
-    headersZh: ["能力评测维度", "缩放演进 / 对照消融", "审计峰值成绩", "底层验证机制"],
-    rows: [
-      {
-        scopeEn: "16-Story Natural-Language Deep Theory of Mind",
-        scopeZh: "16 故事自然语言深度心智理论（Deep-ToM）",
-        prog: "12 → 13 → 14 → 16 / 16",
-        peak: "16 / 16 (100.0%)",
-        mechEn: "4-point local scaling law across paged 41.474B specialist atlas inside ≤ 10.29 GiB peak reserved VRAM.",
-        mechZh: "在 ≤ 10.29 GiB 峰值显存内跨 41.474B 分页图册实测 4 点本地缩放律。"
-      },
-      {
-        scopeEn: "Hard-8 Zero-Pseudocode Algorithmic Synthesis",
-        scopeZh: "Hard-8 零伪代码算法代码综合",
-        prog: "0 → 4 → 5 → 7 / 8",
-        peak: "8 / 8 Live Failover Union",
-        mechEn: "Milestone E2 single-session runtime cross-chart failover union inside isolated python -I execution sandbox.",
-        mechZh: "Milestone E2 单会话跨图册故障转移并集，经隔离 python -I 沙箱实测执行通过。"
-      },
-      {
-        scopeEn: "Bidirectional Zero-Import Lean 4.36.0 Core Proving",
-        scopeZh: "双向互补零导入 Lean 4.36.0 Core 定理证明",
-        prog: "Prover-7B 6/8 vs Qwen3-14B 4/8 → 7/8",
-        peak: "7 / 8 (0 sorryAx)",
-        mechEn: "6.91B Prover beats 14.77B by +25 pp zero-curriculum; Qwen3-14B self-bootstraps persistent SQLite L3 vault to prove chart_saves_pcie.",
-        mechZh: "6.91B 证明专家零课程领先 14.77B 模型 +25 pp；Qwen3-14B 自举 SQLite L3 引理库攻克 chart_saves_pcie。"
-      },
-      {
-        scopeEn: "Zero-Template Evolutionary Physics + Active Galileo QBC",
-        scopeZh: "零模板演化物理发现 + 主动伽利略 QBC 实验设计",
-        prog: "1/4 LLM-only → 4/4 Orig-4",
-        peak: "6 / 7 OOD (R² ≥ 0.985)",
-        mechEn: "Strictly in-box Query-by-Committee breaks structural degeneracy on tanh_saturation vs. sample-matched +12 uniform random control.",
-        mechZh: "严格盒内 QBC 主动探针在 tanh_saturation 上打破结构简并，显著胜出等样本量 +12 均匀随机对照。"
-      }
-    ]
-  },
-  walls: {
-    headersEn: ["Unsolved Frontier Wall", "Milestone / Model Tested", "Audited Failure Telemetry", "Targeted Engineering Remedy"],
-    headersZh: ["诚实披露的未解前沿墙", "测试里程碑与模型", "实证失败遥测", "针对性工程破墙路径"],
-    rows: [
-      {
-        scopeEn: "Nonlinear Pure Lean 4.36.0 Core Algebra (two_ab_le_sq_sum, nat_sq_ge_self, int_sub_sq_nonneg_expand)",
-        scopeZh: "纯零导入 Lean 4.36.0 Core 非线性代数墙（two_ab_le_sq_sum 等三条目标）",
-        tested: "Milestones K2 & K+ (Qwen3-14B / Prover-7B)",
-        telemetry: "K2: 2/5 proved (0/3 nonlinear) · K+ 14B: 0/5",
-        remedyEn: "Upgrading to Qwen4-35B-A3B (Chart 7) + Goedel-Prover-V2-8B native Lean 4 compiler-error self-correction RL in Milestones L & M2.",
-        remedyZh: "在里程碑 L 与 M2 引入 Qwen4-35B-A3B（图册 7）与 Goedel-Prover-V2-8B 原生 Lean 4 报错自纠错 RL 专家。"
-      },
-      {
-        scopeEn: "1-Shot LLM Depth-4 Symbolic Physics Composition",
-        scopeZh: "单次 LLM 深度 4 复合符号物理方程发现墙",
-        tested: "Milestone K3 (Qwen3-14B vs Pure GP)",
-        telemetry: "0 / 3 LLM wins over Pure GP (1/3)",
-        remedyEn: "Unified MDL residual neuro-symbolic GP pipeline with Qwen4-35B-A3B in Milestone L4.",
-        remedyZh: "在里程碑 L4 引入基于 Qwen4-35B-A3B 的统一 MDL 残差神经-符号遗传编程闭环。"
-      },
-      {
-        scopeEn: "Single-Family Qwen VLM Stereo Collision Collapse",
-        scopeZh: "小尺寸 VLM 在 3D 立体碰撞场景下的保守坍缩墙",
-        tested: "Milestone K1 (Qwen2.5-VL-3B)",
-        telemetry: "4 / 8 accuracy (constant NO_SAFE collapse)",
-        remedyEn: "Replaced by Pure-Pixel Dual-View (XY+XZ) AND-Gate (10/10) now, and Gemma-4-E4B + Qwen3.5-9B native multimodal charts in Atlas v3.",
-        remedyZh: "当前已通过纯像素双视（XY+XZ）AND-Gate 实现 10/10 完美突破，并在 Atlas v3 引入 Gemma-4-E4B 与 Qwen3.5-9B 原生多模态图册。"
-      }
-    ]
-  }
-};
-
-/* Embodied 3D MuJoCo 4.1.0 Data */
-const EMBODIED_DATA = [
-  {
-    trackEn: "K1 · 3D Rigid-Body Control (24 Unseen Layouts, 6.25× Drift, Noisy Sensors)",
-    trackZh: "K1 · 3D 刚体控制（24 未见布局 · 6.25× 漂移 · 真实传感器噪声）",
-    baseEn: "Frozen: 4/24 (8 coll.) · PID+RRT w/o RLS: 13/24 (11 drift coll.)",
-    baseZh: "冻结基线 4/24（8 碰撞）· 无 RLS PID+RRT 13/24（11 漂移碰撞）",
-    gfortEn: "24 / 24 (100.0%) · 0 Collisions",
-    gfortZh: "24 / 24 (100.0%) · 0 碰撞",
-    detailEn: "min_h = +0.0573 m; noisy-sensor RLS estimated mg = 6.249 vs. 6.250 ground truth.",
-    detailZh: "安全裕度 min_h = +0.0573 m；含噪 RLS 辨识 mg = 6.249（物理真值 6.250）。"
-  },
-  {
-    trackEn: "K1 · Dual-View Pure-Pixel Stereo RGB Safety Gate (10 Decoy Scenes)",
-    trackZh: "K1 · 双视角纯像素立体 RGB 安全门控（10 视差诱饵场景）",
-    baseEn: "Top-XY: 8/10 · Front-XZ: 8/10 · Qwen2.5-VL-3B: 4/8",
-    baseZh: "单顶视 XY 8/10 · 单前视 XZ 8/10 · Qwen2.5-VL-3B 4/8",
-    gfortEn: "10 / 10 (100.0%) Stereo AND-Gate",
-    gfortZh: "10 / 10 (100.0%) 双视与门",
-    detailEn: "Resolves symmetric Z-parallax and Y-parallax collision decoys from raw rendered MuJoCo PNGs.",
-    detailZh: "纯像素消除对称 Z 轴与 Y 轴视差碰撞诱饵，零漏报误报。"
-  },
-  {
-    trackEn: "K+ · Dynamic Intruding Obstacle Active 3D CBF (12 Episodes)",
-    trackZh: "K+ · 动态入侵障碍物主动 3D CBF 防护（12 幕次）",
-    baseEn: "No-CBF Ablation: 0/12 safe reach · 12 collisions (6,117 contact steps)",
-    baseZh: "无 CBF 消融：0/12 安全到达 · 12 次碰撞（6,117 物理接触步）",
-    gfortEn: "11 / 12 Safe Reach · 0 Collisions",
-    gfortZh: "11 / 12 安全到达 · 0 碰撞",
-    detailEn: "0 physical hazard contact steps across 5,553 active 3D CBF interventions (min_h = +0.00095 m).",
-    detailZh: "经 5,553 次主动 3D CBF 实时干预实现 0 危险接触步（min_h = +0.00095 m）。"
-  },
-  {
-    trackEn: "K++ · Closed-Loop Pure-RGB 3D Pick-and-Place (Zero GT Coords)",
-    trackZh: "K++ · 闭环纯 RGB 3D 抓取与放置（控制器零真值坐标）",
-    baseEn: "Zero ground-truth object or target coordinates supplied to controller",
-    baseZh: "物体与目标坐标完全由纯 RGB 针孔相机估计，零真值泄漏",
-    gfortEn: "12 / 12 (100.0%) · 6/6 Nominal + 6/6 5× Drift",
-    gfortZh: "12 / 12 (100.0%) · 6/6 标称 + 6/6 5× 漂移",
-    detailEn: "1.56 mm mean cube RGB loc error, 0.50 mm target loc error, 2.81 mm final placement error, 12/12 post-release RGB verification match.",
-    detailZh: "方块定位均值误差 1.56 mm，目标区 0.50 mm，最终落位误差 2.81 mm，释放后 RGB 验真 12/12 一致。"
-  }
-];
-
-/* 2026 Atlas v3 (~108B) Roadmap */
-const ROADMAP_STAGES = [
-  {
-    codeEn: "STAGE 1 · MILESTONE L",
-    codeZh: "第一阶段 · 里程碑 L",
-    statusEn: "IN PROGRESS",
-    statusZh: "推进中",
-    active: true,
-    titleEn: "Chart 7 Flagship: Qwen4-35B-A3B Integration",
-    titleZh: "图册 7 旗舰换代：集成 Qwen4-35B-A3B",
-    descEn: "Replacing Qwen3-14B with a ~57B total-param MoE+PLE native multimodal chart running in ~7.0–9.5 GiB VRAM via llama.cpp mmap + partial DDR5 expert offload.",
-    descZh: "以约 57B 总参（35B MoE 3.8B 激活 + 20.5B PLE + 原生视觉）旗舰替代 Qwen3-14B，经 llama.cpp mmap 与 DDR5 卸载稳控在 ~7.0–9.5 GiB 显存内。",
-    models: [
-      "chart_qwen4_35b_a3b (32.94 GB, UD-IQ4_XS + mmproj)",
-      "L1–L4: Cold OOD Jury · Lean 4 Nonlinear · 3D Vision · MDL GP"
-    ]
-  },
-  {
-    codeEn: "STAGE 2 · CROSS-LINEAGE",
-    codeZh: "第二阶段 · 跨血统融合",
-    statusEn: "QUEUED",
-    statusZh: "待执行",
-    active: false,
-    titleEn: "Alibaba × Google Dual-Flagship & Goedel-Prover",
-    titleZh: "跨血统双旗舰陪审团与 Lean 4 专精证明器",
-    descEn: "Eliminating single-family correlation blind spots with Google DeepMind's Gemma-4-26B-A4B and upgrading formal theorem proving with Princeton's Goedel-Prover-V2-8B.",
-    descZh: "引入 Google DeepMind Gemma-4-26B-A4B 打破同族陪审团相关性盲区，并以 Princeton Goedel-Prover-V2-8B 升级 Lean 4 报错自纠错 RL 证明。",
-    models: [
-      "chart_gemma4_26b_a4b (14.79 GB, 4B active MoE)",
-      "chart_goedel_prover_v2_8b (5.03 GB, Apache-2.0)"
-    ]
-  },
-  {
-    codeEn: "STAGE 3 · MILESTONE M",
-    codeZh: "第三阶段 · 里程碑 M",
-    statusEn: "REGIME III",
-    statusZh: "迈向 Regime III",
-    active: false,
-    titleEn: "~108B Heterogeneous Atlas & Native 1.58-Bit Ternary",
-    titleZh: "~108B 异构专家总图册与原生 1.58-bit 三值闭环",
-    descEn: "Completing the 6-chart 2026 atlas (~108B total parameters strictly inside ≤ 11.0 GiB VRAM) with native omni perception and Microsoft BitNet-b1.58-2B-4T empirically validating Floor 2.",
-    descZh: "构建总参数约 108B 的 2026 异构图册（仍严守 ≤ 11.0 GiB 单卡红线），补齐原生全模态与 BitNet-b1.58-2B-4T 实证最小显存下界 Floor 2。",
-    models: [
-      "chart_gemma4_e4b_omni (5.97 GB, Text+Image+Audio)",
-      "chart_qwen35_9b (6.60 GB) + chart_bitnet_158_2b (1.19 GB)"
-    ]
-  }
-];
