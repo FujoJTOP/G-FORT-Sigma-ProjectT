@@ -7,8 +7,9 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 
-# Model weights, HuggingFace caches, and multi-GB binary artifacts
+# Model weights, HuggingFace caches, external binaries, and multi-GB binary artifacts
 hf_cache/
+tools/
 checkpoints/
 tier3_agi/vault_54b/
 *.bin

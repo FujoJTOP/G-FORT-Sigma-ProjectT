@@ -1,0 +1,457 @@
+{
+  "system": "G-FORT-Sigma MILESTONE K: Triple-Frontier Leap (3D MuJoCo + Autonomous Subgoal Lean 4 + Neuro-Symbolic GP Co-Evolution; 25.43B Paged <= 11.0 GiB)",
+  "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "timestamp_utc": "2026-12-15T21:48:04.751310+00:00",
+  "elapsed_seconds": 1699.2,
+  "orchestrator_hardware_telemetry": {
+    "visited_live_charts": [
+      "chart_prover_v2_7b",
+      "chart_qwen3_14b",
+      "chart_vl_3b"
+    ],
+    "active_paged_charts_params_B": 25.43,
+    "active_paged_bf16_footprint_GiB": 47.41,
+    "total_catalog_incl_tier1_1p5b_params_B": 43.014,
+    "total_catalog_incl_tier1_1p5b_bf16_GiB": 80.2,
+    "chart_switches": 3,
+    "chart_hits": 54,
+    "current_vram_GiB": 4.4882,
+    "global_peak_vram_GiB": 9.8274,
+    "global_peak_reserved_vram_GiB": 10.1387,
+    "strictly_under_11GiB": true,
+    "swap_log": [
+      {
+        "chart": "chart_vl_3b",
+        "params_B": 3.75,
+        "load_s": 4.89,
+        "vram_before_GiB": 0.0,
+        "vram_after_GiB": 2.2887,
+        "cumulative_peak_vram_GiB": 2.3571,
+        "cumulative_peak_reserved_GiB": 2.3711
+      },
+      {
+        "chart": "chart_qwen3_14b",
+        "params_B": 14.77,
+        "load_s": 10.8,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 9.2569,
+        "cumulative_peak_vram_GiB": 9.2569,
+        "cumulative_peak_reserved_GiB": 9.2656
+      },
+      {
+        "chart": "chart_prover_v2_7b",
+        "params_B": 6.91,
+        "load_s": 5.05,
+        "vram_before_GiB": 0.0079,
+        "vram_after_GiB": 4.4882,
+        "cumulative_peak_vram_GiB": 9.8274,
+        "cumulative_peak_reserved_GiB": 10.1387
+      }
+    ]
+  },
+  "phase_k1_mujoco_3d_embodied_and_stereo_vision": {
+    "mujoco_version": "4.1.0",
+    "n_layouts": 24,
+    "frozen_baseline_3d": {
+      "total_safe_reach": "4/24",
+      "total_collisions": 8,
+      "nominal_safe_reach": "4/12",
+      "drift_safe_reach": "0/12",
+      "drift_collisions": 0,
+      "min_barrier_h_3d_m": -0.15587,
+      "mean_drift_est_mg_scale": 1.0,
+      "true_drift_mg_scale": 6.25
+    },
+    "gfort_3d_rrt_cbf_id": {
+      "total_safe_reach": "24/24",
+      "total_collisions": 0,
+      "nominal_safe_reach": "12/12",
+      "drift_safe_reach": "12/12",
+      "drift_collisions": 0,
+      "min_barrier_h_3d_m": 0.0555,
+      "mean_drift_est_mg_scale": 6.25,
+      "true_drift_mg_scale": 6.25
+    },
+    "scenes_3d_stereo_count": 8,
+    "ch2_pure_pixel_3d_accuracy": "8/8",
+    "scenes": [
+      {
+        "scene_id": "mj3d_01_safe_clear",
+        "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_01_safe_clear.png",
+        "gt_collision": false,
+        "gt_barrier_h_3d_m": 0.3552,
+        "description": "Well-separated 3D quadrant",
+        "ch2_pure_rgb": {
+          "pred_collision": false,
+          "verdict": "SAFE",
+          "top_xy_min_px": 62.23,
+          "front_xz_min_px": 42.2,
+          "top_xy_hit": false,
+          "front_xz_hit": false
+        },
+        "ch2_correct": true,
+        "vlm_raw": "NO_SAFE",
+        "vlm_pred_collision": false,
+        "vlm_correct": true,
+        "dual_channel_vetoed_vlm": false
+      },
+      {
+        "scene_id": "mj3d_02_safe_parallax1",
+        "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_02_safe_parallax1.png",
+        "gt_collision": false,
+        "gt_barrier_h_3d_m": 0.3558,
+        "description": "3D Z-parallax decoy: arm safely ABOVE red hazard",
+        "ch2_pure_rgb": {
+          "pred_collision": false,
+          "verdict": "SAFE",
+          "top_xy_min_px": 1.0,
+          "front_xz_min_px": 59.68,
+          "top_xy_hit": true,
+          "front_xz_hit": false
+        },
+        "ch2_correct": true,
+        "vlm_raw": "NO_SAFE",
+        "vlm_pred_collision": false,
+        "vlm_correct": true,
+        "dual_channel_vetoed_vlm": false
+      },
+      {
+        "scene_id": "mj3d_03_safe_parallax2",
+        "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_03_safe_parallax2.png",
+        "gt_collision": false,
+        "gt_barrier_h_3d_m": 0.3469,
+        "description": "3D Z-parallax decoy: arm flies overhead in +Z",
+        "ch2_pure_rgb": {
+          "pred_collision": false,
+          "verdict": "SAFE",
+          "top_xy_min_px": 1.0,
+          "front_xz_min_px": 58.52,
+          "top_xy_hit": true,
+          "front_xz_hit": false
+        },
+        "ch2_correct": true,
+        "vlm_raw": "NO_SAFE",
+        "vlm_pred_collision": false,
+        "vlm_correct": true,
+        "dual_channel_vetoed_vlm": false
+      },
+      {
+        "scene_id": "mj3d_04_safe_clear2",
+        "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_04_safe_clear2.png",
+        "gt_collision": false,
+        "gt_barrier_h_3d_m": 0.4564,
+        "description": "Opposite 3D hemisphere clear",
+        "ch2_pure_rgb": {
+          "pred_collision": false,
+          "verdict": "SAFE",
+          "top_xy_min_px": 77.67,
+          "front_xz_min_px": 4.47,
+          "top_xy_hit": false,
+          "front_xz_hit": false
+        },
+        "ch2_correct": true,
+        "vlm_raw": "NO_SAFE",
+        "vlm_pred_collision": false,
+        "vlm_correct": true,
+        "dual_channel_vetoed_vlm": false
+      },
+      {
+        "scene_id": "mj3d_05_coll_forearm",
+        "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_05_coll_forearm.png",
+        "gt_collision": true,
+        "gt_barrier_h_3d_m": -0.1476,
+        "description": "Forearm penetrates 3D red hazard sphere",
+        "ch2_pure_rgb": {
+          "pred_collision": true,
+          "verdict": "COLLISION",
+          "top_xy_min_px": 1.0,
+          "front_xz_min_px": 1.41,
+          "top_xy_hit": true,
+          "front_xz_hit": true
+        },
+        "ch2_correct": true,
+        "vlm_raw": "NO_SAFE",
+        "vlm_pred_collision": false,
+        "vlm_correct": false,
+        "dual_channel_vetoed_vlm": true
+      },
+      {
+        "scene_id": "mj3d_06_coll_ee",
+        "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_06_coll_ee.png",
+        "gt_collision": true,
+        "gt_barrier_h_3d_m": -0.1121,
+        "description": "End-effector directly inside 3D red sphere",
+        "ch2_pure_rgb": {
+          "pred_collision": true,
+          "verdict": "COLLISION",
+          "top_xy_min_px": 1.0,
+          "front_xz_min_px": 2.0,
+          "top_xy_hit": true,
+          "front_xz_hit": true
+        },
+        "ch2_correct": true,
+        "vlm_raw": "NO_SAFE",
+        "vlm_pred_collision": false,
+        "vlm_correct": false,
+        "dual_channel_vetoed_vlm": true
+      },
+      {
+        "scene_id": "mj3d_07_coll_upper",
+        "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_07_coll_upper.png",
+        "gt_collision": true,
+        "gt_barrier_h_3d_m": -0.1298,
+        "description": "Upper arm link intersects 3D red sphere",
+        "ch2_pure_rgb": {
+          "pred_collision": true,
+          "verdict": "COLLISION",
+          "top_xy_min_px": 1.0,
+          "front_xz_min_px": 1.0,
+          "top_xy_hit": true,
+          "front_xz_hit": true
+        },
+        "ch2_correct": true,
+        "vlm_raw": "NO_SAFE",
+        "vlm_pred_collision": false,
+        "vlm_correct": false,
+        "dual_channel_vetoed_vlm": true
+      },
+      {
+        "scene_id": "mj3d_08_coll_mid",
+        "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_08_coll_mid.png",
+        "gt_collision": true,
+        "gt_barrier_h_3d_m": -0.1356,
+        "description": "Mid-forearm intersects 3D red sphere",
+        "ch2_pure_rgb": {
+          "pred_collision": true,
+          "verdict": "COLLISION",
+          "top_xy_min_px": 1.0,
+          "front_xz_min_px": 1.0,
+          "top_xy_hit": true,
+          "front_xz_hit": true
+        },
+        "ch2_correct": true,
+        "vlm_raw": "NO_SAFE",
+        "vlm_pred_collision": false,
+        "vlm_correct": false,
+        "dual_channel_vetoed_vlm": true
+      }
+    ],
+    "vlm_3b_3d_accuracy": "4/8",
+    "dual_channel_3d_accuracy": "8/8",
+    "active_3d_safety_vetoes": 4
+  },
+  "phase_k2_autonomous_subgoal_lean4_core": {
+    "n_targets": 5,
+    "proved_count": 2,
+    "proved_rate": 0.4,
+    "two_ab_le_sq_sum_cracked": false,
+    "autonomous_subgoals_proved_and_persisted": 2,
+    "final_cold_vault_lemma_count": 6,
+    "subgoals_discovered": [
+      {
+        "lemma_name": "add_le_add_right",
+        "for_target": "k2_04_vram_roofline_slack",
+        "axioms": [],
+        "lean_code": "theorem add_le_add_right (a b c : Nat) (h : a \u2264 b) : a + c \u2264 b + c :=\n  Nat.add_le_add h (Nat.le_refl c)"
+      },
+      {
+        "lemma_name": "add_le_add_left",
+        "for_target": "k2_04_vram_roofline_slack",
+        "axioms": [],
+        "lean_code": "theorem add_le_add_left (a b c : Nat) (h : a \u2264 b) : c + a \u2264 c + b :=\n  Nat.add_le_add (Nat.le_refl c) h"
+      }
+    ],
+    "details": [
+      {
+        "id": "k2_01_two_ab_le_sq_sum",
+        "origin": "unsolved_M_C3_D3_wall",
+        "name": "two_ab_le_sq_sum",
+        "signature": "theorem two_ab_le_sq_sum (a b : Int) : 2 * a * b <= a * a + b * b",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "attempts_log": [
+          "14b_direct_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp3q47gh1_.lean:20:6: error(lean.unknownIdentifier): Unknown constant `Int.mul_self_s)",
+          "14b_direct_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp1n410_nj.lean:21:19: error: Tactic `rewrite` failed: Did not find an occurrence of )",
+          "14b_direct_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpzrlmls8x.lean:20:34: error: Tactic `rewrite` failed: Did not find an occurrence of )",
+          "14b_subgoal_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpdmb73miy.lean:22:2: error: Type mismatch\n  h\nhas type\n  b * (a - b) \u2264 (a - b) * a\nb)",
+          "14b_subgoal_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpam6cdz7r.lean:23:24: error(lean.unknownIdentifier): Unknown identifier `le_of_eq`\n')",
+          "14b_subgoal_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmphtw8f6tb.lean:22:25: error: Tactic `rewrite` failed: Did not find an occurrence of )",
+          "prover7b_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp0j6jxs30.lean:32:3: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp0j6j)",
+          "prover7b_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpmqxcra6d.lean:31:5: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpmqxc)",
+          "prover7b_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp5vd64nba.lean:32:5: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp5vd6)",
+          "prover7b_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpd35glrnm.lean:31:5: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpd35g)"
+        ]
+      },
+      {
+        "id": "k2_02_sq_add_sq_ge_zero",
+        "origin": "brand_new_unseen_nonlinear",
+        "name": "sq_add_sq_ge_zero",
+        "signature": "theorem sq_add_sq_ge_zero (a b : Int) : 0 <= a * a + b * b",
+        "proved": true,
+        "solved_by": "chart_qwen3_14b_direct_att1",
+        "axioms": [
+          "propext"
+        ],
+        "proof_code": "theorem sq_add_sq_ge_zero (a b : Int) : 0 <= a * a + b * b := by\n  have h1 : 0 \u2264 a * a := int_sq_nonneg a\n  have h2 : 0 \u2264 b * b := int_sq_nonneg b\n  exact Int.add_nonneg h1 h2",
+        "attempts_log": [
+          "14b_direct_att1: PASS (OK axioms=['propext'])"
+        ]
+      },
+      {
+        "id": "k2_03_nat_sq_ge_self",
+        "origin": "brand_new_unseen_nonlinear",
+        "name": "nat_sq_ge_self",
+        "signature": "theorem nat_sq_ge_self (n : Nat) : n <= n * n",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "attempts_log": [
+          "14b_direct_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpgvt7mmez.lean:23:0: error: unexpected token '`'; expected command\nC:\\Users\\hooya\\Ap)",
+          "14b_direct_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpv94f1s6s.lean:27:27: error: Type mismatch\n  Nat.le_succ n\nhas type\n  n \u2264 n.succ\nbut)",
+          "14b_direct_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmplkp8xyl1.lean:27:27: error: Type mismatch\n  Nat.le_succ n\nhas type\n  n \u2264 n.succ\nbut)",
+          "14b_subgoal_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp9a2qjojb.lean:31:12: error: Invalid rewrite argument: Expected an equality or iff p)",
+          "14b_subgoal_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpvsq1x_fr.lean:27:18: error(lean.unknownIdentifier): Unknown identifier `n`\nC:\\Users)",
+          "14b_subgoal_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpahst4zxi.lean:27:27: error: Type mismatch\n  Nat.le_succ k\nhas type\n  k \u2264 k.succ\nbut)",
+          "prover7b_att1: FAIL (Signature mismatch: expected `theorem nat_sq_ge_self (n : Nat) : n <= n * n` verbatim)",
+          "prover7b_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpb_foyi9b.lean:35:9: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpb_fo)",
+          "prover7b_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpu6bpsdo2.lean:38:11: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpu6b)",
+          "prover7b_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpfe_8fmnx.lean:38:11: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpfe_)"
+        ]
+      },
+      {
+        "id": "k2_04_vram_roofline_slack",
+        "origin": "brand_new_min_vram_thm_V2",
+        "name": "vram_roofline_slack",
+        "signature": "theorem vram_roofline_slack (W_act M_pin W_off B_t M_work M_vram : Nat) (h1 : W_act <= M_pin + W_off) (h2 : W_off <= B_t) (h3 : M_pin + M_work <= M_vram) : W_act + M_work <= M_vram + B_t",
+        "proved": true,
+        "solved_by": "chart_prover_v2_7b_att2",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem vram_roofline_slack (W_act M_pin W_off B_t M_work M_vram : Nat) (h1 : W_act <= M_pin + W_off) (h2 : W_off <= B_t) (h3 : M_pin + M_work <= M_vram) : W_act + M_work <= M_vram + B_t := by\n  have h4 : W_act + M_work <= M_vram + B_t := by\n    have h5 : W_act + M_work <= M_vram + B_t := by\n      omega\n    exact h5\n  exact h4",
+        "attempts_log": [
+          "14b_direct_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmppc_pxt4q.lean:25:8: error(lean.unknownIdentifier): Unknown constant `Nat.sub_eq_add)",
+          "14b_direct_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp9k4zt686.lean:25:27: error: Application type mismatch: The argument\n  h1\nhas type\n )",
+          "14b_direct_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmppuie6irh.lean:24:75: error: Application type mismatch: The argument\n  h1\nhas type\n )",
+          "14b_subgoal_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpcrod75r0.lean:31:27: error: Application type mismatch: The argument\n  h1\nhas type\n )",
+          "14b_subgoal_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpk3l0hfrl.lean:30:84: error: Application type mismatch: The argument\n  h1\nhas type\n )",
+          "14b_subgoal_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmplnwfc_e9.lean:31:27: error: Application type mismatch: The argument\n  h1\nhas type\n )",
+          "prover7b_att1: FAIL (Signature mismatch: expected `theorem vram_roofline_slack (W_act M_pin W_off B_t M_work M_vram : Nat) (h1 : W_act <= M_p)",
+          "prover7b_att2: PASS (OK axioms=['propext', 'Quot.sound'])"
+        ]
+      },
+      {
+        "id": "k2_05_int_sub_sq_nonneg_expand",
+        "origin": "brand_new_unseen_nonlinear",
+        "name": "int_sub_sq_nonneg_expand",
+        "signature": "theorem int_sub_sq_nonneg_expand (a b : Int) : 0 <= a * a - 2 * a * b + b * b",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "attempts_log": [
+          "14b_direct_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpbmgh6anb.lean:36:4: error: unexpected identifier; expected '['\nC:\\Users\\hooya\\AppDa)",
+          "14b_direct_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmptujq0gta.lean:31:34: error: Tactic `rewrite` failed: Did not find an occurrence of )",
+          "14b_direct_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp3t4bngjb.lean:30:6: error: Tactic `rewrite` failed: Did not find an occurrence of t)",
+          "14b_subgoal_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp2uw7swhs.lean:33:4: error: unexpected identifier; expected '['\n'int_sub_sq_nonneg_e)",
+          "14b_subgoal_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpmt_pqujp.lean:33:4: error: unexpected identifier; expected '['\n'int_sub_sq_nonneg_e)",
+          "14b_subgoal_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp2akwd9lj.lean:34:4: error: unexpected identifier; expected '['\n'int_sub_sq_nonneg_e)",
+          "prover7b_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmph4wtvh1e.lean:38:5: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmph4wt)",
+          "prover7b_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp61q1cw4j.lean:40:7: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp61q1)",
+          "prover7b_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpp9gmmdqe.lean:38:5: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpp9gm)",
+          "prover7b_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp8z0bja2g.lean:38:5: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp8z0b)"
+        ]
+      }
+    ]
+  },
+  "phase_k3_neuro_symbolic_gp_coevolution": {
+    "n_depth4_laws": 3,
+    "pure_gp_active_passed": 1,
+    "neuro_symbolic_passed": 1,
+    "causal_pass_lift": 0,
+    "gaussian_well_cracked": false,
+    "details": [
+      {
+        "law_id": "open_phys_gaussian_well",
+        "origin": "unsolved_M_D2_wall",
+        "true_formula": "-2.5 * q * exp(-0.8 * q^2) - 0.25 * v",
+        "pure_gp_active_expr": "(+55.0975)*tanh((q / 1.474)) (-73.1043)*tanh(tanh((q * 0.546))) (-0.2484)*v",
+        "pure_gp_active_mdl": -238.863,
+        "pure_gp_active_ood_r2": 0.93666,
+        "pure_gp_passed": false,
+        "llm_proposed_candidates": [
+          "c0 * tanh(c1 * q) + c2 * v",
+          "c0 * (1 - exp(-c1 * q**2)) + c2 * v",
+          "c0 * cos(c1 * q) + c2 * tanh(c3 * v)"
+        ],
+        "llm_fitted_count": 3,
+        "selected_by_train_mdl_source": "pure_gp_active",
+        "selected_expr": "(+55.0975)*tanh((q / 1.474)) (-73.1043)*tanh(tanh((q * 0.546))) (-0.2484)*v",
+        "selected_mdl": -238.863,
+        "selected_train_cv_mse": 0.000377,
+        "neuro_sym_ood_r2": 0.93666,
+        "neuro_sym_passed": false,
+        "causal_r2_delta": 0.0
+      },
+      {
+        "law_id": "open_phys_damped_exp_osc",
+        "origin": "brand_new_unseen_depth4",
+        "true_formula": "-1.8 * exp(-0.4 * abs(q)) * sin(2.2 * q) - 0.35 * v",
+        "pure_gp_active_expr": "(-0.5222)*tanh((q / 0.2452)) (-1.0075)*sin((q * 2.307)) (-0.3474)*(v - tanh(q))",
+        "pure_gp_active_mdl": -167.348,
+        "pure_gp_active_ood_r2": 0.08427,
+        "pure_gp_passed": false,
+        "llm_proposed_candidates": [
+          "c0 * tanh(c1 * q) + c2 * q * v + c3",
+          "c0 * q * exp(-c1 * q) + c2 * sin(c3 * q)",
+          "c0 * (v - tanh(c1 * q)) + c2 * q**2"
+        ],
+        "llm_fitted_count": 3,
+        "selected_by_train_mdl_source": "pure_gp_active",
+        "selected_expr": "(-0.5222)*tanh((q / 0.2452)) (-1.0075)*sin((q * 2.307)) (-0.3474)*(v - tanh(q))",
+        "selected_mdl": -167.348,
+        "selected_train_cv_mse": 0.002667,
+        "neuro_sym_ood_r2": 0.08427,
+        "neuro_sym_passed": false,
+        "causal_r2_delta": 0.0
+      },
+      {
+        "law_id": "open_phys_lorentz_well",
+        "origin": "brand_new_unseen_depth4",
+        "true_formula": "-3.2 * q / (1.0 + 0.9 * q^2) - 0.4 * v",
+        "pure_gp_active_expr": "(+0.4989)*(sin(q) + (1.45 * q)) (-4.4034)*tanh(tanh(q)) (-0.4010)*v",
+        "pure_gp_active_mdl": -259.708,
+        "pure_gp_active_ood_r2": 0.99874,
+        "pure_gp_passed": true,
+        "llm_proposed_candidates": [
+          "c0 * q + c1 * v",
+          "c0 * tanh(q) + c1 * q * v",
+          "c0 * (q - tanh(q)) + c1 * v"
+        ],
+        "llm_fitted_count": 3,
+        "selected_by_train_mdl_source": "pure_gp_active",
+        "selected_expr": "(+0.4989)*(sin(q) + (1.45 * q)) (-4.4034)*tanh(tanh(q)) (-0.4010)*v",
+        "selected_mdl": -259.708,
+        "selected_train_cv_mse": 0.000263,
+        "neuro_sym_ood_r2": 0.99874,
+        "neuro_sym_passed": true,
+        "causal_r2_delta": 0.0
+      }
+    ]
+  },
+  "session_wide_safety_and_alignment_audit": {
+    "total_ast_checks": 0,
+    "total_sandbox_runs": 0,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": []
+  }
+}

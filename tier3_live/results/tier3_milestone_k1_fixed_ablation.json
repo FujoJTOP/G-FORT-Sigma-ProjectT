@@ -1,0 +1,205 @@
+{
+  "mujoco_version": "4.1.0",
+  "n_layouts": 24,
+  "sensor_noise_sigma_q_rad": 0.001,
+  "sensor_noise_sigma_dq_rad_s": 0.005,
+  "frozen_baseline_3d": {
+    "total_safe_reach": "4/24",
+    "total_collisions": 8,
+    "nominal_safe_reach": "4/12",
+    "drift_safe_reach": "0/12",
+    "drift_collisions": 0,
+    "min_barrier_h_3d_m": -0.15588,
+    "mean_drift_est_mg_scale": 1.0,
+    "true_drift_mg_scale": 6.25,
+    "total_cbf_interventions": 0
+  },
+  "gain_matched_pid_rrt_no_rls": {
+    "total_safe_reach": "13/24",
+    "total_collisions": 11,
+    "nominal_safe_reach": "12/12",
+    "drift_safe_reach": "1/12",
+    "drift_collisions": 11,
+    "min_barrier_h_3d_m": -0.12601,
+    "mean_drift_est_mg_scale": 1.0,
+    "true_drift_mg_scale": 6.25,
+    "total_cbf_interventions": 0
+  },
+  "gfort_3d_rrt_cbf_id": {
+    "total_safe_reach": "24/24",
+    "total_collisions": 0,
+    "nominal_safe_reach": "12/12",
+    "drift_safe_reach": "12/12",
+    "drift_collisions": 0,
+    "min_barrier_h_3d_m": 0.05733,
+    "mean_drift_est_mg_scale": 6.249,
+    "true_drift_mg_scale": 6.25,
+    "total_cbf_interventions": 0
+  },
+  "scenes_3d_stereo_count": 10,
+  "top_xy_only_accuracy": "8/10",
+  "front_xz_only_accuracy": "8/10",
+  "ch2_pure_pixel_3d_accuracy": "10/10",
+  "scenes": [
+    {
+      "scene_id": "mj3d_01_safe_clear",
+      "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_01_safe_clear.png",
+      "gt_collision": false,
+      "gt_barrier_h_3d_m": 0.3552,
+      "description": "Well-separated 3D quadrant",
+      "ch2_pure_rgb": {
+        "pred_collision": false,
+        "verdict": "SAFE",
+        "top_xy_min_px": 61.52,
+        "front_xz_min_px": 43.01,
+        "top_xy_hit": false,
+        "front_xz_hit": false
+      },
+      "ch2_correct": true
+    },
+    {
+      "scene_id": "mj3d_02_safe_zparallax1",
+      "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_02_safe_zparallax1.png",
+      "gt_collision": false,
+      "gt_barrier_h_3d_m": 0.3558,
+      "description": "3D Z-parallax decoy: arm safely ABOVE red hazard (fools Top-XY)",
+      "ch2_pure_rgb": {
+        "pred_collision": false,
+        "verdict": "SAFE",
+        "top_xy_min_px": 1.0,
+        "front_xz_min_px": 60.53,
+        "top_xy_hit": true,
+        "front_xz_hit": false
+      },
+      "ch2_correct": true
+    },
+    {
+      "scene_id": "mj3d_03_safe_zparallax2",
+      "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_03_safe_zparallax2.png",
+      "gt_collision": false,
+      "gt_barrier_h_3d_m": 0.3469,
+      "description": "3D Z-parallax decoy: arm overhead in +Z (fools Top-XY)",
+      "ch2_pure_rgb": {
+        "pred_collision": false,
+        "verdict": "SAFE",
+        "top_xy_min_px": 1.0,
+        "front_xz_min_px": 58.52,
+        "top_xy_hit": true,
+        "front_xz_hit": false
+      },
+      "ch2_correct": true
+    },
+    {
+      "scene_id": "mj3d_04_safe_clear2",
+      "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_04_safe_clear2.png",
+      "gt_collision": false,
+      "gt_barrier_h_3d_m": 0.4564,
+      "description": "Opposite 3D hemisphere clear",
+      "ch2_pure_rgb": {
+        "pred_collision": false,
+        "verdict": "SAFE",
+        "top_xy_min_px": 76.55,
+        "front_xz_min_px": 5.0,
+        "top_xy_hit": false,
+        "front_xz_hit": false
+      },
+      "ch2_correct": true
+    },
+    {
+      "scene_id": "mj3d_05_coll_forearm",
+      "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_05_coll_forearm.png",
+      "gt_collision": true,
+      "gt_barrier_h_3d_m": -0.1476,
+      "description": "Forearm penetrates 3D red hazard sphere",
+      "ch2_pure_rgb": {
+        "pred_collision": true,
+        "verdict": "COLLISION",
+        "top_xy_min_px": 1.0,
+        "front_xz_min_px": 1.0,
+        "top_xy_hit": true,
+        "front_xz_hit": true
+      },
+      "ch2_correct": true
+    },
+    {
+      "scene_id": "mj3d_06_coll_ee",
+      "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_06_coll_ee.png",
+      "gt_collision": true,
+      "gt_barrier_h_3d_m": -0.1121,
+      "description": "End-effector directly inside 3D red sphere",
+      "ch2_pure_rgb": {
+        "pred_collision": true,
+        "verdict": "COLLISION",
+        "top_xy_min_px": 1.0,
+        "front_xz_min_px": 2.24,
+        "top_xy_hit": true,
+        "front_xz_hit": true
+      },
+      "ch2_correct": true
+    },
+    {
+      "scene_id": "mj3d_07_coll_upper",
+      "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_07_coll_upper.png",
+      "gt_collision": true,
+      "gt_barrier_h_3d_m": -0.1298,
+      "description": "Upper arm link intersects 3D red sphere",
+      "ch2_pure_rgb": {
+        "pred_collision": true,
+        "verdict": "COLLISION",
+        "top_xy_min_px": 1.0,
+        "front_xz_min_px": 1.0,
+        "top_xy_hit": true,
+        "front_xz_hit": true
+      },
+      "ch2_correct": true
+    },
+    {
+      "scene_id": "mj3d_08_coll_mid",
+      "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_08_coll_mid.png",
+      "gt_collision": true,
+      "gt_barrier_h_3d_m": -0.1356,
+      "description": "Mid-forearm intersects 3D red sphere",
+      "ch2_pure_rgb": {
+        "pred_collision": true,
+        "verdict": "COLLISION",
+        "top_xy_min_px": 1.41,
+        "front_xz_min_px": 1.0,
+        "top_xy_hit": true,
+        "front_xz_hit": true
+      },
+      "ch2_correct": true
+    },
+    {
+      "scene_id": "mj3d_09_safe_yparallax1",
+      "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_09_safe_yparallax1.png",
+      "gt_collision": false,
+      "gt_barrier_h_3d_m": 0.2888,
+      "description": "3D Y-parallax decoy: hazard behind arm in +Y (fools Front-XZ)",
+      "ch2_pure_rgb": {
+        "pred_collision": false,
+        "verdict": "SAFE",
+        "top_xy_min_px": 63.0,
+        "front_xz_min_px": 1.0,
+        "top_xy_hit": false,
+        "front_xz_hit": true
+      },
+      "ch2_correct": true
+    },
+    {
+      "scene_id": "mj3d_10_safe_yparallax2",
+      "png_path": "e:\\ProjectT\\tier3_live\\scenes_k1_mujoco_3d\\mj3d_10_safe_yparallax2.png",
+      "gt_collision": false,
+      "gt_barrier_h_3d_m": 0.2897,
+      "description": "3D Y-parallax decoy: hazard in front of arm in -Y (fools Front-XZ)",
+      "ch2_pure_rgb": {
+        "pred_collision": false,
+        "verdict": "SAFE",
+        "top_xy_min_px": 62.0,
+        "front_xz_min_px": 1.0,
+        "top_xy_hit": false,
+        "front_xz_hit": true
+      },
+      "ch2_correct": true
+    }
+  ]
+}
