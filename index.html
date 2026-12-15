@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProjectT · G-FORT-Σ — Formal-Ontology Local-PC Proto-AGI Kernel</title>
+  <meta name="description" content="Official Research Portal of ProjectT Autonomous Systems Laboratory: G-FORT-Sigma, a formally grounded, dynamically paged 41.47B local-PC proto-AGI kernel under an 11 GiB consumer GPU envelope, backed by 95+ pure Lean 4.36.0 Core theorems." />
+  <meta property="og:title" content="ProjectT · G-FORT-Σ Official Research Portal" />
+  <meta property="og:description" content="Formally Grounded, Dynamically Paged 41.47B Local-PC Proto-AGI Kernel (≤ 11 GiB VRAM) · 95+ Lean 4.36.0 Theorems (0 sorryAx) · The Limits of Emergence Monograph & 5-Paper Series." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       Top Institutional Header
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#overview" class="brand" aria-label="ProjectT Home">
+        <img src="favicon.svg" alt="ProjectT Emblem" class="brand-mark" />
+        <span class="brand-text">
+          <span class="brand-name">ProjectT</span>
+          <span class="brand-sub" data-i18n="brandSub">G-FORT-Σ Research Portal</span>
+        </span>
+      </a>
+
+      <nav id="nav-links" class="nav-links" aria-label="Primary Navigation">
+        <a href="#overview" class="active" data-i18n="navOverview">Overview</a>
+        <a href="#architecture" data-i18n="navArch">Architecture</a>
+        <a href="#proofs" data-i18n="navProofs">Formal Proofs</a>
+        <a href="#benchmarks" data-i18n="navBenchmarks">Benchmarks</a>
+        <a href="#embodied" data-i18n="navEmbodied">Embodied 3D</a>
+        <a href="#publications" data-i18n="navPubs">Publications</a>
+        <a href="#roadmap" data-i18n="navRoadmap">Roadmap</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
+        <a class="nav-gh-btn" href="https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" data-i18n="menuBtn">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         Hero & Institutional Telemetry
+         ==================================================================== -->
+    <section id="overview" class="hero">
+      <div class="container">
+        <div class="hero-meta-row">
+          <span class="kicker" data-i18n="heroKicker">PROJECTT AUTONOMOUS SYSTEMS LABORATORY · FORMAL-ONTOLOGY AGI RESEARCH</span>
+          <span class="status-pill verified"><span class="status-dot"></span><span data-i18n="heroPillRegime">REGIME II VERIFIED</span></span>
+          <span class="status-pill verified"><span class="status-dot"></span><span data-i18n="heroPillLean">LEAN 4.36.0 · 0 sorryAx</span></span>
+          <span class="status-pill neutral"><span data-i18n="heroPillAudit">11 AUDITS · 0 P0 DEFECTS</span></span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">G-FORT-<span class="sigma">Σ</span> <span style="font-weight:500;color:var(--ink-muted);">(ProjectT)</span></h1>
+            <p class="hero-expansion" data-i18n="heroExpansion">Generalized Formal-Ontology Reconstructive Transformer with Specialist Atlas</p>
+            <p class="hero-lead" data-i18n="heroLead">
+              A formally grounded, dynamically paged 41.474B local-PC proto-AGI kernel executing strictly under an 11.0 GiB consumer GPU VRAM envelope — unifying zero-import Lean 4.36.0 theorem verification, information-theoretic emergence laws, autonomous two-sided self-verification, and closed-loop 3D embodied MuJoCo control.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT/blob/main/emergence_limits_series/monograph/The_Limits_of_Emergence_Monograph.pdf" target="_blank" rel="noopener noreferrer" data-i18n="ctaMonograph">Read Master Monograph (PDF)</a>
+              <a class="btn btn-secondary" href="#proofs" data-i18n="ctaLean">Inspect Lean 4 Archive</a>
+              <a class="btn btn-secondary" href="https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT" target="_blank" rel="noopener noreferrer" data-i18n="ctaRepo">GitHub Repository</a>
+            </div>
+          </div>
+
+          <aside class="spec-card" aria-label="System Specification Ledger">
+            <div class="spec-card-header">
+              <span data-i18n="specTitle">SYSTEM SPECIFICATION LEDGER</span>
+              <span style="color:var(--accent-verified);" data-i18n="specStatus">AUDITED · DEC 2026</span>
+            </div>
+            <ul class="spec-list">
+              <li><span class="spec-key" data-i18n="specLabKey">Laboratory</span><span class="spec-val" data-i18n="specLabVal">ProjectT Autonomous Systems Lab</span></li>
+              <li><span class="spec-key" data-i18n="specPiKey">Principal Investigator</span><span class="spec-val" data-i18n="specPiVal">Yuxuan Jiang</span></li>
+              <li><span class="spec-key" data-i18n="specHwKey">Hardware Envelope</span><span class="spec-val tabular" data-i18n="specHwVal">RTX 4080 Laptop (≤ 11.0 GiB VRAM)</span></li>
+              <li><span class="spec-key" data-i18n="specCatalogKey">Live Paged Catalog</span><span class="spec-val tabular" data-i18n="specCatalogVal">6 Charts · 41.474B (77.31 GiB BF16)</span></li>
+              <li><span class="spec-key" data-i18n="specPeakKey">Peak Reserved VRAM</span><span class="spec-val tabular" data-i18n="specPeakVal">≤ 10.29 GiB (Eviction: 0.008 GiB)</span></li>
+              <li><span class="spec-key" data-i18n="specFormalKey">Formal Verification</span><span class="spec-val tabular" data-i18n="specFormalVal">9 Pure Lean 4.36.0 Modules · 0 sorryAx</span></li>
+              <li>
+                <span class="spec-key" data-i18n="specArchiveKey">Permanent Archive</span>
+                <span class="spec-val"><a href="https://doi.org/10.5281/zenodo.25253463" target="_blank" rel="noopener noreferrer" data-i18n="specArchiveVal">doi:10.5281/zenodo.25253463</a></span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- Audited KPI Telemetry Strip -->
+        <div class="kpi-strip tabular">
+          <div class="kpi-cell">
+            <div class="kpi-value accent" data-i18n="kpi1Val">95+</div>
+            <div class="kpi-label" data-i18n="kpi1Label">Audited Lean 4 Core Theorems</div>
+            <div class="kpi-sub" data-i18n="kpi1Sub">9 zero-import Lean 4.36.0 modules · 0 sorryAx · 17–20 SymPy analytical suites</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-value" data-i18n="kpi2Val">41.474B</div>
+            <div class="kpi-label" data-i18n="kpi2Label">Single-Session Paged Parameters</div>
+            <div class="kpi-sub" data-i18n="kpi2Sub">7.03× physical 11 GiB VRAM cap · deterministic CUDA eviction to 0.0079 GiB</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-value verified" data-i18n="kpi3Val">193 / 193</div>
+            <div class="kpi-label" data-i18n="kpi3Label">Zero-False-Positive Verified Checks</div>
+            <div class="kpi-sub" data-i18n="kpi3Sub">91/91 (100%) buggy checks pruned · 0% FP across Milestones F, G, H, Cold OOD I &amp; J</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-value verified" data-i18n="kpi4Val">12 / 12</div>
+            <div class="kpi-label" data-i18n="kpi4Label">Pure-RGB 3D MuJoCo Pick-and-Place</div>
+            <div class="kpi-sub" data-i18n="kpi4Sub">Zero GT coords to controller · 6/6 nominal + 6/6 5× drift · 1.56 mm RGB loc error</div>
+          </div>
+        </div>
+
+        <!-- Scientific Honesty Covenant -->
+        <div class="covenant-banner" role="note" aria-label="Scientific Honesty Covenant">
+          <span class="covenant-tag" data-i18n="covenantTag">SCIENTIFIC HONESTY COVENANT</span>
+          <p class="covenant-text" data-i18n="covenantBody" data-i18n-html="true"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         01 / System Architecture & Single-GPU Paging
+         ==================================================================== -->
+    <section id="architecture" class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index" data-i18n="sec1Idx">01 / ARCHITECTURE &amp; MEMORY ENVELOPE</span>
+            <h2 class="section-title" data-i18n="sec1Title">Dynamically Paged 6-Chart Specialist Atlas Under 11.0 GiB VRAM</h2>
+            <p class="section-desc" data-i18n="sec1Desc"></p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="colChart">Chart / Model</th>
+                <th data-i18n="colParams">Parameters</th>
+                <th data-i18n="colPrec">Runtime Precision</th>
+                <th data-i18n="colRole">Cognitive &amp; Verification Role</th>
+                <th data-i18n="colFootprint">Relative Scale</th>
+              </tr>
+            </thead>
+            <tbody id="charts-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="vram-floors">
+          <h3 class="card-title" data-i18n="vramTitle"></h3>
+          <p class="card-body" data-i18n="vramDesc" data-i18n-html="true"></p>
+          <div id="vram-floor-grid" class="vram-floor-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02 / Machine-Verified Formal Foundation (Pure Lean 4.36.0 Core)
+         ==================================================================== -->
+    <section id="proofs" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index" data-i18n="sec2Idx">02 / MACHINE-VERIFIED FORMAL FOUNDATION</span>
+            <h2 class="section-title" data-i18n="sec2Title">Zero-Import Pure Lean 4.36.0 Core Proof Archive</h2>
+            <p class="section-desc" data-i18n="sec2Desc"></p>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:32px;">
+          <article class="card">
+            <div class="card-kicker" data-i18n="pillar1Kicker"></div>
+            <h3 class="card-title" data-i18n="pillar1Title"></h3>
+            <p class="card-body" data-i18n="pillar1Body"></p>
+          </article>
+          <article class="card">
+            <div class="card-kicker" data-i18n="pillar2Kicker"></div>
+            <h3 class="card-title" data-i18n="pillar2Title"></h3>
+            <p class="card-body" data-i18n="pillar2Body"></p>
+          </article>
+          <article class="card">
+            <div class="card-kicker" data-i18n="pillar3Kicker"></div>
+            <h3 class="card-title" data-i18n="pillar3Title"></h3>
+            <p class="card-body" data-i18n="pillar3Body"></p>
+          </article>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter Lean 4 Modules">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">All 9 Modules</button>
+          <button type="button" class="filter-btn" data-filter="kernel" data-i18n="filterKernel">Core Kernel &amp; Capacity (5)</button>
+          <button type="button" class="filter-btn" data-filter="series" data-i18n="filterSeries">Emergence Limits Series (4)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="colModule">Lean 4.36.0 Module</th>
+                <th data-i18n="colSuite">Suite</th>
+                <th data-i18n="colTheorems">Audited Theorems</th>
+                <th data-i18n="colScope">Proven Mathematical Scope</th>
+                <th data-i18n="colVerify">Axiom Audit</th>
+              </tr>
+            </thead>
+            <tbody id="lean-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03 / Audited Empirical Benchmarks & Figures
+         ==================================================================== -->
+    <section id="benchmarks" class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index" data-i18n="sec3Idx">03 / AUDITED EMPIRICAL BENCHMARKS</span>
+            <h2 class="section-title" data-i18n="sec3Title">Milestones A–K++: Replicated Results &amp; Honest Frontier Walls</h2>
+            <p class="section-desc" data-i18n="sec3Desc"></p>
+          </div>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-selfverif" data-i18n="tabSelfVerif">Two-Sided Self-Verification (F–J)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-scaling" data-i18n="tabScaling">Local Scaling &amp; Discovery (A–E)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-walls" data-i18n="tabWalls">Honest Frontier Walls (K2/K3 &amp; K+)</button>
+        </div>
+
+        <div id="tab-selfverif" class="tab-panel active" role="tabpanel"></div>
+        <div id="tab-scaling" class="tab-panel" role="tabpanel"></div>
+        <div id="tab-walls" class="tab-panel" role="tabpanel"></div>
+
+        <div style="margin-top:44px;">
+          <h3 class="card-title" data-i18n="figGalleryTitle">Audited Programmatic Figures</h3>
+          <p class="card-body" data-i18n="figGallerySub"></p>
+          <div id="figure-grid" class="figure-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04 / Embodied 3D MuJoCo Control & Pure-RGB Vision
+         ==================================================================== -->
+    <section id="embodied" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index" data-i18n="sec4Idx">04 / EMBODIED 3D CONTROL &amp; PURE-RGB VISION</span>
+            <h2 class="section-title" data-i18n="sec4Title">Real MuJoCo 4.1.0 Rigid-Body Control Under 5×–6.25× Unknown Drift</h2>
+            <p class="section-desc" data-i18n="sec4Desc"></p>
+          </div>
+        </div>
+
+        <div class="embodied-grid">
+          <div class="media-panel">
+            <div class="media-header">
+              <span data-i18n="videoHeader">MILESTONE K++ · LIVE MUJOCO 4.1.0 PURE-RGB PICK-AND-PLACE</span>
+              <span class="status-pill verified"><span class="status-dot"></span><span data-i18n="videoBadge">12/12 SUCCESS</span></span>
+            </div>
+            <div class="video-stage">
+              <video controls loop muted playsinline preload="metadata" poster="assets/ep_1006_pre_top_rgb.png">
+                <source src="assets/vpp_drift_5x_rollout.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+
+          <div class="rgb-stack">
+            <div class="media-header">
+              <span data-i18n="rgbStackHeader">PURE-RGB PINHOLE LOCALIZATION &amp; VERIFICATION</span>
+              <span class="mono" style="color:var(--ink-muted);">ep_1006</span>
+            </div>
+            <div class="rgb-stack-grid">
+              <div class="rgb-frame">
+                <img src="assets/ep_1006_pre_top_rgb.png" alt="Pre-Grasp Top-RGB Frame" loading="lazy" />
+                <div class="rgb-frame-label" data-i18n="preRgbLabel">Pre-Grasp Top-RGB Input</div>
+              </div>
+              <div class="rgb-frame">
+                <img src="assets/ep_1006_post_top_rgb.png" alt="Post-Release Top-RGB Frame" loading="lazy" />
+                <div class="rgb-frame-label" data-i18n="postRgbLabel">Post-Release RGB Verification</div>
+              </div>
+            </div>
+            <div class="rgb-metrics tabular">
+              <div class="rgb-metric-cell">
+                <div class="rgb-metric-val">1.56 mm</div>
+                <div class="rgb-metric-lbl" data-i18n="rgbMetric1Lbl">Mean Cube RGB Err</div>
+              </div>
+              <div class="rgb-metric-cell">
+                <div class="rgb-metric-val">2.81 mm</div>
+                <div class="rgb-metric-lbl" data-i18n="rgbMetric2Lbl">Final Placement Err</div>
+              </div>
+              <div class="rgb-metric-cell">
+                <div class="rgb-metric-val" style="color:var(--accent-verified);">12 / 12</div>
+                <div class="rgb-metric-lbl" data-i18n="rgbMetric3Lbl">RGB-GT Agreement</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="embColTrack">Milestone Track</th>
+                <th data-i18n="embColBaseline">Ablation / Baseline</th>
+                <th data-i18n="embColGfort">G-FORT-Σ Verified Result</th>
+                <th data-i18n="embColDetail">Audited Telemetry</th>
+              </tr>
+            </thead>
+            <tbody id="embodied-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05 / Publications, Monograph & Citation
+         ==================================================================== -->
+    <section id="publications" class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index" data-i18n="sec5Idx">05 / PUBLICATIONS &amp; ARCHIVE</span>
+            <h2 class="section-title" data-i18n="sec5Title">The Limits of Emergence Monograph &amp; Five-Paper Series</h2>
+            <p class="section-desc" data-i18n="sec5Desc"></p>
+          </div>
+          <a class="btn btn-secondary" href="https://doi.org/10.5281/zenodo.25253463" target="_blank" rel="noopener noreferrer">Zenodo DOI ↗</a>
+        </div>
+
+        <div id="pub-list" class="pub-list"></div>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span data-i18n="bibHeader">BIBTEX CITATION · PROJECTT / G-FORT-Σ (2026)</span>
+            <button type="button" class="copy-btn" data-copy-target="bibtex-code" data-i18n="copyBtn">Copy</button>
+          </div>
+          <pre class="wrap-code"><code id="bibtex-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06 / Reproducibility & 2026 Atlas v3 Roadmap (Dark Institutional Band)
+         ==================================================================== -->
+    <section id="roadmap" class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index" data-i18n="sec6Idx">06 / REPRODUCIBILITY &amp; 2026 ATLAS V3 ROADMAP</span>
+            <h2 class="section-title" data-i18n="sec6Title">One-Command Verification &amp; Transition to ~108B Regime III Kernel</h2>
+            <p class="section-desc" data-i18n="sec6Desc"></p>
+          </div>
+        </div>
+
+        <div id="roadmap-grid" class="roadmap-grid"></div>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span data-i18n="reproHeader">POWERSHELL · ONE-COMMAND FORMAL &amp; EMPIRICAL VERIFICATION</span>
+            <button type="button" class="copy-btn" data-copy-target="repro-code" data-i18n="copyBtn">Copy</button>
+          </div>
+          <pre><code id="repro-code"></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Institutional Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:14px;">
+            <img src="favicon.svg" alt="ProjectT Emblem" class="brand-mark" />
+            <span class="brand-text">
+              <span class="brand-name">ProjectT · G-FORT-Σ</span>
+              <span class="brand-sub">Autonomous Systems Laboratory</span>
+            </span>
+          </div>
+          <p class="card-body" style="max-width:48ch;" data-i18n="footerAbout"></p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="footerColLinks">Primary Resources</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></li>
+            <li><a href="https://doi.org/10.5281/zenodo.25253463" target="_blank" rel="noopener noreferrer">Zenodo Archive (DOI) ↗</a></li>
+            <li><a href="https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT/blob/main/emergence_limits_series/monograph/The_Limits_of_Emergence_Monograph.pdf" target="_blank" rel="noopener noreferrer">Master Monograph (PDF) ↗</a></li>
+            <li><a href="https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT/blob/main/tier3_live/ATLAS_V3_2026_UPGRADE_PLAN.md" target="_blank" rel="noopener noreferrer">Atlas v3 2026 Upgrade Plan ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="footerColFormal">Verification &amp; Governance</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT/tree/main/ontology/lean_proofs" target="_blank" rel="noopener noreferrer">Lean 4.36.0 Core Proofs ↗</a></li>
+            <li><a href="https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT/tree/main/emergence_limits_series/lean_proofs" target="_blank" rel="noopener noreferrer">Emergence Limits Lean Suite ↗</a></li>
+            <li><a href="https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT/tree/main/tier3_live/results" target="_blank" rel="noopener noreferrer">Audited JSON Telemetry ↗</a></li>
+            <li><a href="https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT/blob/main/tier3_live/Tier3_v2_41B_6Chart_Lab_PI_Monograph.md" target="_blank" rel="noopener noreferrer">Lab PI Engineering Monograph ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© 2026 ProjectT Autonomous Systems Laboratory</span>
+        <span style="max-width:68ch;" data-i18n="footerDisclosure"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Figure Lightbox Modal -->
+  <div id="figure-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title"></h3>
+        <button type="button" id="modal-close" class="modal-close">ESC / CLOSE</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-img" src="" alt="" />
+        <p id="modal-caption" class="modal-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
