@@ -392,28 +392,28 @@ Table~\ref{tab:stats_ci} reports exact Clopper--Pearson 95\% confidence interval
   \label{fig:mi_ood}
 \end{figure*}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{\textbf{Exact Binomial 95\% Clopper--Pearson CIs \& Fisher Exact Significance Across Audited ProjectT Metrics (Milestones A--I).}}
 \label{tab:stats_ci}
 \scriptsize
-\setlength{\tabcolsep}{2.1pt}
-\begin{tabularx}{\linewidth}{Xccc}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{Xccc}
 \toprule
 \textbf{Audited Metric (Milestones A--I)} & \textbf{Count (\%)} & \textbf{95\% Exact CI} & \textbf{Fisher $p$ / Bound} \\
 \midrule
-Buggy Checks Pruned (M-F+G+H+I) & 75/75 (100\%) & [95.2, 100.0] & $1.08\times 10^{-44}$ \\
-Surviving Checks Zero-FP (F+G+H+I) & 141/141 (100\%) & [97.4, 100.0] & $q_{\text{FP}}\!\le\!2.58\%$ \\
-Cold OOD Buggy Pruned (M-I Blind) & 22/22 (100\%) & [84.6, 100.0] & $4.75\times 10^{-13}$ \\
-Cold OOD Zero-FP Clean (M-I Blind) & 32/32 (100\%) & [89.1, 100.0] & $q_{\text{FP}}\!\le\!10.9\%$ \\
-Embodied RRT+CBF Safe Reach & 120/120 (100\%) & [97.0, 100.0] & --- \\
-Active Galileo ID (59/60 vs 5/60) & 59/60 (98.3\%) & [91.1, 100.0] & $4.43\times 10^{-27}$ \\
-Dual-Channel RGB (8/8 vs 2/8) & 8/8 (100\%) & [63.1, 100.0] & $0.0035$ \\
-Cold OOD M-I2 Valid Gains (0 RB) & 4/4 (100\%) & [39.8, 100.0] & 0/5 False RB \\
-Cold OOD M-I1 Mutant Recall* & 3/8 (37.5\%) & [8.5, 75.5] & $p\!<\!1/2$ ceiling \\
+Buggy Checks Pruned (M-F+G+H+I, 4 Runs) & 75/75 (100.0\%) & $[95.2\%, 100.0\%]$ & $p = 1.08\times 10^{-44}$ \\
+Surviving Checks Zero-FP (M-F+G+H+I) & 141/141 (100.0\%) & $[97.4\%, 100.0\%]$ & $q_{\text{FP}} \le 2.58\%$ \\
+Cold OOD Buggy Pruned (M-I Blind, 8 Unseen Domains) & 22/22 (100.0\%) & $[84.6\%, 100.0\%]$ & $p = 4.75\times 10^{-13}$ \\
+Cold OOD Zero-FP Clean (M-I Blind) & 32/32 (100.0\%) & $[89.1\%, 100.0\%]$ & $q_{\text{FP}} \le 10.9\%$ \\
+Embodied RRT+CBF Safe Reach (2.4$\times$ Drift) & 120/120 (100.0\%) & $[97.0\%, 100.0\%]$ & Breach $\le 3.03\%$ \\
+Active Galileo ID (Sector A: 59/60 vs.\ 5/60) & 59/60 (98.3\%) & $[91.1\%, 100.0\%]$ & $p = 4.43\times 10^{-27}$ \\
+Dual-Channel RGB Safety (8/8 vs.\ 2/8 VLM-Only) & 8/8 (100.0\%) & $[63.1\%, 100.0\%]$ & $p = 0.0035$ \\
+Cold OOD M-I2 Organic Valid Gains Kept (0 False RB) & 4/4 (100.0\%) & $[39.8\%, 100.0\%]$ & 0/5 False RB \\
+Cold OOD M-I1 Subtle-Mutant Recall (Competence Floor) & 3/8 (37.5\%) & $[8.5\%, 75.5\%]$ & $p < 1/2$ ceiling \\
 \bottomrule
 \end{tabularx}
-\end{table}
+\end{table*}
 
 % ==================== SECTION 7 ====================
 \section{Independent Audit Ledger \& Series Falsification Roadmap}

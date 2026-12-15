@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.23)  15 DEC 2026 14:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.23)  15 DEC 2026 15:03
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1252,20 +1252,27 @@ png  used on input line 549.
 (pdftex.def)             Requested size: 483.02219pt x 330.12364pt.
  [11 <../proofs_and_figs/figs/fig_p2_cloud_llm_obstructions.png>]
 Underfull \hbox (badness 10000) in paragraph at lines 581--581
+[]|$\OT1/lmr/m/n/8 (+20) [10\OML/lmm/m/it/8 :\OT1/lmr/m/n/8 (+20) 37%\OML/lmm/m
+/it/8 ; \OT1/lmr/m/n/8 (+20) 11\OML/lmm/m/it/8 :\OT1/lmr/m/n/8 (+20) 61%]$ \T1/
+lmr/m/n/8 (+20) (Zero-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 581--581
 []|$\OT1/lmr/m/n/8 (+20) [99\OML/lmm/m/it/8 :\OT1/lmr/m/n/8 (+20) 94%\OML/lmm/m
 /it/8 ; \OT1/lmr/m/n/8 (+20) 100\OML/lmm/m/it/8 :\OT1/lmr/m/n/8 (+20) 0%]$ \T1/
 lmr/m/n/8 (+20) (Catas-
  []
 
-<../proofs_and_figs/figs/fig_u2_cloud_empirical_audit.png, id=426, 1037.0745pt 
+<../proofs_and_figs/figs/fig_u2_cloud_empirical_audit.png, id=426, 1050.0831pt 
 x 397.485pt>
 File: ../proofs_and_figs/figs/fig_u2_cloud_empirical_audit.png Graphic file (ty
 pe png)
 <use ../proofs_and_figs/figs/fig_u2_cloud_empirical_audit.png>
 Package pdftex.def Info: ../proofs_and_figs/figs/fig_u2_cloud_empirical_audit.p
 ng  used on input line 588.
-(pdftex.def)             Requested size: 483.02219pt x 185.13187pt.
-[12 <../proofs_and_figs/figs/fig_u2_cloud_empirical_audit.png>]
+(pdftex.def)             Requested size: 483.02219pt x 182.83925pt.
+[12] [13 <../proofs_and_figs/figs/fig_u2_cloud_empirical_audit.png>]
 Chapter 4.
 
 Overfull \hbox (18.70508pt too wide) in paragraph at lines 597--598
@@ -1280,10 +1287,10 @@ Underfull \hbox (badness 2197) in paragraph at lines 618--618
 is-tence of Open-World AGI; Lean
  []
 
-[13
+[14
 
 ]
-<../proofs_and_figs/figs/fig_p3_agi_existence_architecture.png, id=442, 1018.28
+<../proofs_and_figs/figs/fig_p3_agi_existence_architecture.png, id=447, 1018.28
 43pt x 390.258pt>
 File: ../proofs_and_figs/figs/fig_p3_agi_existence_architecture.png Graphic fil
 e (type png)
@@ -1291,7 +1298,7 @@ e (type png)
 Package pdftex.def Info: ../proofs_and_figs/figs/fig_p3_agi_existence_architect
 ure.png  used on input line 649.
 (pdftex.def)             Requested size: 483.02219pt x 185.11841pt.
- [14] [15 <../proofs_and_figs/figs/fig_p3_agi_existence_architecture.png>]
+ [15] [16 <../proofs_and_figs/figs/fig_p3_agi_existence_architecture.png>]
 Chapter 5.
 
 Overfull \hbox (0.51762pt too wide) in paragraph at lines 660--661
@@ -1300,10 +1307,10 @@ an \T1/lmr/m/it/10 (-20) (8 au-dited / 16 de-cls, 489 LOC) + \T1/lmtt/m/it/10 E
 MERGENCE_DEEP_THEOREMS.lean
  []
 
-[16
+[17
 
-] [17]
-<../proofs_and_figs/figs/fig_p4_asi_dichotomy_frontiers.png, id=492, 1033.461pt
+] [18]
+<../proofs_and_figs/figs/fig_p4_asi_dichotomy_frontiers.png, id=496, 1033.461pt
  x 397.485pt>
 File: ../proofs_and_figs/figs/fig_p4_asi_dichotomy_frontiers.png Graphic file (
 type png)
@@ -1311,8 +1318,8 @@ type png)
 Package pdftex.def Info: ../proofs_and_figs/figs/fig_p4_asi_dichotomy_frontiers
 .png  used on input line 731.
 (pdftex.def)             Requested size: 483.02219pt x 185.78084pt.
- [18 <../proofs_and_figs/figs/fig_p4_asi_dichotomy_frontiers.png>]
-[19]
+ [19 <../proofs_and_figs/figs/fig_p4_asi_dichotomy_frontiers.png>]
+[20]
 Chapter 6.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <24.88> on input line 739.
@@ -1335,7 +1342,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 767--767
 []|\T1/lmr/bx/n/8 (+20) M-B Peak:
  []
 
-<../proofs_and_figs/figs/fig_p5_6chart_scaling.png, id=511, 1055.142pt x 419.16
+<../proofs_and_figs/figs/fig_p5_6chart_scaling.png, id=516, 1055.142pt x 419.16
 6pt>
 File: ../proofs_and_figs/figs/fig_p5_6chart_scaling.png Graphic file (type png)
 
@@ -1398,7 +1405,7 @@ Underfull \hbox (badness 2626) in paragraph at lines 797--797
 \T1/lmr/m/n/8 (+20) session failover
  []
 
-<../proofs_and_figs/figs/fig_p5_specialization_walls.png, id=514, 1055.142pt x 
+<../proofs_and_figs/figs/fig_p5_specialization_walls.png, id=519, 1055.142pt x 
 693.792pt>
 File: ../proofs_and_figs/figs/fig_p5_specialization_walls.png Graphic file (typ
 e png)
@@ -1417,336 +1424,331 @@ Underfull \hbox (badness 5091) in paragraph at lines 828--828
 ed on \T1/lmtt/m/n/8 tanh
  []
 
-<../proofs_and_figs/figs/fig_p5_milestone_d.png, id=517, 1185.228pt x 404.712pt
+<../proofs_and_figs/figs/fig_p5_milestone_d.png, id=522, 1185.228pt x 404.712pt
 >
 File: ../proofs_and_figs/figs/fig_p5_milestone_d.png Graphic file (type png)
 <use ../proofs_and_figs/figs/fig_p5_milestone_d.png>
 Package pdftex.def Info: ../proofs_and_figs/figs/fig_p5_milestone_d.png  used o
 n input line 833.
 (pdftex.def)             Requested size: 483.02219pt x 164.93257pt.
+[21
 
-Underfull \hbox (badness 10000) in paragraph at lines 859--859
+]
+Underfull \hbox (badness 10000) in paragraph at lines 862--862
 []|\T1/lmr/bx/n/8 (+20) Mechanism /
  []
 
 
-Underfull \hbox (badness 1102) in paragraph at lines 859--859
-[]|\T1/lmr/m/n/8 (+20) Vacuous pass +
+Underfull \hbox (badness 10000) in paragraph at lines 862--862
+[]|\T1/lmr/m/n/8 (+20) Unlocks \T1/lmtt/m/n/8 evo2_01\T1/lmr/m/n/8 (+20) ;
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 859--859
-[]|\T1/lmr/m/n/8 (+20) Non-vacuous
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 859--859
-\T1/lmr/m/n/8 (+20) ($\OT1/lmr/m/n/8 (+20) 8\OML/lmm/m/it/8 =\OT1/lmr/m/n/8 (+2
-0) 8$\T1/lmr/m/n/8 (+20) ), un-sound
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 859--859
-[]|\T1/lmr/m/n/8 (+20) Exposes Con-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 859--859
-\T1/lmr/m/n/8 (+20) 1st zero-human
- []
-
-
-Underfull \hbox (badness 5667) in paragraph at lines 859--859
+Underfull \hbox (badness 10000) in paragraph at lines 862--862
 []|\T1/lmr/m/n/8 (+20) Within-run pre-
  []
 
 
-Underfull \hbox (badness 8038) in paragraph at lines 859--859
-\T1/lmr/m/n/8 (+20) hardening base-
+Underfull \hbox (badness 10000) in paragraph at lines 862--862
+[]|\T1/lmr/m/n/8 (+20) Deterministic hu-
  []
 
-
-Underfull \hbox (badness 1953) in paragraph at lines 859--859
-[]|\T1/lmr/bx/n/8 (+20) *In-suite (Au-
- []
-
-<../proofs_and_figs/figs/fig_p5_milestone_h_ladder.png, id=521, 1112.958pt x 41
+<../proofs_and_figs/figs/fig_p5_milestone_h_ladder.png, id=541, 1112.958pt x 41
 1.939pt>
 File: ../proofs_and_figs/figs/fig_p5_milestone_h_ladder.png Graphic file (type 
 png)
 <use ../proofs_and_figs/figs/fig_p5_milestone_h_ladder.png>
 Package pdftex.def Info: ../proofs_and_figs/figs/fig_p5_milestone_h_ladder.png 
- used on input line 864.
+ used on input line 867.
 (pdftex.def)             Requested size: 483.02219pt x 178.78343pt.
+<../proofs_and_figs/figs/fig_u3_milestone_i_cold_ood.png, id=542, 1033.461pt x 
+378.213pt>
+File: ../proofs_and_figs/figs/fig_u3_milestone_i_cold_ood.png Graphic file (typ
+e png)
+<use ../proofs_and_figs/figs/fig_u3_milestone_i_cold_ood.png>
+Package pdftex.def Info: ../proofs_and_figs/figs/fig_u3_milestone_i_cold_ood.pn
+g  used on input line 874.
+(pdftex.def)             Requested size: 483.02219pt x 176.77327pt.
 
-Underfull \hbox (badness 6542) in paragraph at lines 888--888
+Underfull \hbox (badness 6542) in paragraph at lines 900--900
 []|\T1/lmr/m/n/8 (+20) Surviving Checks Zero-FP Clean (M-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 888--888
-[]|\T1/lmr/m/n/8 (+20) 16-Story Natural-Language Deep-ToM
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 910--910
+Underfull \hbox (badness 10000) in paragraph at lines 923--923
 []|$\OT1/lmr/m/n/8 (+20) 8\OML/lmm/m/it/8 =\OT1/lmr/m/n/8 (+20) 8$ \T1/lmr/m/n/
 8 (+20) clean/$\OT1/lmr/m/n/8 (+20) 8\OML/lmm/m/it/8 =\OT1/lmr/m/n/8 (+20) 8$ \
 T1/lmr/m/n/8 (+20) mut. ($\OT1/lmr/m/n/8 (+20) 53\OML/lmm/m/it/8 =\OT1/lmr/m/n/
 8 (+20) 53$\T1/lmr/m/n/8 (+20) ,
  []
 
-[20
-
-] [21 <../proofs_and_figs/figs/fig_p5_6chart_scaling.png>] [22 <../proofs_and_f
-igs/figs/fig_p5_specialization_walls.png>] [23 <../proofs_and_figs/figs/fig_p5_
-milestone_d.png> <../proofs_and_figs/figs/fig_p5_milestone_h_ladder.png>]
-[24]
+[22 <../proofs_and_figs/figs/fig_p5_6chart_scaling.png>] [23 <../proofs_and_fig
+s/figs/fig_p5_specialization_walls.png>] [24 <../proofs_and_figs/figs/fig_p5_mi
+lestone_d.png>] [25 <../proofs_and_figs/figs/fig_p5_milestone_h_ladder.png> <..
+/proofs_and_figs/figs/fig_u3_milestone_i_cold_ood.png>] [26]
 Chapter 7.
-[25
+[27
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 []|\T1/lmr/bx/n/8 (+20) Defining
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/bx/n/8 (+20) Phys-i-cal
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/bx/n/8 (+20) e-mat-i-cal
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 []|\T1/lmr/m/n/8 (+20) Frozen
  []
 
 
-Underfull \hbox (badness 1881) in paragraph at lines 960--960
+Underfull \hbox (badness 1881) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) sive text,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) breach,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) 16/16
  []
 
 
-Underfull \hbox (badness 3872) in paragraph at lines 960--960
+Underfull \hbox (badness 3872) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) L3 Lean,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
-\T1/lmr/m/n/8 (+20) 53/53
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
+\T1/lmr/m/n/8 (+20) 75/75
  []
 
 
-Underfull \hbox (badness 2368) in paragraph at lines 960--960
+Underfull \hbox (badness 2368) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) Dual Fil-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 []|\T1/lmr/m/n/8 (+20) 32-chart
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) + un-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) bounded
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) L3 +
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \OML/lmm/m/it/8 q[] <
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \OT1/lmr/m/n/8 (+20) 10[]$
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) ($\OML/lmm/m/it/8 > \OT1/lmr/m/n/8 (+20) 30$
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 []|\T1/lmr/m/n/8 (+20) Strict
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) 5-axis
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) dom-i-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) nance
  []
 
 
-Underfull \hbox (badness 1028) in paragraph at lines 960--960
+Underfull \hbox (badness 1028) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) over bi-ol-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 []|\T1/lmr/m/n/8 (+20) Turing,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) Tarski,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) Min-i-max,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) Beken-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) stein,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 [][] \OMS/lmsy/m/n/8 j\OML/lmm/m/it/8 H[]\OMS/lmsy/m/n/8 j$\T1/lmr/m/n/8 (+20) 
 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) Light-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 960--960
+Underfull \hbox (badness 10000) in paragraph at lines 973--973
 \T1/lmr/m/n/8 (+20) Cone
  []
 
-<../proofs_and_figs/figs/fig_p5_roadmap.jpg, id=577, 1349.04pt x 758.835pt>
+<../proofs_and_figs/figs/fig_p5_roadmap.jpg, id=590, 1349.04pt x 758.835pt>
 File: ../proofs_and_figs/figs/fig_p5_roadmap.jpg Graphic file (type jpg)
 <use ../proofs_and_figs/figs/fig_p5_roadmap.jpg>
 Package pdftex.def Info: ../proofs_and_figs/figs/fig_p5_roadmap.jpg  used on in
-put line 965.
+put line 978.
 (pdftex.def)             Requested size: 354.8756pt x 199.60822pt.
-[26]
-Overfull \hbox (33.73457pt too wide) in paragraph at lines 981--982
+[28]
+Overfull \hbox (33.73457pt too wide) in paragraph at lines 994--995
 \T1/lmr/m/n/10 (-20) (\T1/lmtt/m/n/10 verify_all_series_theorems.py\T1/lmr/m/n/
 10 (-20) , \T1/lmtt/m/n/10 generate_monograph_extras.py\T1/lmr/m/n/10 (-20) , \
 T1/lmtt/m/n/10 run_top_journal_empirical_upgrades.py\T1/lmr/m/n/10 (-20) ),
  []
 
-[27] [28 <../proofs_and_figs/figs/fig_p5_roadmap.jpg>]
+[29] [30 <../proofs_and_figs/figs/fig_p5_roadmap.jpg>]
 Appendix A.
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 994.
-[29
+nput line 1007.
+[31
 
-] [30]
+] [32]
 Appendix B.
 
-Underfull \hbox (badness 10000) in paragraph at lines 1090--1090
+Underfull \hbox (badness 10000) in paragraph at lines 1103--1103
 \T1/lmr/m/n/8 (+20) (Acc); Mut
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1090--1090
+Underfull \hbox (badness 10000) in paragraph at lines 1103--1103
 []|\T1/lmr/m/n/8 (+20) Live 8B L3:
  []
 
 
-Underfull \hbox (badness 6252) in paragraph at lines 1090--1090
+Underfull \hbox (badness 6252) in paragraph at lines 1103--1103
 \T1/lmr/m/n/8 (+20) 0/4$\OMS/lmsy/m/n/8 !$\T1/lmr/m/n/8 (+20) 3/4 (Acc;
  []
 
 
-Underfull \hbox (badness 1997) in paragraph at lines 1090--1090
+Underfull \hbox (badness 1997) in paragraph at lines 1103--1103
 []|\T1/lmr/m/n/8 (+20) Live 14B Mut:
  []
 
 
-Underfull \hbox (badness 1997) in paragraph at lines 1090--1090
+Underfull \hbox (badness 1997) in paragraph at lines 1103--1103
 []|\T1/lmr/m/n/8 (+20) Live 14B Mut:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1090--1090
+Underfull \hbox (badness 10000) in paragraph at lines 1103--1103
 []|\T1/lmr/m/n/8 (+20) Includes \T1/lmtt/m/n/8 R1-8B
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1090--1090
+Underfull \hbox (badness 10000) in paragraph at lines 1103--1103
 \T1/lmr/m/n/8 (+20) Floyd-Warshall
  []
 
 
-Underfull \hbox (badness 1997) in paragraph at lines 1090--1090
+Underfull \hbox (badness 1997) in paragraph at lines 1103--1103
 []|\T1/lmr/m/n/8 (+20) Live 14B Mut:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1090--1090
+Underfull \hbox (badness 10000) in paragraph at lines 1103--1103
 []|\T1/lmr/m/n/8 (+20) Deterministic
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1090--1090
+Underfull \hbox (badness 10000) in paragraph at lines 1103--1103
 \T1/lmr/m/n/8 (+20) linear-system
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1090--1090
+Underfull \hbox (badness 10000) in paragraph at lines 1103--1103
 []|\T1/lmr/m/n/8 (+20) IEEE-754 ver-i-
  []
 
 
-Underfull \hbox (badness 1902) in paragraph at lines 1090--1090
+Underfull \hbox (badness 1902) in paragraph at lines 1103--1103
 \T1/lmr/m/n/8 (+20) fied nor-mal-ized
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1090--1090
+Underfull \hbox (badness 10000) in paragraph at lines 1103--1103
 \T1/lmr/bx/n/8 (+20) Re-gres-sions
  []
 
-(The_Limits_of_Emergence_Monograph.bbl [31
 
-] [32
+Underfull \hbox (badness 2042) in paragraph at lines 1127--1127
+[]|$\OT1/lmr/m/n/8 (+20) 7[]  \OMS/lmsy/m/n/8 !  \OT1/lmr/m/n/8 (+20) 14[]$ \T1
+/lmr/m/n/8 (+20) Gain (6/7$\OMS/lmsy/m/n/8 !$\T1/lmr/m/n/8 (+20) 7/7,
+ []
 
-]) [33]
+
+Underfull \hbox (badness 2042) in paragraph at lines 1127--1127
+[]|$\OT1/lmr/m/n/8 (+20) 7[]  \OMS/lmsy/m/n/8 !  \OT1/lmr/m/n/8 (+20) 14[]$ \T1
+/lmr/m/n/8 (+20) Gain (4/4$\OMS/lmsy/m/n/8 !$\T1/lmr/m/n/8 (+20) 4/4,
+ []
+
+
+Underfull \hbox (badness 2042) in paragraph at lines 1127--1127
+[]|$\OT1/lmr/m/n/8 (+20) 7[]  \OMS/lmsy/m/n/8 !  \OT1/lmr/m/n/8 (+20) 14[]$ \T1
+/lmr/m/n/8 (+20) Gain (2/2$\OMS/lmsy/m/n/8 !$\T1/lmr/m/n/8 (+20) 2/2,
+ []
+
+(The_Limits_of_Emergence_Monograph.bbl [33
+
+] [34] [35
+
+]) [36]
 (The_Limits_of_Emergence_Monograph.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -1754,14 +1756,14 @@ L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `The_Limits_of_Emergence_Monograph.out' has n
 ot changed.
-(rerunfilecheck)             Checksum: 917380B806DE3AF9AC43FBAC7E137ADC;10093.
+(rerunfilecheck)             Checksum: A5A63FD118B12455C2011C34943B1BB7;10093.
  ) 
 Here is how much of TeX's memory you used:
- 30669 strings out of 467871
- 572763 string characters out of 5418375
- 1796082 words of memory out of 5000000
- 58190 multiletter control sequences out of 15000+600000
- 818647 words of font info for 444 fonts, out of 8000000 for 9000
+ 30715 strings out of 467871
+ 573612 string characters out of 5418375
+ 1796980 words of memory out of 5000000
+ 58199 multiletter control sequences out of 15000+600000
+ 820107 words of font info for 460 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  98i,15n,108p,1756b,1112s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/hooya/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
@@ -1807,10 +1809,10 @@ al/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/hoo
 ya/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb
 ><C:/Users/hooya/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symb
 ols/msbm7.pfb>
-Output written on The_Limits_of_Emergence_Monograph.pdf (38 pages, 7566442 byte
+Output written on The_Limits_of_Emergence_Monograph.pdf (41 pages, 7958024 byte
 s).
 PDF statistics:
- 949 PDF objects out of 1000 (max. 8388607)
- 269 named destinations out of 1000 (max. 500000)
- 105798 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 967 PDF objects out of 1000 (max. 8388607)
+ 274 named destinations out of 1000 (max. 500000)
+ 105803 words of extra memory for PDF output out of 106986 (max. 10000000)
 
