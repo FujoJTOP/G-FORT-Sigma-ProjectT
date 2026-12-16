@@ -1,421 +1,912 @@
 /* ==========================================================================
-   ProjectT / G-FORT-Sigma Commercial Portal Controller
+   ProjectT Multi-Page Shell, Kinetic Animations & Clean-Route Controller
+   Zero .html extensions in any link; works identically on localhost & GitHub Pages
    ========================================================================== */
 
 (function () {
+  const BASE = document.body.getAttribute("data-base") || "./";
+  const PAGE = document.body.getAttribute("data-page") || "home";
   const savedLang = localStorage.getItem("projectt_lang");
-  let currentLang = savedLang || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+  let lang = savedLang || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+
   let activeChartIdx = 0;
+  let isAutoPaging = true;
+  let isEvicting = false;
+  let pagingTimer = null;
+  let leanFilter = "all";
+  let activeVerTab = "self";
+  let openAcc = new Set([0]);
 
-  function t(key) {
-    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
-  }
+  const url = (route) => `${BASE}${route}`;
+  const t = (k) => (COPY[lang] && COPY[lang][k]) || COPY.en[k] || k;
 
-  function applyStaticI18n() {
-    document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      const val = t(key);
-      if (el.getAttribute("data-i18n-html") === "true") {
-        el.innerHTML = val;
-      } else {
-        el.textContent = val;
-      }
-    });
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
-    });
-  }
+  /* Shared Header & Footer Injection */
+  function renderShellChrome() {
+    const header = document.getElementById("site-header");
+    if (header) {
+      const navParent = PAGE.startsWith("research") ? "research" : PAGE;
+      header.innerHTML = `
+        <div class="container nav-inner">
+          <a href="${BASE}" class="brand" aria-label="ProjectT Home">
+            <img src="${url("favicon.svg")}" alt="ProjectT Emblem" class="brand-mark" />
+            <span class="brand-wordmark">
+              <span class="brand-name">ProjectT</span>
+              <span class="brand-sigma">${t("brandSub")}</span>
+            </span>
+          </a>
+          <nav id="nav-pills" class="nav-pills" aria-label="Primary Navigation">
+            ${SITE_NAV.map((n) => `
+              <a href="${url(n.route)}" class="${navParent === n.id ? "active" : ""}">${lang === "zh" ? n.zh : n.en}</a>
+            `).join("")}
+          </nav>
+          <div class="nav-right">
+            <div class="lang-pill" role="group" aria-label="Language">
+              <button type="button" class="lang-btn ${lang === "en" ? "active" : ""}" data-lang="en">EN</button>
+              <button type="button" class="lang-btn ${lang === "zh" ? "active" : ""}" data-lang="zh">中文</button>
+            </div>
+            <a class="pill-btn pill-dark pill-sm nav-cta-hide" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">
+              <span>${t("navCta")}</span><span class="arrow">↗</span>
+            </a>
+            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn">${t("menuBtn")}</button>
+          </div>
+        </div>
+      `;
 
-  /* Interactive Hero Telemetry Console */
-  function renderHeroConsole() {
-    const selector = document.getElementById("chart-selector");
-    const readout = document.getElementById("console-readout");
-    if (!selector || !readout) return;
-
-    selector.innerHTML = CHARTS_DATA.map((c, idx) => `
-      <button type="button" class="chart-chip ${idx === activeChartIdx ? "active" : ""}" data-chart-idx="${idx}">
-        <span class="chart-chip-name">${c.short}</span>
-        <span class="chart-chip-meta">${c.params} · ${c.prec}</span>
-      </button>
-    `).join("");
-
-    selector.querySelectorAll(".chart-chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeChartIdx = Number(btn.getAttribute("data-chart-idx"));
-        renderHeroConsole();
+      header.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lang = btn.getAttribute("data-lang");
+          localStorage.setItem("projectt_lang", lang);
+          renderAll();
+        });
       });
-    });
 
-    const c = CHARTS_DATA[activeChartIdx];
-    readout.innerHTML = `
-      <div class="readout-header">
-        <span class="readout-model">${c.name}</span>
-        <span class="readout-vram tabular">${c.params} · ${c.prec}</span>
-      </div>
-      <p class="readout-desc">${currentLang === "zh" ? c.roleZh : c.roleEn}</p>
-      <div class="vram-meter-row tabular">
-        <span>${t("vramCapLabel")}</span>
-        <span style="color:#FFFFFF;font-weight:700;">${c.vramGiB} / 11.00 GiB (${c.vramPct}%)</span>
-      </div>
-      <div class="vram-track">
-        <div class="vram-fill" style="width:${c.vramPct}%"></div>
+      const mb = header.querySelector("#mobile-menu-btn");
+      const np = header.querySelector("#nav-pills");
+      if (mb && np) mb.addEventListener("click", () => np.classList.toggle("open"));
+    }
+
+    const footer = document.getElementById("site-footer");
+    if (footer) {
+      footer.innerHTML = `
+        <div class="container">
+          <div class="footer-top">
+            <div>
+              <a href="${BASE}" class="brand" style="color:var(--ink-on-dark);">
+                <img src="${url("favicon.svg")}" alt="ProjectT Emblem" class="brand-mark" />
+                <span class="brand-wordmark">
+                  <span class="brand-name">ProjectT</span>
+                  <span class="brand-sigma" style="color:var(--ink-on-dark-muted);">${t("brandSub")}</span>
+                </span>
+              </a>
+              <p class="footer-mission">${t("footerMission")}</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a class="pill-btn pill-light pill-sm" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${t("footerCta1")}</a>
+                <a class="pill-btn pill-ghost-dark pill-sm" href="${ZENODO_DOI}" target="_blank" rel="noopener noreferrer">${t("footerCta2")}</a>
+              </div>
+            </div>
+            <div id="footer-accordion" class="footer-accordion">
+              ${FOOTER_ACCORDION.map((g, idx) => `
+                <div class="acc-item ${openAcc.has(idx) ? "open" : ""}" data-acc="${idx}">
+                  <button type="button" class="acc-trigger" aria-expanded="${openAcc.has(idx)}">
+                    <span>${lang === "zh" ? g.titleZh : g.titleEn}</span>
+                    <span class="acc-icon">+</span>
+                  </button>
+                  <div class="acc-panel">
+                    <ul class="acc-links">
+                      ${g.links.map((lk) => `
+                        <li><a href="${lk.ext ? lk.href : url(lk.route)}" ${lk.ext ? 'target="_blank" rel="noopener noreferrer"' : ""}>${lang === "zh" ? lk.zh : lk.en}</a></li>
+                      `).join("")}
+                    </ul>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>${t("footerCopy")}</span>
+            <span>${t("footerPi")}</span>
+          </div>
+        </div>
+      `;
+
+      footer.querySelectorAll(".acc-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".acc-item");
+          const idx = Number(item.getAttribute("data-acc"));
+          if (openAcc.has(idx)) { openAcc.delete(idx); item.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+          else { openAcc.add(idx); item.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
+        });
+      });
+    }
+  }
+
+  /* Reusable Kinetic 6-Chart Atlas Manifold */
+  function buildAtlasMarkup() {
+    return `
+      <div class="atlas-stage reveal is-visible">
+        <div class="atlas-grid">
+          <div class="atlas-copy">
+            <div>
+              <div class="atlas-meta-row">
+                <span class="atlas-badge">${t("atlasBadge")}</span>
+                <button type="button" id="atlas-play-btn" class="atlas-play-btn"></button>
+              </div>
+              <h2 id="atlas-active-title" class="atlas-title"></h2>
+              <p id="atlas-active-desc" class="atlas-desc"></p>
+            </div>
+            <div class="stage-telemetry">
+              <div class="vram-bar-meta tabular">
+                <span>${t("atlasVramLbl")}</span>
+                <strong id="atlas-vram-val"></strong>
+              </div>
+              <div class="vram-track"><div id="atlas-vram-fill" class="vram-fill"></div></div>
+              <div id="atlas-pills" class="stage-pills"></div>
+            </div>
+          </div>
+          <div class="atlas-visual">
+            <svg id="manifold-svg" class="manifold-svg" viewBox="0 0 480 380" role="img" aria-label="6-Chart Atlas Paging Manifold"></svg>
+            <div class="stage-status-bar tabular">
+              <span id="atlas-bus-status"></span>
+              <span>41.474B ATLAS</span>
+            </div>
+          </div>
+        </div>
       </div>
     `;
   }
 
-  /* 4 Enterprise Capability Pillars */
-  function renderPillars() {
-    const grid = document.getElementById("pillars-grid");
-    if (!grid) return;
-    grid.innerHTML = PILLARS_DATA.map((p) => `
-      <article class="pillar-card">
-        <div>
-          <div class="pillar-top">
-            <span class="pillar-num">${p.num}</span>
-            <span class="pillar-stat tabular">${currentLang === "zh" ? p.statZh : p.statEn}</span>
+  function updateAtlasStage() {
+    const c = CHARTS_DATA[activeChartIdx];
+    const titleEl = document.getElementById("atlas-active-title");
+    if (!titleEl) return;
+
+    const descEl = document.getElementById("atlas-active-desc");
+    const vramValEl = document.getElementById("atlas-vram-val");
+    const vramFillEl = document.getElementById("atlas-vram-fill");
+    const pillsEl = document.getElementById("atlas-pills");
+    const statusEl = document.getElementById("atlas-bus-status");
+    const svgEl = document.getElementById("manifold-svg");
+    const playBtn = document.getElementById("atlas-play-btn");
+
+    if (playBtn) {
+      playBtn.textContent = isAutoPaging ? `❚❚ ${t("atlasPlay")}` : `▶ ${t("atlasPaused")}`;
+      playBtn.onclick = () => {
+        isAutoPaging = !isAutoPaging;
+        if (isAutoPaging) startAutoPaging(); else stopAutoPaging();
+        updateAtlasStage();
+      };
+    }
+
+    titleEl.textContent = c.name;
+    if (descEl) descEl.textContent = lang === "zh" ? c.roleZh : c.roleEn;
+
+    const dispGiB = isEvicting ? "0.0079 GiB" : c.vramGiB;
+    const dispPct = isEvicting ? 1.5 : c.vramPct;
+    if (vramValEl) vramValEl.textContent = `${dispGiB} / 11.00 GiB`;
+    if (vramFillEl) {
+      vramFillEl.style.width = `${dispPct}%`;
+      vramFillEl.classList.toggle("evicting", isEvicting);
+    }
+    if (statusEl) {
+      statusEl.textContent = isEvicting ? t("atlasEvicting") : t("atlasReady");
+      statusEl.style.color = isEvicting ? "#34D399" : "";
+    }
+
+    if (pillsEl) {
+      pillsEl.innerHTML = CHARTS_DATA.map((item, idx) => `
+        <button type="button" class="chart-pill ${idx === activeChartIdx ? "active" : ""}" data-idx="${idx}">${item.short} · ${item.params}</button>
+      `).join("");
+      pillsEl.querySelectorAll(".chart-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-idx"));
+          if (idx !== activeChartIdx) { triggerEvictionSwitch(idx); startAutoPaging(); }
+        });
+      });
+    }
+
+    if (svgEl) {
+      const cx = 240, cy = 190, coreR = 54, circ = 2 * Math.PI * coreR;
+      const dashOffset = circ * (1 - dispPct / 100);
+      svgEl.innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="144" class="orbit-ring" />
+        <circle cx="${cx}" cy="${cy}" r="88" class="orbit-ring-inner" />
+        ${CHARTS_DATA.map((item, idx) => `<line x1="${item.x}" y1="${item.y}" x2="${cx}" y2="${cy}" class="bus-line ${idx === activeChartIdx && !isEvicting ? "active" : ""}" />`).join("")}
+        <g>
+          <circle cx="${cx}" cy="${cy}" r="${coreR}" fill="#141517" stroke="#2D3139" stroke-width="4" />
+          <circle cx="${cx}" cy="${cy}" r="${coreR}" class="core-ring-progress ${isEvicting ? "evicting" : ""}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}" />
+          <text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">${isEvicting ? "0.008" : c.vramNum.toFixed(2)}</text>
+          <text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="#8FC1EE" font-family="JetBrains Mono, monospace" font-size="9.5">GiB VRAM</text>
+          <text x="${cx}" y="${cy + 24}" text-anchor="middle" fill="#76746C" font-family="JetBrains Mono, monospace" font-size="8.5">${t("atlasCoreCap")}</text>
+        </g>
+        ${CHARTS_DATA.map((item, idx) => {
+          const act = idx === activeChartIdx;
+          return `<g class="manifold-node ${act ? "active" : ""}" data-idx="${idx}" transform="translate(${item.x}, ${item.y})">
+            <rect x="-56" y="-23" width="112" height="46" rx="10" class="node-bg" />
+            <text x="0" y="-3" text-anchor="middle" fill="${act ? "#FFFFFF" : "#D5D3CA"}" font-size="11" font-weight="600">${item.short}</text>
+            <text x="0" y="13" text-anchor="middle" fill="${act ? "#8FC1EE" : "#8B8981"}" font-size="9.5">${item.params} · ${item.prec}</text>
+          </g>`;
+        }).join("")}
+      `;
+      svgEl.querySelectorAll(".manifold-node").forEach((node) => {
+        node.addEventListener("click", () => {
+          const idx = Number(node.getAttribute("data-idx"));
+          if (idx !== activeChartIdx) { triggerEvictionSwitch(idx); startAutoPaging(); }
+        });
+      });
+    }
+  }
+
+  function triggerEvictionSwitch(nextIdx) {
+    isEvicting = true;
+    updateAtlasStage();
+    setTimeout(() => {
+      activeChartIdx = nextIdx;
+      isEvicting = false;
+      updateAtlasStage();
+    }, 340);
+  }
+
+  function startAutoPaging() {
+    stopAutoPaging();
+    if (!isAutoPaging || !document.getElementById("manifold-svg")) return;
+    pagingTimer = setInterval(() => triggerEvictionSwitch((activeChartIdx + 1) % CHARTS_DATA.length), 4600);
+  }
+
+  function stopAutoPaging() {
+    if (pagingTimer) { clearInterval(pagingTimer); pagingTimer = null; }
+  }
+
+  function pagerHtml(prev, next) {
+    return `
+      <div class="container"><div class="hairline-rule"></div></div>
+      <section class="chapter-pager">
+        <div class="container">
+          <div class="pager-grid">
+            ${prev ? `<a class="pager-card" href="${url(prev.route)}"><span class="pager-dir">← ${t("prevLabel")}</span><span class="pager-title">${lang === "zh" ? prev.zh : prev.en}</span></a>` : `<div></div>`}
+            ${next ? `<a class="pager-card next" href="${url(next.route)}"><span class="pager-dir">${t("nextLabel")} →</span><span class="pager-title">${lang === "zh" ? next.zh : next.en}</span></a>` : `<div></div>`}
           </div>
-          <h3>${currentLang === "zh" ? p.titleZh : p.titleEn}</h3>
-          <p>${currentLang === "zh" ? p.descZh : p.descEn}</p>
         </div>
-        <div class="pillar-tags">
-          ${(currentLang === "zh" ? p.tagsZh : p.tagsEn).map((tg) => `<span class="micro-tag">${tg}</span>`).join("")}
-        </div>
-      </article>
-    `).join("");
+      </section>
+    `;
   }
 
-  /* Cloud APIs vs ProjectT Comparison Matrix */
-  function renderComparison() {
-    const tbody = document.getElementById("compare-tbody");
-    if (!tbody) return;
-    tbody.innerHTML = COMPARE_ROWS.map((r) => `
-      <tr>
-        <td class="col-dim">${currentLang === "zh" ? r.dimZh : r.dimEn}</td>
-        <td class="col-cloud">
-          <span class="badge-bad">${currentLang === "zh" ? r.cloudBadgeZh : r.cloudBadgeEn}</span>
-          <div>${currentLang === "zh" ? r.cloudZh : r.cloudEn}</div>
-        </td>
-        <td class="col-projectt">
-          <span class="badge-good">${currentLang === "zh" ? r.projBadgeZh : r.projBadgeEn}</span>
-          <div>${currentLang === "zh" ? r.projZh : r.projEn}</div>
-        </td>
-      </tr>
-    `).join("");
+  function crumbHtml(items) {
+    return `
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="${BASE}">${t("homeCrumb")}</a>
+        ${items.map((it) => `<span class="sep">/</span>${it.route ? `<a href="${url(it.route)}">${it.label}</a>` : `<span>${it.label}</span>`}`).join("")}
+      </nav>
+    `;
   }
 
-  /* Benchmark & Formal Tabs */
-  function renderBenchmarks() {
-    const svEl = document.getElementById("tab-selfverif");
-    if (svEl) {
-      const cfg = BENCHMARK_TABS.selfVerif;
-      const hdrs = currentLang === "zh" ? cfg.headersZh : cfg.headersEn;
-      svEl.innerHTML = `
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr>${hdrs.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
-            <tbody>
-              ${cfg.rows.map((r) => `
-                <tr>
-                  <td class="cell-strong">${currentLang === "zh" ? r.scopeZh : r.scopeEn}</td>
-                  <td class="mono tabular">${currentLang === "zh" ? r.prunedZh : r.prunedEn}</td>
-                  <td class="mono tabular"><span class="status-pill verified"><span class="status-dot"></span>${currentLang === "zh" ? r.cleanZh : r.cleanEn}</span></td>
-                  <td class="mono tabular cell-strong">${currentLang === "zh" ? r.recallZh : r.recallEn}</td>
-                  <td>${currentLang === "zh" ? r.noteZh : r.noteEn}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
+  /* ========================================================================
+     Per-Page Minimalist Content Renderers (Zero Clutter, 1 Focus Per Page)
+     ======================================================================== */
+  function renderPageMain() {
+    const main = document.getElementById("page-main");
+    if (!main) return;
 
-    const scEl = document.getElementById("tab-scaling");
-    if (scEl) {
-      const cfg = BENCHMARK_TABS.scaling;
-      const hdrs = currentLang === "zh" ? cfg.headersZh : cfg.headersEn;
-      scEl.innerHTML = `
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr>${hdrs.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
-            <tbody>
-              ${cfg.rows.map((r) => `
-                <tr>
-                  <td class="cell-strong">${currentLang === "zh" ? r.scopeZh : r.scopeEn}</td>
-                  <td class="mono tabular">${r.prog}</td>
-                  <td class="mono tabular cell-strong" style="color:var(--brand);">${currentLang === "zh" ? r.peakZh : r.peakEn}</td>
-                  <td>${currentLang === "zh" ? r.mechZh : r.mechEn}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    const fmEl = document.getElementById("tab-formal");
-    if (fmEl) {
-      const hdrs = currentLang === "zh"
-        ? ["Lean 4.36.0 源码模块", "所属套件", "审计定理数", "机器证明核心范围", "公理核验"]
-        : ["Lean 4.36.0 Module", "Suite", "Audited Scope", "Proven Mathematical Guarantees", "Axiom Audit"];
-      fmEl.innerHTML = `
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr>${hdrs.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
-            <tbody>
-              ${LEAN_MODULES.map((m) => `
-                <tr>
-                  <td class="cell-strong mono"><a href="${REPO_BLOB}/${m.path}" target="_blank" rel="noopener noreferrer">${m.file} ↗</a></td>
-                  <td class="mono">${currentLang === "zh" ? m.suiteZh : m.suiteEn}</td>
-                  <td class="mono tabular cell-strong">${currentLang === "zh" ? m.countZh : m.countEn}</td>
-                  <td>${currentLang === "zh" ? m.scopeZh : m.scopeEn}</td>
-                  <td><span class="status-pill verified"><span class="status-dot"></span>0 sorryAx</span></td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    const wEl = document.getElementById("tab-walls");
-    if (wEl) {
-      const cfg = BENCHMARK_TABS.walls;
-      const hdrs = currentLang === "zh" ? cfg.headersZh : cfg.headersEn;
-      wEl.innerHTML = `
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr>${hdrs.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
-            <tbody>
-              ${cfg.rows.map((r) => `
-                <tr>
-                  <td class="cell-strong">${currentLang === "zh" ? r.scopeZh : r.scopeEn}</td>
-                  <td class="mono">${currentLang === "zh" ? r.testedZh : r.testedEn}</td>
-                  <td class="mono tabular"><span class="status-pill caution"><span class="status-dot"></span>${currentLang === "zh" ? r.telZh : r.telEn}</span></td>
-                  <td>${currentLang === "zh" ? r.remZh : r.remEn}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-  }
-
-  function renderVramStrip() {
-    const strip = document.getElementById("vram-strip");
-    if (!strip) return;
-    strip.innerHTML = VRAM_FLOORS.map((f) => `
-      <div class="vram-tile ${f.featured ? "featured" : ""}">
-        <div class="vram-tag">${currentLang === "zh" ? f.tagZh : f.tagEn}</div>
-        <div class="vram-val tabular">${f.range}</div>
-        <div class="vram-desc">${currentLang === "zh" ? f.descZh : f.descEn}</div>
-      </div>
-    `).join("");
-  }
-
-  function renderEmbodied() {
-    const tbody = document.getElementById("embodied-tbody");
-    if (!tbody) return;
-    tbody.innerHTML = EMBODIED_DATA.map((e) => `
-      <tr>
-        <td class="cell-strong">${currentLang === "zh" ? e.trackZh : e.trackEn}</td>
-        <td class="mono" style="font-size:12px;">${currentLang === "zh" ? e.baseZh : e.baseEn}</td>
-        <td class="mono tabular cell-strong" style="color:var(--verified);">${currentLang === "zh" ? e.gfortZh : e.gfortEn}</td>
-        <td>${currentLang === "zh" ? e.detailZh : e.detailEn}</td>
-      </tr>
-    `).join("");
-  }
-
-  function renderPublications() {
-    const grid = document.getElementById("pub-grid");
-    if (!grid) return;
-    grid.innerHTML = PUBLICATIONS_DATA.map((p) => `
-      <article class="pub-card ${p.featured ? "featured" : ""}">
-        <div>
-          <div class="pub-meta" style="margin-bottom:10px;">
-            <span class="pub-badge">${currentLang === "zh" ? p.badgeZh : p.badgeEn}</span>
+    if (PAGE === "home") {
+      main.innerHTML = `
+        <section class="hero">
+          <div class="container">
+            <div class="hero-statement-wrap reveal is-visible">
+              <div class="hero-kicker"><span class="pulse-dot"></span><span>${t("homeKicker")}</span></div>
+              <h1 class="hero-headline">${t("homeHeadline")}</h1>
+              <div class="hero-actions">
+                <a class="pill-btn pill-dark" href="${url("vision/")}"><span>${t("homeCta1")}</span><span class="arrow">→</span></a>
+                <a class="pill-btn pill-stone" href="${url("research/")}">${t("homeCta2")}</a>
+              </div>
+            </div>
+            ${buildAtlasMarkup()}
           </div>
-          <h3 class="pub-title">${p.title}</h3>
-          <p class="pub-desc">${currentLang === "zh" ? p.descZh : p.descEn}</p>
-        </div>
-        <div class="pub-links">
-          <a class="btn ${p.featured ? "btn-white" : "btn-outline"} btn-sm" href="${p.pdf}" target="_blank" rel="noopener noreferrer">${p.pdf2 ? "Paper III PDF ↗" : "PDF ↗"}</a>
-          ${p.pdf2 ? `<a class="btn btn-outline btn-sm" href="${p.pdf2}" target="_blank" rel="noopener noreferrer">Paper IV PDF ↗</a>` : ""}
-          ${p.tex ? `<a class="btn ${p.featured ? "btn-ghost-white" : "btn-outline"} btn-sm" href="${p.tex}" target="_blank" rel="noopener noreferrer">LaTeX ↗</a>` : ""}
-        </div>
-      </article>
-    `).join("");
-  }
+        </section>
 
-  function renderFigures() {
-    const grid = document.getElementById("figure-grid");
-    if (!grid) return;
-    grid.innerHTML = FIGURES_DATA.map((fig, idx) => `
-      <article class="figure-card" data-fig-idx="${idx}" tabindex="0" role="button">
-        <div class="figure-thumb">
-          <img src="${fig.src}" alt="${currentLang === "zh" ? fig.titleZh : fig.titleEn}" loading="lazy" />
-        </div>
-        <div class="figure-meta">
-          <div class="figure-tag">${currentLang === "zh" ? fig.tagZh : fig.tagEn}</div>
-          <h4 class="figure-title">${currentLang === "zh" ? fig.titleZh : fig.titleEn}</h4>
-          <p class="figure-cap">${currentLang === "zh" ? fig.capZh : fig.capEn}</p>
-        </div>
-      </article>
-    `).join("");
+        <div class="container"><div class="hairline-rule"></div></div>
 
-    grid.querySelectorAll(".figure-card").forEach((card) => {
-      const openHandler = () => openLightbox(Number(card.getAttribute("data-fig-idx")));
-      card.addEventListener("click", openHandler);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openHandler();
+        <section class="section">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <span class="section-eyebrow">${t("homeHlEyebrow")}</span>
+                <h2 class="section-title">${t("homeHlTitle")}</h2>
+              </div>
+              <a class="pill-btn pill-stone pill-sm" href="${url("research/")}"><span>${t("homeHlMore")}</span><span class="arrow">→</span></a>
+            </div>
+            <div class="highlights-grid">
+              ${HOME_HIGHLIGHTS.map((h, i) => `
+                <article class="highlight-card reveal reveal-delay-${i}">
+                  <div>
+                    <div class="hl-meta"><span>${lang === "zh" ? h.catZh : h.catEn}</span><span>${h.tag}</span></div>
+                    <div class="hl-metric tabular">${h.metric}</div>
+                    <h3 class="hl-card-title">${lang === "zh" ? h.titleZh : h.titleEn}</h3>
+                    <p class="hl-card-desc">${lang === "zh" ? h.descZh : h.descEn}</p>
+                  </div>
+                  <a class="hl-link" href="${url(h.route)}"><span>${lang === "zh" ? h.ctaZh : h.ctaEn}</span><span class="arrow">→</span></a>
+                </article>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+
+        <div class="container"><div class="hairline-rule"></div></div>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <span class="section-eyebrow">${t("homeDoorsEyebrow")}</span>
+                <h2 class="section-title">${t("homeDoorsTitle")}</h2>
+                <p class="section-lead">${t("homeDoorsLead")}</p>
+              </div>
+            </div>
+            <div class="pillars-grid">
+              ${HOME_DOORS.map((d, i) => `
+                <a class="pillar-tile reveal reveal-delay-${i % 3}" href="${url(d.route)}">
+                  <div>
+                    <div class="pillar-svg-wrap">${d.svg}</div>
+                    <h3>${lang === "zh" ? d.titleZh : d.titleEn}</h3>
+                    <p>${lang === "zh" ? d.descZh : d.descEn}</p>
+                  </div>
+                  <div class="pillar-foot">${lang === "zh" ? d.footZh : d.footEn}</div>
+                </a>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    else if (PAGE === "vision") {
+      main.innerHTML = `
+        <section class="subpage-hero">
+          <div class="container">
+            ${crumbHtml([{ label: lang === "zh" ? "愿景" : "Vision" }])}
+            <h1 class="subpage-title">${t("visTitle")}</h1>
+            <p class="subpage-lead">${t("visLead")}</p>
+          </div>
+        </section>
+        <div class="container"><div class="hairline-rule"></div></div>
+        <section class="section">
+          <div class="container essay-grid reveal">
+            <div>
+              <div class="essay-side-label">${t("visQ1Label")}</div>
+              <blockquote class="essay-side-quote">${t("visQ1Quote")}</blockquote>
+            </div>
+            <div class="essay-prose">
+              <p>${t("visP1")}</p>
+              <p>${t("visP2")}</p>
+            </div>
+          </div>
+        </section>
+        <div class="container"><div class="hairline-rule"></div></div>
+        <section class="section">
+          <div class="container">
+            <div class="essay-grid reveal">
+              <div>
+                <div class="essay-side-label">${t("visQ2Label")}</div>
+                <blockquote class="essay-side-quote">${t("visQ2Quote")}</blockquote>
+              </div>
+              <div class="essay-prose"><p>${t("visP3")}</p></div>
+            </div>
+            <div class="covenant-note reveal" style="margin-top:44px;">
+              <span class="covenant-label"><span class="covenant-dot"></span><span>${t("covLabel")}</span></span>
+              <p class="covenant-body">${t("covBody")}</p>
+            </div>
+          </div>
+        </section>
+        ${pagerHtml({ route: "", en: "Home", zh: "首页" }, { route: "architecture/", en: "G-FORT-Σ Architecture", zh: "G-FORT-Σ 系统架构" })}
+      `;
+    }
+
+    else if (PAGE === "architecture") {
+      main.innerHTML = `
+        <section class="subpage-hero">
+          <div class="container">
+            ${crumbHtml([{ label: lang === "zh" ? "系统架构" : "Architecture" }])}
+            <h1 class="subpage-title">${t("archTitle")}</h1>
+            <p class="subpage-lead">${t("archLead")}</p>
+          </div>
+        </section>
+        <section class="section-tight">
+          <div class="container">${buildAtlasMarkup()}</div>
+        </section>
+        <div class="container"><div class="hairline-rule"></div></div>
+        <section class="section">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <h2 class="section-title">${t("archVramHead")}</h2>
+                <p class="section-lead">${t("archVramLead")}</p>
+              </div>
+            </div>
+            <div class="vram-grid reveal">
+              ${VRAM_FLOORS.map((f) => `
+                <div class="vram-card ${f.featured ? "featured" : ""}">
+                  <div class="vram-card-k">${lang === "zh" ? f.tagZh : f.tagEn}</div>
+                  <div class="vram-card-v tabular">${f.range}</div>
+                  <div class="vram-card-d">${lang === "zh" ? f.descZh : f.descEn}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+        <div class="container"><div class="hairline-rule"></div></div>
+        <section class="section">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <h2 class="section-title">${t("archCmpHead")}</h2>
+                <p class="section-lead">${t("archCmpLead")}</p>
+              </div>
+            </div>
+            <div class="compare-ledger reveal">
+              <div class="compare-head"><span>${t("cmpH1")}</span><span>${t("cmpH2")}</span><span class="proj-col">${t("cmpH3")}</span></div>
+              ${COMPARE_ROWS.map((r) => `
+                <div class="compare-row">
+                  <div class="cmp-dim">${lang === "zh" ? r.dimZh : r.dimEn}</div>
+                  <div class="cmp-cell"><span class="tag-chip rust">${lang === "zh" ? r.cTagZh : r.cTagEn}</span><div>${lang === "zh" ? r.cDescZh : r.cDescEn}</div></div>
+                  <div class="cmp-cell proj"><span class="tag-chip sage">${lang === "zh" ? r.pTagZh : r.pTagEn}</span><div>${lang === "zh" ? r.pDescZh : r.pDescEn}</div></div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+        ${pagerHtml({ route: "vision/", en: "Vision & Covenant", zh: "愿景与诚实公约" }, { route: "proofs/", en: "Pure Lean 4 Proofs", zh: "Lean 4 形式化证明" })}
+      `;
+    }
+
+    else if (PAGE === "proofs") {
+      const filtered = LEAN_MODULES.filter((m) => leanFilter === "all" || m.group === leanFilter);
+      const hdrs = lang === "zh"
+        ? ["Lean 4.36.0 模块", "套件", "规模", "机器证明核心范围", "核验"]
+        : ["Lean 4.36.0 Module", "Suite", "Audited Scope", "Mathematical Guarantees", "Audit"];
+      main.innerHTML = `
+        <section class="subpage-hero">
+          <div class="container">
+            ${crumbHtml([{ label: lang === "zh" ? "形式化证明" : "Formal Proofs" }])}
+            <h1 class="subpage-title">${t("proofTitle")}</h1>
+            <p class="subpage-lead">${t("proofLead")}</p>
+          </div>
+        </section>
+        <div class="container"><div class="hairline-rule"></div></div>
+        <section class="section">
+          <div class="container">
+            <div class="filter-bar">
+              <button type="button" class="filter-pill ${leanFilter === "all" ? "active" : ""}" data-f="all">${t("fAll")}</button>
+              <button type="button" class="filter-pill ${leanFilter === "core" ? "active" : ""}" data-f="core">${t("fCore")}</button>
+              <button type="button" class="filter-pill ${leanFilter === "series" ? "active" : ""}" data-f="series">${t("fSeries")}</button>
+            </div>
+            <div class="table-card reveal is-visible">
+              <table class="data-table">
+                <thead><tr>${hdrs.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+                <tbody>
+                  ${filtered.map((m) => `
+                    <tr>
+                      <td class="cell-strong mono"><a href="${REPO_BLOB}/${m.path}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-prussian);">${m.file} ↗</a></td>
+                      <td class="mono">${lang === "zh" ? m.suiteZh : m.suiteEn}</td>
+                      <td class="mono tabular cell-strong">${lang === "zh" ? m.countZh : m.countEn}</td>
+                      <td>${lang === "zh" ? m.scopeZh : m.scopeEn}</td>
+                      <td><span class="tag-chip sage" style="margin:0;">0 sorryAx</span></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        ${pagerHtml({ route: "architecture/", en: "G-FORT-Σ Architecture", zh: "G-FORT-Σ 系统架构" }, { route: "verification/", en: "Autonomous Verification", zh: "零误报自验证" })}
+      `;
+      main.querySelectorAll(".filter-pill").forEach((b) => {
+        b.addEventListener("click", () => { leanFilter = b.getAttribute("data-f"); renderPageMain(); observeReveals(); });
+      });
+    }
+
+    else if (PAGE === "verification") {
+      const renderVerTable = () => {
+        if (activeVerTab === "self") {
+          const cfg = BENCHMARK_TABS.selfVerif;
+          return `<div class="table-card"><table class="data-table"><thead><tr>${(lang === "zh" ? cfg.headersZh : cfg.headersEn).map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>
+            ${cfg.rows.map((r) => `<tr><td class="cell-strong">${lang === "zh" ? r.sZh : r.sEn}</td><td class="mono tabular">${lang === "zh" ? r.pZh : r.pEn}</td><td><span class="tag-chip sage" style="margin:0;">${lang === "zh" ? r.cZh : r.cEn}</span></td><td class="mono tabular cell-strong">${lang === "zh" ? r.rZh : r.rEn}</td><td>${lang === "zh" ? r.nZh : r.nEn}</td></tr>`).join("")}
+          </tbody></table></div>`;
         }
+        if (activeVerTab === "scale") {
+          const cfg = BENCHMARK_TABS.scaling;
+          return `<div class="table-card"><table class="data-table"><thead><tr>${(lang === "zh" ? cfg.headersZh : cfg.headersEn).map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>
+            ${cfg.rows.map((r) => `<tr><td class="cell-strong">${lang === "zh" ? r.sZh : r.sEn}</td><td class="mono tabular">${r.prog}</td><td class="mono tabular cell-strong" style="color:var(--accent-prussian);">${lang === "zh" ? r.pkZh : r.pkEn}</td><td>${lang === "zh" ? r.mZh : r.mEn}</td></tr>`).join("")}
+          </tbody></table></div>`;
+        }
+        const cfg = BENCHMARK_TABS.walls;
+        return `<div class="table-card"><table class="data-table"><thead><tr>${(lang === "zh" ? cfg.headersZh : cfg.headersEn).map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>
+          ${cfg.rows.map((r) => `<tr><td class="cell-strong">${lang === "zh" ? r.sZh : r.sEn}</td><td class="mono">${lang === "zh" ? r.tZh : r.tEn}</td><td><span class="tag-chip ochre" style="margin:0;">${lang === "zh" ? r.fZh : r.fEn}</span></td><td>${lang === "zh" ? r.rmZh : r.rmEn}</td></tr>`).join("")}
+        </tbody></table></div>`;
+      };
+
+      main.innerHTML = `
+        <section class="subpage-hero">
+          <div class="container">
+            ${crumbHtml([{ label: lang === "zh" ? "自主自验证" : "Verification" }])}
+            <h1 class="subpage-title">${t("verTitle")}</h1>
+            <p class="subpage-lead">${t("verLead")}</p>
+          </div>
+        </section>
+        <div class="container"><div class="hairline-rule"></div></div>
+        <section class="section">
+          <div class="container">
+            <div class="gate-strip reveal is-visible tabular" style="margin-top:0;margin-bottom:32px;">
+              <div class="gate-node"><div class="gate-node-k">${t("gate1K")}</div><div class="gate-node-v">${t("gate1V")}</div></div>
+              <svg class="gate-arrow" viewBox="0 0 36 16"><path d="M0 8h32M27 3l5 5-5 5"/></svg>
+              <div class="gate-node"><div class="gate-node-k">${t("gate2K")}</div><div class="gate-node-v" style="color:var(--accent-prussian);">${t("gate2V")}</div></div>
+              <svg class="gate-arrow" viewBox="0 0 36 16"><path d="M0 8h32M27 3l5 5-5 5"/></svg>
+              <div class="gate-node"><div class="gate-node-k">${t("gate3K")}</div><div class="gate-node-v" style="color:var(--accent-sage);">${t("gate3V")}</div></div>
+            </div>
+            <div class="tab-pills">
+              <button type="button" class="tab-btn ${activeVerTab === "self" ? "active" : ""}" data-vt="self">${t("verTab1")}</button>
+              <button type="button" class="tab-btn ${activeVerTab === "scale" ? "active" : ""}" data-vt="scale">${t("verTab2")}</button>
+              <button type="button" class="tab-btn ${activeVerTab === "walls" ? "active" : ""}" data-vt="walls">${t("verTab3")}</button>
+            </div>
+            ${renderVerTable()}
+            <div class="feature-figure-card reveal">
+              <div class="feature-figure-img" data-lightbox-src="${url("assets/fig_u3_milestone_i_cold_ood.png")}" data-lightbox-title="${lang === "zh" ? "里程碑 I–J 冷盲 OOD 泛化审计" : "Milestone I–J Cold Blind OOD Generalization"}">
+                <img src="${url("assets/fig_u3_milestone_i_cold_ood.png")}" alt="Cold Blind OOD Figure" />
+              </div>
+              <div class="feature-figure-cap">
+                <span>${lang === "zh" ? "SHA-256 冻结准则迁移至 8 个全新冷盲领域：全程保持 0% 误报，Milestone J 将隐蔽变异体召回率由 37.5% 跃升至 62.5%。" : "SHA-256 frozen rubric transferred blind to 8 unseen domains: 0% FP maintained while Milestone J lifts subtle-mutant recall from 37.5% to 62.5%."}</span>
+                <span class="mono" style="white-space:nowrap;">${lang === "zh" ? "点击放大" : "Click to zoom"}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        ${pagerHtml({ route: "proofs/", en: "Pure Lean 4 Proofs", zh: "Lean 4 形式化证明" }, { route: "embodied/", en: "Embodied 3D Control", zh: "3D 具身物理控制" })}
+      `;
+      main.querySelectorAll(".tab-btn").forEach((b) => {
+        b.addEventListener("click", () => { activeVerTab = b.getAttribute("data-vt"); renderPageMain(); bindLightboxes(); observeReveals(); });
+      });
+    }
+
+    else if (PAGE === "embodied") {
+      main.innerHTML = `
+        <section class="subpage-hero">
+          <div class="container">
+            ${crumbHtml([{ label: lang === "zh" ? "3D 具身控制" : "Embodied 3D" }])}
+            <h1 class="subpage-title">${t("embTitle")}</h1>
+            <p class="subpage-lead">${t("embLead")}</p>
+          </div>
+        </section>
+        <div class="container"><div class="hairline-rule"></div></div>
+        <section class="section">
+          <div class="container">
+            <div class="robotics-top reveal is-visible">
+              <div class="media-card">
+                <div class="media-bar"><span>${t("vidTitle")}</span><span class="tag-chip sage" style="margin:0;">${t("vidBadge")}</span></div>
+                <div class="video-wrap">
+                  <video controls loop muted playsinline preload="metadata" poster="${url("assets/ep_1006_pre_top_rgb.png")}">
+                    <source src="${url("assets/vpp_drift_5x_rollout.mp4")}" type="video/mp4" />
+                  </video>
+                </div>
+              </div>
+              <div class="media-card">
+                <div class="media-bar"><span>${t("rgbTitle")}</span><span style="color:var(--ink-muted);">ep_1006</span></div>
+                <div class="rgb-pair">
+                  <div><img src="${url("assets/ep_1006_pre_top_rgb.png")}" alt="Pre RGB" /><div class="rgb-cap">${t("preCap")}</div></div>
+                  <div><img src="${url("assets/ep_1006_post_top_rgb.png")}" alt="Post RGB" /><div class="rgb-cap">${t("postCap")}</div></div>
+                </div>
+                <div class="rgb-kpis tabular">
+                  <div class="rgb-kpi"><div class="rgb-kpi-v">1.56 mm</div><div class="rgb-kpi-l">${t("rk1")}</div></div>
+                  <div class="rgb-kpi"><div class="rgb-kpi-v">2.81 mm</div><div class="rgb-kpi-l">${t("rk2")}</div></div>
+                  <div class="rgb-kpi"><div class="rgb-kpi-v" style="color:var(--accent-sage);">12 / 12</div><div class="rgb-kpi-l">${t("rk3")}</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="table-card reveal">
+              <table class="data-table">
+                <thead><tr><th>${t("embH1")}</th><th>${t("embH2")}</th><th>${t("embH3")}</th><th>${t("embH4")}</th></tr></thead>
+                <tbody>
+                  ${EMBODIED_DATA.map((e) => `
+                    <tr>
+                      <td class="cell-strong">${lang === "zh" ? e.tZh : e.tEn}</td>
+                      <td class="mono" style="font-size:12px;">${lang === "zh" ? e.bZh : e.bEn}</td>
+                      <td class="mono tabular cell-strong" style="color:var(--accent-sage);">${lang === "zh" ? e.gZh : e.gEn}</td>
+                      <td>${lang === "zh" ? e.dZh : e.dEn}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        ${pagerHtml({ route: "verification/", en: "Autonomous Verification", zh: "零误报自验证" }, { route: "research/", en: "The Limits of Emergence", zh: "《涌现的极限》研究体系" })}
+      `;
+    }
+
+    else if (PAGE === "research") {
+      main.innerHTML = `
+        <section class="subpage-hero">
+          <div class="container">
+            ${crumbHtml([{ label: lang === "zh" ? "研究体系" : "Research" }])}
+            <h1 class="subpage-title">${t("resTitle")}</h1>
+            <p class="subpage-lead">${t("resLead")}</p>
+          </div>
+        </section>
+        <div class="container"><div class="hairline-rule"></div></div>
+        <section class="section">
+          <div class="container">
+            <div class="mono-feature reveal is-visible">
+              <div>
+                <span class="atlas-badge">${t("monoBadge")}</span>
+                <h3>${t("monoTitle")}</h3>
+                <p>${t("monoDesc")}</p>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a class="pill-btn pill-light" href="${REPO_BLOB}/emergence_limits_series/monograph/The_Limits_of_Emergence_Monograph.pdf" target="_blank" rel="noopener noreferrer">PDF <span class="arrow">↗</span></a>
+                <a class="pill-btn pill-ghost-dark" href="${REPO_BLOB}/emergence_limits_series/monograph/The_Limits_of_Emergence_Monograph.tex" target="_blank" rel="noopener noreferrer">LaTeX ↗</a>
+              </div>
+            </div>
+
+            <h3 style="margin:40px 0 16px;font-size:18px;font-weight:600;color:var(--ink-primary);">${t("roomsHead")}</h3>
+            <div class="rooms-grid reveal">
+              ${RESEARCH_ROOMS.map((rm) => `
+                <a class="room-card" href="${url(rm.route)}">
+                  <div>
+                    <span class="tag-chip prussian">${lang === "zh" ? rm.tagZh : rm.tagEn}</span>
+                    <h3>${lang === "zh" ? rm.titleZh : rm.titleEn}</h3>
+                    <p>${lang === "zh" ? rm.descZh : rm.descEn}</p>
+                  </div>
+                  <div class="hl-link" style="padding-top:14px;"><span>${lang === "zh" ? rm.ctaZh : rm.ctaEn}</span><span class="arrow">→</span></div>
+                </a>
+              `).join("")}
+            </div>
+
+            <h3 style="margin:44px 0 16px;font-size:18px;font-weight:600;color:var(--ink-primary);">${t("papersHead")}</h3>
+            <div class="papers-grid reveal">
+              ${PAPERS_DATA.map((p) => `
+                <article class="paper-card">
+                  <div>
+                    <span class="tag-chip prussian">${lang === "zh" ? p.tagZh : p.tagEn}</span>
+                    <h4>${p.title}</h4>
+                    <p>${lang === "zh" ? p.descZh : p.descEn}</p>
+                  </div>
+                  <div><a class="pill-btn pill-stone pill-sm" href="${p.pdf}" target="_blank" rel="noopener noreferrer">PDF <span class="arrow">↗</span></a></div>
+                </article>
+              `).join("")}
+            </div>
+
+            <div class="code-panel reveal">
+              <div class="code-panel-head"><span>${t("bibHead")}</span><button type="button" class="copy-pill" data-copy="bib">${t("copy")}</button></div>
+              <pre class="wrap-code"><code id="code-bib"></code></pre>
+            </div>
+          </div>
+        </section>
+        ${pagerHtml({ route: "embodied/", en: "Embodied 3D Control", zh: "3D 具身物理控制" }, { route: "research/emergence/", en: "Emergence & Cloud Limits", zh: "涌现相变与云端边界" })}
+      `;
+      const bibEl = document.getElementById("code-bib");
+      if (bibEl) bibEl.textContent = BIBTEX_TEXT;
+    }
+
+    else if (PAGE === "research-emergence") {
+      main.innerHTML = `
+        <section class="subpage-hero">
+          <div class="container">
+            ${crumbHtml([{ label: lang === "zh" ? "研究体系" : "Research", route: "research/" }, { label: t("emCrumb") }])}
+            <h1 class="subpage-title">${t("emTitle")}</h1>
+            <p class="subpage-lead">${t("emLead")}</p>
+          </div>
+        </section>
+        <div class="container"><div class="hairline-rule"></div></div>
+        <section class="section">
+          <div class="container">
+            <div class="essay-grid reveal is-visible">
+              <div><div class="essay-side-label">${t("emQ1Label")}</div><blockquote class="essay-side-quote">${t("emQ1Quote")}</blockquote></div>
+              <div class="essay-prose"><p>${t("emP1")}</p></div>
+            </div>
+            <div class="feature-figure-card reveal">
+              <div class="feature-figure-img" data-lightbox-src="${url("assets/fig_p1_emergence_curves.png")}" data-lightbox-title="Paper I · Compositional Horizon Percolation">
+                <img src="${url("assets/fig_p1_emergence_curves.png")}" alt="Emergence Curves" />
+              </div>
+              <div class="feature-figure-cap">
+                <span>${lang === "zh" ? "Paper I 实证曲线：0.5B–671B 公开权重 Gompertz 渗流相变拟合。" : "Paper I empirical curves: 0.5B–671B open-weight Gompertz percolation fits."}</span>
+                <a class="pill-btn pill-stone pill-sm" href="${REPO_BLOB}/emergence_limits_series/papers/Paper1_Emergence_Regimes_and_AGI_Birth_Window.pdf" target="_blank" rel="noopener noreferrer">Paper I PDF ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="container"><div class="hairline-rule"></div></div>
+        <section class="section">
+          <div class="container">
+            <div class="essay-grid reveal">
+              <div><div class="essay-side-label">${t("emQ2Label")}</div><blockquote class="essay-side-quote">${t("emQ2Quote")}</blockquote></div>
+              <div class="essay-prose"><p>${t("emP2")}</p></div>
+            </div>
+            <div class="feature-figure-card reveal">
+              <div class="feature-figure-img" data-lightbox-src="${url("assets/fig_p2_cloud_llm_obstructions.png")}" data-lightbox-title="Paper II · Six Cloud LLM Obstructions">
+                <img src="${url("assets/fig_p2_cloud_llm_obstructions.png")}" alt="Cloud Obstructions" />
+              </div>
+              <div class="feature-figure-cap">
+                <span>${lang === "zh" ? "Paper II 实测压测：商业云网关 HTTPS 时延与 10,000 次具身 CBF 蒙特卡洛违约对比。" : "Paper II live audit: commercial HTTPS gateway RTT vs. 10,000-trial embodied CBF Monte Carlo."}</span>
+                <a class="pill-btn pill-stone pill-sm" href="${REPO_BLOB}/emergence_limits_series/papers/Paper2_Why_Cloud_LLMs_Cannot_Reach_AGI.pdf" target="_blank" rel="noopener noreferrer">Paper II PDF ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        ${pagerHtml({ route: "research/", en: "Research Index", zh: "研究体系总览" }, { route: "research/existence-asi/", en: "AGI Existence & ASI Dichotomy", zh: "AGI 存在性与 ASI 二分" })}
+      `;
+    }
+
+    else if (PAGE === "research-asi") {
+      main.innerHTML = `
+        <section class="subpage-hero">
+          <div class="container">
+            ${crumbHtml([{ label: lang === "zh" ? "研究体系" : "Research", route: "research/" }, { label: t("asiCrumb") }])}
+            <h1 class="subpage-title">${t("asiTitle")}</h1>
+            <p class="subpage-lead">${t("asiLead")}</p>
+          </div>
+        </section>
+        <div class="container"><div class="hairline-rule"></div></div>
+        <section class="section">
+          <div class="container">
+            <div class="essay-grid reveal is-visible">
+              <div><div class="essay-side-label">${t("asiQ1Label")}</div><blockquote class="essay-side-quote">${t("asiQ1Quote")}</blockquote></div>
+              <div class="essay-prose"><p>${t("asiP1")}</p></div>
+            </div>
+            <div class="feature-figure-card reveal">
+              <div class="feature-figure-img" data-lightbox-src="${url("assets/fig_p3_agi_existence_architecture.png")}" data-lightbox-title="Paper III · Constructive Regime-IV AGI Existence">
+                <img src="${url("assets/fig_p3_agi_existence_architecture.png")}" alt="AGI Existence Architecture" />
+              </div>
+              <div class="feature-figure-cap">
+                <span>${lang === "zh" ? "Paper III：零选择公理 Regime-IV 有限显存 AGI 构造性见证与热力学可行域。" : "Paper III: Classical.choice-free Regime-IV finite-VRAM AGI witness and thermodynamic feasibility."}</span>
+                <a class="pill-btn pill-stone pill-sm" href="${REPO_BLOB}/emergence_limits_series/papers/Paper3_AGI_Existence_Theorem.pdf" target="_blank" rel="noopener noreferrer">Paper III PDF ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="container"><div class="hairline-rule"></div></div>
+        <section class="section">
+          <div class="container">
+            <div class="essay-grid reveal">
+              <div><div class="essay-side-label">${t("asiQ2Label")}</div><blockquote class="essay-side-quote">${t("asiQ2Quote")}</blockquote></div>
+              <div class="essay-prose"><p>${t("asiP2")}</p></div>
+            </div>
+            <div class="feature-figure-card reveal">
+              <div class="feature-figure-img" data-lightbox-src="${url("assets/fig_p4_asi_dichotomy_frontiers.png")}" data-lightbox-title="Paper IV · Grand ASI Dichotomy Frontiers">
+                <img src="${url("assets/fig_p4_asi_dichotomy_frontiers.png")}" alt="ASI Dichotomy Frontiers" />
+              </div>
+              <div class="feature-figure-cap">
+                <span>${lang === "zh" ? "Paper IV：宏大 ASI 二分边界——I 型有界物理 ASI 可行域 vs 七条 II 型不可能定理。" : "Paper IV: Grand ASI Dichotomy — Type-I bounded physical ASI vs. seven Type-II impossibility bounds."}</span>
+                <a class="pill-btn pill-stone pill-sm" href="${REPO_BLOB}/emergence_limits_series/papers/Paper4_ASI_Existence_and_Impossibility_Theorems.pdf" target="_blank" rel="noopener noreferrer">Paper IV PDF ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        ${pagerHtml({ route: "research/emergence/", en: "Emergence & Cloud Limits", zh: "涌现相变与云端边界" }, { route: "roadmap/", en: "2026 Atlas v3 Roadmap", zh: "2026 演进路线" })}
+      `;
+    }
+
+    else if (PAGE === "roadmap") {
+      main.innerHTML = `
+        <section class="subpage-hero">
+          <div class="container">
+            ${crumbHtml([{ label: lang === "zh" ? "2026 路线图" : "Roadmap" }])}
+            <h1 class="subpage-title">${t("roadTitle")}</h1>
+            <p class="subpage-lead">${t("roadLead")}</p>
+          </div>
+        </section>
+        <section id="dark-band" class="section section-dark">
+          <div class="container">
+            <div class="roadmap-grid reveal is-visible">
+              ${ROADMAP_STAGES.map((s) => `
+                <article class="roadmap-card">
+                  <div>
+                    <div class="roadmap-top">
+                      <span class="roadmap-code">${lang === "zh" ? s.codeZh : s.codeEn}</span>
+                      <span class="roadmap-state ${s.active ? "active" : ""}">${lang === "zh" ? s.statusZh : s.statusEn}</span>
+                    </div>
+                    <h3>${lang === "zh" ? s.titleZh : s.titleEn}</h3>
+                    <p>${lang === "zh" ? s.descZh : s.descEn}</p>
+                  </div>
+                  <ul class="roadmap-specs">${s.specs.map((sp) => `<li>→ ${sp}</li>`).join("")}</ul>
+                </article>
+              `).join("")}
+            </div>
+            <div class="code-panel reveal">
+              <div class="code-panel-head"><span>${t("reproHead")}</span><button type="button" class="copy-pill" data-copy="repro">${t("copy")}</button></div>
+              <pre><code id="code-repro"></code></pre>
+            </div>
+          </div>
+        </section>
+        ${pagerHtml({ route: "research/existence-asi/", en: "AGI Existence & ASI Dichotomy", zh: "AGI 存在性与 ASI 二分" }, { route: "", en: "Back to Home", zh: "返回首页" })}
+      `;
+      const repEl = document.getElementById("code-repro");
+      if (repEl) repEl.textContent = REPRO_COMMANDS;
+    }
+
+    /* Bind copy buttons */
+    main.querySelectorAll(".copy-pill").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const key = btn.getAttribute("data-copy");
+        const txt = key === "bib" ? BIBTEX_TEXT : REPRO_COMMANDS;
+        try { await navigator.clipboard.writeText(txt); } catch (_) {}
+        btn.textContent = t("copied");
+        setTimeout(() => { btn.textContent = t("copy"); }, 1500);
       });
     });
-  }
 
-  function renderRoadmap() {
-    const grid = document.getElementById("roadmap-grid");
-    if (!grid) return;
-    grid.innerHTML = ROADMAP_STAGES.map((s) => `
-      <article class="roadmap-card">
-        <div class="roadmap-top">
-          <span class="roadmap-code">${currentLang === "zh" ? s.codeZh : s.codeEn}</span>
-          <span class="roadmap-pill ${s.active ? "active" : ""}">${currentLang === "zh" ? s.statusZh : s.statusEn}</span>
-        </div>
-        <h3>${currentLang === "zh" ? s.titleZh : s.titleEn}</h3>
-        <p>${currentLang === "zh" ? s.descZh : s.descEn}</p>
-        <ul class="roadmap-specs">
-          ${s.specs.map((item) => `<li>→ ${item}</li>`).join("")}
-        </ul>
-      </article>
-    `).join("");
-  }
-
-  function renderCode() {
-    const bib = document.getElementById("bibtex-code");
-    if (bib) bib.textContent = BIBTEX_TEXT;
-    const repro = document.getElementById("repro-code");
-    if (repro) repro.textContent = REPRO_COMMANDS;
-  }
-
-  function renderAll() {
-    applyStaticI18n();
-    renderHeroConsole();
-    renderPillars();
-    renderComparison();
-    renderBenchmarks();
-    renderVramStrip();
-    renderEmbodied();
-    renderPublications();
-    renderFigures();
-    renderRoadmap();
-    renderCode();
+    updateAtlasStage();
+    startAutoPaging();
+    bindLightboxes();
   }
 
   /* Lightbox */
-  const modal = document.getElementById("figure-modal");
-  const modalImg = document.getElementById("modal-img");
-  const modalTitle = document.getElementById("modal-title");
-  const modalCaption = document.getElementById("modal-caption");
-  const modalClose = document.getElementById("modal-close");
-
-  function openLightbox(idx) {
-    const fig = FIGURES_DATA[idx];
-    if (!fig || !modal) return;
-    modalImg.src = fig.src;
-    modalImg.alt = currentLang === "zh" ? fig.titleZh : fig.titleEn;
-    modalTitle.textContent = currentLang === "zh" ? fig.titleZh : fig.titleEn;
-    modalCaption.textContent = currentLang === "zh" ? fig.capZh : fig.capEn;
-    modal.classList.add("open");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeLightbox() {
-    if (!modal) return;
-    modal.classList.remove("open");
-    document.body.style.overflow = "";
-  }
-
-  if (modalClose) modalClose.addEventListener("click", closeLightbox);
-  if (modal) {
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeLightbox();
-    });
-  }
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLightbox();
-  });
-
-  /* Language Toggle */
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentLang = btn.getAttribute("data-lang");
-      localStorage.setItem("projectt_lang", currentLang);
-      renderAll();
-    });
-  });
-
-  /* Tabs */
-  document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetId = btn.getAttribute("data-tab");
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      const panel = document.getElementById(targetId);
-      if (panel) panel.classList.add("active");
-    });
-  });
-
-  /* Copy Buttons */
-  document.querySelectorAll(".copy-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const el = document.getElementById(btn.getAttribute("data-copy-target"));
-      if (!el) return;
-      try {
-        await navigator.clipboard.writeText(el.textContent);
-      } catch (_) {
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-        document.execCommand("copy");
-        sel.removeAllRanges();
-      }
-      btn.textContent = t("copiedBtn");
-      setTimeout(() => { btn.textContent = t("copyBtn"); }, 1600);
-    });
-  });
-
-  /* Mobile Nav */
-  const mobileBtn = document.getElementById("mobile-menu-btn");
-  const navLinks = document.getElementById("nav-links");
-  if (mobileBtn && navLinks) {
-    mobileBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
-    navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => navLinks.classList.remove("open")));
-  }
-
-  /* Scrollspy */
-  const sections = Array.from(document.querySelectorAll("section[id]"));
-  const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
-  window.addEventListener("scroll", () => {
-    const pos = window.scrollY + 120;
-    let activeId = sections[0] ? sections[0].id : "";
-    for (const sec of sections) {
-      if (sec.offsetTop <= pos) activeId = sec.id;
+  function ensureModal() {
+    let modal = document.getElementById("figure-modal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "figure-modal";
+      modal.className = "modal-overlay";
+      modal.innerHTML = `
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <h3 id="modal-title" class="modal-title"></h3>
+            <button type="button" id="modal-close" class="pill-btn pill-stone pill-sm">ESC / Close</button>
+          </div>
+          <div class="modal-body"><img id="modal-img" src="" alt="" /></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      const close = () => { modal.classList.remove("open"); document.body.style.overflow = ""; };
+      modal.querySelector("#modal-close").addEventListener("click", close);
+      modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
     }
-    navAnchors.forEach((a) => {
-      a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`);
-    });
-  }, { passive: true });
+    return modal;
+  }
 
+  function bindLightboxes() {
+    document.querySelectorAll("[data-lightbox-src]").forEach((el) => {
+      el.onclick = () => {
+        const modal = ensureModal();
+        modal.querySelector("#modal-img").src = el.getAttribute("data-lightbox-src");
+        modal.querySelector("#modal-title").textContent = el.getAttribute("data-lightbox-title") || "";
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      };
+    });
+  }
+
+  /* Scroll Reveal + Hairlines */
+  function observeReveals() {
+    const els = document.querySelectorAll(".reveal, .hairline-rule");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((e) => e.classList.add("is-visible"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.1 });
+    els.forEach((e) => io.observe(e));
+  }
+
+  /* Adaptive Header Dark Morphing */
+  function onScroll() {
+    const header = document.getElementById("site-header");
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+    const darkEl = document.getElementById("dark-band") || document.getElementById("site-footer");
+    if (darkEl) {
+      const rect = darkEl.getBoundingClientRect();
+      header.classList.toggle("on-dark", rect.top <= 72 && rect.bottom > 72);
+    }
+  }
+
+  function renderAll() {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    renderShellChrome();
+    renderPageMain();
+    observeReveals();
+    onScroll();
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
   renderAll();
 })();
