@@ -259,7 +259,7 @@ class AtlasV3Orchestrator:
 
         usage = raw.get("usage", {})
         ctoks = int(usage.get("completion_tokens", 0))
-        st = self.chart_stats.setdefault(chart_name, {"calls": 0, "tokens": 0, "sec": 0.0})
+        st = self.chart_stats.setdefault(chart_name, {"calls": 0, "tokens": 0, "sec": 0.0, "non_thinking_fallbacks": 0})
         st["calls"] += 1
         st["tokens"] += ctoks
         st["sec"] += dt
@@ -295,6 +295,9 @@ class AtlasV3Orchestrator:
 
         content, reasoning, dt, _ = self._post(chart_name, payload)
         if not content and non_thinking_fallback and spec["supports_thinking"] and enable_thinking:
+            self.chart_stats[chart_name]["non_thinking_fallbacks"] = (
+                self.chart_stats[chart_name].get("non_thinking_fallbacks", 0) + 1
+            )
             payload["chat_template_kwargs"] = {"enable_thinking": False}
             payload["max_tokens"] = min(max_tokens, 2048)
             content2, _, dt2, _ = self._post(chart_name, payload)
@@ -309,6 +312,7 @@ class AtlasV3Orchestrator:
         system_prompt: str = "You are a precise robotics visual inspector.",
         max_tokens: int = 2048,
         enable_thinking: bool = True,
+        non_thinking_fallback: bool = True,
     ) -> Tuple[str, str, float]:
         self.pin(chart_name, enable_vision=True)
         spec = ATLAS_V3_SPECS[chart_name]
@@ -331,9 +335,12 @@ class AtlasV3Orchestrator:
         if spec["supports_thinking"]:
             payload["chat_template_kwargs"] = {"enable_thinking": bool(enable_thinking)}
         content, reasoning, dt, _ = self._post(chart_name, payload)
-        if not content and spec["supports_thinking"] and enable_thinking:
+        if not content and non_thinking_fallback and spec["supports_thinking"] and enable_thinking:
+            self.chart_stats[chart_name]["non_thinking_fallbacks"] = (
+                self.chart_stats[chart_name].get("non_thinking_fallbacks", 0) + 1
+            )
             payload["chat_template_kwargs"] = {"enable_thinking": False}
-            payload["max_tokens"] = 512
+            payload["max_tokens"] = min(max_tokens, 1024)
             content2, _, dt2, _ = self._post(chart_name, payload)
             return (content2 if content2 else reasoning), reasoning, dt + dt2
         return (content if content else reasoning), reasoning, dt
@@ -347,6 +354,7 @@ class AtlasV3Orchestrator:
                 "calls": st["calls"],
                 "tokens": st["tokens"],
                 "mean_tok_s": round(st["tokens"] / max(st["sec"], 1e-6), 2),
+                "non_thinking_fallbacks": st.get("non_thinking_fallbacks", 0),
             }
             for c, st in self.chart_stats.items()
         }
