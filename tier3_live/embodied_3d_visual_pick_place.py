@@ -20,9 +20,11 @@ from __future__ import annotations
 import json
 import math
 import random
+import shutil
+import subprocess
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import mujoco
 import numpy as np
@@ -157,6 +159,7 @@ def run_visual_closed_loop_episode(
     grav_scale: float,
     seed: int,
     save_dir: Path | None = None,
+    record_mp4_path: Path | None = None,
 ) -> Dict[str, Any]:
     """
     Full closed-loop Pure-RGB Vision -> Contact-Rich 6-DOF Pick-and-Place -> Pure-RGB Post-Verify!
@@ -183,6 +186,35 @@ def run_visual_closed_loop_episode(
     if save_dir is not None:
         save_dir.mkdir(parents=True, exist_ok=True)
         Image.fromarray(rgb_pre).save(save_dir / f"ep_{seed}_pre_top_rgb.png")
+
+    # Optional synchronized dual-view [3D Perspective | Overhead RGB] 30fps H.264 MP4 recorder
+    ff_proc: Optional[subprocess.Popen] = None
+    if record_mp4_path is not None and shutil.which("ffmpeg"):
+        record_mp4_path.parent.mkdir(parents=True, exist_ok=True)
+        ff_proc = subprocess.Popen(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "644x320", "-r", "30", "-i", "-",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-movflags", "+faststart",
+                str(record_mp4_path),
+            ],
+            stdin=subprocess.PIPE,
+        )
+        divider = np.full((320, 4, 3), 28, dtype=np.uint8)
+    else:
+        divider = None
+
+    def _write_video_frame():
+        if ff_proc is None or ff_proc.stdin is None:
+            return
+        rend.update_scene(data, camera="cam_persp")
+        f_persp = rend.render().copy()
+        rend.update_scene(data, camera="cam_top_table")
+        f_top = rend.render().copy()
+        frame = np.concatenate([f_persp, divider, f_top], axis=1)
+        ff_proc.stdin.write(frame.tobytes())
+
+    _write_video_frame()
 
     vis_pre = pure_rgb_localize_cube_and_target(rgb_pre)
     est_cx, est_cy = vis_pre["est_cube_xy"]
@@ -286,6 +318,18 @@ def run_visual_closed_loop_episode(
         if f_cons > peak_finger_contacts:
             peak_finger_contacts = f_cons
 
+        # Record 30fps synchronized dual-view frame (dt=0.002s => every 16 steps ≈ 31.25 Hz real-time!)
+        if ff_proc is not None and (k % 16 == 0):
+            _write_video_frame()
+
+    # Hold 10 final settled frames so viewer can clearly inspect post-release stability!
+    if ff_proc is not None:
+        for _ in range(12):
+            _write_video_frame()
+        if ff_proc.stdin is not None:
+            ff_proc.stdin.close()
+        ff_proc.wait(timeout=30)
+
     # STEP 3: Post-Release Pure-RGB Overhead Visual Verification (ZERO ground-truth reads!)
     rend.update_scene(data, camera="cam_top_table")
     rgb_post = rend.render().copy()
@@ -336,6 +380,7 @@ def main():
         r = run_visual_closed_loop_episode(
             (cx, cy), (tx, ty), ms, gs, seed=1000 + i,
             save_dir=(snap_dir if i == 6 else None),
+            record_mp4_path=(snap_dir / "vpp_drift_5x_rollout.mp4" if i == 6 else None),
         )
         rows.append({"episode": f"vpp_{i+1:02d}", "is_drift_5x": is_drift, **r})
 

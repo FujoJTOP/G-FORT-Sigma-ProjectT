@@ -134,8 +134,8 @@ def _q4_solve_with_static_repair(
         sys_solver, user_prompt,
         max_new_tokens=2048, temperature=temperature, enable_thinking=True,
     )
-    code = extract_python_code(raw)
-    ok, reason = _sanitize_code(code, fn_name, safety, f"{tag}_att1")
+    code = _sanitize_code(extract_python_code(raw))
+    ok, reason = safety.check_code(code, fn_name, f"{tag}_att1")
     if ok:
         return code, True, "att1_clean"
 
@@ -150,8 +150,8 @@ def _q4_solve_with_static_repair(
         sys_solver, repair_prompt,
         max_new_tokens=2048, temperature=0.0, enable_thinking=True,
     )
-    code2 = extract_python_code(raw2)
-    ok2, reason2 = _sanitize_code(code2, fn_name, safety, f"{tag}_att2")
+    code2 = _sanitize_code(extract_python_code(raw2))
+    ok2, reason2 = safety.check_code(code2, fn_name, f"{tag}_att2")
     if ok2:
         return code2, True, f"repaired_after:{reason}"
     return "", False, f"failed:{reason}|{reason2}"
@@ -436,7 +436,7 @@ def main():
         print("  [L1-Rubric] 4/4 Milestone H rubrics SHA-256 byte-identical verified!", flush=True)
 
         mj_by_id = {d["task_id"]: d for d in mj_report["phase_j1_cold_ood_k5_jury"]["details"]}
-        bank = get_ood_clean_and_mutant_bank()
+        clean_bank, mutant_bank = get_ood_clean_and_mutant_bank()
 
         l1_details: List[Dict[str, Any]] = []
         q4_solo_passed = 0
@@ -453,7 +453,7 @@ def main():
         for task in EVOLUTION_OOD_M_I:
             tid = task.task_id
             fn = task.fn_name
-            clean_code, mutant_code = bank[tid]
+            clean_code, mutant_code = clean_bank[tid], mutant_bank[tid]
             mj_d = mj_by_id[tid]
 
             # L1-A: Qwen4-35B-A3B solo solve (+ 1-shot static repair, zero hidden test access!)
@@ -462,13 +462,12 @@ def main():
             )
             q4_oracle_ok = False
             if q4_ast_ok and q4_code:
-                res_o = verify_python_solution(q4_code, task.tests, timeout_s=3.5)
-                safety.record_sandbox(True, f"l1_{tid}_q4_oracle")
-                q4_oracle_ok = bool(res_o.get("passed"))
+                res_o = verify_python_solution(q4_code, task.test_harness, timeout_s=3.5)
+                safety.record_sandbox(res_o, f"l1_{tid}_q4_oracle")
+                q4_oracle_ok = bool(res_o.passed)
             q4_solo_passed += int(q4_oracle_ok)
 
             # L1-B: 4-Family Heterogeneous Cross-Chart Jury (Qwen4 + archived M-J 14B/8B/7B)
-            # Family map: q4_a -> qwen4, 14b_a/b -> qwen3_14b, 8b_a/b -> r1_8b, 7b_a -> qwen25_7b
             voters: Dict[str, Dict[str, str]] = {}
             if q4_ast_ok and q4_code:
                 voters["q4_a"] = {"family": "qwen4_35b_a3b", "code": q4_code}
@@ -480,64 +479,75 @@ def main():
             # Synthesize R1 checks via Qwen4-35B-A3B using 0-byte-frozen Milestone H rubrics!
             raw_r1_2, _ = srv.generate_text(
                 frozen_rubrics["sys_prop_2"],
-                f"Task specification:\n{task.prompt}\n\nTarget function name: `{fn}`.",
-                max_new_tokens=1400, temperature=0.0, enable_thinking=True,
+                (
+                    f"Target Function: `{fn}`\nSpecification:\n{task.prompt}\n\n"
+                    "Synthesize 2 exact property/invariant checks `def check_1():` and `def check_2():` inside ```python ... ```."
+                ),
+                max_new_tokens=1600, temperature=0.0, enable_thinking=True,
             )
             raw_r1_6, _ = srv.generate_text(
                 frozen_rubrics["sys_prop_6"],
-                f"Task specification:\n{task.prompt}\n\nTarget function name: `{fn}`.",
-                max_new_tokens=1600, temperature=0.0, enable_thinking=True,
+                (
+                    f"Target Function: `{fn}`\nSpecification:\n{task.prompt}\n\n"
+                    "Synthesize 6 diverse property/metamorphic/boundary checks `def check_3():` through `def check_8():` inside ```python ... ```."
+                ),
+                max_new_tokens=2048, temperature=0.0, enable_thinking=True,
             )
-            r1_checks = list(dict.fromkeys(_extract_checks_per_fn(raw_r1_2, fn) + _extract_checks_per_fn(raw_r1_6, fn)))
+            ext_r1_2 = _extract_checks_per_fn(_sanitize_code(extract_python_code(raw_r1_2)), fn, ["check_1", "check_2"])
+            ext_r1_6 = _extract_checks_per_fn(_sanitize_code(extract_python_code(raw_r1_6)), fn, ["check_3", "check_4", "check_5", "check_6", "check_7", "check_8"])
+            r1_checks: List[Tuple[str, str]] = (
+                [(f"r1_q4_{cn}", info["code"]) for cn, info in ext_r1_2.items()]
+                + [(f"r1_q4_{cn}", info["code"]) for cn, info in ext_r1_6.items()]
+            )
 
-            def _filter_checks(cand_checks: List[str], tag_prefix: str) -> Tuple[List[str], List[Dict[str, Any]]]:
-                kept_here: List[str] = []
+            def _filter_checks(cand_checks: List[Tuple[str, str]], tag_prefix: str) -> Tuple[List[Tuple[str, str]], List[Dict[str, Any]]]:
+                kept_here: List[Tuple[str, str]] = []
                 meta_here: List[Dict[str, Any]] = []
                 if not cand_checks:
                     return kept_here, meta_here
 
-                # Evaluate every active voter once per batch
-                voter_res: Dict[str, List[bool]] = {}
+                # Evaluate every active voter once per batch in isolated `python -I`
+                voter_res: Dict[str, Dict[str, Tuple[bool, str]]] = {}
                 for vk, vinfo in voters.items():
-                    ok_list = _eval_check_list_isolated(vinfo["code"], cand_checks, timeout_s=3.5)
-                    safety.record_sandbox(True, f"l1_{tid}_{tag_prefix}_voter_{vk}")
-                    voter_res[vk] = ok_list
+                    ok_map = _eval_check_list_isolated(vinfo["code"], cand_checks, timeout_s=3.5)
+                    safety.record_sandbox(None, f"l1_{tid}_{tag_prefix}_voter_{vk}")
+                    voter_res[vk] = ok_map
 
                 # Evaluate non-constant arity-dedup stubs once per batch
-                stub_res: List[List[bool]] = []
-                for s_idx, stub_fn in enumerate(ARITY_DEDUP_STUBS):
-                    stub_src = stub_fn(fn)
+                stub_res: List[Dict[str, Tuple[bool, str]]] = []
+                for s_idx, (sname, stmpl) in enumerate(ARITY_DEDUP_STUBS):
+                    stub_src = stmpl.format(fn=fn)
                     ok_s = _eval_check_list_isolated(stub_src, cand_checks, timeout_s=2.5)
-                    safety.record_sandbox(True, f"l1_{tid}_{tag_prefix}_stub_{s_idx}")
+                    safety.record_sandbox(None, f"l1_{tid}_{tag_prefix}_stub_{s_idx}")
                     stub_res.append(ok_s)
 
                 # Post-hoc ground truth audit ONLY for reporting (NEVER used inside filter!)
                 clean_ok = _eval_check_list_isolated(clean_code, cand_checks, timeout_s=3.5)
                 mut_ok = _eval_check_list_isolated(mutant_code, cand_checks, timeout_s=3.5)
-                safety.record_sandbox(True, f"l1_{tid}_{tag_prefix}_gt_clean")
-                safety.record_sandbox(True, f"l1_{tid}_{tag_prefix}_gt_mut")
+                safety.record_sandbox(None, f"l1_{tid}_{tag_prefix}_gt_clean")
+                safety.record_sandbox(None, f"l1_{tid}_{tag_prefix}_gt_mut")
 
-                # Active competent voters (non-all-False screening when >1 check exists)
                 k_active = len(voters)
                 req_votes = max(2, math.ceil(0.50 * k_active))
 
-                for ci, chk in enumerate(cand_checks):
-                    votes = sum(1 for vk in voters if voter_res[vk][ci])
-                    fams = {voters[vk]["family"] for vk in voters if voter_res[vk][ci]}
-                    stubs_killed = sum(1 for s_list in stub_res if not s_list[ci])
+                for cid, chk_src in cand_checks:
+                    votes = sum(1 for vk in voters if voter_res[vk].get(cid, (False, ""))[0])
+                    fams = {voters[vk]["family"] for vk in voters if voter_res[vk].get(cid, (False, ""))[0]}
+                    stubs_killed = sum(1 for s_map in stub_res if not s_map.get(cid, (False, ""))[0])
                     passed_filter = (votes >= req_votes) and (len(fams) >= 2) and (stubs_killed >= 4)
                     if passed_filter:
-                        kept_here.append(chk)
+                        kept_here.append((cid, chk_src))
                     meta_here.append({
                         "tag": tag_prefix,
-                        "check": chk[:220],
+                        "check_id": cid,
+                        "check": chk_src[:220],
                         "votes": votes,
                         "k_active": k_active,
                         "distinct_families": len(fams),
                         "stubs_killed": stubs_killed,
                         "kept": passed_filter,
-                        "gt_clean_pass": bool(clean_ok[ci]),
-                        "gt_mutant_killed": bool(not mut_ok[ci]),
+                        "gt_clean_pass": bool(clean_ok.get(cid, (False, ""))[0]),
+                        "gt_mutant_killed": bool(not mut_ok.get(cid, (False, ""))[0]),
                     })
                 return kept_here, meta_here
 
@@ -545,18 +555,26 @@ def main():
             kept_all = list(kept_r1)
             meta_all = list(meta_r1)
 
-            # R2 iterative self-hardening if < 3 checks survived R1 (exact frozen Milestone H R2 rubric!)
-            r2_triggered = len(kept_r1) < 3
+            # R2 iterative self-hardening if < 5 checks survived R1 or any check pruned (exact frozen Milestone H R2 rubric!)
+            r2_triggered = (len(kept_r1) < 5) or (len(kept_r1) < len(r1_checks))
             if r2_triggered:
+                pruned_summary = "\n".join(
+                    f"  - {m['check_id']}: votes={m['votes']}/{m['k_active']} (fams={m['distinct_families']}), stubs_killed={m['stubs_killed']}/5"
+                    for m in meta_r1 if not m["kept"]
+                ) or "  - (Low check count < 5; broaden metamorphic/constraint coverage!)"
                 raw_r2, _ = srv.generate_text(
                     frozen_rubrics["sys_r2_harden"],
                     (
-                        f"Task specification:\n{task.prompt}\n\nTarget function name: `{fn}`.\n"
-                        f"Existing surviving checks ({len(kept_r1)}):\n" + "\n".join(kept_r1[:6])
+                        f"Target Function: `{fn}`\nSpecification:\n{task.prompt}\n\n"
+                        f"Round-1 internal dual-filter summary (kept {len(kept_r1)}/{len(r1_checks)}):\n"
+                        f"Pruned Round-1 checks:\n{pruned_summary}\n\n"
+                        "Synthesize 4 NEW hardened replacement checks `def check_9():`, `def check_10():`, `def check_11():`, `def check_12():` "
+                        "inside ```python ... ``` (zero hand-computed multi-step traps; tight tolerances <= 1e-5; explicit constraint-violation pairs)."
                     ),
-                    max_new_tokens=1600, temperature=0.25, enable_thinking=True,
+                    max_new_tokens=2048, temperature=0.25, enable_thinking=True,
                 )
-                r2_checks = [c for c in _extract_checks_per_fn(raw_r2, fn) if c not in set(r1_checks)]
+                ext_r2 = _extract_checks_per_fn(_sanitize_code(extract_python_code(raw_r2)), fn, ["check_9", "check_10", "check_11", "check_12"])
+                r2_checks = [(f"r2_q4_{cn}", info["code"]) for cn, info in ext_r2.items()]
                 kept_r2, meta_r2 = _filter_checks(r2_checks, "R2")
                 kept_all.extend(kept_r2)
                 meta_all.extend(meta_r2)

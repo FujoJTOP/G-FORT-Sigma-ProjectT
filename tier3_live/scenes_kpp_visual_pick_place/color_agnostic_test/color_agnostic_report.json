@@ -1,0 +1,44 @@
+[
+  {
+    "case": "purple_pad_orange_cube",
+    "old_green_mask_detected_pad": false,
+    "old_green_mask_err_mm": 294.11,
+    "color_agnostic_cube_extent": 0.9778,
+    "color_agnostic_pad_extent": 0.7796,
+    "cube_rgb_loc_err_mm": 5.51,
+    "target_rgb_loc_err_mm": 0.28,
+    "gt_success": true,
+    "gt_final_xy_err_mm": 6.71,
+    "max_lift_m": 0.2106,
+    "post_rgb_merged_into_1_object": true,
+    "mp4": "e:\\ProjectT\\tier3_live\\scenes_kpp_visual_pick_place\\color_agnostic_test\\purple_pad_orange_cube.mp4"
+  },
+  {
+    "case": "crimson_pad_yellow_cube",
+    "old_green_mask_detected_pad": false,
+    "old_green_mask_err_mm": 280.18,
+    "color_agnostic_cube_extent": 0.9778,
+    "color_agnostic_pad_extent": 0.7787,
+    "cube_rgb_loc_err_mm": 4.2,
+    "target_rgb_loc_err_mm": 0.36,
+    "gt_success": true,
+    "gt_final_xy_err_mm": 5.19,
+    "max_lift_m": 0.2118,
+    "post_rgb_merged_into_1_object": true,
+    "mp4": "e:\\ProjectT\\tier3_live\\scenes_kpp_visual_pick_place\\color_agnostic_test\\crimson_pad_yellow_cube.mp4"
+  },
+  {
+    "case": "blue_pad_magenta_cube",
+    "old_green_mask_detected_pad": false,
+    "old_green_mask_err_mm": 266.27,
+    "color_agnostic_cube_extent": 0.9846,
+    "color_agnostic_pad_extent": 0.7787,
+    "cube_rgb_loc_err_mm": 4.03,
+    "target_rgb_loc_err_mm": 0.28,
+    "gt_success": true,
+    "gt_final_xy_err_mm": 7.16,
+    "max_lift_m": 0.2112,
+    "post_rgb_merged_into_1_object": true,
+    "mp4": "e:\\ProjectT\\tier3_live\\scenes_kpp_visual_pick_place\\color_agnostic_test\\blue_pad_magenta_cube.mp4"
+  }
+]

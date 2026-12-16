@@ -8,9 +8,9 @@ Integrates `unsloth/Qwen4-35B-A3B-GGUF` (UD-IQ4_XS + mmproj-F16.gguf) via offici
 
   - Offloads the entire 20.5B Per-Layer N-gram Embedding (PLE / Engram) table to DDR5 / NVMe mmap
     via `-ot "per_layer_token_embd=CPU"` (0.00 GiB VRAM!).
-  - Offloads routed MoE experts (`\.ffn_.*_exps\.=CPU`) to 32 GiB DDR5 (Ryzen 9 7945HX AVX-512),
-    pinning Attention + Gated DeltaNet + Shared Experts + KV Cache (+ optional mmproj vision encoder)
-    strictly inside RTX 4080 VRAM (`<= 11.0 GiB`, enforced live via `nvidia-smi` hardware telemetry!).
+  - Offloads layers 13..39 routed MoE experts (`blk\.(1[3-9]|[23][0-9])\.ffn_.*_exps\.=CPU`) to 32 GiB DDR5
+    (Ryzen 9 7945HX AVX-512), pinning layers 0..12 MoE experts + Attention + Gated DeltaNet + Shared Experts +
+    KV Cache (+ optional mmproj vision encoder) strictly inside RTX 4080 VRAM (`<= 11.0 GiB`, enforced live via `nvidia-smi`!).
   - Clean deterministic `start()` / `stop()` lifecycle guarantees 0.00 GiB cross-chart VRAM collision
     when paging between PyTorch charts (`chart_qwen3_14b`, etc.) and Chart 7 (`chart_qwen4_35b_a3b`).
 """
@@ -89,7 +89,7 @@ class Qwen4Chart7Server:
         self.n_gpu_layers = n_gpu_layers
         self.extra_tensor_overrides = extra_tensor_overrides or [
             "per_layer_token_embd=CPU",
-            r"\.ffn_.*_exps\.=CPU",
+            r"blk\.(1[3-9]|[23][0-9])\.ffn_.*_exps\.=CPU",
         ]
         self.proc: Optional[subprocess.Popen] = None
         self.log_path: Optional[Path] = None
@@ -134,10 +134,10 @@ class Qwen4Chart7Server:
             "-fa", "on",
             "-np", "1",
         ]
-        for ov in self.extra_tensor_overrides:
-            cmd.extend(["-ot", ov])
+        if self.extra_tensor_overrides:
+            cmd.extend(["-ot", ",".join(self.extra_tensor_overrides)])
         if self.mmproj_path is not None and self.mmproj_path.exists():
-            cmd.extend(["--mmproj", str(self.mmproj_path)])
+            cmd.extend(["--mmproj", str(self.mmproj_path), "--image-min-tokens", "1024"])
 
         log_dir = ROOT / "tier3_live" / "results"
         log_dir.mkdir(parents=True, exist_ok=True)
@@ -154,7 +154,8 @@ class Qwen4Chart7Server:
             cwd=str(server_exe.parent),
         )
 
-        # Wait for /health == 200
+        # Wait for /health == 200 (strictly direct localhost, bypassing any system HTTP_PROXY!)
+        local_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         health_url = f"http://127.0.0.1:{self.port}/health"
         ready = False
         while time.perf_counter() - t0 < timeout_s:
@@ -163,7 +164,7 @@ class Qwen4Chart7Server:
                 tail = self.log_path.read_text(encoding="utf-8", errors="replace")[-1500:]
                 raise RuntimeError(f"llama-server exited prematurely (rc={self.proc.returncode}):\n{tail}")
             try:
-                with urllib.request.urlopen(health_url, timeout=2.0) as r:
+                with local_opener.open(health_url, timeout=2.0) as r:
                     if r.status == 200:
                         body = json.loads(r.read().decode("utf-8", errors="replace"))
                         if body.get("status") == "ok":
@@ -171,7 +172,7 @@ class Qwen4Chart7Server:
                             break
             except Exception:
                 pass
-            time.sleep(1.0)
+            time.sleep(0.5)
 
         if not ready:
             self.stop()
@@ -211,11 +212,12 @@ class Qwen4Chart7Server:
 
     def _post_chat(self, payload: Dict[str, Any], timeout_s: float = 300.0) -> Tuple[str, str, float, Dict[str, Any]]:
         assert self.proc is not None and self.proc.poll() is None, "Qwen4 server is not running!"
+        local_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         url = f"http://127.0.0.1:{self.port}/v1/chat/completions"
         data = json.dumps(payload).encode("utf-8")
         req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
         t0 = time.perf_counter()
-        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+        with local_opener.open(req, timeout=timeout_s) as resp:
             raw = json.loads(resp.read().decode("utf-8", errors="replace"))
         dt = time.perf_counter() - t0
         self._record_vram()

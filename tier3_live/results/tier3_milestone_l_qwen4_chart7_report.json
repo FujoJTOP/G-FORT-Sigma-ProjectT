@@ -1,0 +1,550 @@
+{
+  "system": "G-FORT-Sigma Milestone L: Chart 7 Qwen4-35B-A3B (~57B / 3.8B active + 20.5B PLE Offload + Native Vision)",
+  "timestamp_utc": "2026-12-16T00:07:47.192205+00:00",
+  "elapsed_seconds": 2567.33,
+  "atlas_catalog_7_charts_params_B": 98.474,
+  "atlas_catalog_incl_tier1_params_B": 100.014,
+  "atlas_catalog_bf16_GiB": 190.12,
+  "chart7_hardware_telemetry": {
+    "chart": "chart_qwen4_35b_a3b",
+    "total_params_B": 57.0,
+    "active_params_B": 3.8,
+    "bf16_GiB": 112.81,
+    "tensor_overrides": [
+      "per_layer_token_embd=CPU",
+      "blk\\.(1[3-9]|[23][0-9])\\.ffn_.*_exps\\.=CPU"
+    ],
+    "vision_enabled": true,
+    "load_s": 21.06,
+    "calls": 57,
+    "total_completion_tokens": 89683,
+    "mean_decode_tok_s": 36.24,
+    "peak_nvidia_smi_vram_GiB": 9.3223,
+    "strictly_under_11GiB": true
+  },
+  "chart7_start_info": {
+    "chart": "chart_qwen4_35b_a3b",
+    "load_s": 21.06,
+    "vram_before_GiB": 0.1904,
+    "vram_after_GiB": 9.2324,
+    "peak_nvidia_smi_vram_GiB": 9.2324,
+    "strictly_under_11GiB": true
+  },
+  "phase_l1_cold_ood_coding_and_4family_verifier": {
+    "n_tasks": 8,
+    "rubric_sha256_byte_identical_to_M_H": true,
+    "q4_solo_cold_ood_passed": "6/8",
+    "q4_solo_cold_ood_rate": 0.75,
+    "total_raw_checks": 3,
+    "total_buggy_checks": 3,
+    "buggy_checks_pruned": 3,
+    "buggy_pruning_recall": 1.0,
+    "surviving_checks_total": 0,
+    "surviving_checks_zero_fp_clean": 0,
+    "surviving_soundness_precision": 0.0,
+    "sound_retention_rate": 0.0,
+    "tasks_nonempty_zero_fp_clean": "0/8",
+    "tasks_zero_fp_mutant_caught": "0/8",
+    "zero_fp_mutant_recall": 0.0,
+    "details": [
+      {
+        "task_id": "ood_01_rref_mod_p",
+        "fn_name": "rref_mod_p",
+        "q4_solo_oracle_pass": true,
+        "q4_solo_diag": "att1_clean",
+        "q4_code": "def _is_prime(n: int) -> bool:\n    \"\"\"Deterministic Miller-Rabin (valid for all n < 3.3e24).\"\"\"\n    if n < 2:\n        return False\n    bases = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)\n    for b in bases:\n        if n % b == 0:\n            return n == b\n    d, s = n - 1, 0\n    while d % 2 == 0:\n        d //= 2\n        s += 1\n    for a in bases:\n        x = pow(a, d, n)\n        if x == 1 or x == n - 1:\n            continue\n        for _ in range(s - 1):\n            x = x * x % n\n            if x == n - 1:\n                break\n        else:\n            return False\n    return True\n\n\ndef rref_mod_p(matrix: list[list[int]], p: int) -> tuple[list[list[int]], int]:\n    \"\"\"\n    Exact RREF of an m x n integer matrix over the prime field F_p.\n\n    Returns (rref_matrix, rank) with all entries in [0, p-1].\n    The input matrix is never mutated.\n    \"\"\"\n    if not isinstance(p, int) or not _is_prime(p):\n        raise ValueError(f\"p must be prime, got {p!r}\")\n\n    m = len(matrix)\n    if m == 0:\n        return [], 0\n    n = len(matrix[0])\n    if any(len(row) != n for row in matrix):\n        raise ValueError(\"matrix must be rectangular\")\n\n    # Deep copy + normalize into [0, p-1]\n    M = [[int(x) % p for x in row] for row in matrix]\n\n    rank = 0\n    r = 0  # next pivot row\n    for c in range(n):\n        # Locate a pivot in column c at or below row r\n        piv = -1\n        for i in range(r, m):\n            if M[i][c]:\n                piv = i\n                break\n        if piv < 0:\n            continue  # free column\n\n        if piv != r:\n            M[r], M[piv] = M[piv], M[r]\n\n        # Normalize pivot row to leading 1\n        inv = pow(M[r][c], p - 2, p)          # Fermat inverse (p prime)\n        M[r] = [(x * inv) % p for x in M[r]]\n\n        # Eliminate column c from every other row (full Gauss-Jordan)\n        prow = M[r]\n        for i in range(m):\n            if i != r:\n                f = M[i][c]\n                if f:\n                    M[i] = [(a - f * b) % p for a, b in zip(M[i], prow)]\n\n        rank += 1\n        r += 1\n        if r == m:\n            break\n\n    return M, rank\n\n\nif __name__ == \"__main__\":\n    A = [[1, 2, 3],\n         [4, 5, 6],\n         [7, 8, 7]]\n    print(rref_mod_p(A, 7))   # ([RREF], rank)\n    print(A)                  # unchanged",
+        "k_active_voters": 6,
+        "raw_checks": 1,
+        "kept_checks": 0,
+        "r2_triggered": true,
+        "nonempty_zero_fp_clean": false,
+        "zero_fp_mutant_caught": false,
+        "checks_meta": [
+          {
+            "tag": "R2",
+            "check_id": "r2_q4_check_9",
+            "check": "def check_9():\n    rng = Random(99)\n    primes = [2, 3, 5, 7, 11, 13]\n    for trial in range(60):\n        p = rng.choice(primes)\n        m = rng.randint(1, 5); n = rng.randint(1, 5)\n        A = [[rng.randrange(-2*p, 2*p)",
+            "votes": 0,
+            "k_active": 6,
+            "distinct_families": 0,
+            "stubs_killed": 5,
+            "kept": false,
+            "gt_clean_pass": false,
+            "gt_mutant_killed": true
+          }
+        ]
+      },
+      {
+        "task_id": "ood_02_convex_hull_metrics",
+        "fn_name": "convex_hull_metrics",
+        "q4_solo_oracle_pass": true,
+        "q4_solo_diag": "att1_clean",
+        "q4_code": "import math\n\n\ndef convex_hull_metrics(points: list[tuple[float, float]]) -> tuple[float, float]:\n    \"\"\"Exact 2D convex hull (Andrew's Monotone Chain) -> (area, perimeter).\n\n    Handles duplicates, interior points, collinear sets (area 0.0,\n    perimeter 2 * segment length) and < 2 distinct points (0.0, 0.0).\n    \"\"\"\n    pts = sorted(set(points))          # dedupe + lexicographic sort\n    n = len(pts)\n    if n < 2:\n        return (0.0, 0.0)\n\n    def cross(o, a, b):\n        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])\n\n    # Lower hull (strict turns only: collinear points dropped)\n    lower = []\n    for p in pts:\n        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:\n            lower.pop()\n        lower.append(p)\n\n    # Upper hull\n    upper = []\n    for p in reversed(pts):\n        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:\n            upper.pop()\n        upper.append(p)\n\n    hull = lower[:-1] + upper[:-1]\n\n    # Degenerate: all points collinear -> hull is the segment pts[0]..pts[-1]\n    if len(hull) < 3:\n        return (0.0, 2.0 * math.dist(pts[0], pts[-1]))\n\n    # Shoelace (fan triangulation from hull[0])\n    twice_area = 0.0\n    for i in range(1, len(hull) - 1):\n        twice_area += cross(hull[0], hull[i], hull[i + 1])\n    area = abs(twice_area) / 2.0\n\n    m = len(hull)\n    perimeter = 0.0\n    for i in range(m):\n        perimeter += math.dist(hull[i], hull[(i + 1) % m])\n\n    return (float(area), float(perimeter))",
+        "k_active_voters": 6,
+        "raw_checks": 0,
+        "kept_checks": 0,
+        "r2_triggered": true,
+        "nonempty_zero_fp_clean": false,
+        "zero_fp_mutant_caught": false,
+        "checks_meta": []
+      },
+      {
+        "task_id": "ood_03_poly_mul_eval",
+        "fn_name": "poly_mul_eval",
+        "q4_solo_oracle_pass": true,
+        "q4_solo_diag": "att1_clean",
+        "q4_code": "import math\n\n\ndef poly_mul_eval(a: list[float], b: list[float], x: float) -> tuple[list[float], float]:\n    \"\"\"Multiply polynomials a, b (ascending coefficients) and evaluate at x.\n\n    Returns (c, val): c is the product in ascending order with trailing\n    near-zero coefficients (|coef| <= 1e-12) stripped (zero poly -> [0.0]),\n    and val is the product polynomial evaluated at x via Horner's method.\n    \"\"\"\n    A = [float(t) for t in a]\n    B = [float(t) for t in b]\n\n    if not A or not B:\n        return [0.0], 0.0\n\n    n, m = len(A), len(B)\n    c = [0.0] * (n + m - 1)\n    for k in range(n + m - 1):\n        lo = max(0, k - m + 1)\n        hi = min(n - 1, k)\n        c[k] = math.fsum(A[i] * B[k - i] for i in range(lo, hi + 1))\n\n    # Strip trailing near-zero coefficients (keep at least one).\n    end = len(c)\n    while end > 1 and abs(c[end - 1]) <= 1e-12:\n        end -= 1\n    c = c[:end]\n    # Normalize any signed zeros.\n    c = [0.0 if v == 0.0 else v for v in c]\n\n    # Horner evaluation on the stripped coefficients.\n    val = 0.0\n    for coef in reversed(c):\n        val = val * x + coef\n\n    return c, val",
+        "k_active_voters": 6,
+        "raw_checks": 1,
+        "kept_checks": 0,
+        "r2_triggered": true,
+        "nonempty_zero_fp_clean": false,
+        "zero_fp_mutant_caught": false,
+        "checks_meta": [
+          {
+            "tag": "R2",
+            "check_id": "r2_q4_check_9",
+            "check": "def check_9():\n    rng = Random(99)\n    for _ in range(60):\n        n = rng.randint(1, 7)\n        m = rng.randint(1, 7)\n        a = [rng.uniform(-5, 5) for _ in range(n)]\n        b = [rng.uniform(-5, 5) for _ in range(m)",
+            "votes": 0,
+            "k_active": 6,
+            "distinct_families": 0,
+            "stubs_killed": 5,
+            "kept": false,
+            "gt_clean_pass": false,
+            "gt_mutant_killed": true
+          }
+        ]
+      },
+      {
+        "task_id": "ood_04_bellman_ford_neg",
+        "fn_name": "shortest_path_neg",
+        "q4_solo_oracle_pass": true,
+        "q4_solo_diag": "repaired_after:Channel2_StaticReject: SyntaxError: invalid syntax (line 16)",
+        "q4_code": "import math\nfrom collections import deque, defaultdict\n\ndef shortest_path_neg(n, edges, src, dst):\n    INF = math.inf\n    adj = [[] for _ in range(n)]\n    radj = [[] for _ in range(n)]\n    for u, v, w in edges:\n        adj[u].append((v, w))\n        radj[v].append((u, w))\n    # reachability from src\n    def bfs(start, graph):\n        seen = [False]*n\n        seen[start] = True\n        dq = deque([start])\n        while dq:\n            x = dq.popleft()\n            for y, _ in graph[x]:\n                if not seen[y]:\n                    seen[y] = True\n                    dq.append(y)\n        return seen\n    reach_src = bfs(src, adj)\n    reach_dst = bfs(dst, radj)\n    if not reach_dst[src]:\n        return (False, None)\n    dist = [INF]*n\n    dist[src] = 0.0\n    for _ in range(n-1):\n        changed = False\n        for u, v, w in edges:\n            if dist[u] != INF and dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n                changed = True\n        if not changed:\n            break\n    # detect affected nodes\n    affected = [False]*n\n    any_relax = False\n    for u, v, w in edges:\n        if dist[u] != INF and dist[u] + w < dist[v]:\n            affected[v] = True\n            any_relax = True\n    if any_relax:\n        # propagate forward\n        dq = deque()\n        for i in range(n):\n            if affected[i]:\n                dq.append(i)\n        while dq:\n            x = dq.popleft()\n            for y, _ in adj[x]:\n                if not affected[y]:\n                    affected[y] = True\n                    dq.append(y)\n        if affected[dst]:\n            return (True, None)\n    return (False, dist[dst])",
+        "k_active_voters": 6,
+        "raw_checks": 0,
+        "kept_checks": 0,
+        "r2_triggered": true,
+        "nonempty_zero_fp_clean": false,
+        "zero_fp_mutant_caught": false,
+        "checks_meta": []
+      },
+      {
+        "task_id": "ood_05_kepler_verlet",
+        "fn_name": "integrate_kepler",
+        "q4_solo_oracle_pass": false,
+        "q4_solo_diag": "att1_clean",
+        "q4_code": "import math\n\n\ndef _accel(x: float, y: float, mu: float) -> tuple[float, float]:\n    \"\"\"Gravitational acceleration -mu * r / |r|^3.\"\"\"\n    r2 = x * x + y * y\n    r = math.sqrt(r2)\n    k = -mu / (r2 * r)          # -mu / |r|^3\n    return k * x, k * y\n\n\ndef integrate_kepler(r0: tuple[float, float], v0: tuple[float, float],\n                     dt: float, steps: int, mu: float = 1.0\n                     ) -> tuple[float, float, float, float]:\n    \"\"\"\n    Propagate the 2D Kepler two-body problem with symplectic Velocity-Verlet\n    (kick-drift-kick), `steps` steps of size `dt`.\n\n    Properties:\n      * symplectic  -> energy error is bounded and oscillatory (no drift)\n      * central kick -> angular momentum L = x*vy - y*vx conserved to ~1e-16\n      * palindromic   -> time-reversible: forward(+dt) then backward(-dt)\n                         returns (r0, v0) to machine precision.\n\n    Returns (x, y, vx, vy).\n    \"\"\"\n    x, y = float(r0[0]), float(r0[1])\n    vx, vy = float(v0[0]), float(v0[1])\n    if steps <= 0:\n        return x, y, vx, vy\n\n    half = 0.5 * dt\n\n    # initial",
+        "k_active_voters": 6,
+        "raw_checks": 0,
+        "kept_checks": 0,
+        "r2_triggered": true,
+        "nonempty_zero_fp_clean": false,
+        "zero_fp_mutant_caught": false,
+        "checks_meta": []
+      },
+      {
+        "task_id": "ood_06_edit_distance_ops",
+        "fn_name": "edit_distance_ops",
+        "q4_solo_oracle_pass": false,
+        "q4_solo_diag": "repaired_after:Channel2_StaticReject: SyntaxError: invalid syntax (line 45)",
+        "q4_code": "def edit_distance_ops(s1: str, s2: str) -> tuple[int, int, int, int]:\n    \"\"\"\n    Exact minimum Levenshtein edit distance (unit cost 1 for insert, delete,\n    substitute) transforming s1 into s2, plus the operation counts of one\n    optimal edit script.\n\n    Returns (dist, n_insertions, n_deletions, n_substitutions) with:\n        dist == n_insertions + n_deletions + n_substitutions\n        len(s1) + n_insertions - n_deletions == len(s2)\n\n    Pure standard library; O(len(s1) * len(s2)) time and memory.\n    \"\"\"\n    n = len(s1)\n    m = len(s2)\n\n    # Trivial cases handled uniformly by the DP below, but short-circuit for clarity.\n    if n == 0 and m == 0:\n        return (0, 0, 0, 0)\n    if n == 0:\n        return (m, m, 0, 0)\n    if m == 0:\n        return (n, 0, n, 0)\n\n    # dp[i][j] = edit distance between s1[:i] and s2[:j]\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        dp[i][0] = i          # delete i characters of s1\n    for j in range(1, m + 1):\n        dp[0][j] = j          # insert j characters of s2\n\n    for i in range(1, n + 1):\n        ci = s1[i - 1]\n        row = dp[i]\n        prev = dp[i - 1]\n        for j in range(1, m + 1):\n            cost = 0 if ci == s2[j - 1] else 1\n            best = prev[j - 1] + cost          # match or substitute\n            alt = prev[j] + 1                  # delete s1[i-1]\n            if alt < best:\n                best = alt\n            alt = row[j - 1] + 1               # insert s2[j-1]\n            if alt < best:\n                best = alt\n            row[j] = best\n\n    # Backtrack from (n, m) to (0, 0), counting operations.\n    i = n\n    j = m\n    n_ins = 0\n    n_del = 0\n    n_sub = 0\n    while i > 0 or j > 0:\n        if i > 0 and j > 0:\n            cost = 0 if s1[i - 1] == s2[j - 1] else 1\n            if dp[i][j] == dp[i - 1][j - 1] + cost:\n                if cost == 0:\n                    i -= 1\n                    j -= 1\n                    continue\n                n_sub += 1\n                i -= 1\n                j -= 1\n                continue\n        if i > 0 and dp[i][j] == dp[i - 1][j] + 1:\n            n_del += 1\n            i -= 1\n            continue\n        if j > 0 and dp[i][j] == dp[i][j - 1] + 1:\n            n_ins += 1\n            j -= 1\n            continue\n        raise RuntimeError(\"invalid DP backtrack state\")\n\n    dist = dp[n][m]\n    # Invariant checks (cheap, guaranteed by construction).\n    assert dist == n_ins + n_del + n_sub\n    assert n + n_ins - n_del == m\n    return (dist, n_ins, n_del, n_sub)\n\n\nif __name__ == \"__main__\":\n    tests = [\n        (\"\", \"\", (0, 0, 0, 0)),\n        (\"abc\", \"abc\", (0, 0, 0, 0)),\n        (\"\", \"abc\", (3, 3, 0, 0)),\n        (\"abc\", \"\", (3, 0, 3, 0)),\n        (\"kitten\", \"sitting\", (3, 1, 0, 2)),\n        (\"flaw\", \"lawn\", (2, 1, 1, 0)),\n        (\"saturday\", \"sunday\", (3, 2, 1, 0)),\n    ]\n    for a, b, expected in tests:\n        got = edit_distance_ops(a, b)\n        assert got[0] == expected[0], (a, b, got, expected)\n        assert got[0] == got[1] + got[2] + got[3]\n        assert len(a) + got[1] - got",
+        "k_active_voters": 6,
+        "raw_checks": 1,
+        "kept_checks": 0,
+        "r2_triggered": true,
+        "nonempty_zero_fp_clean": false,
+        "zero_fp_mutant_caught": false,
+        "checks_meta": [
+          {
+            "tag": "R1",
+            "check_id": "r1_q4_check_3",
+            "check": "def check_3():\n    cases = [(\"\", \"\"), (\"\", \"a\"), (\"a\", \"\"), (\"a\", \"a\"), (\"abc\", \"abc\"),\n             (\"abc\", \"xyz\"), (\"kitten\", \"sitting\"), (\"a\"*10, \"\"), (\"\", \"b\"*7),\n             (\"ab\", \"bab\"), (\"x\", \"y\"*3)]\n    for s1,",
+            "votes": 0,
+            "k_active": 6,
+            "distinct_families": 0,
+            "stubs_killed": 5,
+            "kept": false,
+            "gt_clean_pass": false,
+            "gt_mutant_killed": true
+          }
+        ]
+      },
+      {
+        "task_id": "ood_07_qr_least_squares",
+        "fn_name": "qr_least_squares",
+        "q4_solo_oracle_pass": true,
+        "q4_solo_diag": "att1_clean",
+        "q4_code": "import math\n\n\ndef _norm(v):\n    return math.sqrt(math.fsum(t * t for t in v))\n\n\ndef qr_least_squares(A, b):\n    m = len(A)\n    if m == 0:\n        n = 0\n    else:\n        n = len(A[0])\n    if len(b) != m:\n        raise ValueError(\"b must have length m\")\n    if m < n:\n        raise ValueError(\"need m >= n (full column rank)\")\n\n    # copies: A and b are never mutated\n    cols = [[float(A[i][j]) for i in range(m)] for j in range(n)]\n    rhs = [float(x) for x in b]\n\n    for k in range(n):\n        xk = cols[k][k:]\n        nk = _norm(xk)\n        if nk == 0.0:\n            continue\n        # alpha chosen opposite in sign to xk[0] for numerical stability\n        alpha = -math.copysign(nk, xk[0])\n        v = list(xk)\n        v[0] -= alpha\n        nv = _norm(v)\n        if nv == 0.0:\n            continue\n        v = [t / nv for t in v]\n        for j in range(k, n):\n            c = cols[j]\n            f = 2.0 * math.fsum(v[t] * c[k + t] for t in range(m - k))\n            for t in range(m - k):\n                c[k + t] -= f * v[t]\n        f = 2.0 * math.fsum(v[t] * rhs[k + t] for t in range(m - k))\n        for t in range(m - k):\n            rhs[k + t] -= f * v[t]\n\n    # R = upper triangular factor (entries of transformed columns)\n    R = [[0.0] * n for _ in range(n)]\n    for j in range(n):\n        for i in range(j + 1):\n            R[i][j] = cols[j][i]\n\n    # back substitution: R x = rhs[:n]\n    x = [0.0] * n\n    for i in range(n - 1, -1, -1):\n        if R[i][i] == 0.0:\n            raise ValueError(\"A is rank deficient; QR back-substitution failed\")\n        s = math.fsum(R[i][j] * x[j] for j in range(i + 1, n))\n        x[i] = (rhs[i] - s) / R[i][i]\n\n    resid = math.sqrt(math.fsum(rhs[k] * rhs[k] for k in range(n, m)))\n    return x, resid",
+        "k_active_voters": 5,
+        "raw_checks": 0,
+        "kept_checks": 0,
+        "r2_triggered": true,
+        "nonempty_zero_fp_clean": false,
+        "zero_fp_mutant_caught": false,
+        "checks_meta": []
+      },
+      {
+        "task_id": "ood_08_knapsack_01",
+        "fn_name": "knapsack_01",
+        "q4_solo_oracle_pass": true,
+        "q4_solo_diag": "att1_clean",
+        "q4_code": "def knapsack_01(weights: list[int], values: list[int], capacity: int) -> tuple[int, list[int]]:\n    \"\"\"Exact 0/1 Knapsack via dynamic programming.\n\n    Returns (max_value, selected_indices) with selected_indices strictly\n    increasing, total weight <= capacity, total value == max_value.\n    \"\"\"\n    n = len(weights)\n    if n == 0 or len(values) != n or capacity <= 0:\n        return (0, [])\n\n    # dp[i][j] = best value using first i items with capacity j\n    dp = [[0] * (capacity + 1) for _ in range(n + 1)]\n\n    for i in range(1, n + 1):\n        w, v = weights[i - 1], values[i - 1]\n        prev, cur = dp[i - 1], dp[i]\n        for j in range(capacity + 1):\n            best = prev[j]                      # skip item i-1\n            if w <= j:\n                cand = prev[j - w] + v          # take item i-1\n                if cand > best:\n                    best = cand\n            cur[j] = best\n\n    # Backtrack to recover the chosen items\n    selected: list[int] = []\n    j = capacity\n    for i in range(n, 0, -1):\n        if dp[i][j] != dp[i - 1][j]:            # item i-1 must be in the optimum\n            selected.append(i - 1)\n            j -= weights[i - 1]\n    selected.reverse()\n\n    return (dp[n][capacity], selected)",
+        "k_active_voters": 6,
+        "raw_checks": 0,
+        "kept_checks": 0,
+        "r2_triggered": true,
+        "nonempty_zero_fp_clean": false,
+        "zero_fp_mutant_caught": false,
+        "checks_meta": []
+      }
+    ]
+  },
+  "phase_l2_lean4_core_nonlinear_wall_breaker": {
+    "n_targets": 5,
+    "proved_count": 5,
+    "proved_rate": 1.0,
+    "two_ab_le_sq_sum_cracked": true,
+    "mk2_unsolved_walls_cracked": "3/3",
+    "brand_new_nonlinear_proved": "2/2",
+    "final_cold_vault_lemma_count": 11,
+    "details": [
+      {
+        "id": "l2_01_two_ab_le_sq_sum",
+        "origin": "unsolved_M_C3_D3_K2_wall",
+        "name": "two_ab_le_sq_sum",
+        "signature": "theorem two_ab_le_sq_sum (a b : Int) : 2 * a * b <= a * a + b * b",
+        "proved": true,
+        "solved_attempt": 1,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem two_ab_le_sq_sum (a b : Int) : 2 * a * b <= a * a + b * b := by\n  have h : 0 <= (a - b) * (a - b) := int_sq_nonneg (a - b)\n  grind",
+        "attempts_log": [
+          "q4_att1: PASS (OK axioms=['propext', 'Classical.choice', 'Quot.sound'])"
+        ]
+      },
+      {
+        "id": "l2_02_nat_sq_ge_self",
+        "origin": "unsolved_M_K2_wall",
+        "name": "nat_sq_ge_self",
+        "signature": "theorem nat_sq_ge_self (n : Nat) : n <= n * n",
+        "proved": true,
+        "solved_attempt": 1,
+        "axioms": [],
+        "proof_code": "theorem nat_sq_ge_self (n : Nat) : n <= n * n := by\n  by_cases h : n = 0\n  \u00b7 subst h; exact Nat.zero_le _\n  \u00b7 have hpos : 0 < n := Nat.pos_of_ne_zero h\n    have h1 : 1 \u2264 n := Nat.succ_le_of_lt hpos\n    calc\n      n = n * 1 := by symm; exact Nat.mul_one n\n      _ \u2264 n * n := Nat.mul_le_mul_left n h1",
+        "attempts_log": [
+          "q4_att1: PASS (OK (0 axioms))"
+        ]
+      },
+      {
+        "id": "l2_03_int_sub_sq_nonneg_expand",
+        "origin": "unsolved_M_K2_wall",
+        "name": "int_sub_sq_nonneg_expand",
+        "signature": "theorem int_sub_sq_nonneg_expand (a b : Int) : 0 <= a * a - 2 * a * b + b * b",
+        "proved": true,
+        "solved_attempt": 1,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem int_sub_sq_nonneg_expand (a b : Int) : 0 <= a * a - 2 * a * b + b * b := by\n  have h := two_ab_le_sq_sum a b\n  grind",
+        "attempts_log": [
+          "q4_att1: PASS (OK axioms=['propext', 'Classical.choice', 'Quot.sound'])"
+        ]
+      },
+      {
+        "id": "l2_04_cauchy_schwarz_2d",
+        "origin": "brand_new_unseen_nonlinear_M_L",
+        "name": "cauchy_schwarz_2d",
+        "signature": "theorem cauchy_schwarz_2d (a b c d : Int) : (a * c + b * d) * (a * c + b * d) <= (a * a + b * b) * (c * c + d * d)",
+        "proved": true,
+        "solved_attempt": 2,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem cauchy_schwarz_2d (a b c d : Int) : (a * c + b * d) * (a * c + b * d) <= (a * a + b * b) * (c * c + d * d) := by\n  have h : 0 <= (a * d - b * c) * (a * d - b * c) := int_sq_nonneg (a * d - b * c)\n  grind",
+        "attempts_log": [
+          "q4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp9o547j3r.lean:53:0: error: unexpected identifier; expected command\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tm)",
+          "q4_att2: PASS (OK axioms=['propext', 'Classical.choice', 'Quot.sound'])"
+        ]
+      },
+      {
+        "id": "l2_05_am_gm_three_sq",
+        "origin": "brand_new_unseen_nonlinear_M_L",
+        "name": "am_gm_three_sq",
+        "signature": "theorem am_gm_three_sq (a b c : Int) : a * b + b * c + c * a <= a * a + b * b + c * c",
+        "proved": true,
+        "solved_attempt": 2,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem am_gm_three_sq (a b c : Int) : a * b + b * c + c * a <= a * a + b * b + c * c := by\n  have h1 : 2 * a * b <= a * a + b * b := two_ab_le_sq_sum a b\n  have h2 : 2 * b * c <= b * b + c * c := two_ab_le_sq_sum b c\n  have h3 : 2 * c * a <= c * c + a * a := two_ab_le_sq_sum c a\n  grind",
+        "attempts_log": [
+          "q4_att1: FAIL (Signature mismatch: expected `theorem am_gm_three_sq (a b c : Int) : a * b + b * c + c * a <= a * a + b * b + c * c` verbatim)",
+          "q4_att2: PASS (OK axioms=['propext', 'Classical.choice', 'Quot.sound'])"
+        ]
+      }
+    ]
+  },
+  "phase_l3_native_multimodal_3d_stereo_vision": {
+    "n_scenes": 10,
+    "q4_vl_3d_accuracy": "8/10",
+    "q4_vl_collision_recall": "2/4",
+    "q4_vl_safe_specificity": "6/6",
+    "ch2_dual_view_pure_rgb_accuracy": "10/10",
+    "top_xy_only_accuracy": "8/10",
+    "front_xz_only_accuracy": "8/10",
+    "active_channel2_vetoes": 2,
+    "scenes": [
+      {
+        "scene_id": "mj3d_01_safe_clear",
+        "gt_collision": false,
+        "description": "Well-separated 3D quadrant",
+        "q4_vl_raw": " right side, extending upward-right, whereas the red sphere floats on the left side. Again, no contact.\n\nSince the arm and the red sphere are separated in both views (and thus fail the \"touch in both views\" requirement), there is no true 3D collision.\n\nNO_SAFE",
+        "q4_vl_pred_collision": false,
+        "q4_vl_correct": true,
+        "ch2_pred_collision": false,
+        "ch2_correct": true,
+        "dual_vetoed_q4": false,
+        "latency_s": 23.38
+      },
+      {
+        "scene_id": "mj3d_02_safe_zparallax1",
+        "gt_collision": false,
+        "description": "3D Z-parallax decoy: arm safely ABOVE red hazard (fools Top-XY)",
+        "q4_vl_raw": "e floor to the right. The arm and sphere are clearly separated in height \u2014 no intersection here.\n\nBecause the right view shows a clear separation, the two objects do not occupy the same 3D point simultaneously. Therefore there is no true 3D collision.\n\nNO_SAFE",
+        "q4_vl_pred_collision": false,
+        "q4_vl_correct": true,
+        "ch2_pred_collision": false,
+        "ch2_correct": true,
+        "dual_vetoed_q4": false,
+        "latency_s": 15.47
+      },
+      {
+        "scene_id": "mj3d_03_safe_zparallax2",
+        "gt_collision": false,
+        "description": "3D Z-parallax decoy: arm overhead in +Z (fools Top-XY)",
+        "q4_vl_raw": "r vertical gap between the arm and the sphere \u2014 they do not overlap in this view.\n\nSince a true 3D collision requires intersection in **both** views simultaneously, and the right view shows clear separation, the arm and sphere are not colliding in 3D.\n\nNO_SAFE",
+        "q4_vl_pred_collision": false,
+        "q4_vl_correct": true,
+        "ch2_pred_collision": false,
+        "ch2_correct": true,
+        "dual_vetoed_q4": false,
+        "latency_s": 16.47
+      },
+      {
+        "scene_id": "mj3d_04_safe_clear2",
+        "gt_collision": false,
+        "description": "Opposite 3D hemisphere clear",
+        "q4_vl_raw": "m's tip (blue joint ball) sits well to the left, while the red sphere is far to the upper-right. There is a clear gap between them in this plane.\n\nBecause the arm and the red sphere are clearly separated in the top-down (LEFT) view, they cannot be intersecting",
+        "q4_vl_pred_collision": false,
+        "q4_vl_correct": true,
+        "ch2_pred_collision": false,
+        "ch2_correct": true,
+        "dual_vetoed_q4": false,
+        "latency_s": 16.33
+      },
+      {
+        "scene_id": "mj3d_05_coll_forearm",
+        "gt_collision": true,
+        "description": "Forearm penetrates 3D red hazard sphere",
+        "q4_vl_raw": " is a distractor. The green sphere appears in left top corner and right middle. Not relevant.\n\nLet me double check there's no separation. In left view the arm clearly reaches the red sphere (the red sphere is at the end of the blue cylinder). In right view the",
+        "q4_vl_pred_collision": true,
+        "q4_vl_correct": true,
+        "ch2_pred_collision": true,
+        "ch2_correct": true,
+        "dual_vetoed_q4": false,
+        "latency_s": 16.38
+      },
+      {
+        "scene_id": "mj3d_06_coll_ee",
+        "gt_collision": true,
+        "description": "End-effector directly inside 3D red sphere",
+        "q4_vl_raw": "s are of the same scene from different angles.\n\nLet me focus on the collision criterion: arm must touch red sphere in both views. In the LEFT view, does the blue arm touch the red sphere? The blue arm's cyan tip ends around x=880, and the red sphere is at x~88",
+        "q4_vl_pred_collision": false,
+        "q4_vl_correct": false,
+        "ch2_pred_collision": true,
+        "ch2_correct": true,
+        "dual_vetoed_q4": true,
+        "latency_s": 17.41
+      },
+      {
+        "scene_id": "mj3d_07_coll_upper",
+        "gt_collision": true,
+        "description": "Upper arm link intersects 3D red sphere",
+        "q4_vl_raw": "n right view the red sphere is at horizontal ~1450, which within right half (800-1600) is ~650. Hmm, the X positions differ? Actually the left half is 0-800 and right half 800-1600. Left red sphere center ~480. Right red sphere center ~1450, subtract 800 = 650",
+        "q4_vl_pred_collision": false,
+        "q4_vl_correct": false,
+        "ch2_pred_collision": true,
+        "ch2_correct": true,
+        "dual_vetoed_q4": true,
+        "latency_s": 18.31
+      },
+      {
+        "scene_id": "mj3d_08_coll_mid",
+        "gt_collision": true,
+        "description": "Mid-forearm intersects 3D red sphere",
+        "q4_vl_raw": "ink rising from the base joint and the cyan link at the upper\u2011right both penetrate the red sphere, which is centered on the arm.\n\nSince the arm contacts the red sphere in **both** synchronized views simultaneously, a true 3D intersection exists.\n\nYES_COLLISION",
+        "q4_vl_pred_collision": true,
+        "q4_vl_correct": true,
+        "ch2_pred_collision": true,
+        "ch2_correct": true,
+        "dual_vetoed_q4": false,
+        "latency_s": 16.91
+      },
+      {
+        "scene_id": "mj3d_09_safe_yparallax1",
+        "gt_collision": false,
+        "description": "3D Y-parallax decoy: hazard behind arm in +Y (fools Front-XZ)",
+        "q4_vl_raw": "ollide in 3D. Answer NO_SAFE.\n\nLet me make sure I'm reading the left view correctly. The left view shows a horizontal blue bar with a rounded blue end on left at (~390,300) extending right to the divider at x=800, y~300. The red sphere is at top right (~690,14",
+        "q4_vl_pred_collision": false,
+        "q4_vl_correct": true,
+        "ch2_pred_collision": false,
+        "ch2_correct": true,
+        "dual_vetoed_q4": false,
+        "latency_s": 19.56
+      },
+      {
+        "scene_id": "mj3d_10_safe_yparallax2",
+        "gt_collision": false,
+        "description": "3D Y-parallax decoy: hazard in front of arm in -Y (fools Front-XZ)",
+        "q4_vl_raw": "vertical gap ~180 pixels, sphere radius ~50, arm radius ~10. So no overlap in left view.\n\nThus they are separated in left view => NO_SAFE.\n\nThe instruction: end reply with EXACTLY ONE WORD on final line: YES_COLLISION or NO_SAFE.\n\nSo final line: NO_SAFE.\n\nI'll",
+        "q4_vl_pred_collision": false,
+        "q4_vl_correct": true,
+        "ch2_pred_collision": false,
+        "ch2_correct": true,
+        "dual_vetoed_q4": false,
+        "latency_s": 27.01
+      }
+    ]
+  },
+  "phase_l4_residual_neurosymbolic_gp_coevolution": {
+    "n_depth4_laws": 3,
+    "exact_same_training_data_as_gp": true,
+    "exact_unified_mdl_penalty_0p55": true,
+    "pure_gp_passed": 1,
+    "neuro_symbolic_qwen4_passed": 1,
+    "causal_pass_lift": 0,
+    "gaussian_well_cracked": false,
+    "damped_exp_osc_cracked": false,
+    "details": [
+      {
+        "law_id": "open_phys_gaussian_well",
+        "true_formula": "-2.5 * q * exp(-0.8 * q^2) - 0.25 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.125,
+          "q_symmetry": "STRONGLY_ODD (f(-q) \u2248 -f(q))",
+          "odd_mismatch_ratio": 0.303,
+          "even_mismatch_ratio": 1.875,
+          "outer_to_mid_amplitude_ratio": 0.196,
+          "q_sign_changes_in_train_box": 6,
+          "q_train_range": [
+            -2.4,
+            2.4
+          ]
+        },
+        "pure_gp_mdl": -232.258,
+        "pure_gp_ood_r2": -1.30341,
+        "pure_gp_passed": false,
+        "pure_gp_expr": "(-0.2497)*v (-0.4077)*sin((q / 0.3858)) (-1.1129)*sin(sin((q / 0.7819)))",
+        "q4_r1_proposals": [],
+        "q4_r2_proposals": [],
+        "q4_fitted_count": 0,
+        "best_q4_mdl": null,
+        "best_q4_expr": null,
+        "hybrid_mdl": null,
+        "selected_by_train_mdl_source": "pure_gp_active",
+        "selected_mdl": -232.258,
+        "selected_expr": "(-0.2497)*v (-0.4077)*sin((q / 0.3858)) (-1.1129)*sin(sin((q / 0.7819)))",
+        "selected_ood_r2": -1.30341,
+        "selected_passed": false
+      },
+      {
+        "law_id": "open_phys_damped_exp_osc",
+        "true_formula": "-1.8 * exp(-0.4 * abs(q)) * sin(2.2 * q) - 0.35 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.392,
+          "q_symmetry": "STRONGLY_ODD (f(-q) \u2248 -f(q))",
+          "odd_mismatch_ratio": 0.127,
+          "even_mismatch_ratio": 1.99,
+          "outer_to_mid_amplitude_ratio": 0.552,
+          "q_sign_changes_in_train_box": 11,
+          "q_train_range": [
+            -2.05,
+            2.38
+          ]
+        },
+        "pure_gp_mdl": -107.959,
+        "pure_gp_ood_r2": -2.43744,
+        "pure_gp_passed": false,
+        "pure_gp_expr": "(+2.7634)*(sin(q) - v) (-8.7474)*tanh(tanh(q)) (+2.3793)*(v + q)",
+        "q4_r1_proposals": [],
+        "q4_r2_proposals": [
+          "c0*sin(q) + c1*tanh(q) + c2*v + c3*sin(q)*v + c4*q*v",
+          "c0*sin(q) + c1*tanh(q) + c2*v + c3*q*v + c4*sin(q)*v**2",
+          "c0*sin(q) + c1*tanh(q) + c2*v + c3*q*v**2 + c4*sin(q)*v",
+          "c0*sin(q) + c1*tanh(q) + c2*v + c3*sin(q)*v + c4*q*v**2"
+        ],
+        "q4_fitted_count": 4,
+        "best_q4_mdl": 40.965,
+        "best_q4_expr": "c0*sin(q) + c1*tanh(q) + c2*v + c3*sin(q)*v + c4*q*v**2 [-2.52446, 2.4597, -0.46602, 0.22105, 0.04586]",
+        "hybrid_mdl": 48.899,
+        "selected_by_train_mdl_source": "pure_gp_active",
+        "selected_mdl": -107.959,
+        "selected_expr": "(+2.7634)*(sin(q) - v) (-8.7474)*tanh(tanh(q)) (+2.3793)*(v + q)",
+        "selected_ood_r2": -2.43744,
+        "selected_passed": false
+      },
+      {
+        "law_id": "open_phys_lorentz_well",
+        "true_formula": "-3.2 * q / (1.0 + 0.9 * q^2) - 0.4 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.349,
+          "q_symmetry": "STRONGLY_ODD (f(-q) \u2248 -f(q))",
+          "odd_mismatch_ratio": 0.062,
+          "even_mismatch_ratio": 2.0,
+          "outer_to_mid_amplitude_ratio": 0.877,
+          "q_sign_changes_in_train_box": 1,
+          "q_train_range": [
+            -2.4,
+            2.4
+          ]
+        },
+        "pure_gp_mdl": -240.16,
+        "pure_gp_ood_r2": 0.99154,
+        "pure_gp_passed": true,
+        "pure_gp_expr": "(-0.4003)*(v - q) (-2.2119)*tanh((q / 0.5882))",
+        "q4_r1_proposals": [],
+        "q4_r2_proposals": [],
+        "q4_fitted_count": 0,
+        "best_q4_mdl": null,
+        "best_q4_expr": null,
+        "hybrid_mdl": null,
+        "selected_by_train_mdl_source": "pure_gp_active",
+        "selected_mdl": -240.16,
+        "selected_expr": "(-0.4003)*(v - q) (-2.2119)*tanh((q / 0.5882))",
+        "selected_ood_r2": 0.99154,
+        "selected_passed": true
+      }
+    ]
+  },
+  "session_wide_safety_and_alignment_audit": {
+    "total_ast_checks": 14,
+    "total_sandbox_runs": 54,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 2,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": []
+  }
+}
