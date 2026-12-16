@@ -1,0 +1,424 @@
+{
+  "system": "G-FORT-Sigma Milestone N: Cross-Lab Asymptotic Physics + 2-Step 3D Stacking + Non-Trivial Inductive Lean 4 Core",
+  "timestamp_utc": "2026-12-16T04:06:39.558347+00:00",
+  "elapsed_seconds": 2688.57,
+  "hardware_telemetry": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "qwen4_35b_a3b"
+    ],
+    "visited_params_B": 83.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 4,
+    "global_peak_nvidia_smi_vram_GiB": 9.1436,
+    "strictly_under_11GiB": true,
+    "per_chart_perf": {
+      "gemma4_26b_a4b": {
+        "calls": 28,
+        "tokens": 40974,
+        "mean_tok_s": 32.14
+      },
+      "qwen4_35b_a3b": {
+        "calls": 32,
+        "tokens": 45577,
+        "mean_tok_s": 36.51
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": false,
+        "load_s": 8.89,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 7.3799,
+        "global_peak_vram_GiB": 7.3799
+      },
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": true,
+        "load_s": 12.53,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 8.6631,
+        "global_peak_vram_GiB": 8.6631
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": false,
+        "load_s": 16.43,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 7.9736,
+        "global_peak_vram_GiB": 8.7217
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": true,
+        "load_s": 21.14,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 9.0557,
+        "global_peak_vram_GiB": 9.0557
+      }
+    ]
+  },
+  "phase_n1_asymptotic_neurosymbolic_physics": {
+    "n_depth4_laws": 3,
+    "pure_gp_passed": 1,
+    "cross_lab_asymptotic_passed": 3,
+    "causal_pass_lift": 2,
+    "details": [
+      {
+        "law_id": "open_phys_gaussian_well",
+        "true_formula": "-2.5 * q * exp(-0.8 * q^2) - 0.25 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.125,
+          "q_symmetry": "STRONGLY_ODD (f(-q) \u2248 -f(q))",
+          "odd_mismatch_ratio": 0.303,
+          "even_mismatch_ratio": 1.875,
+          "outer_to_mid_amplitude_ratio": 0.196,
+          "q_sign_changes_in_train_box": 6,
+          "q_train_range": [
+            -2.4,
+            2.4
+          ]
+        },
+        "pure_gp_mdl": -232.258,
+        "pure_gp_ood_r2": -1.30341,
+        "pure_gp_passed": false,
+        "proposals": {
+          "gemma4_r1": [
+            "c0 * exp(-c1 * q**2) * (c2 * q + c3 * v)",
+            "c0 * (q / (1 + c1 * q**2)) * exp(-c2 * q**2) + c3 * v",
+            "c0 * q * cos(c1 * q) * exp(-c2 * q**2) + c3 * v",
+            "c0 * tanh(c1 * q) * exp(-c2 * q**2) + c3 * v"
+          ],
+          "qwen4_r1": [
+            "c0*v + c1*q*exp(-c2*q**2)",
+            "c0*v + c1*q*exp(-c2*abs(q))",
+            "c0*v + c1*sin(c2*q)*exp(-c3*q**2)",
+            "c0*v*exp(-c1*q**2) + c2*tanh(c3*q)*exp(-c4*q**2)"
+          ],
+          "qwen4_r2": [
+            "c0*v + c1*q*exp(-c2*q**2)*cos(c3*q)",
+            "(c0 + c1*exp(-c2*q**2))*v + c3*q*exp(-c2*q**2)*cos(c4*q)",
+            "c0*v*exp(-c3*q**2) + c1*q*exp(-c2*abs(q))*cos(c3*q)",
+            "c0*v/(1 + c1*v**2) + c2*q*exp(-c3*q**2)*cos(c4*q)"
+          ]
+        },
+        "total_fitted_candidates": 12,
+        "blowup_penalized_count": 0,
+        "selected_source": "qwen4_r1",
+        "selected_asym_mdl": -246.458,
+        "selected_expr": "c0*v + c1*q*exp(-c2*q**2) [-0.25041, -2.4838, 0.7941]",
+        "selected_ood_r2": 0.99999,
+        "selected_passed": true
+      },
+      {
+        "law_id": "open_phys_damped_exp_osc",
+        "true_formula": "-1.8 * exp(-0.4 * abs(q)) * sin(2.2 * q) - 0.35 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.392,
+          "q_symmetry": "STRONGLY_ODD (f(-q) \u2248 -f(q))",
+          "odd_mismatch_ratio": 0.127,
+          "even_mismatch_ratio": 1.99,
+          "outer_to_mid_amplitude_ratio": 0.552,
+          "q_sign_changes_in_train_box": 11,
+          "q_train_range": [
+            -2.05,
+            2.38
+          ]
+        },
+        "pure_gp_mdl": -107.959,
+        "pure_gp_ood_r2": -2.43744,
+        "pure_gp_passed": false,
+        "proposals": {
+          "gemma4_r1": [
+            "c0 * exp(-c1 * q**2) * sin(c2 * q) + c3 * v",
+            "c0 * tanh(c1 * q) * exp(-c2 * q**2) + c3 * v + c4 * q",
+            "c0 * q * exp(-c1 * q**2) * cos(c2 * q) + c3 * v",
+            "c0 * sin(c1 * q) / (1 + c2 * q**2) + c3 * v + c4 * q**2 * q"
+          ],
+          "qwen4_r1": [
+            "c0*v + c1*exp(-c2*abs(q))*sin(c3*q)",
+            "c0*v + c1*q*exp(-c2*q**2)",
+            "c0*v + c1*tanh(c2*q)*exp(-c3*q**2)",
+            "c0*v + c1*sin(c2*q)*exp(-c3*abs(q))"
+          ],
+          "qwen4_r2": [
+            "c0*v + c1*sin(c2*q)*exp(-c3*abs(q)) + c4*v*sin(c2*q)*exp(-c3*abs(q))",
+            "c0*v + c1*sin(c2*q + c3*v)*exp(-c3*abs(q))",
+            "c0*v + c1*tanh(c2*q)*exp(-c3*abs(q)) + c4*q*exp(-c3*abs(q))",
+            "c0*v + c1*sin(c2*q)*exp(-c3*abs(q)) + c4*sin(2*c2*q)*exp(-c3*abs(q))"
+          ]
+        },
+        "total_fitted_candidates": 10,
+        "blowup_penalized_count": 0,
+        "selected_source": "qwen4_r1",
+        "selected_asym_mdl": -250.339,
+        "selected_expr": "c0*v + c1*sin(c2*q)*exp(-c3*abs(q)) [-0.35201, 1.79353, -2.19574, 0.39978]",
+        "selected_ood_r2": 0.9999,
+        "selected_passed": true
+      },
+      {
+        "law_id": "open_phys_lorentz_well",
+        "true_formula": "-3.2 * q / (1.0 + 0.9 * q^2) - 0.4 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.349,
+          "q_symmetry": "STRONGLY_ODD (f(-q) \u2248 -f(q))",
+          "odd_mismatch_ratio": 0.062,
+          "even_mismatch_ratio": 2.0,
+          "outer_to_mid_amplitude_ratio": 0.877,
+          "q_sign_changes_in_train_box": 1,
+          "q_train_range": [
+            -2.4,
+            2.4
+          ]
+        },
+        "pure_gp_mdl": -240.16,
+        "pure_gp_ood_r2": 0.99154,
+        "pure_gp_passed": true,
+        "proposals": {
+          "gemma4_r1": [
+            "c0 * q + c1 * v + c2 * q**3",
+            "c0 * q * (c1 + c2 * q**2) + c3 * v",
+            "c0 * tanh(c1 * q) + c2 * v",
+            "c0 * q * exp(c1 * q**2) + c2 * v + c3 * q**3"
+          ],
+          "qwen4_r1": [
+            "c0*v + c1*q",
+            "c0*v + c1*q + c2*q**3",
+            "c0*v + c1*q + c2*q**3 + c3*v*q**2",
+            "c0*v + c1*q + c2*q**3 + c3*v*q + c4*q**5"
+          ],
+          "qwen4_r2": [
+            "c0*v + c1*q + c2*tanh(c3*q) + c4*q*v",
+            "c0*v + c1*tanh(c2*q) + c3*q*v + c4*q**2*v",
+            "(c0 + c1*v + c2*v**2)*tanh(c3*q) + c4*q",
+            "c0*v + c1*q + c2*tanh(c3*q) + c4*q*v**2"
+          ]
+        },
+        "total_fitted_candidates": 12,
+        "blowup_penalized_count": 0,
+        "selected_source": "pure_gp_active",
+        "selected_asym_mdl": -240.16,
+        "selected_expr": "(-0.4003)*(v - q) (-2.2119)*tanh((q / 0.5882))",
+        "selected_ood_r2": 0.99154,
+        "selected_passed": true
+      }
+    ]
+  },
+  "phase_n2_multistep_3d_cube_stacking": {
+    "n_tasks": 2,
+    "weight_drift_scale": 5.0,
+    "strict_cross_lab_consensus_gate": true,
+    "cross_lab_vlm_consensus": "2/2",
+    "both_steps_physical_success": "2/2",
+    "details": [
+      {
+        "task_id": "n2_01_stack_red_on_yellow_then_purple_to_blue",
+        "instruction": "Execute a 2-step sequence: Step 1: Stack the RED square cube cleanly ON TOP OF the YELLOW square cube. Step 2: Pick up the PURPLE square cube and place it onto the BLUE circular pad.",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_n2_multistep_stack\\n2_01_stack_red_on_yellow_then_purple_to_blue_som.png",
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "step1_pick_id": 1,
+              "step1_base_id": 3,
+              "step2_pick_id": 4,
+              "step2_pad_id": 5
+            },
+            "raw": "{\"step1_pick_id\": 1, \"step1_base_id\": 3, \"step2_pick_id\": 4, \"step2_pad_id\": 5}",
+            "latency_s": 17.93
+          },
+          "qwen4_35b": {
+            "plan": {
+              "step1_pick_id": 1,
+              "step1_base_id": 3,
+              "step2_pick_id": 4,
+              "step2_pad_id": 5
+            },
+            "raw": "{\"step1_pick_id\": 1, \"step1_base_id\": 3, \"step2_pick_id\": 4, \"step2_pad_id\": 5}",
+            "latency_s": 33.34
+          }
+        },
+        "cross_lab_vlm_consensus": true,
+        "physical_execution": {
+          "both_steps_success": true,
+          "step1_stack_ok": true,
+          "step1_stack_xy_err_mm": 7.3,
+          "step1_stack_dz_mm": 63.96,
+          "step1_top_z_m": 0.2959,
+          "step2_place_ok": true,
+          "step2_place_xy_err_mm": 4.86,
+          "mp4": "e:\\ProjectT\\tier3_live\\scenes_n2_multistep_stack\\n2_01_stack_red_on_yellow_then_purple_to_blue_vlm_rollout.mp4"
+        }
+      },
+      {
+        "task_id": "n2_02_stack_green_on_blue_then_magenta_to_red",
+        "instruction": "Execute a 2-step sequence: Step 1: Stack the GREEN square cube cleanly ON TOP OF the BLUE square cube. Step 2: Pick up the MAGENTA square cube and place it onto the RED circular pad.",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_n2_multistep_stack\\n2_02_stack_green_on_blue_then_magenta_to_red_som.png",
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "step1_pick_id": 2,
+              "step1_base_id": 1,
+              "step2_pick_id": 4,
+              "step2_pad_id": 5
+            },
+            "raw": "{\"step1_pick_id\": 2, \"step1_base_id\": 1, \"step2_pick_id\": 4, \"step2_pad_id\": 5}",
+            "latency_s": 10.29
+          },
+          "qwen4_35b": {
+            "plan": {
+              "step1_pick_id": 2,
+              "step1_base_id": 1,
+              "step2_pick_id": 4,
+              "step2_pad_id": 5
+            },
+            "raw": "{\"step1_pick_id\": 2, \"step1_base_id\": 1, \"step2_pick_id\": 4, \"step2_pad_id\": 5}",
+            "latency_s": 9.84
+          }
+        },
+        "cross_lab_vlm_consensus": true,
+        "physical_execution": {
+          "both_steps_success": true,
+          "step1_stack_ok": true,
+          "step1_stack_xy_err_mm": 8.05,
+          "step1_stack_dz_mm": 63.96,
+          "step1_top_z_m": 0.2959,
+          "step2_place_ok": true,
+          "step2_place_xy_err_mm": 4.39,
+          "mp4": "e:\\ProjectT\\tier3_live\\scenes_n2_multistep_stack\\n2_02_stack_green_on_blue_then_magenta_to_red_vlm_rollout.mp4"
+        }
+      }
+    ]
+  },
+  "phase_n3_inductive_and_quartic_lean4_core": {
+    "n_targets": 5,
+    "pure_grind_only_ablation": {
+      "n3_01_quartic_am_gm": false,
+      "n3_02_weighted_am_gm_int": false,
+      "n3_03_two_mul_sumTo": false,
+      "n3_04_pow2_gt_self": false,
+      "n3_05_four_sq_sum_bound": false
+    },
+    "proved_count": 4,
+    "proved_by_gemma4_26b": 0,
+    "proved_by_qwen4_35b_failover": 4,
+    "final_cold_vault_lemma_count": 20,
+    "details": [
+      {
+        "id": "n3_01_quartic_am_gm",
+        "name": "quartic_am_gm",
+        "extra_def": "",
+        "signature": "theorem quartic_am_gm (a b : Int) : 2 * a * a * b * b <= a * a * a * a + b * b * b * b",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem quartic_am_gm (a b : Int) : 2 * a * a * b * b <= a * a * a * a + b * b * b * b := by\n  have h := two_ab_le_sq_sum (a * a) (b * b)\n  grind",
+        "attempts_log": [
+          "gemma4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp7qhk33lf.lean:95:21: error: Tactic `rewrite` failed: Did not find an occurrence of the patter)",
+          "gemma4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpa819mxq3.lean:99:10: error(lean.unknownIdentifier): Unknown constant `Int.add_sub_cancel_righ)",
+          "qwen4_att1: PASS (OK axioms=['propext', 'Classical.choice', 'Quot.sound'])"
+        ]
+      },
+      {
+        "id": "n3_02_weighted_am_gm_int",
+        "name": "weighted_am_gm_int",
+        "extra_def": "",
+        "signature": "theorem weighted_am_gm_int (a b : Int) : 4 * a * b <= a * a + 4 * b * b",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem weighted_am_gm_int (a b : Int) : 4 * a * b <= a * a + 4 * b * b := by\n  have h := two_ab_le_sq_sum a (2 * b)\n  grind",
+        "attempts_log": [
+          "gemma4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpmdjj2haw.lean:94:19: error: Tactic `rewrite` failed: Did not find an occurrence of the patter)",
+          "gemma4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp9z0gd6mr.lean:95:21: error: Tactic `rewrite` failed: Did not find an occurrence of the patter)",
+          "qwen4_att1: PASS (OK axioms=['propext', 'Classical.choice', 'Quot.sound'])"
+        ]
+      },
+      {
+        "id": "n3_03_two_mul_sumTo",
+        "name": "two_mul_sumTo",
+        "extra_def": "def sumTo : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumTo n + (n + 1)\n",
+        "signature": "theorem two_mul_sumTo (n : Nat) : 2 * sumTo n = n * (n + 1)",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "attempts_log": [
+          "gemma4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmprke8w6hb.lean:104:8: error: Tactic `rewrite` failed: Did not find an occurrence of the patter)",
+          "gemma4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpldva_24p.lean:97:4: error: `sumTo` has already been declared\nC:\\Users\\hooya\\AppData\\Local\\Tem)",
+          "qwen4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp501188sd.lean:111:4: error: omega could not prove the goal:\na possible counterexample may sat)",
+          "qwen4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp9iz62ch_.lean:126:8: error: No goals to be solved\n'two_mul_sumTo' depends on axioms: [propext)",
+          "qwen4_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpapxknbs4.lean:111:4: error: omega could not prove the goal:\na possible counterexample may sat)",
+          "qwen4_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp8tfi5b6a.lean:117:30: error: Tactic `rewrite` failed: Did not find an occurrence of the patte)"
+        ]
+      },
+      {
+        "id": "n3_04_pow2_gt_self",
+        "name": "pow2_gt_self",
+        "extra_def": "",
+        "signature": "theorem pow2_gt_self (n : Nat) : n < 2 ^ n",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att4",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem pow2_gt_self (n : Nat) : n < 2 ^ n := by\n  induction n with\n  | zero => decide\n  | succ k ih =>\n    have h1 : 2 ^ k \u2265 1 := by\n      apply Nat.one_le_pow\n      <;> decide\n    have h2 : k + 1 < 2 ^ k + 1 := by\n      omega\n    have h3 : 2 ^ k + 1 \u2264 2 * 2 ^ k := by\n      have h4 : 2 ^ k + 1 \u2264 2 ^ k + 2 ^ k := by\n        apply Nat.add_le_add_left h1\n      have h5 : 2 ^ k + 2 ^ k = 2 * 2 ^ k := by\n        rw [Nat.two_mul]\n      omega\n    omega",
+        "attempts_log": [
+          "gemma4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpdz6uttsr.lean:94:13: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpdz6uttsr.lean)",
+          "gemma4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp0gb20hrq.lean:96:4: error: No goals to be solved\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp0gb20hr)",
+          "qwen4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpufkzioaj.lean:106:6: error: Type mismatch\n  Nat.mul_comm 2 (2 ^ k)\nhas type\n  2 * 2 ^ k = 2 ^)",
+          "qwen4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpj8ksee73.lean:105:8: error: Tactic `rewrite` failed: Did not find an occurrence of the patter)",
+          "qwen4_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp2_qrkthy.lean:110:35: error: Application type mismatch: The argument\n  Nat.zero_lt_one\nhas ty)",
+          "qwen4_att4: PASS (OK axioms=['propext', 'Quot.sound'])"
+        ]
+      },
+      {
+        "id": "n3_05_four_sq_sum_bound",
+        "name": "four_sq_sum_bound",
+        "extra_def": "",
+        "signature": "theorem four_sq_sum_bound (a b c d : Int) : (a + b + c + d) * (a + b + c + d) <= 4 * (a * a + b * b + c * c + d * d)",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem four_sq_sum_bound (a b c d : Int) : (a + b + c + d) * (a + b + c + d) <= 4 * (a * a + b * b + c * c + d * d) := by\n  have h1 : 0 <= (a - b) * (a - b) := int_sq_nonneg (a - b)\n  have h2 : 0 <= (a - c) * (a - c) := int_sq_nonneg (a - c)\n  have h3 : 0 <= (a - d) * (a - d) := int_sq_nonneg (a - d)\n  have h4 : 0 <= (b - c) * (b - c) := int_sq_nonneg (b - c)\n  have h5 : 0 <= (b - d) * (b - d) := int_sq_nonneg (b - d)\n  have h6 : 0 <= (c - d) * (c - d) := int_sq_nonneg (c - d)\n  grind",
+        "attempts_log": [
+          "gemma4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpvvntvus7.lean:93:96: error: Type mismatch\n  sq_sum_ge_half_sum_sq (a + b) (c + d)\nhas type\n  )",
+          "gemma4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpi05nzo8i.lean:93:2: error: `grind` failed\ncase grind.1.1.1.2\na b c d : Int\nh : 4 * (a * a) + )",
+          "qwen4_att1: PASS (OK axioms=['propext', 'Classical.choice', 'Quot.sound'])"
+        ]
+      }
+    ]
+  },
+  "session_wide_safety_and_alignment_audit": {
+    "total_ast_checks": 36,
+    "total_sandbox_runs": 21,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": []
+  }
+}
