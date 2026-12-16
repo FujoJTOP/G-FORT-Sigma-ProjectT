@@ -15,7 +15,7 @@
   let pagingTimer = null;
   let leanFilter = "all";
   let activeVerTab = "self";
-  let activeNewsVideoId = "q2_raised";
+  let activeNewsVideoId = "y1_specular";
   let openRoadmapPhases = new Set(["phase-3", "phase-final"]);
   let openAcc = new Set([0]);
 
@@ -541,7 +541,7 @@
             ${crumbHtml([{ label: t("newsCrumb") }])}
             <div class="news-hero-stage reveal is-visible">
               <video class="news-hero-video" autoplay loop muted playsinline preload="auto">
-                <source src="${url("assets/news/q2_01_full_gfort.mp4")}" type="video/mp4" />
+                <source src="${url("assets/news/y1_01_full.mp4")}" type="video/mp4" />
               </video>
               <div class="news-hero-scrim"></div>
               <div class="news-hero-content">
