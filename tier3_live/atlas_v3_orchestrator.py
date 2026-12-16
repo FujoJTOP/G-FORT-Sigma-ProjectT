@@ -293,8 +293,10 @@ class AtlasV3Orchestrator:
         if spec["supports_thinking"]:
             payload["chat_template_kwargs"] = {"enable_thinking": bool(enable_thinking)}
 
+        self.last_call_fallback = False
         content, reasoning, dt, _ = self._post(chart_name, payload)
         if not content and non_thinking_fallback and spec["supports_thinking"] and enable_thinking:
+            self.last_call_fallback = True
             self.chart_stats[chart_name]["non_thinking_fallbacks"] = (
                 self.chart_stats[chart_name].get("non_thinking_fallbacks", 0) + 1
             )
@@ -334,8 +336,10 @@ class AtlasV3Orchestrator:
         }
         if spec["supports_thinking"]:
             payload["chat_template_kwargs"] = {"enable_thinking": bool(enable_thinking)}
+        self.last_call_fallback = False
         content, reasoning, dt, _ = self._post(chart_name, payload)
         if not content and non_thinking_fallback and spec["supports_thinking"] and enable_thinking:
+            self.last_call_fallback = True
             self.chart_stats[chart_name]["non_thinking_fallbacks"] = (
                 self.chart_stats[chart_name].get("non_thinking_fallbacks", 0) + 1
             )

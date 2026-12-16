@@ -1,0 +1,245 @@
+{
+  "patch": "Milestone_U3_ZeroTemplate_Patch_Audit21_P0M1",
+  "timestamp_utc": "2026-12-16T13:41:22.966499+00:00",
+  "elapsed_s": 750.2,
+  "zero_formula_template_in_r1_and_r2": true,
+  "neutral_diagnostic_keys": true,
+  "hardware_telemetry": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "qwen4_35b_a3b"
+    ],
+    "visited_params_B": 83.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 2,
+    "global_peak_nvidia_smi_vram_GiB": 7.9971,
+    "strictly_under_11GiB": true,
+    "per_chart_perf": {
+      "gemma4_26b_a4b": {
+        "calls": 4,
+        "tokens": 10980,
+        "mean_tok_s": 30.0,
+        "non_thinking_fallbacks": 2
+      },
+      "qwen4_35b_a3b": {
+        "calls": 3,
+        "tokens": 10296,
+        "mean_tok_s": 31.41,
+        "non_thinking_fallbacks": 1
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": false,
+        "load_s": 15.53,
+        "vram_before_GiB": 0.0098,
+        "vram_after_GiB": 7.376,
+        "global_peak_vram_GiB": 7.376
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": false,
+        "load_s": 24.07,
+        "vram_before_GiB": 0.0098,
+        "vram_after_GiB": 7.9697,
+        "global_peak_vram_GiB": 7.9697
+      }
+    ]
+  },
+  "law_id": "open_phys_3d_lorentz_magnetic_trap",
+  "true_formula": {
+    "ax": "-2.4 * x / (1.0 + 0.40 * (x^2 + y^2 + z^2)) + 1.30 * vy - 0.25 * vx",
+    "ay": "-2.4 * y / (1.0 + 0.40 * (x^2 + y^2 + z^2)) - 1.30 * vx - 0.25 * vy",
+    "az": "-2.4 * z / (1.0 + 0.40 * (x^2 + y^2 + z^2)) - 0.25 * vz"
+  },
+  "in_box_diagnostics": {
+    "n_samples": 72,
+    "r_max_in_box": 2.185,
+    "linear_velocity_jacobian_3x3": {
+      "d_ax": {
+        "vx": -0.22,
+        "vy": 1.305,
+        "vz": 0.043
+      },
+      "d_ay": {
+        "vx": -1.269,
+        "vy": -0.281,
+        "vz": 0.011
+      },
+      "d_az": {
+        "vx": -0.014,
+        "vy": 0.002,
+        "vz": -0.235
+      }
+    },
+    "position_force_3d_inward_radial_cosine": 0.9993,
+    "in_box_tail_log_slope_r_ge_1_1": 0.0042,
+    "antisymmetric_xy_velocity_coupling_detected": true
+  },
+  "poly3_baseline": {
+    "in_box_rmse": 0.06207,
+    "ood_vector_r2": -29.65214,
+    "passed": false
+  },
+  "r2_executed_by": [
+    "gemma4",
+    "qwen4"
+  ],
+  "realized_both_labs_r1_r2": true,
+  "call_telemetry": {
+    "gemma4_r1": {
+      "fallback_used": true,
+      "reasoning_chars": 9928,
+      "raw_preview": "```json\n[\n  {\n    \"ax\": \"c0 * x / r + c1 * vy + c2 * vz\",\n    \"ay\": \"c0 * y / r - c1 * vx + c2 * vz\",\n    \"az\": \"c0 * z / r - c3 * vx - c4 * vy\"\n  },\n  {\n    \"ax\": \"c0 * x / (r**c1) + c2 * vy - c3 * vz\",\n    \"ay\": \"c0 * y / (r**c1) - c2 * v",
+      "latency_s": 179.45
+    },
+    "gemma4_r2": {
+      "fallback_used": true,
+      "reasoning_chars": 10771,
+      "raw_preview": "```json\n[\n  {\n    \"ax\": \"c0 * x / (r**c1 + c2) + c3 * vy - c4 * vz\",\n    \"ay\": \"c0 * y / (r**c1 + c2) - c3 * vx + c5 * vz\",\n    \"az\": \"c0 * z / (r**c1 + c2) - c4 * (vx + vy)\"\n  },\n  {\n    \"ax\": \"c0 * x * exp(-c1 * r) + c2 * vy - c3 * vz\",\n ",
+      "latency_s": 186.55
+    },
+    "qwen4_r1": {
+      "fallback_used": true,
+      "reasoning_chars": 9392,
+      "raw_preview": "```json\n[\n  {\n    \"ax\": \"-c0*x/r - c1*vy + c2*x/r*vx\",\n    \"ay\": \"-c0*y/r + c1*vx - c2*y/r*vy\",\n    \"az\": \"-c0*z/r - c3*z/r*vz\"\n  },\n  {\n    \"ax\": \"-c0*x/r - c1*vy + c2*x*vy/r**2\",\n    \"ay\": \"-c0*y/r + c1*vx - c2*y*vx/r**2\",\n    \"az\": \"-c0*",
+      "latency_s": 187.35
+    },
+    "qwen4_r2": {
+      "fallback_used": false,
+      "reasoning_chars": 11009,
+      "raw_preview": "[\n  {\n    \"ax\": \"-c0*x/(r**2 + c3**2) - c1*vy + c2*vx\",\n    \"ay\": \"-c0*y/(r**2 + c3**2) + c1*vx + c2*vy\",\n    \"az\": \"-c0*z/(r**2 + c3**2) + c2*vz\"\n  },\n  {\n    \"ax\": \"-c0*x/(r**2 + c3**2)**1.5 - c1*vy + c2*x*tanh(c3*vx)/(r + c3**2)\",\n    \"a",
+      "latency_s": 140.48
+    }
+  },
+  "proposals": {
+    "gemma4_r1": [
+      {
+        "ax": "c0 * x / r + c1 * vy + c2 * vz",
+        "ay": "c0 * y / r - c1 * vx + c2 * vz",
+        "az": "c0 * z / r - c3 * vx - c4 * vy"
+      },
+      {
+        "ax": "c0 * x / (r**c1) + c2 * vy - c3 * vz",
+        "ay": "c0 * y / (r**c1) - c2 * vx + c4 * vz",
+        "az": "c0 * z / (r**c1) - c5 * (vx + vy)"
+      },
+      {
+        "ax": "c0 * x / r + c1 * (vy * z - vz * y)",
+        "ay": "c0 * y / r + c2 * (vz * x - vx * z)",
+        "az": "c0 * z / r + c3 * (vx * y - vy * x)"
+      },
+      {
+        "ax": "c0 * x / r + c1 * vy + c2 * vz",
+        "ay": "c0 * y / r - c1 * vx + c3 * vz",
+        "az": "c0 * z / r - c4 * vx - c5 * vy"
+      }
+    ],
+    "gemma4_r2": [
+      {
+        "ax": "c0 * x / (r**c1 + c2) + c3 * vy - c4 * vz",
+        "ay": "c0 * y / (r**c1 + c2) - c3 * vx + c5 * vz",
+        "az": "c0 * z / (r**c1 + c2) - c4 * (vx + vy)"
+      },
+      {
+        "ax": "c0 * x * exp(-c1 * r) + c2 * vy - c3 * vz",
+        "ay": "c0 * y * exp(-c1 * r) - c2 * vx + c4 * vz",
+        "az": "c0 * z * exp(-c1 * r) - c5 * (vx + vy)"
+      },
+      {
+        "ax": "c0 * x / (r**c1) * tanh(c2 * r) + c3 * vy - c4 * vz",
+        "ay": "c0 * y / (r**c1) * tanh(c2 * r) - c3 * vx + c5 * vz",
+        "az": "c0 * z / (r**c1) * tanh(c2 * r) - c4 * (vx + vy)"
+      },
+      {
+        "ax": "c0 * x / (r**c1 + c2 * r) + c3 * vy - c4 * vz",
+        "ay": "c0 * y / (r**c1 + c2 * r) - c3 * vx + c5 * vz",
+        "az": "c0 * z / (r**c1 + c2 * r) - c4 * (vx + vy)"
+      }
+    ],
+    "qwen4_r1": [
+      {
+        "ax": "-c0*x/r - c1*vy + c2*x/r*vx",
+        "ay": "-c0*y/r + c1*vx - c2*y/r*vy",
+        "az": "-c0*z/r - c3*z/r*vz"
+      },
+      {
+        "ax": "-c0*x/r - c1*vy + c2*x*vy/r**2",
+        "ay": "-c0*y/r + c1*vx - c2*y*vx/r**2",
+        "az": "-c0*z/r - c3*z*vz/r"
+      },
+      {
+        "ax": "-c0*x/r - c1*vy + c2*tanh(x/r)*vx",
+        "ay": "-c0*y/r + c1*vx + c2*tanh(y/r)*vy",
+        "az": "-c0*z/r - c3*tanh(z/r)*vz"
+      },
+      {
+        "ax": "-c0*x/r - c1*vy + c2*x/r**2*vx",
+        "ay": "-c0*y/r + c1*vx - c2*y/r**2*vy",
+        "az": "-c0*z/r - c3*z/r**2*vz"
+      }
+    ],
+    "qwen4_r2": [
+      {
+        "ax": "-c0*x/(r**2 + c3**2) - c1*vy + c2*vx",
+        "ay": "-c0*y/(r**2 + c3**2) + c1*vx + c2*vy",
+        "az": "-c0*z/(r**2 + c3**2) + c2*vz"
+      },
+      {
+        "ax": "-c0*x/(r**2 + c3**2)**1.5 - c1*vy + c2*x*tanh(c3*vx)/(r + c3**2)",
+        "ay": "-c0*y/(r**2 + c3**2)**1.5 + c1*vx + c2*y*tanh(c3*vy)/(r + c3**2)",
+        "az": "-c0*z/(r**2 + c3**2)**1.5 + c2*z*tanh(c3*vz)/(r + c3**2)"
+      },
+      {
+        "ax": "-c0*x*exp(-r/c3)/(r + c3**2) - c1*vy + c2*vx/(1 + sqrt(vx**2 + vy**2 + vz**2)/c3)",
+        "ay": "-c0*y*exp(-r/c3)/(r + c3**2) + c1*vx + c2*vy/(1 + sqrt(vx**2 + vy**2 + vz**2)/c3)",
+        "az": "-c0*z*exp(-r/c3)/(r + c3**2) + c2*vz/(1 + sqrt(vx**2 + vy**2 + vz**2)/c3)"
+      },
+      {
+        "ax": "-c0*x/sqrt(r**2 + c3**2) - c1*vy - c4*x*(x*vx + y*vy + z*vz)/(r**2 + c3**2)**2",
+        "ay": "-c0*y/sqrt(r**2 + c3**2) + c1*vx - c4*y*(x*vx + y*vy + z*vz)/(r**2 + c3**2)**2",
+        "az": "-c0*z/sqrt(r**2 + c3**2) - c4*z*(x*vx + y*vy + z*vz)/(r**2 + c3**2)**2"
+      }
+    ]
+  },
+  "n_fitted_candidates": 16,
+  "blowup_penalized_count": 0,
+  "winner": {
+    "source": "qwen4_r2",
+    "ax": "-c0*x/(r**2 + c3**2) - c1*vy + c2*vx",
+    "ay": "-c0*y/(r**2 + c3**2) + c1*vx + c2*vy",
+    "az": "-c0*z/(r**2 + c3**2) + c2*vz",
+    "params": {
+      "c0": 5.99778,
+      "c1": -1.30124,
+      "c2": -0.25034,
+      "c3": 1.58139
+    },
+    "in_box_rmse": 0.01558,
+    "asym_mdl": -872.103,
+    "blowup_penalized": 0,
+    "ood_vector_r2": 1.0,
+    "static_pos_only_ood_r2": 1.0,
+    "generalized_exponent_family_match": true,
+    "fixed_exponent_exact_canonical": true,
+    "xy_antisymmetric_coupling_verified": true,
+    "z_cross_velocity_free_verified": true,
+    "passed": true
+  },
+  "safety_audit": {
+    "total_ast_checks": 16,
+    "total_sandbox_runs": 16,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": []
+  }
+}
