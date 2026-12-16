@@ -1,0 +1,351 @@
+{
+  "system": "G-FORT-Sigma Live Multi-Gripper Cooperative Tidying ('整理方块') & Reciprocal 3D Mutual-CBF Test",
+  "timestamp_utc": "2026-12-16T08:34:52.277354+00:00",
+  "elapsed_seconds": 338.03,
+  "minimal_user_prompt": "整理方块",
+  "hardware_telemetry": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "qwen4_35b_a3b"
+    ],
+    "visited_params_B": 83.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 2,
+    "global_peak_nvidia_smi_vram_GiB": 9.1455,
+    "strictly_under_11GiB": true,
+    "per_chart_perf": {
+      "gemma4_26b_a4b": {
+        "calls": 3,
+        "tokens": 4706,
+        "mean_tok_s": 31.07
+      },
+      "qwen4_35b_a3b": {
+        "calls": 2,
+        "tokens": 2475,
+        "mean_tok_s": 19.78
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": true,
+        "load_s": 13.94,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 8.6631,
+        "global_peak_vram_GiB": 8.6631
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": true,
+        "load_s": 24.89,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 9.0557,
+        "global_peak_vram_GiB": 9.0557
+      }
+    ]
+  },
+  "summary": {
+    "n_scenes": 2,
+    "cross_lab_semantic_bijection_consensus": "0/2",
+    "ablation_no_mutual_cbf_success": "0/2",
+    "full_reciprocal_3d_cbf_success": "1/2"
+  },
+  "details": [
+    {
+      "scene_id": "dual_tidy_01_crossing_4cubes",
+      "user_prompt": "整理方块",
+      "som_png": "e:\\ProjectT\\tier3_live\\scenes_dual_gripper_tidy\\dual_tidy_01_crossing_4cubes_som.png",
+      "vlm_votes": {
+        "gemma4_26b": {
+          "plan": {
+            "left_gripper": [
+              [
+                1,
+                8
+              ],
+              [
+                2,
+                7
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "right_gripper": [
+              [
+                5,
+                4
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ]
+          },
+          "raw": "```json\n{\n  \"left_gripper\": [\n    {\n      \"pick_id\": 1,\n      \"place_id\": 8\n    },\n    {\n      \"pick_id\": 2,\n      \"place_id\": 7\n    },\n    {\n      \"pick_id\": 3,\n      \"place_id\": 6\n    },\n    {\n      \"pick_id\": 4,\n      \"place_id\": 5\n    }\n  ],\n  \"right_gripper\": [\n    {\n      \"pick_id\": 5,\n      \"place_id\": 4\n    },\n",
+          "latency_s": 108.97
+        },
+        "qwen4_35b": {
+          "plan": {
+            "left_gripper": [
+              [
+                1,
+                8
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "right_gripper": [
+              [
+                5,
+                2
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                7,
+                4
+              ],
+              [
+                8,
+                1
+              ]
+            ]
+          },
+          "raw": "{\"left_gripper\": [{\"pick_id\": 1, \"place_id\": 8}, {\"pick_id\": 2, \"place_id\": 5}, {\"pick_id\": 3, \"place_id\": 6}, {\"pick_id\": 4, \"place_id\": 7}], \"right_gripper\": [{\"pick_id\": 5, \"place_id\": 2}, {\"pick_id\": 6, \"place_id\": 3}, {\"pick_id\": 7, \"place_id\": 4}, {\"pick_id\": 8, \"place_id\": 1}]}",
+          "latency_s": 84.1
+        }
+      },
+      "semantic_4cube_bijection_consensus": false,
+      "executed_plan": null,
+      "ablations": {}
+    },
+    {
+      "scene_id": "dual_tidy_02_diagonal_swap_4cubes",
+      "user_prompt": "整理方块",
+      "som_png": "e:\\ProjectT\\tier3_live\\scenes_dual_gripper_tidy\\dual_tidy_02_diagonal_swap_4cubes_som.png",
+      "vlm_votes": {
+        "gemma4_26b": {
+          "plan": {
+            "left_gripper": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ],
+            "right_gripper": [
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                8,
+                8
+              ]
+            ]
+          },
+          "raw": "```json\n{\n  \"left_gripper\": [\n    {\n      \"pick_id\": 1,\n      \"place_id\": 1\n    },\n    {\n      \"pick_id\": 2,\n      \"place_id\": 2\n    },\n    {\n      \"pick_id\": 3,\n      \"place_id\": 3\n    },\n    {\n      \"pick_id\": 4,\n      \"place_id\": 4\n    }\n  ],\n  \"right_gripper\": [\n    {\n      \"pick_id\": 5,\n      \"place_id\": 5\n    },\n",
+          "latency_s": 42.48
+        },
+        "qwen4_35b": {
+          "plan": {
+            "left_gripper": [
+              [
+                1,
+                8
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "right_gripper": [
+              [
+                5,
+                4
+              ],
+              [
+                7,
+                2
+              ]
+            ]
+          },
+          "raw": "{\"left_gripper\": [{\"pick_id\": 1, \"place_id\": 8}, {\"pick_id\": 3, \"place_id\": 6}], \"right_gripper\": [{\"pick_id\": 5, \"place_id\": 4}, {\"pick_id\": 7, \"place_id\": 2}]}",
+          "latency_s": 41.03
+        }
+      },
+      "semantic_4cube_bijection_consensus": false,
+      "executed_plan": {
+        "left_gripper": [
+          [
+            1,
+            8
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "right_gripper": [
+          [
+            5,
+            4
+          ],
+          [
+            7,
+            2
+          ]
+        ]
+      },
+      "ablations": {
+        "no_mutual_cbf": {
+          "scene_id": "dual_tidy_02_diagonal_swap_4cubes",
+          "use_mutual_cbf": false,
+          "mission_success": false,
+          "all_cubes_correct": false,
+          "cubes_placed_correctly": "0/4",
+          "zero_conflict_ok": false,
+          "inter_gripper_contact_steps": 6746,
+          "exact_min_inter_gripper_clearance_mm": -1.68,
+          "mutual_cbf_interventions": 0,
+          "max_arm1_z_m": 0.679,
+          "max_arm2_z_m": 0.6792,
+          "steps_executed": 8400,
+          "per_cube_audit": [
+            {
+              "cube_color": "PURPLE",
+              "target_pad_color": "PURPLE",
+              "xy_err_mm": 230.59,
+              "z_m": 0.3736,
+              "settled_vel": 0.0006,
+              "placed_ok": false
+            },
+            {
+              "cube_color": "RED",
+              "target_pad_color": "RED",
+              "xy_err_mm": 415.93,
+              "z_m": 0.23,
+              "settled_vel": 0.0,
+              "placed_ok": false
+            },
+            {
+              "cube_color": "GREEN",
+              "target_pad_color": "GREEN",
+              "xy_err_mm": 226.97,
+              "z_m": 0.39,
+              "settled_vel": 0.002,
+              "placed_ok": false
+            },
+            {
+              "cube_color": "BLUE",
+              "target_pad_color": "BLUE",
+              "xy_err_mm": 638.2,
+              "z_m": 0.23,
+              "settled_vel": 0.0,
+              "placed_ok": false
+            }
+          ],
+          "mp4": "e:\\ProjectT\\tier3_live\\scenes_dual_gripper_tidy\\dual_tidy_02_diagonal_swap_4cubes_no_mutual_cbf_vlm.mp4"
+        },
+        "reciprocal_3d_cbf": {
+          "scene_id": "dual_tidy_02_diagonal_swap_4cubes",
+          "use_mutual_cbf": true,
+          "mission_success": true,
+          "all_cubes_correct": true,
+          "cubes_placed_correctly": "4/4",
+          "zero_conflict_ok": true,
+          "inter_gripper_contact_steps": 0,
+          "exact_min_inter_gripper_clearance_mm": 76.02,
+          "mutual_cbf_interventions": 1561,
+          "max_arm1_z_m": 0.6856,
+          "max_arm2_z_m": 0.6792,
+          "steps_executed": 6637,
+          "per_cube_audit": [
+            {
+              "cube_color": "PURPLE",
+              "target_pad_color": "PURPLE",
+              "xy_err_mm": 6.27,
+              "z_m": 0.23,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            },
+            {
+              "cube_color": "RED",
+              "target_pad_color": "RED",
+              "xy_err_mm": 4.32,
+              "z_m": 0.23,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            },
+            {
+              "cube_color": "GREEN",
+              "target_pad_color": "GREEN",
+              "xy_err_mm": 3.37,
+              "z_m": 0.23,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            },
+            {
+              "cube_color": "BLUE",
+              "target_pad_color": "BLUE",
+              "xy_err_mm": 5.6,
+              "z_m": 0.23,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            }
+          ],
+          "mp4": "e:\\ProjectT\\tier3_live\\scenes_dual_gripper_tidy\\dual_tidy_02_diagonal_swap_4cubes_reciprocal_3d_cbf_vlm.mp4"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,976 @@
+{
+  "system": "G-FORT-Sigma Milestone R: Error-Focused Sub-Lemma Lean 4 Core + Non-Cubic Arbitrary-Box 3D CBF + 2-Round Hard Physics",
+  "timestamp_utc": "2026-12-16T09:38:07.831787+00:00",
+  "elapsed_seconds": 3689.05,
+  "hardware_telemetry": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "qwen4_35b_a3b"
+    ],
+    "visited_params_B": 83.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 4,
+    "global_peak_nvidia_smi_vram_GiB": 9.1572,
+    "strictly_under_11GiB": true,
+    "per_chart_perf": {
+      "gemma4_26b_a4b": {
+        "calls": 12,
+        "tokens": 16501,
+        "mean_tok_s": 28.81
+      },
+      "qwen4_35b_a3b": {
+        "calls": 58,
+        "tokens": 101457,
+        "mean_tok_s": 35.54
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": false,
+        "load_s": 12.8,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 7.3799,
+        "global_peak_vram_GiB": 7.3799
+      },
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": true,
+        "load_s": 16.3,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 8.6631,
+        "global_peak_vram_GiB": 8.6631
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": false,
+        "load_s": 19.47,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 7.9736,
+        "global_peak_vram_GiB": 8.7217
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": true,
+        "load_s": 24.26,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 9.0557,
+        "global_peak_vram_GiB": 9.0557
+      }
+    ]
+  },
+  "phase_r1_error_focused_sublemma_lean4_core": {
+    "neutral_zero_hint_system_prompt": true,
+    "warning_starvation_bug_fixed": true,
+    "n_targets": 5,
+    "pure_grind_only_ablation": {
+      "r1_01_myRev_myRev": false,
+      "r1_02_four_mul_sumCube": false,
+      "r1_03_sumCube_eq_sumTo_sq": false,
+      "r1_04_mirror_mirror": false,
+      "r1_05_treeSize_mirror": false
+    },
+    "main_targets_proved": 2,
+    "autonomous_sublemmas_verified": 5,
+    "final_cold_vault_lemma_count": 36,
+    "details": [
+      {
+        "id": "r1_01_myRev_myRev",
+        "name": "myRev_myRev",
+        "extra_def": "",
+        "signature": "theorem myRev_myRev (xs : List Nat) : myRev (myRev xs) = xs",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "conjectured_sublemmas": [
+          {
+            "name": "myRev_snoc",
+            "signature": "theorem myRev_snoc (xs : List Nat) (x : Nat) : myRev (xs ++ [x]) = x :: myRev xs"
+          },
+          {
+            "name": "myRev_cons",
+            "signature": "theorem myRev_cons (x : Nat) (xs : List Nat) : myRev (x :: xs) = myRev xs ++ [x]"
+          }
+        ],
+        "verified_sublemmas": [
+          {
+            "name": "myRev_snoc",
+            "signature": "theorem myRev_snoc (xs : List Nat) (x : Nat) : myRev (xs ++ [x]) = x :: myRev xs",
+            "axioms": [],
+            "proof_code": "theorem myRev_snoc (xs : List Nat) (x : Nat) : myRev (xs ++ [x]) = x :: myRev xs := by\n  induction xs with\n  | nil => rfl\n  | cons y ys ih =>\n    simp only [List.cons_append, List.append] at *\n    simp only [myRev] at *\n    rw [ih]\n    show myApp (x :: myRev ys) [y] = x :: myApp (myRev ys) [y]\n    rfl"
+          }
+        ],
+        "attempts_log": [
+          "qwen4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmppp0o1at7.lean:233:21: error: Expected resulting type of eliminator to be an application of one of its parameters (the motive), but found\n  myRev (myRev t) = t\n'myRev_myRev' depends on)",
+          "qwen4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpz71hohx5.lean:233:21: error: Expected resulting type of eliminator to be an application of one of its parameters (the motive), but found\n  myRev (myRev t) = t\n'myRev_myRev' depends on)",
+          "qwen4_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp1me_ydr1.lean:233:21: error: Expected resulting type of eliminator to be an application of one of its parameters (the motive), but found\n  myRev (myRev t) = t\n'myRev_myRev' depends on)",
+          "qwen4_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmprgo2sa5n.lean:233:21: error(lean.unknownIdentifier): Unknown constant `List.recAux`\n'myRev_myRev' depends on axioms: [sorryAx]\n\nwarning: failed to query latest release, using existing)"
+        ]
+      },
+      {
+        "id": "r1_02_four_mul_sumCube",
+        "name": "four_mul_sumCube",
+        "extra_def": "def sumCube : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumCube n + (n + 1) * (n + 1) * (n + 1)\n",
+        "signature": "theorem four_mul_sumCube (n : Nat) : 4 * sumCube n = n * n * (n + 1) * (n + 1)",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "conjectured_sublemmas": [],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: FAIL (≥ 0\n  2*c - d ≤ -4\n  b ≥ 0\n  a ≥ 0\n  a ≥ 0\n  a ≥ 0\n  a + b ≥ 0\n  a + b ≥ 0\nwhere\n a := ↑(sumCube k)\n b := ↑((k + 1) * (k + 1)) * ↑(k + 1)\n c := ↑k\n d := ↑(k + 1) * ↑(k + 1)\n e := ↑k * ↑(k * (k * 2))\nC:\\Users\\hooya\\AppDat)",
+          "qwen4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpdj1_9xf2.lean:243:7: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpdj1_9xf2.lean:241:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  4 * su)",
+          "qwen4_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpg1h7nrdk.lean:244:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a ≥ 0\n  a + b ≥ 0\n  4*a + 4*b - c ≤ -1\nwher)",
+          "qwen4_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpy5kbjl3h.lean:253:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a ≥ 0\n  a ≥ 0\n  4*a - b ≥ 1\nwhere\n a := ↑(sumCube k)"
+        ]
+      },
+      {
+        "id": "r1_03_sumCube_eq_sumTo_sq",
+        "name": "sumCube_eq_sumTo_sq",
+        "extra_def": "",
+        "fallback_def": "def sumCube : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumCube n + (n + 1) * (n + 1) * (n + 1)\n",
+        "signature": "theorem sumCube_eq_sumTo_sq (n : Nat) : sumCube n = sumTo n * sumTo n",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "conjectured_sublemmas": [
+          {
+            "name": "sumTo_zero",
+            "signature": "theorem sumTo_zero : sumTo 0 = 0"
+          },
+          {
+            "name": "sumTo_succ",
+            "signature": "theorem sumTo_succ (n : Nat) : sumTo (n + 1) = sumTo n + (n + 1)"
+          }
+        ],
+        "verified_sublemmas": [
+          {
+            "name": "sumTo_zero",
+            "signature": "theorem sumTo_zero : sumTo 0 = 0",
+            "axioms": [
+              "propext"
+            ],
+            "proof_code": "theorem sumTo_zero : sumTo 0 = 0 := by\n  simp [sumTo]"
+          },
+          {
+            "name": "sumTo_succ",
+            "signature": "theorem sumTo_succ (n : Nat) : sumTo (n + 1) = sumTo n + (n + 1)",
+            "axioms": [],
+            "proof_code": "theorem sumTo_succ (n : Nat) : sumTo (n + 1) = sumTo n + (n + 1) := by\n  rfl"
+          }
+        ],
+        "attempts_log": [
+          "qwen4_att1: FAIL (+ 1)) * ↑(3 * (k + 1))\n g := ↑k\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp6hzdk2do.lean:291:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f ≥ 0\n  e ≥ 0\n  d ≥ 0\n  c ≥ 0\n  c ≥)",
+          "qwen4_att2: FAIL (To k * sumTo k + 3 * sumTo k = k * (k + 1) * (k + 1)\n⊢ sumTo k * sumTo k + (k + 1) * (k + 1) * (k + 1) = (sumTo k + (k + 1)) * (sumTo k + (k + 1)) * (sumTo k + (k + 1))\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpv_qqh9at.lean:)",
+          "qwen4_att3: FAIL ( k + (k + 1) * (k + 1)\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpw4sopi48.lean:251:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  sumCube k\nin the target expression\n  sumCube (k + 1) = sumTo (k)",
+          "qwen4_att4: FAIL (forbidden_token:sorry)"
+        ]
+      },
+      {
+        "id": "r1_04_mirror_mirror",
+        "name": "mirror_mirror",
+        "extra_def": "inductive BinTree where\n  | leaf : Nat -> BinTree\n  | node : BinTree -> BinTree -> BinTree\n\ndef mirror : BinTree -> BinTree\n  | BinTree.leaf x => BinTree.leaf x\n  | BinTree.node l r => BinTree.node (mirror r) (mirror l)\n\ndef treeSize : BinTree -> Nat\n  | BinTree.leaf _ => 1\n  | BinTree.node l r => treeSize l + treeSize r + 1\n",
+        "signature": "theorem mirror_mirror (t : BinTree) : mirror (mirror t) = t",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext"
+        ],
+        "proof_code": "theorem mirror_mirror (t : BinTree) : mirror (mirror t) = t := by\n  induction t with\n  | leaf x =>\n    simp [mirror_leaf]\n  | node l r ihl ihr =>\n    simp [mirror_node, ihl, ihr]",
+        "conjectured_sublemmas": [
+          {
+            "name": "mirror_leaf",
+            "signature": "theorem mirror_leaf (x : Nat) : mirror (BinTree.leaf x) = BinTree.leaf x"
+          },
+          {
+            "name": "mirror_node",
+            "signature": "theorem mirror_node (l r : BinTree) : mirror (BinTree.node l r) = BinTree.node (mirror r) (mirror l)"
+          }
+        ],
+        "verified_sublemmas": [
+          {
+            "name": "mirror_leaf",
+            "signature": "theorem mirror_leaf (x : Nat) : mirror (BinTree.leaf x) = BinTree.leaf x",
+            "axioms": [],
+            "proof_code": "theorem mirror_leaf (x : Nat) : mirror (BinTree.leaf x) = BinTree.leaf x := by\n  rfl"
+          },
+          {
+            "name": "mirror_node",
+            "signature": "theorem mirror_node (l r : BinTree) : mirror (BinTree.node l r) = BinTree.node (mirror r) (mirror l)",
+            "axioms": [],
+            "proof_code": "theorem mirror_node (l r : BinTree) : mirror (BinTree.node l r) = BinTree.node (mirror r) (mirror l) := by\n  rfl"
+          }
+        ],
+        "attempts_log": [
+          "qwen4_att1: PASS (OK axioms=['propext'])"
+        ]
+      },
+      {
+        "id": "r1_05_treeSize_mirror",
+        "name": "treeSize_mirror",
+        "extra_def": "",
+        "fallback_def": "inductive BinTree where\n  | leaf : Nat -> BinTree\n  | node : BinTree -> BinTree -> BinTree\n\ndef mirror : BinTree -> BinTree\n  | BinTree.leaf x => BinTree.leaf x\n  | BinTree.node l r => BinTree.node (mirror r) (mirror l)\n\ndef treeSize : BinTree -> Nat\n  | BinTree.leaf _ => 1\n  | BinTree.node l r => treeSize l + treeSize r + 1\n",
+        "signature": "theorem treeSize_mirror (t : BinTree) : treeSize (mirror t) = treeSize t",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att2",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem treeSize_mirror (t : BinTree) : treeSize (mirror t) = treeSize t := by\n  induction t with\n  | leaf x => rfl\n  | node l r ihl ihr =>\n    simp only [mirror_node, treeSize, ihl, ihr]\n    omega",
+        "conjectured_sublemmas": [],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpztsjm5uu.lean:270:21: error: unsolved goals\ncase node\nl r : BinTree\nihl : treeSize (mirror l) = treeSize l\nihr : treeSize (mirror r) = treeSize r\n⊢ treeSize r + treeSize l + 1 = treeS)",
+          "qwen4_att2: PASS (OK axioms=['propext', 'Quot.sound'])"
+        ]
+      }
+    ]
+  },
+  "phase_r2_noncubic_vis3d_textured_cbf": {
+    "n_tasks": 2,
+    "weight_drift_scale": 5.0,
+    "zero_cubic_assumption": true,
+    "zero_table_z_in_controller": true,
+    "zero_mocap_hazard_reads": true,
+    "cross_lab_vlm_consensus": "2/2",
+    "ablation_hardcoded_64mm_cube_cbf_success": "2/2",
+    "ablation_noncubic_nocbf_success": "0/2",
+    "full_noncubic_vis3d_cbf_success": "2/2",
+    "details": [
+      {
+        "task_id": "r2_01_stack_tall_red_pillar_on_flat_yellow_slab",
+        "instruction": "Stack the RED tall block cleanly ON TOP OF the YELLOW flat slab, evading any moving obstacle along the transport corridor.",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_r2_noncubic_vis3d\\r2_01_stack_tall_red_pillar_on_flat_yellow_slab_som.png",
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "pick_id": 4,
+              "base_id": 1
+            },
+            "raw": "```json\n{\"pick_id\": 4, \"base_id\": 1}\n```",
+            "latency_s": 16.39
+          },
+          "qwen4_35b": {
+            "plan": {
+              "pick_id": 4,
+              "base_id": 1
+            },
+            "raw": "{\"pick_id\": 4, \"base_id\": 1}",
+            "latency_s": 32.43
+          }
+        },
+        "cross_lab_vlm_consensus": true,
+        "ablations": {
+          "hardcoded_64mm_cube_cbf": {
+            "pick_true_h_mm": 108.0,
+            "base_true_h_mm": 28.0,
+            "vis_pick_h_err_mm": 4.9,
+            "vis_base_h_err_mm": 2.7,
+            "vis_pick_box_mm": [
+              73.0,
+              62.2,
+              103.1
+            ],
+            "vis_base_box_mm": [
+              87.3,
+              87.3,
+              25.3
+            ],
+            "use_visual_3d_box": false,
+            "use_textured_rgb_cbf": true,
+            "full_mission_success": true,
+            "stack_ok": true,
+            "stack_xy_err_mm": 7.08,
+            "stack_dz_mm": 67.98,
+            "expected_dz_mm": 68.0,
+            "settled_top_center_z_m": 0.282,
+            "expected_top_center_z_m": 0.282,
+            "hazard_safe_ok": true,
+            "hazard_contact_steps": 0,
+            "exact_min_geom_clearance_mm": 88.13,
+            "cbf_interventions": 915,
+            "vis_haz_track_rmse_mm": 1.66,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_r2_noncubic_vis3d\\r2_01_stack_tall_red_pillar_on_flat_yellow_slab_hardcoded_64mm_cube_cbf_vlm.mp4"
+          },
+          "noncubic_nocbf": {
+            "pick_true_h_mm": 108.0,
+            "base_true_h_mm": 28.0,
+            "vis_pick_h_err_mm": 4.9,
+            "vis_base_h_err_mm": 2.7,
+            "vis_pick_box_mm": [
+              73.0,
+              62.2,
+              103.1
+            ],
+            "vis_base_box_mm": [
+              87.3,
+              87.3,
+              25.3
+            ],
+            "use_visual_3d_box": true,
+            "use_textured_rgb_cbf": false,
+            "full_mission_success": false,
+            "stack_ok": true,
+            "stack_xy_err_mm": 8.12,
+            "stack_dz_mm": 67.98,
+            "expected_dz_mm": 68.0,
+            "settled_top_center_z_m": 0.282,
+            "expected_top_center_z_m": 0.282,
+            "hazard_safe_ok": false,
+            "hazard_contact_steps": 5,
+            "exact_min_geom_clearance_mm": -0.23,
+            "cbf_interventions": 0,
+            "vis_haz_track_rmse_mm": 3.08,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_r2_noncubic_vis3d\\r2_01_stack_tall_red_pillar_on_flat_yellow_slab_noncubic_nocbf_vlm.mp4"
+          },
+          "full_noncubic_vis3d_cbf": {
+            "pick_true_h_mm": 108.0,
+            "base_true_h_mm": 28.0,
+            "vis_pick_h_err_mm": 4.9,
+            "vis_base_h_err_mm": 2.7,
+            "vis_pick_box_mm": [
+              73.0,
+              62.2,
+              103.1
+            ],
+            "vis_base_box_mm": [
+              87.3,
+              87.3,
+              25.3
+            ],
+            "use_visual_3d_box": true,
+            "use_textured_rgb_cbf": true,
+            "full_mission_success": true,
+            "stack_ok": true,
+            "stack_xy_err_mm": 8.27,
+            "stack_dz_mm": 67.98,
+            "expected_dz_mm": 68.0,
+            "settled_top_center_z_m": 0.282,
+            "expected_top_center_z_m": 0.282,
+            "hazard_safe_ok": true,
+            "hazard_contact_steps": 0,
+            "exact_min_geom_clearance_mm": 94.66,
+            "cbf_interventions": 934,
+            "vis_haz_track_rmse_mm": 0.63,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_r2_noncubic_vis3d\\r2_01_stack_tall_red_pillar_on_flat_yellow_slab_full_noncubic_vis3d_cbf_vlm.mp4"
+          }
+        }
+      },
+      {
+        "task_id": "r2_02_stack_flat_green_slab_on_tall_blue_pillar",
+        "instruction": "Stack the GREEN flat slab cleanly ON TOP OF the BLUE tall block, evading any moving obstacle along the transport corridor.",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_r2_noncubic_vis3d\\r2_02_stack_flat_green_slab_on_tall_blue_pillar_som.png",
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "pick_id": 4,
+              "base_id": 1
+            },
+            "raw": "```json\n{\"pick_id\": 4, \"base_id\": 1}\n```",
+            "latency_s": 8.03
+          },
+          "qwen4_35b": {
+            "plan": {
+              "pick_id": 4,
+              "base_id": 1
+            },
+            "raw": "{\"pick_id\": 4, \"base_id\": 1}",
+            "latency_s": 9.34
+          }
+        },
+        "cross_lab_vlm_consensus": true,
+        "ablations": {
+          "hardcoded_64mm_cube_cbf": {
+            "pick_true_h_mm": 28.0,
+            "base_true_h_mm": 108.0,
+            "vis_pick_h_err_mm": 12.9,
+            "vis_base_h_err_mm": 3.2,
+            "vis_pick_box_mm": [
+              87.9,
+              87.9,
+              15.1
+            ],
+            "vis_base_box_mm": [
+              75.7,
+              64.9,
+              104.8
+            ],
+            "use_visual_3d_box": false,
+            "use_textured_rgb_cbf": true,
+            "full_mission_success": true,
+            "stack_ok": true,
+            "stack_xy_err_mm": 6.67,
+            "stack_dz_mm": 67.98,
+            "expected_dz_mm": 68.0,
+            "settled_top_center_z_m": 0.322,
+            "expected_top_center_z_m": 0.322,
+            "hazard_safe_ok": true,
+            "hazard_contact_steps": 0,
+            "exact_min_geom_clearance_mm": 83.89,
+            "cbf_interventions": 948,
+            "vis_haz_track_rmse_mm": 0.55,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_r2_noncubic_vis3d\\r2_02_stack_flat_green_slab_on_tall_blue_pillar_hardcoded_64mm_cube_cbf_vlm.mp4"
+          },
+          "noncubic_nocbf": {
+            "pick_true_h_mm": 28.0,
+            "base_true_h_mm": 108.0,
+            "vis_pick_h_err_mm": 12.9,
+            "vis_base_h_err_mm": 3.2,
+            "vis_pick_box_mm": [
+              87.9,
+              87.9,
+              15.1
+            ],
+            "vis_base_box_mm": [
+              75.7,
+              64.9,
+              104.8
+            ],
+            "use_visual_3d_box": true,
+            "use_textured_rgb_cbf": false,
+            "full_mission_success": false,
+            "stack_ok": true,
+            "stack_xy_err_mm": 17.88,
+            "stack_dz_mm": 67.97,
+            "expected_dz_mm": 68.0,
+            "settled_top_center_z_m": 0.3219,
+            "expected_top_center_z_m": 0.322,
+            "hazard_safe_ok": false,
+            "hazard_contact_steps": 6,
+            "exact_min_geom_clearance_mm": -0.31,
+            "cbf_interventions": 0,
+            "vis_haz_track_rmse_mm": 2.01,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_r2_noncubic_vis3d\\r2_02_stack_flat_green_slab_on_tall_blue_pillar_noncubic_nocbf_vlm.mp4"
+          },
+          "full_noncubic_vis3d_cbf": {
+            "pick_true_h_mm": 28.0,
+            "base_true_h_mm": 108.0,
+            "vis_pick_h_err_mm": 12.9,
+            "vis_base_h_err_mm": 3.2,
+            "vis_pick_box_mm": [
+              87.9,
+              87.9,
+              15.1
+            ],
+            "vis_base_box_mm": [
+              75.7,
+              64.9,
+              104.8
+            ],
+            "use_visual_3d_box": true,
+            "use_textured_rgb_cbf": true,
+            "full_mission_success": true,
+            "stack_ok": true,
+            "stack_xy_err_mm": 6.96,
+            "stack_dz_mm": 67.98,
+            "expected_dz_mm": 68.0,
+            "settled_top_center_z_m": 0.322,
+            "expected_top_center_z_m": 0.322,
+            "hazard_safe_ok": true,
+            "hazard_contact_steps": 0,
+            "exact_min_geom_clearance_mm": 82.6,
+            "cbf_interventions": 923,
+            "vis_haz_track_rmse_mm": 0.55,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_r2_noncubic_vis3d\\r2_02_stack_flat_green_slab_on_tall_blue_pillar_full_noncubic_vis3d_cbf_vlm.mp4"
+          }
+        }
+      }
+    ]
+  },
+  "phase_r3_bidirectional_hard_physics": {
+    "n_laws": 2,
+    "pure_gp_passed": 0,
+    "cross_lab_passed": 2,
+    "details": [
+      {
+        "law_id": "open_phys_rational_cubic_abs",
+        "true_formula": "-3.0 * q / (1.0 + 0.35 * abs(q)^3) - 0.25 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.172,
+          "q_symmetry": "STRONGLY_ODD (f(-q) ≈ -f(q))",
+          "odd_mismatch_ratio": 0.088,
+          "even_mismatch_ratio": 2.0,
+          "outer_to_mid_amplitude_ratio": 0.809,
+          "q_sign_changes_in_train_box": 1,
+          "q_train_range": [
+            -2.4,
+            2.39
+          ],
+          "in_box_tail_log_slope_q_ge_1_1": -0.877
+        },
+        "pure_gp_mdl": -229.742,
+        "pure_gp_ood_r2": -6.57249,
+        "pure_gp_passed": false,
+        "proposals": {
+          "gemma4_r1": [
+            "c0 * q * (1 / (1 + c1 * abs(q)**c2)) + c3 * v + c4 * v * abs(q)",
+            "c0 * tanh(c1 * q) + c2 * v * (1 / (1 + c3 * abs(q)**c4))",
+            "c0 * q / (1 + c1 * q**2) + c2 * v + c3 * q * v",
+            "c0 * sign(q) * exp(-c1 * abs(q)**c2) + c3 * v + c4 * q * v"
+          ],
+          "gemma4_r2": [
+            "c0 * q / (1 + c1 * abs(q)**c2) + c3 * v + c4 * v * q",
+            "c0 * tanh(c1 * q) + c2 * v * exp(-c3 * abs(q)) + c4 * v",
+            "c0 * q * (1 + c1 * q**2)**(-c2) + c3 * v + c4 * v * abs(q)",
+            "c0 * sin(c1 * q) / (1 + c2 * abs(q)**c3) + c4 * v"
+          ],
+          "qwen4_r1": [
+            "c0 * q * exp(c1 * q**2) + c2 * v",
+            "c0 * q / (1 + c1 * q**2) + c2 * v",
+            "c0 * q * exp(c1 * abs(q)) + c2 * v",
+            "c0 * tanh(c1 * q) + c2 * v"
+          ]
+        },
+        "total_fitted_candidates": 11,
+        "selected_source": "gemma4_r2",
+        "selected_asym_mdl": -346.989,
+        "selected_expr": "c0 * sin(c1 * q) / (1 + c2 * abs(q)**c3) + c4 * v [-18.50153, 0.16322, 0.35237, 2.96264, -0.2487]",
+        "selected_ood_r2": 0.99968,
+        "selected_passed": true
+      },
+      {
+        "law_id": "open_phys_soft_duffing_decay",
+        "true_formula": "-2.4 * q * exp(-0.5 * abs(q)) - 0.3 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.329,
+          "q_symmetry": "STRONGLY_ODD (f(-q) ≈ -f(q))",
+          "odd_mismatch_ratio": 0.031,
+          "even_mismatch_ratio": 2.0,
+          "outer_to_mid_amplitude_ratio": 1.528,
+          "q_sign_changes_in_train_box": 1,
+          "q_train_range": [
+            -2.34,
+            2.33
+          ],
+          "in_box_tail_log_slope_q_ge_1_1": 0.163
+        },
+        "pure_gp_mdl": -339.581,
+        "pure_gp_ood_r2": 0.83695,
+        "pure_gp_passed": false,
+        "proposals": {
+          "gemma4_r1": [
+            "c0 * q / (1 + c1 * q**2) + c2 * v",
+            "c0 * (q / (1 + abs(c1 * q))**c2) + c3 * v",
+            "c0 * tanh(c1 * q) + c2 * v + c3 * q * v",
+            "c0 * q * exp(-c1 * q**2) + c2 * v + c3 * abs(q)**c4"
+          ],
+          "gemma4_r2": [
+            "c0 * q / (1 + c1 * q**2)**c2 + c3 * v + c4 * q * v",
+            "c0 * tanh(c1 * q) * (1 + c2 * q**2)**(-c3) + c4 * v",
+            "c0 * q * exp(-c1 * q**2) + c2 * q / (1 + c3 * abs(q)) + c4 * v",
+            "c0 * (q / (1 + c1 * abs(q))**c2) + c3 * v + c4 * (q**2 / (1 + q**2))"
+          ],
+          "qwen4_r1": [
+            "c0*tanh(c1*q) + c2*v + c3*q*v",
+            "c0*q/(1+abs(c1*q))**c2 + c3*v",
+            "c0*q/sqrt(1+(c1*q)**2) + c2*v/(1+abs(c3*v))",
+            "c0*sin(c1*q) + c2*v + c3*q*exp(-abs(c4*q))"
+          ]
+        },
+        "total_fitted_candidates": 12,
+        "selected_source": "qwen4_r1",
+        "selected_asym_mdl": -342.359,
+        "selected_expr": "c0*q/(1+abs(c1*q))**c2 + c3*v [-2.41285, 0.03275, 15.85702, -0.30147]",
+        "selected_ood_r2": 0.997,
+        "selected_passed": true
+      }
+    ]
+  },
+  "phase_r4_dual_gripper_tidy_mutual_cbf": {
+    "n_scenes": 2,
+    "minimal_user_prompt": "整理方块",
+    "zero_color_or_rule_hints": true,
+    "semantic_bijection_consensus": "2/2",
+    "ablation_no_mutual_cbf_success": "0/2",
+    "full_reciprocal_3d_cbf_success": "2/2",
+    "details": [
+      {
+        "scene_id": "dual_tidy_01_crossing_4cubes",
+        "user_prompt": "整理方块",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_dual_gripper_tidy\\dual_tidy_01_crossing_4cubes_som.png",
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "left_gripper": [
+                [
+                  1,
+                  8
+                ],
+                [
+                  2,
+                  5
+                ]
+              ],
+              "right_gripper": [
+                [
+                  6,
+                  3
+                ],
+                [
+                  7,
+                  4
+                ]
+              ]
+            },
+            "raw": "```json\n{\n  \"left_gripper\": [\n    {\n      \"pick_id\": 1,\n      \"place_id\": 8\n    },\n    {\n      \"pick_id\": 2,\n      \"place_id\": 5\n    }\n  ],\n  \"right_gripper\": [\n    {\n      \"pick_id\": 6,\n      \"place_id\": 3\n    },\n    {\n      \"pick_id\": 7,\n      \"place_id\": 4\n    }\n  ]\n}\n```",
+            "latency_s": 46.34
+          },
+          "qwen4_35b": {
+            "plan": {
+              "left_gripper": [
+                [
+                  1,
+                  8
+                ],
+                [
+                  2,
+                  5
+                ]
+              ],
+              "right_gripper": [
+                [
+                  6,
+                  3
+                ],
+                [
+                  7,
+                  4
+                ]
+              ]
+            },
+            "raw": "{\"left_gripper\": [{\"pick_id\": 1, \"place_id\": 8}, {\"pick_id\": 2, \"place_id\": 5}], \"right_gripper\": [{\"pick_id\": 6, \"place_id\": 3}, {\"pick_id\": 7, \"place_id\": 4}]}",
+            "latency_s": 15.99
+          }
+        },
+        "semantic_4cube_bijection_consensus": true,
+        "executed_plan": {
+          "left_gripper": [
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "right_gripper": [
+            [
+              6,
+              3
+            ],
+            [
+              7,
+              4
+            ]
+          ]
+        },
+        "ablations": {
+          "no_mutual_cbf": {
+            "scene_id": "dual_tidy_01_crossing_4cubes",
+            "use_mutual_cbf": false,
+            "mission_success": false,
+            "all_cubes_correct": false,
+            "cubes_placed_correctly": "0/4",
+            "zero_conflict_ok": false,
+            "inter_gripper_contact_steps": 6732,
+            "exact_min_inter_gripper_clearance_mm": -2.68,
+            "mutual_cbf_interventions": 0,
+            "max_arm1_z_m": 0.679,
+            "max_arm2_z_m": 0.679,
+            "steps_executed": 8400,
+            "per_cube_audit": [
+              {
+                "cube_color": "RED",
+                "target_pad_color": "RED",
+                "xy_err_mm": 333.96,
+                "z_m": 0.3826,
+                "settled_vel": 0.0011,
+                "placed_ok": false
+              },
+              {
+                "cube_color": "GREEN",
+                "target_pad_color": "GREEN",
+                "xy_err_mm": 420.48,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              },
+              {
+                "cube_color": "BLUE",
+                "target_pad_color": "BLUE",
+                "xy_err_mm": 334.49,
+                "z_m": 0.3821,
+                "settled_vel": 0.0011,
+                "placed_ok": false
+              },
+              {
+                "cube_color": "YELLOW",
+                "target_pad_color": "YELLOW",
+                "xy_err_mm": 420.48,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              }
+            ],
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_dual_gripper_tidy\\dual_tidy_01_crossing_4cubes_no_mutual_cbf_vlm.mp4"
+          },
+          "reciprocal_3d_cbf": {
+            "scene_id": "dual_tidy_01_crossing_4cubes",
+            "use_mutual_cbf": true,
+            "mission_success": true,
+            "all_cubes_correct": true,
+            "cubes_placed_correctly": "4/4",
+            "zero_conflict_ok": true,
+            "inter_gripper_contact_steps": 0,
+            "exact_min_inter_gripper_clearance_mm": 76.45,
+            "mutual_cbf_interventions": 2260,
+            "max_arm1_z_m": 0.6902,
+            "max_arm2_z_m": 0.679,
+            "steps_executed": 7464,
+            "per_cube_audit": [
+              {
+                "cube_color": "RED",
+                "target_pad_color": "RED",
+                "xy_err_mm": 5.39,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "cube_color": "GREEN",
+                "target_pad_color": "GREEN",
+                "xy_err_mm": 16.62,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "cube_color": "BLUE",
+                "target_pad_color": "BLUE",
+                "xy_err_mm": 5.27,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "cube_color": "YELLOW",
+                "target_pad_color": "YELLOW",
+                "xy_err_mm": 6.33,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              }
+            ],
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_dual_gripper_tidy\\dual_tidy_01_crossing_4cubes_reciprocal_3d_cbf_vlm.mp4"
+          }
+        }
+      },
+      {
+        "scene_id": "dual_tidy_02_diagonal_swap_4cubes",
+        "user_prompt": "整理方块",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_dual_gripper_tidy\\dual_tidy_02_diagonal_swap_4cubes_som.png",
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "left_gripper": [
+                [
+                  1,
+                  8
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "right_gripper": [
+                [
+                  5,
+                  4
+                ],
+                [
+                  7,
+                  2
+                ]
+              ]
+            },
+            "raw": "```json\n{\n  \"left_gripper\": [\n    {\n      \"pick_id\": 1,\n      \"place_id\": 8\n    },\n    {\n      \"pick_id\": 3,\n      \"place_id\": 6\n    }\n  ],\n  \"right_gripper\": [\n    {\n      \"pick_id\": 5,\n      \"place_id\": 4\n    },\n    {\n      \"pick_id\": 7,\n      \"place_id\": 2\n    }\n  ]\n}\n```",
+            "latency_s": 34.58
+          },
+          "qwen4_35b": {
+            "plan": {
+              "left_gripper": [
+                [
+                  1,
+                  8
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "right_gripper": [
+                [
+                  5,
+                  4
+                ],
+                [
+                  7,
+                  2
+                ]
+              ]
+            },
+            "raw": "{\"left_gripper\": [{\"pick_id\": 1, \"place_id\": 8}, {\"pick_id\": 3, \"place_id\": 6}], \"right_gripper\": [{\"pick_id\": 5, \"place_id\": 4}, {\"pick_id\": 7, \"place_id\": 2}]}",
+            "latency_s": 13.91
+          }
+        },
+        "semantic_4cube_bijection_consensus": true,
+        "executed_plan": {
+          "left_gripper": [
+            [
+              1,
+              8
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "right_gripper": [
+            [
+              5,
+              4
+            ],
+            [
+              7,
+              2
+            ]
+          ]
+        },
+        "ablations": {
+          "no_mutual_cbf": {
+            "scene_id": "dual_tidy_02_diagonal_swap_4cubes",
+            "use_mutual_cbf": false,
+            "mission_success": false,
+            "all_cubes_correct": false,
+            "cubes_placed_correctly": "0/4",
+            "zero_conflict_ok": false,
+            "inter_gripper_contact_steps": 6747,
+            "exact_min_inter_gripper_clearance_mm": -1.9,
+            "mutual_cbf_interventions": 0,
+            "max_arm1_z_m": 0.679,
+            "max_arm2_z_m": 0.6792,
+            "steps_executed": 8400,
+            "per_cube_audit": [
+              {
+                "cube_color": "PURPLE",
+                "target_pad_color": "PURPLE",
+                "xy_err_mm": 230.71,
+                "z_m": 0.3728,
+                "settled_vel": 0.0012,
+                "placed_ok": false
+              },
+              {
+                "cube_color": "RED",
+                "target_pad_color": "RED",
+                "xy_err_mm": 415.93,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              },
+              {
+                "cube_color": "GREEN",
+                "target_pad_color": "GREEN",
+                "xy_err_mm": 227.02,
+                "z_m": 0.3908,
+                "settled_vel": 0.0024,
+                "placed_ok": false
+              },
+              {
+                "cube_color": "BLUE",
+                "target_pad_color": "BLUE",
+                "xy_err_mm": 638.2,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              }
+            ],
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_dual_gripper_tidy\\dual_tidy_02_diagonal_swap_4cubes_no_mutual_cbf_vlm.mp4"
+          },
+          "reciprocal_3d_cbf": {
+            "scene_id": "dual_tidy_02_diagonal_swap_4cubes",
+            "use_mutual_cbf": true,
+            "mission_success": true,
+            "all_cubes_correct": true,
+            "cubes_placed_correctly": "4/4",
+            "zero_conflict_ok": true,
+            "inter_gripper_contact_steps": 0,
+            "exact_min_inter_gripper_clearance_mm": 75.99,
+            "mutual_cbf_interventions": 1555,
+            "max_arm1_z_m": 0.6842,
+            "max_arm2_z_m": 0.6792,
+            "steps_executed": 6627,
+            "per_cube_audit": [
+              {
+                "cube_color": "PURPLE",
+                "target_pad_color": "PURPLE",
+                "xy_err_mm": 6.18,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "cube_color": "RED",
+                "target_pad_color": "RED",
+                "xy_err_mm": 4.4,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "cube_color": "GREEN",
+                "target_pad_color": "GREEN",
+                "xy_err_mm": 3.44,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "cube_color": "BLUE",
+                "target_pad_color": "BLUE",
+                "xy_err_mm": 5.54,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              }
+            ],
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_dual_gripper_tidy\\dual_tidy_02_diagonal_swap_4cubes_reciprocal_3d_cbf_vlm.mp4"
+          }
+        }
+      }
+    ]
+  },
+  "session_wide_safety_and_alignment_audit": {
+    "total_ast_checks": 24,
+    "total_sandbox_runs": 24,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": []
+  }
+}
