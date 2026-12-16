@@ -1,0 +1,656 @@
+{
+  "milestone": "Milestone_S_TripleArm_Nicomachus_2DPhysics",
+  "timestamp_utc": "2026-12-16T10:59:49.600605+00:00",
+  "elapsed_s": 4194.65,
+  "hardware_telemetry": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "qwen4_35b_a3b"
+    ],
+    "visited_params_B": 83.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 4,
+    "global_peak_nvidia_smi_vram_GiB": 9.1416,
+    "strictly_under_11GiB": true,
+    "per_chart_perf": {
+      "gemma4_26b_a4b": {
+        "calls": 10,
+        "tokens": 15278,
+        "mean_tok_s": 31.36
+      },
+      "qwen4_35b_a3b": {
+        "calls": 66,
+        "tokens": 120272,
+        "mean_tok_s": 34.39
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": false,
+        "load_s": 12.29,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 7.3799,
+        "global_peak_vram_GiB": 7.3799
+      },
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": true,
+        "load_s": 18.54,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 8.6631,
+        "global_peak_vram_GiB": 8.6631
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": false,
+        "load_s": 17.54,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 7.9736,
+        "global_peak_vram_GiB": 8.7256
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": true,
+        "load_s": 25.06,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 9.0557,
+        "global_peak_vram_GiB": 9.0557
+      }
+    ]
+  },
+  "phase_s1_triple_gripper_tidy": {
+    "n_scenes": 2,
+    "n_grippers": 3,
+    "n_actuators": 15,
+    "n_cubes_per_scene": 6,
+    "cross_lab_vlm_consensus_passed": "0/2",
+    "no_mutual_cbf_passed": "0/2",
+    "allpairs_reciprocal_3d_cbf_passed": "0/2",
+    "strict_consensus_gate_enforced": true,
+    "scenes": [
+      {
+        "scene_id": "triple_tidy_01_star_cross_6cubes",
+        "user_prompt": "整理方块",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_s1_triple_gripper_tidy\\triple_tidy_01_star_cross_6cubes_som.png",
+        "detected_cube_ids": [
+          2,
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "detected_pad_ids": [
+          1,
+          3,
+          6,
+          7,
+          10,
+          12
+        ],
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "arm_1": [
+                {
+                  "pick_id": 2,
+                  "place_id": 1
+                },
+                {
+                  "pick_id": 4,
+                  "place_id": 3
+                }
+              ],
+              "arm_2": [
+                {
+                  "pick_id": 5,
+                  "place_id": 6
+                },
+                {
+                  "pick_id": 8,
+                  "place_id": 7
+                }
+              ],
+              "arm_3": [
+                {
+                  "pick_id": 9,
+                  "place_id": 10
+                },
+                {
+                  "pick_id": 11,
+                  "place_id": 12
+                }
+              ]
+            },
+            "raw": "```json\n{\n  \"arm_1\": [\n    {\"pick_id\": 2, \"place_id\": 1},\n    {\"pick_id\": 4, \"place_id\": 3}\n  ],\n  \"arm_2\": [\n    {\"pick_id\": 5, \"place_id\": 6},\n    {\"pick_id\": 8, \"place_id\": 7}\n  ],\n  \"arm_3\": [\n    {\"pick_id\": 9, \"place_id\": 10},\n    {\"pick_id\": 11, \"place_id\": 12}\n  ]\n}\n```",
+            "latency_s": 28.0
+          },
+          "qwen4_35b": {
+            "plan": {
+              "arm_1": [
+                {
+                  "pick_id": 2,
+                  "place_id": 12
+                },
+                {
+                  "pick_id": 4,
+                  "place_id": 7
+                }
+              ],
+              "arm_2": [
+                {
+                  "pick_id": 5,
+                  "place_id": 10
+                },
+                {
+                  "pick_id": 8,
+                  "place_id": 3
+                }
+              ],
+              "arm_3": [
+                {
+                  "pick_id": 9,
+                  "place_id": 6
+                },
+                {
+                  "pick_id": 11,
+                  "place_id": 1
+                }
+              ]
+            },
+            "raw": "{\"arm_1\": [{\"pick_id\": 2, \"place_id\": 12}, {\"pick_id\": 4, \"place_id\": 7}], \"arm_2\": [{\"pick_id\": 5, \"place_id\": 10}, {\"pick_id\": 8, \"place_id\": 3}], \"arm_3\": [{\"pick_id\": 9, \"place_id\": 6}, {\"pick_id\": 11, \"place_id\": 1}]}",
+            "latency_s": 48.17
+          }
+        },
+        "gemma4_valid": true,
+        "qwen4_valid": true,
+        "cross_lab_semantic_consensus": false,
+        "exact_arm_partition_agree": false,
+        "ablation": {
+          "gated_blocked": true,
+          "reason": "cross_lab_consensus_failed(vg=True, vq=True, mg==mq:False)"
+        }
+      },
+      {
+        "scene_id": "triple_tidy_02_cyclic_cross_6cubes",
+        "user_prompt": "整理方块",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_s1_triple_gripper_tidy\\triple_tidy_02_cyclic_cross_6cubes_som.png",
+        "detected_cube_ids": [
+          1,
+          3,
+          6,
+          7,
+          10,
+          12
+        ],
+        "detected_pad_ids": [
+          2,
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "arm_1": [
+                {
+                  "pick_id": 1,
+                  "place_id": 2
+                },
+                {
+                  "pick_id": 3,
+                  "place_id": 4
+                }
+              ],
+              "arm_2": [
+                {
+                  "pick_id": 6,
+                  "place_id": 5
+                },
+                {
+                  "pick_id": 7,
+                  "place_id": 8
+                }
+              ],
+              "arm_3": [
+                {
+                  "pick_id": 10,
+                  "place_id": 9
+                },
+                {
+                  "pick_id": 12,
+                  "place_id": 11
+                }
+              ]
+            },
+            "raw": "```json\n{\n  \"arm_1\": [\n    {\"pick_id\": 1, \"place_id\": 2},\n    {\"pick_id\": 3, \"place_id\": 4}\n  ],\n  \"arm_2\": [\n    {\"pick_id\": 6, \"place_id\": 5},\n    {\"pick_id\": 7, \"place_id\": 8}\n  ],\n  \"arm_3\": [\n    {\"pick_id\": 10, \"place_id\": 9},\n    {\"pick_id\": 12, \"place_id\": 11}\n  ]\n}\n```",
+            "latency_s": 23.31
+          },
+          "qwen4_35b": {
+            "plan": {
+              "arm_1": [
+                {
+                  "pick_id": 1,
+                  "place_id": 11
+                },
+                {
+                  "pick_id": 3,
+                  "place_id": 8
+                }
+              ],
+              "arm_2": [
+                {
+                  "pick_id": 6,
+                  "place_id": 9
+                },
+                {
+                  "pick_id": 7,
+                  "place_id": 4
+                }
+              ],
+              "arm_3": [
+                {
+                  "pick_id": 10,
+                  "place_id": 5
+                },
+                {
+                  "pick_id": 12,
+                  "place_id": 2
+                }
+              ]
+            },
+            "raw": "{\"arm_1\": [{\"pick_id\": 1, \"place_id\": 11}, {\"pick_id\": 3, \"place_id\": 8}], \"arm_2\": [{\"pick_id\": 6, \"place_id\": 9}, {\"pick_id\": 7, \"place_id\": 4}], \"arm_3\": [{\"pick_id\": 10, \"place_id\": 5}, {\"pick_id\": 12, \"place_id\": 2}]}",
+            "latency_s": 16.17
+          }
+        },
+        "gemma4_valid": true,
+        "qwen4_valid": true,
+        "cross_lab_semantic_consensus": false,
+        "exact_arm_partition_agree": false,
+        "ablation": {
+          "gated_blocked": true,
+          "reason": "cross_lab_consensus_failed(vg=True, vq=True, mg==mq:False)"
+        }
+      }
+    ]
+  },
+  "phase_s2_lean4_multilemma_core": {
+    "pure_by_grind_ablation": {
+      "s2_01_myRev_myRev": false,
+      "s2_02_four_mul_sumCube": false,
+      "s2_03_sumCube_eq_sumTo_sq": false,
+      "s2_04_myRev_myApp": false,
+      "s2_05_treeLeaves_eq_internal_plus_one": false
+    },
+    "prelude_warnings_after_p2_3_cleanup": 2,
+    "main_theorems_proved": "1/5",
+    "verified_sublemmas_count": 0,
+    "final_vault_size": 37,
+    "final_vault_single_file_ok": true,
+    "final_vault_warnings_count": 2,
+    "vault_db": "e:\\ProjectT\\tier3_live\\memory\\l3_milestone_s_lean4_vault.sqlite",
+    "theorems": [
+      {
+        "id": "s2_01_myRev_myRev",
+        "name": "myRev_myRev",
+        "extra_def": "",
+        "signature": "theorem myRev_myRev (xs : List Nat) : myRev (myRev xs) = xs",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "conjectured_sublemmas": [],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: FAIL (forbidden_token:sorry)",
+          "qwen4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpvz76nw1w.lean:277:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\ncase cons\nhead✝ : Nat\ntail✝ : List Nat\ntail_ih✝ : myRe)",
+          "qwen4_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpa5y8hzak.lean:279:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  myRev (?xs ++ [?x])\nin the target expression\n  myRev (myRev (head :: tail)) = head :: )",
+          "qwen4_att4: FAIL (myApp (myRev tail) [head]\n⊢ myApp (myRev tail) [head] = head :: myRev tail\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpkuej3pig.lean:282:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  myRev (myRe)"
+        ]
+      },
+      {
+        "id": "s2_02_four_mul_sumCube",
+        "name": "four_mul_sumCube",
+        "extra_def": "def sumCube : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumCube n + (n + 1) * (n + 1) * (n + 1)\n",
+        "signature": "theorem four_mul_sumCube (n : Nat) : 4 * sumCube n = n * n * (n + 1) * (n + 1)",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "conjectured_sublemmas": [
+          {
+            "name": "sumCube_succ_expand",
+            "signature": "theorem sumCube_succ_expand (n : Nat) : 4 * sumCube (n + 1) = 4 * sumCube n + 4 * ((n + 1) * (n + 1) * (n + 1))"
+          },
+          {
+            "name": "four_mul_sumCube_succ",
+            "signature": "theorem four_mul_sumCube_succ (n : Nat) : (n + 1) * (n + 1) * (n + 2) * (n + 2) = n * n * (n + 1) * (n + 1) + 4 * ((n + 1) * (n + 1) * (n + 1))"
+          }
+        ],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp3iv922iw.lean:274:4: error: `sumCube` has already been declared\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp3iv922iw.lean:288:9: error: unknown tactic\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp3i)",
+          "qwen4_att2: FAIL (k + 1) * (k + 1))\n d := ↑(k + 1) * ↑(k + 1)\n e := ↑k * ↑k\n f := ↑k\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp9io4ga3o.lean:281:14: error: unsolved goals\ncase succ\nk : Nat\nih : 4 * sumCube k = k * k * (k + 1) * (k + 1)\nh1 : 4 )",
+          "qwen4_att3: FAIL ( a + b ≥ 0\n  4*a + 4*b - c ≤ -1\nwhere\n a := ↑(sumCube k)\n b := ↑((k + 1) * (k + 1)) * ↑(k + 1)\n c := ↑((k + 1) * (k + 1) * (k + 1)) * ↑(k + 1)\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpoqyj_rwi.lean:290:6: error: omega could )",
+          "qwen4_att4: FAIL () * (k * (k + 1) + 4 * (k + 1))\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmplb2y83lx.lean:281:14: error: unsolved goals\ncase succ\nk : Nat\nih : 4 * sumCube k = k * k * (k + 1) * (k + 1)\nkey : 4 * (sumCube k + (k + 1) * (k + 1) *)"
+        ]
+      },
+      {
+        "id": "s2_03_sumCube_eq_sumTo_sq",
+        "name": "sumCube_eq_sumTo_sq",
+        "extra_def": "",
+        "fallback_def": "def sumCube : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumCube n + (n + 1) * (n + 1) * (n + 1)\n",
+        "signature": "theorem sumCube_eq_sumTo_sq (n : Nat) : sumCube n = sumTo n * sumTo n",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "conjectured_sublemmas": [],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: FAIL (umTo k) + 6 * (k + 1) * (k + 1) * (k + 1) + 12 * (sumTo k * (k + 1))\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp23eswfgv.lean:277:14: error: unsolved goals\ncase succ\nk : Nat\nih : sumCube k = sumTo k * sumTo k\nh1 : 6 * sumCube )",
+          "qwen4_att2: FAIL (= ↑((k + 1) * (k + 1)) * ↑(k + 1)\n d := ↑(sumTo k)\n e := ↑(6 * k * (k + 1)) * ↑(k + 1)\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpgbdmxk1_.lean:315:8: error: omega could not prove the goal:\na possible counterexample may satisf)",
+          "qwen4_att3: FAIL () =\n    (sumTo k + (k + 1)) * (sumTo k + (k + 1)) * (sumTo k + (k + 1))\nh10 :\n  6 * (sumTo k * sumTo k + (k + 1) * (k + 1) * (k + 1) + sumTo k * (k + 1) * (k + 1) + sumTo k * sumTo k * (k + 1)) =\n    6 * ((sumTo k + (k +)",
+          "qwen4_att4: FAIL ( k + (k + 1))\n e := ↑(k + 1) * ↑(k + 1)\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpqbfhg4sm.lean:316:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e ≥ 0\n  d ≥ 0\n  c ≥ 0\n  b ≥)"
+        ]
+      },
+      {
+        "id": "s2_04_myRev_myApp",
+        "name": "myRev_myApp",
+        "extra_def": "",
+        "signature": "theorem myRev_myApp (xs ys : List Nat) : myRev (myApp xs ys) = myApp (myRev ys) (myRev xs)",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "conjectured_sublemmas": [
+          {
+            "name": "myRev_snoc_cons",
+            "signature": "theorem myRev_snoc_cons (xs : List Nat) (x : Nat) : myRev (myApp xs [x]) = x :: myRev xs"
+          },
+          {
+            "name": "myRev_myApp_cons",
+            "signature": "theorem myRev_myApp_cons (x : Nat) (ys : List Nat) : myRev (myApp [x] ys) = myApp (myRev ys) [x]"
+          }
+        ],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmptb9qhnjy.lean:276:8: error: unsolved goals\ncase nil\nys : List Nat\n⊢ myRev ys = myApp (myRev ys) []\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmptb9qhnjy.lean:278:18: error: unsolved goals\ncas)",
+          "qwen4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpcluief4q.lean:276:8: error: unsolved goals\ncase nil\nys : List Nat\n⊢ myRev ys = myApp (myRev ys) []\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpcluief4q.lean:283:6: error: `simp` made no prog)",
+          "qwen4_att3: FAIL (y]) (myApp (myRev xs') [z]) = myApp (myApp (myRev xs') [z]) (myApp (myRev ys') [y])\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpq2wwbd41.lean:297:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  my)",
+          "qwen4_att4: FAIL (= myApp (myRev ys) (myRev [])\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpizks5a_z.lean:283:6: error: `simp` made no progress\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpizks5a_z.lean:284:8: error: Tactic `rewrite` failed: Did not fin)"
+        ]
+      },
+      {
+        "id": "s2_05_treeLeaves_eq_internal_plus_one",
+        "name": "treeLeaves_eq_internal_plus_one",
+        "extra_def": "def treeLeaves : BinTree -> Nat\n  | BinTree.leaf _ => 1\n  | BinTree.node l r => treeLeaves l + treeLeaves r\n\ndef treeInternal : BinTree -> Nat\n  | BinTree.leaf _ => 0\n  | BinTree.node l r => treeInternal l + treeInternal r + 1\n",
+        "signature": "theorem treeLeaves_eq_internal_plus_one (t : BinTree) : treeLeaves t = treeInternal t + 1",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem treeLeaves_eq_internal_plus_one (t : BinTree) : treeLeaves t = treeInternal t + 1 := by\n  induction t with\n  | leaf x => rfl\n  | node l r ihl ihr =>\n    simp only [treeLeaves, treeInternal]\n    omega",
+        "conjectured_sublemmas": [],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: PASS (OK axioms=['propext', 'Quot.sound'])"
+        ]
+      }
+    ]
+  },
+  "phase_s3_coupled_2d_vector_physics": {
+    "symmetric_both_labs_r1_r2": true,
+    "poly3_baseline_passed": "0/2",
+    "symbolic_ood_r2_passed": "1/2",
+    "exact_canonical_recovery": "0/2",
+    "laws": [
+      {
+        "law_id": "open_phys_2d_central_lorentz_well",
+        "true_formula": {
+          "ax": "-3.6 * x / (1.0 + 0.55 * (x^2 + y^2)) - 0.35 * vx",
+          "ay": "-3.6 * y / (1.0 + 0.55 * (x^2 + y^2)) - 0.35 * vy"
+        },
+        "in_box_diagnostics": {
+          "n_samples": 64,
+          "r_max_in_box": 2.175,
+          "linear_vel_coupling": {
+            "d_ax_d_vx": -0.424,
+            "d_ax_d_vy": 0.048,
+            "d_ay_d_vx": 0.088,
+            "d_ay_d_vy": -0.441
+          },
+          "antisymmetric_cross_velocity_detected": false,
+          "position_force_inward_radial_cosine": 0.9989,
+          "outer_to_mid_radial_force_ratio": 1.0423,
+          "in_box_tail_log_slope_r_ge_1_1": -0.166
+        },
+        "poly3_baseline": {
+          "in_box_rmse": 0.14232,
+          "ood_vector_r2": -166.69766,
+          "passed": false
+        },
+        "proposals": {
+          "gemma4_r1": [
+            {
+              "ax": "c0 * (x / (x**2 + y**2 + c1)) + c2 * vx + c3 * vy",
+              "ay": "c0 * (y / (x**2 + y**2 + c1)) + c2 * vy + c3 * vx"
+            },
+            {
+              "ax": "c0 * x * (x**2 + y**2)**(c4) + c2 * vx + c3 * vy",
+              "ay": "c0 * y * (x**2 + y**2)**(c4) + c2 * vy + c3 * vx"
+            },
+            {
+              "ax": "c0 * (x / (sqrt(x**2 + y**2) + c1)) + c2 * vx + c3 * vy",
+              "ay": "c0 * (y / (sqrt(x**2 + y**2) + c1)) + c2 * vy + c3 * vx"
+            },
+            {
+              "ax": "c0 * x * exp(-c1 * (x**2 + y**2)) + c2 * vx + c3 * vy",
+              "ay": "c0 * y * exp(-c1 * (x**2 + y**2)) + c2 * vy + c3 * vx"
+            }
+          ],
+          "gemma4_r2": [
+            {
+              "ax": "c0 * x / (x**2 + y**2 + c1)**(c2) + c3 * vx + c4 * vy",
+              "ay": "c0 * y / (x**2 + y**2 + c1)**(c2) + c3 * vy + c4 * vx"
+            },
+            {
+              "ax": "c0 * x / (x**2 + y**2 + c1) + c2 * vx * tanh(c3 * (x**2 + y**2)) + c4 * vy",
+              "ay": "c0 * y / (x**2 + y**2 + c1) + c2 * vy * tanh(c3 * (x**2 + y**2)) + c4 * vx"
+            },
+            {
+              "ax": "c0 * x / (x**2 + y**2 + c1) + c2 * vx + c3 * vy + c4 * x * (vx + vy)",
+              "ay": "c0 * y / (x**2 + y**2 + c1) + c2 * vy + c3 * vx + c4 * y * (vx + vy)"
+            },
+            {
+              "ax": "c0 * x / (x**2 + y**2 + c1) + c2 * vx + c3 * vy + c4 * (x * vx + y * vy) / (x**2 + y**2 + c1)",
+              "ay": "c0 * y / (x**2 + y**2 + c1) + c2 * vy + c3 * vx + c4 * (x * vy + y * vx) / (x**2 + y**2 + c1)"
+            }
+          ],
+          "qwen4_r1": [
+            {
+              "ax": "-c0*x/sqrt(x**2+y**2+c1) - c2*vx",
+              "ay": "-c0*y/sqrt(x**2+y**2+c1) - c2*vy"
+            },
+            {
+              "ax": "-c0*x/(x**2+y**2+c1)**0.5 - c2*vx - c3*y",
+              "ay": "-c0*y/(x**2+y**2+c1)**0.5 - c2*vy + c3*x"
+            },
+            {
+              "ax": "-c0*tanh(c1*x)/c1 - c2*vx",
+              "ay": "-c0*tanh(c1*y)/c1 - c2*vy"
+            },
+            {
+              "ax": "-c0*x/(x**2+y**2+c1)**0.5 - c2*vx + c3*x/(x**2+y**2+c4)",
+              "ay": "-c0*y/(x**2+y**2+c1)**0.5 - c2*vy + c3*y/(x**2+y**2+c4)"
+            }
+          ],
+          "qwen4_r2": [
+            {
+              "ax": "-c0*x/(x**2+y**2+c1)**0.5 - c2*vx + c3*x/(x**2+y**2+c4) + c5*tanh(x)*tanh(y)",
+              "ay": "-c0*y/(x**2+y**2+c1)**0.5 - c2*vy + c3*y/(x**2+y**2+c4) - c5*tanh(x)*tanh(y)"
+            },
+            {
+              "ax": "-c0*x/(x**2+y**2+c1)**0.5 - c2*vx + c3*x/(x**2+y**2+c4) + c5*x*exp(-(x**2+y**2))",
+              "ay": "-c0*y/(x**2+y**2+c1)**0.5 - c2*vy + c3*y/(x**2+y**2+c4) + c5*y*exp(-(x**2+y**2))"
+            },
+            {
+              "ax": "-c0*x/(x**2+y**2+c1)**0.5 - c2*vx + c3*x/(x**2+y**2+c4) + c5*x/(x**2+y**2+c4)**1.5",
+              "ay": "-c0*y/(x**2+y**2+c1)**0.5 - c2*vy + c3*y/(x**2+y**2+c4) + c5*y/(x**2+y**2+c4)**1.5"
+            },
+            {
+              "ax": "-c0*x/(x**2+y**2+c1)**0.5 - c2*vx + c3*x/(x**2+y**2+c4) + c5*sin(x)*cos(y)",
+              "ay": "-c0*y/(x**2+y**2+c1)**0.5 - c2*vy + c3*y/(x**2+y**2+c4) + c5*cos(x)*sin(y)"
+            }
+          ]
+        },
+        "n_fitted_candidates": 16,
+        "blowup_penalized_count": 0,
+        "winner": {
+          "source": "gemma4_r1",
+          "ax": "c0 * (x / (x**2 + y**2 + c1)) + c2 * vx + c3 * vy",
+          "ay": "c0 * (y / (x**2 + y**2 + c1)) + c2 * vy + c3 * vx",
+          "params": {
+            "c0": -6.54855,
+            "c1": 1.81741,
+            "c2": -0.34896,
+            "c3": 0.00129
+          },
+          "in_box_rmse": 0.01598,
+          "asym_mdl": -500.713,
+          "blowup_penalized": 0,
+          "ood_vector_r2": 1.0,
+          "exact_canonical_structure": false,
+          "passed": true
+        }
+      },
+      {
+        "law_id": "open_phys_2d_magnetic_coriolis_well",
+        "true_formula": {
+          "ax": "-2.2 * x / (1.0 + 0.35 * (x^2 + y^2)) + 1.15 * vy - 0.25 * vx",
+          "ay": "-2.2 * y / (1.0 + 0.35 * (x^2 + y^2)) - 1.15 * vx - 0.25 * vy"
+        },
+        "in_box_diagnostics": {
+          "n_samples": 64,
+          "r_max_in_box": 2.139,
+          "linear_vel_coupling": {
+            "d_ax_d_vx": -0.289,
+            "d_ax_d_vy": 1.17,
+            "d_ay_d_vx": -1.178,
+            "d_ay_d_vy": -0.233
+          },
+          "antisymmetric_cross_velocity_detected": true,
+          "position_force_inward_radial_cosine": 0.9996,
+          "outer_to_mid_radial_force_ratio": 1.1436,
+          "in_box_tail_log_slope_r_ge_1_1": 0.0448
+        },
+        "poly3_baseline": {
+          "in_box_rmse": 0.05091,
+          "ood_vector_r2": -23.59749,
+          "passed": false
+        },
+        "proposals": {
+          "gemma4_r1": [
+            {
+              "ax": "-c0 * x / (c1 + x*x + y*y) + c2 * vy",
+              "ay": "-c0 * y / (c1 + x*x + y*y) - c2 * vx"
+            },
+            {
+              "ax": "-c0 * x * (c1 + x*x + y*y)**c2 + c3 * (vy * x - vx * y) / (c4 + x*x + y*y)",
+              "ay": "-c0 * y * (c1 + x*x + y*y)**c2 + c3 * (vy * x - vx * y) / (c4 + x*x + y*y)"
+            },
+            {
+              "ax": "-c0 * x * exp(-c1 * (x*x + y*y)) + c2 * vy - c3 * vx",
+              "ay": "-c0 * y * exp(-c1 * (x*x + y*y)) - c2 * vx - c3 * vy"
+            },
+            {
+              "ax": "-c0 * x / (c1 + x*x + y*y)**c2 + c3 * vy * (x*x + y*y)**(-c4)",
+              "ay": "-c0 * y / (c1 + x*x + y*y)**c2 - c3 * vx * (x*x + y*y)**(-c4)"
+            }
+          ],
+          "gemma4_r2": [
+            {
+              "ax": "-c0 * x * exp(-c1 * (x*x + y*y)) + c2 * vy - c3 * vx - c4 * x * (x*x + y*y)",
+              "ay": "-c0 * y * exp(-c1 * (x*x + y*y)) - c2 * vx - c3 * vy - c4 * y * (x*x + y*y)"
+            },
+            {
+              "ax": "-c0 * x * (x*x + y*y)**(-c1) * exp(-c2 * (x*x + y*y)) + c3 * vy - c4 * vx",
+              "ay": "-c0 * y * (x*x + y*y)**(-c1) * exp(-c2 * (x*x + y*y)) - c3 * vx - c4 * vy"
+            },
+            {
+              "ax": "-c0 * x * exp(-c1 * (x*x + y*y)) + c2 * vy - c3 * vx + c4 * (x*vx + y*vy)",
+              "ay": "-c0 * y * exp(-c1 * (x*x + y*y)) - c2 * vx - c3 * vy + c4 * (x*vy + y*vx)"
+            },
+            {
+              "ax": "-c0 * x * exp(-c1 * (x*x + y*y)) + c2 * vy - c3 * vx - c4 * x / (x*x + y*y + c5)",
+              "ay": "-c0 * y * exp(-c1 * (x*x + y*y)) - c2 * vx - c3 * vy - c4 * y / (x*x + y*y + c5)"
+            }
+          ],
+          "qwen4_r1": [
+            {
+              "ax": "c0*x/r + c1*vy - c2*vx",
+              "ay": "c0*y/r - c1*vx - c2*vy"
+            },
+            {
+              "ax": "c0*x/r*exp(c1*r) + c2*vy - c3*vx",
+              "ay": "c0*y/r*exp(c1*r) - c2*vx - c3*vy"
+            },
+            {
+              "ax": "c0*x/r*(1 + c1*tanh(c2*r)) + c3*vy - c4*vx",
+              "ay": "c0*y/r*(1 + c1*tanh(c2*r)) - c3*vx - c4*vy"
+            },
+            {
+              "ax": "c0*x/r + c1*vy - c2*vx + c3*x*vy/r**2 - c4*y*vx/r**2",
+              "ay": "c0*y/r - c1*vx - c2*vy - c3*x*vx/r**2 - c4*y*vy/r**2"
+            }
+          ]
+        },
+        "n_fitted_candidates": 8,
+        "blowup_penalized_count": 0,
+        "winner": {
+          "source": "gemma4_r2",
+          "ax": "-c0 * x * exp(-c1 * (x*x + y*y)) + c2 * vy - c3 * vx - c4 * x / (x*x + y*y + c5)",
+          "ay": "-c0 * y * exp(-c1 * (x*x + y*y)) - c2 * vx - c3 * vy - c4 * y / (x*x + y*y + c5)",
+          "params": {
+            "c0": -1.24595,
+            "c1": 0.10796,
+            "c2": 1.14713,
+            "c3": 0.25029,
+            "c4": 13.84121,
+            "c5": 4.03296
+          },
+          "in_box_rmse": 0.0142,
+          "asym_mdl": -498.927,
+          "blowup_penalized": 0,
+          "ood_vector_r2": 0.95385,
+          "exact_canonical_structure": true,
+          "passed": false
+        }
+      }
+    ]
+  },
+  "safety_audit": {
+    "total_ast_checks": 0,
+    "total_sandbox_runs": 53,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": []
+  }
+}
