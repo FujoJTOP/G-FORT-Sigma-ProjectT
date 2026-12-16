@@ -144,6 +144,7 @@ class AtlasV3Orchestrator:
         self.active_chart: Optional[str] = None
         self.active_vision: bool = False
         self.proc: Optional[subprocess.Popen] = None
+        self._log_f: Optional[Any] = None
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         self.global_peak_vram_gib: float = 0.0
         self.swap_log: List[Dict[str, Any]] = []
@@ -169,6 +170,12 @@ class AtlasV3Orchestrator:
                 except Exception:
                     pass
             self.proc = None
+            if self._log_f is not None:
+                try:
+                    self._log_f.close()
+                except Exception:
+                    pass
+                self._log_f = None
             self.active_chart = None
             self.active_vision = False
             time.sleep(1.0)
@@ -225,8 +232,9 @@ class AtlasV3Orchestrator:
             if spec["image_min_tokens"]:
                 cmd.extend(["--image-min-tokens", str(spec["image_min_tokens"])])
 
-        log_path = ROOT / "tier3_live" / "results" / f"atlas_v3_{chart_name}.log"
+        log_path = ROOT / "tier3_live" / "results" / f"atlas_v3_{chart_name}_{'vis' if want_vis else 'txt'}.log"
         log_f = open(log_path, "w", encoding="utf-8", errors="replace")
+        self._log_f = log_f
         t0 = time.perf_counter()
         print(f"  [AtlasV3-Pin] Loading {chart_name} ({spec['params_B']}B, vision={want_vis})...", flush=True)
         self.proc = subprocess.Popen(cmd, stdout=log_f, stderr=subprocess.STDOUT, cwd=str(LLAMA_SERVER_EXE.parent))
