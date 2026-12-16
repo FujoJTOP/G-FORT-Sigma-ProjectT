@@ -1,0 +1,41 @@
+{
+  "pillar1_contact_tactile": {
+    "sympy_minimax_identity_verified": true,
+    "example_tofu_M0_N": 0.45,
+    "example_L_f_N_per_s": 90.0,
+    "nyquist_contact_freq_floor_Hz": 200.0
+  },
+  "pillar2_long_horizon_recovery": {
+    "T_steps": 20,
+    "single_step_p": 0.9,
+    "open_loop_success_pct": 12.16,
+    "K_retries_for_99_8_pct": 4,
+    "closed_loop_union_lower_pct": 99.8,
+    "closed_loop_exact_pct": 99.8,
+    "expected_step_overhead_factor": 1.111
+  },
+  "pillar3_world_model_gronwall": {
+    "sympy_gronwall_recurrence_verified": true,
+    "L_lipschitz": 1.15,
+    "kappa_symbolic_compression": 10.0,
+    "safe_mpc_horizon_raw_steps": 6,
+    "safe_mpc_horizon_symbolic_steps": 19,
+    "horizon_multiplier": 3.17
+  },
+  "pillar4_vision_cbf_safety": {
+    "pure_rgb_rmse_mm": 6.5,
+    "required_two_arm_dist_margin_mm": 13.0,
+    "milestone_x1_min_arm_clearance_mm": 72.9,
+    "safety_factor_over_vis_noise": 5.61
+  },
+  "pillar5_equivariance_sim2real": {
+    "example_group_order_4color_2arm_12yaw": 576,
+    "sample_complexity_reduction_factor": "576x"
+  },
+  "pillar6_async_dual_rate": {
+    "sys1_control_Hz": 500.0,
+    "sys2_latency_s": 20.0,
+    "sys1_steps_per_sys2_thought": 10000,
+    "safety_invariant_to_tau2": true
+  }
+}

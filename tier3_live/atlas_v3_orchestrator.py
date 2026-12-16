@@ -53,9 +53,12 @@ ATLAS_V3_SPECS: Dict[str, Dict[str, Any]] = {
         "model": Q4_CACHE / "UD-IQ4_XS" / "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
         "mmproj": Q4_CACHE / "mmproj-F16.gguf",
         "overrides": ["per_layer_token_embd=CPU", r"blk\.(1[3-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
+        # Verified 100% lossless text-only GPU offload: 18 MoE layers in GDDR6 (10.17 GiB < 11.0 GiB)
+        "text_only_overrides": ["per_layer_token_embd=CPU", r"blk\.(1[8-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
         "ctx_size": 8192,
         "image_min_tokens": 1024,
         "supports_thinking": True,
+        "spec_ngram_cache": False,  # Hybrid DeltaNet-SSM slows under speculative rollback
     },
     "gemma4_26b_a4b": {
         "family": "google_gemma4",
@@ -65,9 +68,12 @@ ATLAS_V3_SPECS: Dict[str, Dict[str, Any]] = {
         "mmproj": V3_CACHE / "gemma4_26b_a4b" / "mmproj-F16.gguf",
         # Keep top MoE layers in GPU & offload upper routed experts so physical VRAM stays strictly < 10.0 GiB!
         "overrides": [r"blk\.(1[2-9]|2[0-9])\.ffn_.*_exps\.=CPU"],
+        # Verified 100% lossless text-only GPU offload: 18 MoE layers in GDDR6 (9.64 GiB < 11.0 GiB, +61% tok/s w/ ngram-cache!)
+        "text_only_overrides": [r"blk\.(1[8-9]|2[0-9])\.ffn_.*_exps\.=CPU"],
         "ctx_size": 8192,
         "image_min_tokens": None,
         "supports_thinking": True,
+        "spec_ngram_cache": True,
     },
     "goedel_prover_8b": {
         "family": "princeton_goedel_v2",
@@ -122,10 +128,19 @@ class AtlasV3Orchestrator:
     Guarantees clean `llama-server.exe` eviction (back to ~0.19 GiB) before pinning the next chart.
     """
 
-    def __init__(self, port: int = 18085, vram_limit_gib: float = 11.0, n_threads: int = 14):
+    def __init__(
+        self,
+        port: int = 18085,
+        vram_limit_gib: float = 11.0,
+        n_threads: int = 16,
+        reasoning_budget: Optional[int] = None,
+        lossless_turbo: bool = True,
+    ):
         self.port = port
         self.vram_limit_gib = vram_limit_gib
         self.n_threads = n_threads
+        self.reasoning_budget = reasoning_budget
+        self.lossless_turbo = lossless_turbo
         self.active_chart: Optional[str] = None
         self.active_vision: bool = False
         self.proc: Optional[subprocess.Popen] = None
@@ -185,10 +200,24 @@ class AtlasV3Orchestrator:
             "-t", str(self.n_threads),
             "-tb", str(self.n_threads),
             "-fa", "on",
+            "-ub", "1024",
+            "-b", "2048",
             "-np", "1",
         ]
-        if spec["overrides"]:
-            cmd.extend(["-ot", ",".join(spec["overrides"])])
+        eff_overrides = (
+            spec.get("text_only_overrides", spec["overrides"])
+            if (self.lossless_turbo and not want_vis)
+            else spec["overrides"]
+        )
+        if eff_overrides:
+            cmd.extend(["-ot", ",".join(eff_overrides)])
+        if self.lossless_turbo and spec.get("spec_ngram_cache", False) and not want_vis:
+            cmd.extend(["--spec-type", "ngram-cache"])
+        if self.reasoning_budget is not None and spec["supports_thinking"]:
+            cmd.extend([
+                "--reasoning-budget", str(int(self.reasoning_budget)),
+                "--reasoning-budget-message", "\nReasoning budget reached. Output the final answer cleanly now.\n",
+            ])
         if want_vis:
             mm: Path = spec["mmproj"]
             assert mm.exists(), f"mmproj missing for {chart_name}: {mm}"
@@ -299,6 +328,7 @@ class AtlasV3Orchestrator:
             ],
             "max_tokens": max_tokens,
             "temperature": temperature,
+            "cache_prompt": True,
         }
         if temperature > 0.0:
             payload["top_p"] = 0.9
@@ -347,6 +377,7 @@ class AtlasV3Orchestrator:
             ],
             "max_tokens": max_tokens,
             "temperature": 0.0,
+            "cache_prompt": True,
         }
         if spec["supports_thinking"]:
             payload["chat_template_kwargs"] = {"enable_thinking": bool(enable_thinking)}

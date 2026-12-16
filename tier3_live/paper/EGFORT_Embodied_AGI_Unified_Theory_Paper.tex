@@ -1,0 +1,318 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.62in,top=0.72in,bottom=0.68in,headheight=19pt,headsep=14pt]{geometry}
+\setlength{\columnsep}{0.24in}
+\raggedbottom
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+% ---------- Palette & Typography (Peer Match to Emergence Limits Monograph) ----------
+\definecolor{NavyBlue}{RGB}{15,41,74}
+\definecolor{SlateDark}{RGB}{30,41,59}
+\definecolor{SlateMuted}{RGB}{71,85,105}
+\definecolor{BoxBg}{RGB}{244,247,252}
+\definecolor{WarnBg}{RGB}{255,248,235}
+\definecolor{WarnBorder}{RGB}{194,105,12}
+\definecolor{Emerald}{RGB}{16,120,80}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=NavyBlue},
+  textfont={color=SlateDark},
+  skip=5pt
+}
+
+\titleformat{\section}{\large\bfseries\color{NavyBlue}}{\thesection}{0.6em}{}[\vspace{-3pt}\color{NavyBlue!25}\rule{\linewidth}{0.6pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateDark}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+
+% ---------- Running Headers & Float Placement ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateMuted}\textsc{E-GFORT: A Unified Mathematical Theory of Contact-Rich, Asynchronous, Formally Safe Embodied AGI}}
+\fancyhead[R]{\footnotesize\color{SlateMuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyBlue!30}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
+
+% ---------- Theorem & Callout Boxes ----------
+\tcbset{
+  gfortbox/.style={
+    colback=BoxBg, colframe=NavyBlue!75!black, boxrule=0.6pt, arc=2pt,
+    left=6pt, right=6pt, top=5pt, bottom=5pt, fonttitle=\bfseries\small
+  },
+  honestybox/.style={
+    colback=WarnBg, colframe=WarnBorder, boxrule=0.7pt, arc=2pt,
+    left=6pt, right=6pt, top=5pt, bottom=5pt, fonttitle=\bfseries\small
+  }
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+
+\setlist[itemize]{leftmargin=1.2em,itemsep=1.5pt,topsep=2.5pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=1.5pt,topsep=2.5pt}
+
+% ---------- Title Block ----------
+\title{\vspace{-1.4em}\Large\bfseries\color{NavyBlue}
+E-GFORT: A Unified Mathematical Theory of Contact-Rich, Long-Horizon, Asynchronous, and Formally Safe Embodied AGI
+}
+\author{
+  \normalsize\textbf{ProjectT Autonomous Systems Laboratory}\\[2pt]
+  \small Peer Special Monograph to \emph{Emergence Limits} and \emph{G-FORT-$\Sigma$ Local-PC AGI Kernel} (Milestones A--X)\\
+  \small Mechanized in Zero-Import Lean 4.36.0 Core (\texttt{EMBODIED\_AGI\_THEOREM.lean}, 18 Theorems, \texttt{0 sorryAx}) \& SymPy \quad$\cdot$\quad December 2026
+}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+% ==================== ABSTRACT ====================
+\begin{abstract}
+\noindent\color{SlateDark}
+Despite rapid progress in Vision-Language-Action (VLA) models and generative video world models, global Embodied AI remains blocked by six fundamental scientific walls: (1)~high-frequency contact-rich dexterous manipulation and slip prevention; (2)~exponential $p^T$ mission collapse over long open-world horizons; (3)~physical rollout divergence in learned world models; (4)~reconciling black-box neural generalization with zero-collision safety and deadlock-free liveness; (5)~extreme robotics data scarcity and zero-shot Sim2Real transfer; and (6)~decoupling slow System-2 semantic reasoning latency ($\tau_2 \sim 1\text{--}20$\,s) from real-time System-1 physical reflexes ($100\text{--}1000$\,Hz). We introduce \textbf{E-GFORT} (\emph{Embodied Generalized Formal-Ontology Reconstructive Theory}), a unified mathematical theory addressing all six walls within a single formally verified ontology. All 18 foundational theorems—culminating in the \emph{Grand Unified E-GFORT Master Theorem}—are mechanized in zero-import \texttt{lean v4.36.0} Core (\texttt{EMBODIED\_AGI\_THEOREM.lean}, \texttt{0 sorryAx}, \texttt{0} compiler warnings, \texttt{0} custom axioms) and quantitatively anchored via SymPy and 24 consecutive independently audited milestones (A--X) on a single consumer RTX~4080 ($\le 11.0$\,GiB VRAM). In strict adherence to our Scientific Honesty Covenant, we delineate precisely what mathematical necessity establishes versus what physical Sim2Real hardware verification must still empirically satisfy.
+\end{abstract}
+
+\begin{tcolorbox}[gfortbox,title={Executive Thesis of E-GFORT (Peer to \emph{Emergence Limits})}]
+\small
+Just as our companion monograph \emph{Emergence Limits} proves information-theoretic capacity floors for open-world cognition, \textbf{E-GFORT} proves the exact physical, control-theoretic, and statistical laws required for an open-world AGI to act safely and reliably in physical space:
+\begin{enumerate}
+  \item \textbf{Contact Nyquist Floor:} $f_c \ge L_f / M_0$ (e.g.\ $\ge 200$\,Hz for fragile manipulation, explaining why 5--50\,Hz vision-only VLAs slip).
+  \item \textbf{Breaking $p^T$ Collapse:} Verified $K = O(\log T)$ bounded retries collapse $T$-step failure to $T\epsilon^K$ (lifting $0.9^{20}=12.2\% \to 99.8\%$ at only $1.111\times$ expected step cost).
+  \item \textbf{Symbolic World-Model Contraction:} $\kappa\times$ symbolic one-step residual reduction contracts $H$-step Gr\"onwall error by $\kappa\times$ ($3.17\times$ MPC horizon gain at $\kappa=10$).
+  \item \textbf{Neural Safety + Finite-Time Liveness:} Tightened pure-RGB CBF shields certify $0$-collision for \emph{any} black-box VLA, while strict CLF descent eliminates infinite deadlock within $\le \lfloor V_0/\eta\rfloor$ steps.
+  \item \textbf{Equivariance + Async Decoupling:} Group equivariance compresses sample complexity by $|G|$ (e.g.\ $576\times$), and System-1 safe-hold invariance makes physical safety 100\% invariant to unbounded System-2 latency $\tau_2 \in [0,\infty)$.
+\end{enumerate}
+\end{tcolorbox}
+
+% ==================== SECTION 1 ====================
+\section{Introduction: Six Walls Blocking Embodied AGI}
+
+Recent end-to-end robotics models demonstrate impressive short-horizon visual generalization, yet remain fundamentally fragile in open physical environments. Unlike disembodied language tasks, physical agency couples continuous contact mechanics, irreversible collisions, partial observability, scarce real-world trajectories, and strict millisecond timing constraints. Across the global Embodied AI literature, six structural barriers remain unsolved:
+
+\begin{enumerate}
+  \item \textbf{Contact-Rich Dexterous Instability:} Pure-vision policies operating at 5--50\,Hz cannot resolve micro-slip or sudden force impulses during compliant manipulation.
+  \item \textbf{Long-Horizon $p^T$ Collapse:} Composing $T$ unverified sub-skills with per-step success $p=0.90$ collapses exponentially ($0.90^{20}=12.16\%$, $0.90^{50}=0.52\%$).
+  \item \textbf{World-Model Physical Fidelity Gap:} Generative video models synthesize visually plausible frames while violating conservation and contact laws, causing rapid open-loop divergence.
+  \item \textbf{Safety--Generalization--Liveness Trilemma:} Neural policies lack formal collision bounds; conversely, ad-hoc safety filters induce livelock or deadlock in multi-agent spaces.
+  \item \textbf{Data Scarcity \& Sim2Real Transfer:} Physical trajectories are $\sim 10^6\times$ scarcer than web text, and nominal policies fail under unmodeled mass, friction, and optical drift.
+  \item \textbf{System-2 Latency vs.\ System-1 Reflexes:} Deep multimodal reasoning or single-GPU chart paging introduces seconds-scale pauses ($\tau_2 \sim 1\text{--}20$\,s) incompatible with direct motor control.
+\end{enumerate}
+
+Rather than treating these as disconnected engineering heuristics, \textbf{E-GFORT} unifies all six into a single deductive framework mechanized in zero-import Lean~4.36.0 Core (\texttt{tier3\_agi/lean\_proofs/EMBODIED\_AGI\_THEOREM.lean}).
+
+% ==================== SECTION 2 ====================
+\section{Formal Ontology of an E-GFORT Embodied Agent}
+
+\begin{definition}[E-GFORT Embodied Kernel Tuple]
+An E-GFORT embodied kernel is an 8-tuple
+\[
+  \mathcal{E} = (\mathcal{X}, \mathcal{U}, \mathcal{C}, \mathcal{V}_{\mathrm{step}}, \hat{f}_{\mathrm{sym}}, \mathcal{H}_{\mathrm{CBF}}, V_{\mathrm{CLF}}, G),
+\]
+where $\mathcal{X}$ is the physical state space, $\mathcal{U}$ the actuator space, $\mathcal{C} = \{(f_n, f_t) : |f_t| \le \mu f_n,\ f_n \le F_{\mathrm{crush}}\}$ the tactile Coulomb contact cone, $\mathcal{V}_{\mathrm{step}}$ a sound local subgoal verifier with checkpoint rollback, $\hat{f}_{\mathrm{sym}}$ a neuro-symbolic physical world model, $\mathcal{H}_{\mathrm{CBF}} = \{h_1,\dots,h_m\}$ a multi-constraint barrier family, $V_{\mathrm{CLF}}$ a discrete progress potential, and $G$ a task symmetry group acting equivariantly on $(\mathcal{X}, \mathcal{U})$.
+\end{definition}
+
+All Lean~4 proofs in \texttt{EMBODIED\_AGI\_THEOREM.lean} formulate inequalities in exact integer/natural scaled arithmetic (avoiding floating-point rounding unsoundness), paired with continuous-time SymPy verification in \texttt{verify\_embodied\_agi\_theory.py}.
+
+% ==================== FIGURE 1 ====================
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_eg1_six_pillars_phase_bounds.png}
+  \caption{\textbf{E-GFORT Quantitative Phase Bounds (Pillars I, II, III, V).} (a)~Nyquist-contact sampling floor $f_c \ge L_f/M_0$ (Theorem~\ref{thm:nyquist}) showing why 5--50\,Hz vision-only VLAs lie strictly inside the slip zone for fragile rigid impacts ($M_0=0.45$\,N, $L_f=90$\,N/s $\Rightarrow f_c \ge 200$\,Hz). (b)~Verified $K$-retry checkpointing (Theorems~\ref{thm:decay}--\ref{thm:union}) lifting 20-step mission success from $12.2\%$ to $99.8\%$ at only $1.111\times$ expected step cost. (c)~Discrete Gr\"onwall contraction (Theorems~\ref{thm:gronwall}--\ref{thm:symcontract}): $\kappa=10\times$ symbolic residual compression expands safe MPC horizon $3.17\times$ ($6 \to 19$ steps). (d)~Equivariant orbit compression (Theorem~\ref{thm:equiv}) scaling to $576\times$ under color, arm, and discrete yaw symmetries.}
+  \label{fig:eg1}
+\end{figure*}
+
+% ==================== SECTION 3 ====================
+\section{Pillar I: Contact-Rich Dexterous Manipulation \& Tactile Stability}
+
+Let a finger--object contact exert normal force $f_n \ge 0$ and tangential load $f_t$ under static friction coefficient $\mu \ge 0$, defining the \emph{tactile margin} $M(f_n, f_t) := \mu f_n - |f_t|$.
+
+\begin{theorem}[Coulomb Tactile Margin Invariance — \texttt{tactile\_no\_slip\_margin\_invariant}]
+\label{thm:coulomb}
+If $\mu \ge 0$ and $|f_t| + \delta \le \mu f_n$, then for any unmodeled tangential impulse $|\Delta f_t| \le \delta_t$ and normal load drop $\Delta f_n \ge -\delta_n$ satisfying $\delta_t + \mu \delta_n \le \delta$,
+\[
+  |f_t + \Delta f_t| \le \mu (f_n + \Delta f_n).
+\]
+\end{theorem}
+
+\begin{theorem}[Nyquist-Contact Sampling Floor — \texttt{high\_freq\_tactile\_rate\_floor}]
+\label{thm:nyquist}
+Under maximum tangential force ramp rate $L_f \ge 0$ over control period $\Delta t \ge 0$ ($|f_t' - f_t| \le L_f \Delta t$) and non-decreasing normal grip ($f_n' \ge f_n$), preserving zero inter-sample slip requires
+\[
+  L_f \Delta t \le M_0 \quad \Longleftrightarrow \quad f_c = \frac{1}{\Delta t} \ge \frac{L_f}{M_0}.
+\]
+\end{theorem}
+
+\begin{theorem}[Fragile Grasp Feasibility \& Minimax Optimality — \texttt{fragile\_grasp\_window\_iff}, \texttt{fragile\_minimax\_grasp\_margin}]
+\label{thm:fragile}
+For a fragile payload of tangential load $W \ge 0$ and crush threshold $F_{\mathrm{crush}} \ge 0$, there exists $f_n$ satisfying $W \le \mu f_n$ and $f_n \le F_{\mathrm{crush}}$ if and only if $W \le \mu F_{\mathrm{crush}}$. Moreover, the midpoint force $f_n^* = \frac{W/\mu + F_{\mathrm{crush}}}{2}$ simultaneously maximizes both slip and crush safety margins at $\frac{\mu F_{\mathrm{crush}} - W}{2}$.
+\end{theorem}
+
+\noindent\textbf{Physical Consequence (Fig.~\ref{fig:eg1}a):} Grasping a $1.5$\,N fragile object ($\mu=0.6$, $F_{\mathrm{crush}}=4.0$\,N) yields optimal margin $M_0 = 0.45$\,N. Under an unmodeled contact impulse ramp $L_f = 90$\,N/s, Theorem~\ref{thm:nyquist} mandates $f_c \ge 200$\,Hz—proving from first principles that 5--50\,Hz vision-only VLAs cannot guarantee contact stability without a high-frequency tactile inner loop.
+
+% ==================== SECTION 4 ====================
+\section{Pillar II: Breaking the $p^T$ Exponential Collapse in Long-Horizon Tasks}
+
+\begin{theorem}[Open-Loop Strict Decay — \texttt{open\_loop\_strict\_horizon\_decay}]
+\label{thm:decay}
+For rational step success $s/d$ with $0 < s < d$, open-loop $T$-step reliability strictly decays at every added step: $s^{T+1} d^T < s^T d^{T+1}$.
+\end{theorem}
+
+\begin{theorem}[Verified $K$-Retry Geometric Dominance \& Horizon Union Bound — \texttt{closed\_loop\_retry\_geometric\_dominance}, \texttt{horizon\_recovery\_union\_bound}]
+\label{thm:union}
+Equipping each subgoal with a sound local verifier and up to $K \ge 1$ bounded retries compresses per-subgoal failure from $\epsilon = e/d$ to $\epsilon^K$ (exact integer dominance $e^{K+1} d \le e d^{K+1}$). Across $T$ sequential subgoals, total mission failure satisfies
+\[
+  P_{\mathrm{fail}}(T, K) \le T \cdot \epsilon^K.
+\]
+Choosing logarithmic retry budget $K = \lceil \ln(T/\delta)/\ln(1/\epsilon)\rceil$ achieves $1-\delta$ mission reliability with expected attempt multiplier $(1-\epsilon^K)/(1-\epsilon) \le 1/(1-\epsilon) = O(1)$ per subgoal.
+\end{theorem}
+
+\begin{theorem}[Optimal Checkpointed Rollback — \texttt{deepest\_valid\_checkpoint\_optimal}]
+\label{thm:rollback}
+Given a trajectory invariant $P(k)$ over checkpoints $k \le t$, rolling back to the deepest still-valid checkpoint $k^* = \max\{k \le t \mid P(k)\}$ strictly minimizes wasted work $t - k$ among all sound recoveries.
+\end{theorem}
+
+\noindent\textbf{Physical Consequence (Fig.~\ref{fig:eg1}b):} At $p=0.90$ over $T=20$ steps, open-loop reliability collapses to $12.16\%$. Setting $K=4$ verified retries restores exact reliability to $\mathbf{99.80\%}$ while multiplying expected total execution steps by only $\mathbf{1.111\times}$.
+
+% ==================== SECTION 5 ====================
+\section{Pillar III: Physical World Models \& Symbolic Residual Contraction}
+
+Let $\mathrm{geomSum}(L, H) := \sum_{k=0}^{H-1} L^k$ (defined recursively in Lean~4 without division).
+
+\begin{theorem}[Discrete Gr\"onwall Rollout Bound — \texttt{world\_model\_gronwall\_rollout\_bound}]
+\label{thm:gronwall}
+For any dynamics with Lipschitz constant $L$ and world-model one-step error $\le \delta$, any trajectory error sequence obeying $e_0 = 0$ and $e_{h+1} \le L e_h + \delta$ satisfies
+\[
+  \forall H \in \mathbb{N}, \qquad e_H \le \delta \cdot \mathrm{geomSum}(L, H) = \delta \frac{L^H - 1}{L - 1}.
+\]
+\end{theorem}
+
+\begin{theorem}[Symbolic-Residual Horizon Contraction — \texttt{symbolic\_residual\_horizon\_contraction}]
+\label{thm:symcontract}
+If neuro-symbolic law discovery compresses one-step dynamics error by factor $\kappa$ ($\kappa \delta_{\mathrm{sym}} \le \delta_{\mathrm{raw}}$), then the worst-case $H$-step rollout bound contracts by $\kappa$ at every horizon $H$: $\kappa (\delta_{\mathrm{sym}} \mathrm{geomSum}(L,H)) \le \delta_{\mathrm{raw}} \mathrm{geomSum}(L,H)$.
+\end{theorem}
+
+\noindent\textbf{Physical Consequence (Fig.~\ref{fig:eg1}c):} Under $L=1.15$ and tolerance $E_{\mathrm{tol}}=50$\,mm, a $10\times$ reduction in one-step physical residual ($\delta = 5.0 \to 0.5$\,mm, as empirically demonstrated by our zero-template 3D rational symbolic recovery in Milestones~U, V, W, X) expands the certified MPC planning horizon by $\mathbf{3.17\times}$ ($6 \to 19$ steps).
+
+% ==================== FIGURE 2 ====================
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_eg2_async_cbf_and_empirical_anchors.png}
+  \caption{\textbf{E-GFORT Pillars IV \& VI: Audited Empirical Clearance Anchors \& Asynchronous Safety.} (a)~Independently audited minimum exact \texttt{mj\_geomDistance} across nine consecutive embodied milestones (O1--X1, zero physical collisions in every full CBF condition) versus Theorem~\ref{thm:rgbmargin}'s two-arm pure-RGB noise floor ($2\varepsilon_{\mathrm{vis}}=13.0$\,mm), achieving a $5.61\times$ empirical safety factor in Milestone~X1 ($+72.9$\,mm arm clearance, $5.07\text{--}6.82$\,mm pure-RGB full-trajectory RMSE). (b)~Theorem~\ref{thm:async} in action: System-1 500\,Hz local CBF safe-hold preserves $h(t)>0$ seamlessly across a 20\,s System-2 VLM thinking/chart-paging pause ($10{,}000$ System-1 steps), whereas direct System-2 control collides.}
+  \label{fig:eg2}
+\end{figure*}
+
+% ==================== SECTION 6 ====================
+\section{Pillar IV: Neural Safety Shields, Pure-RGB Tightening \& Deadlock-Free Liveness}
+
+\begin{theorem}[Black-Box Neural CBF Shield Invariance — \texttt{neural\_cbf\_shield\_forward\_invariance}]
+\label{thm:cbf}
+For \emph{any} unconstrained neural/VLA policy proposing arbitrary actions, if a discrete multi-constraint CBF filter enforces $d \cdot h_i(t+1) \ge (d-a) h_i(t)$ ($0 \le a \le d,\ d>0$) for all $i \in \mathrm{Fin}\,m$, and $h_i(0) \ge 0$, then $\forall i, \forall t \in \mathbb{N},\ h_i(t) \ge 0$.
+\end{theorem}
+
+\begin{theorem}[Pure-RGB Perception-to-Safety Soundness — \texttt{robust\_pure\_rgb\_cbf\_margin\_soundness}]
+\label{thm:rgbmargin}
+If pure-RGB 3D localization error induces barrier error $|h_{\mathrm{meas}} - h_{\mathrm{true}}| \le \Delta_{\mathrm{vis}}$, then enforcing the tightened visual barrier $h_{\mathrm{meas}} \ge \Delta_{\mathrm{vis}}$ strictly guarantees true physical safety $h_{\mathrm{true}} \ge 0$.
+\end{theorem}
+
+\begin{theorem}[Finite-Time Deadlock-Free Liveness — \texttt{clf\_cbf\_progress\_dichotomy}, \texttt{clf\_cbf\_finite\_time\_goal\_arrival}]
+\label{thm:liveness}
+If a joint CBF-CLF controller maintains a non-negative discrete Lyapunov potential $V:\mathbb{N}\to\mathbb{N}$ with strict descent $V(t)>0 \implies V(t+1)+\eta \le V(t)$ ($\eta > 0$), then the agent is mathematically guaranteed to reach the goal set ($V(t)=0$) within at most $\lfloor V(0)/\eta \rfloor$ steps—ruling out infinite deadlock.
+\end{theorem}
+
+% ==================== SECTION 7 ====================
+\section{Pillar V: Equivariant Data Compression \& Sim2Real Certification}
+
+\begin{theorem}[Equivariant Orbit Generalization — \texttt{equivariant\_orbit\_generalization}]
+\label{thm:equiv}
+Let symmetry group $G$ act on $(\mathcal{X}, \mathcal{U})$ via $(\rho_X, \rho_U)$ leaving safety predicate $\mathrm{Safe}$ invariant. For any $G$-equivariant policy $\pi(\rho_X(g, x)) = \rho_U(g, \pi(x))$, certifying $\mathrm{Safe}(x_0, \pi(x_0))$ on a single canonical representative $x_0$ immediately certifies safety across the entire orbit $\{\rho_X(g, x_0) \mid g \in G\}$ (proved in Lean~4 with \emph{zero axioms} \texttt{[]}).
+\end{theorem}
+
+\begin{theorem}[Zero-Shot Sim2Real Margin Certificate — \texttt{sim2real\_lipschitz\_margin\_certificate}]
+\label{thm:sim2real}
+If a policy achieves verified safety margin $M_{\mathrm{sim}}$ over a domain-randomized parameter net of resolution $\varepsilon$ and real-world physical mismatch shifts margin by at most $|M_{\mathrm{real}} - M_{\mathrm{sim}}| \le L_\theta \varepsilon$, then $L_\theta \varepsilon \le M_{\mathrm{sim}}$ strictly certifies zero-shot real-world safety $M_{\mathrm{real}} \ge 0$.
+\end{theorem}
+
+\noindent\textbf{Physical Consequence (Fig.~\ref{fig:eg1}d):} Factoring manipulation across 4-color permutations ($S_4=24$), 2-arm swap ($\mathbb{Z}_2=2$), and 12 discrete yaw poses ($C_{12}=12$) compresses verification and sample complexity by exactly $24 \times 2 \times 12 = \mathbf{576\times}$, directly explaining the zero-shot color-agnostic generalization observed in Milestones~K+++ and R4--X1.
+
+% ==================== TABLE 1 (FLOATS TO TOP OF PAGE 5) ====================
+\begin{table*}[t]
+\centering
+\caption{\textbf{Complete E-GFORT Verification Matrix:} Zero-import \texttt{lean v4.36.0} Core axiom audit (18/18 theorems, \texttt{0 sorryAx}, 0 Lean warnings), live empirical anchors (Milestones K--X, $\le 9.20$\,GiB VRAM), and Milestones Y--AD falsification targets.}
+\label{tab:audit}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{1.25cm}>{\raggedright\arraybackslash}p{4.85cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{3.95cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Pillar} & \textbf{Mechanized Lean 4.36.0 Theorems} & \textbf{Axiom Footprint} & \textbf{Audited Empirical Anchor (A--X)} & \textbf{Upcoming Closure Target (Y--AD)} \\
+\midrule
+\textbf{I.} Contact & {\tiny\texttt{tactile\_no\_slip\_margin\_invariant}, \texttt{high\_freq\_tactile\_rate\_floor}, \texttt{fragile\_grasp\_window\_iff}, \texttt{fragile\_minimax\_grasp\_margin}} & \texttt{[propext, Quot.sound]} (+ \texttt{Classical.choice} on Thm.~3) & $5.0\times$ weight drift dry-friction 6-DOF pick/place (K+--X1, zero welds, 500\,Hz physics) & \textbf{Z / AD:} 6-DOF yaw/pitch grasp, slip detection, F/T + tactile peg-in-hole \\
+\textbf{II.} Horizon & {\tiny\texttt{open\_loop\_strict\_horizon\_decay}, \texttt{closed\_loop\_retry\_geometric\_dominance}, \texttt{horizon\_recovery\_union\_bound}, \texttt{deepest\_valid\_checkpoint\_optimal}} & \texttt{[]} (zero axioms on Thm.~5); standard on 4, 6 & Closed-loop mid-rescan isolating Wave-2 shifts (O1, U1, W1, X1: 0/2 $\to$ 2/2) & \textbf{AC:} 6--10 step horizon with blind mid-run fault injection \& autonomous rollback \\
+\textbf{III.} World Model & {\tiny\texttt{world\_model\_gronwall\_rollout\_bound}, \texttt{symbolic\_residual\_horizon\_contraction}} & \texttt{[propext, Classical.choice, Quot.sound]} & Zero-template 3D rational physics (U3--X3: exact 4-param octupole OOD $R^2=+1.00000$) & \textbf{Y / AC:} Cold unseen 3D helical law (Y3) + symbolic rollout-before-act MPC \\
+\textbf{IV.} Safety + Liveness & {\tiny\texttt{neural\_cbf\_shield\_forward\_invariance}, \texttt{robust\_pure\_rgb\_cbf\_margin\_soundness}, \texttt{clf\_cbf\_progress\_dichotomy}, \texttt{clf\_cbf\_finite\_time\_goal\_arrival}} & \texttt{[propext, Quot.sound]} (zero \texttt{Classical.choice}) & X1: 2/2 4-way pure-RGB inter-arm + moving-hazard CBF ($+72.9/+107.0$\,mm, 6/6 partitions) & \textbf{Y / AB:} Specular 5-way isolation (Y1); coupled multi-constraint CBF-CLF-QP (AB) \\
+\textbf{V.} Data + Sim2Real & {\tiny\texttt{equivariant\_orbit\_generalization}, \texttt{sim2real\_lipschitz\_margin\_certificate}} & \texttt{[]} (zero axioms on Thm.~12); \texttt{[propext, Quot.sound]} & Color-agnostic shape invariance (K+++: 0/3 $\to$ 3/3), zero-height-prior (Q2, R2), $5\times$ drift & \textbf{AA / Hardware:} Colorless arms, Eye-in-Hand, cluttered textures, physical robot Sim2Real \\
+\textbf{VI.} Async Master & {\tiny\texttt{async\_dual\_rate\_latency\_invariance}, \texttt{egfort\_master\_embodied\_agi\_theorem}} & \texttt{[propext, Quot.sound]} (Thm.~14); standard (Thm.~15) & Single RTX~4080 ($\le 9.20$\,GiB) 110.4B chart paging + 50\,Hz pure-RGB 500\,Hz control (L--X) & \textbf{AA:} Eliminate 1-bit wave park handshake via continuous in-flight async re-scan \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% ==================== SECTION 8 ====================
+\section{Pillar VI: Asynchronous System-1/System-2 Invariance \& Master Theorem}
+
+\begin{theorem}[Asynchronous Latency Invariance — \texttt{async\_dual\_rate\_latency\_invariance}]
+\label{thm:async}
+Suppose System~2 experiences arbitrary unbounded reasoning or chart-paging delay $\tau_2 \in [0,\infty)$, while System~1 enforces at every fast step $t$: (i)~CBF-filtered execution $(d-a)h(t) \le d\,h(t+1)$ whenever \texttt{plan\_ready}$(t)=\mathrm{true}$, and (ii)~safe-hold invariance $h(t) \le h(t+1)$ whenever \texttt{plan\_ready}$(t)=\mathrm{false}$. Then $\forall t \in \mathbb{N},\ h(t) \ge 0$, completely independent of $\tau_2$.
+\end{theorem}
+
+\begin{theorem}[Grand Unified E-GFORT Master Theorem — \texttt{egfort\_master\_embodied\_agi\_theorem}]
+\label{thm:master}
+Any embodied kernel $\mathcal{E}$ simultaneously satisfying the hypotheses of Pillars~I--VI guarantees in conjunction:
+\begin{align*}
+  &\text{(I)}\ |f_t+\Delta f_t| \le \mu(f_n+\Delta f_n), \quad
+   \text{(II)}\ T e^K D_{\mathrm{tot}} \le \delta_{\max} d^K, \\
+  &\text{(III)}\ \kappa \delta_{\mathrm{sym}}\mathrm{geomSum}(L,H) \le \delta_{\mathrm{raw}}\mathrm{geomSum}(L,H), \\
+  &\text{(IV)}\ h_{\mathrm{true}} \ge 0 \ \wedge\ \exists t \le \lfloor V_0/\eta\rfloor,\ V(t)=0, \\
+  &\text{(V)}\ M_{\mathrm{real}} \ge 0, \quad
+   \text{(VI)}\ \forall t \in \mathbb{N},\ h_{\mathrm{async}}(t) \ge 0.
+\end{align*}
+\end{theorem}
+
+% ==================== SECTION 9 ====================
+\section{Lean 4.36.0 Axiom Audit \& Empirical Roadmap}
+
+Table~\ref{tab:audit} summarizes the complete live \texttt{\#print axioms} audit of \texttt{EMBODIED\_AGI\_THEOREM.lean} alongside our empirical anchoring across 24 audited milestones (A--X) and our upcoming falsification roadmap (Milestones~Y--AD).
+
+% ==================== SECTION 10 ====================
+\section{Scientific Honesty Boundary}
+
+\begin{tcolorbox}[honestybox,title={Iron Scientific Honesty Covenant: Formal Necessity vs.\ Physical Reality}]
+\small
+\begin{enumerate}
+  \item \textbf{What E-GFORT rigorously proves:} Within zero-import Lean~4.36.0 Core (\texttt{0 sorryAx}), Theorems~1--15 (18 mechanized lemmas) establish exact necessary/sufficient feasibility conditions, Nyquist-contact frequency bounds, logarithmic retry budgets breaking $p^T$ collapse, Gr\"onwall symbolic horizon gains, zero-collision neural CBF invariance, finite-time deadlock-free arrival, and latency-invariant asynchronous System-1/System-2 stability.
+  \item \textbf{What mathematics alone does NOT solve:} Formal theorems certify ``\emph{if the physical plant satisfies the stated Lipschitz, friction, perception-error, and verifier-soundness hypotheses, then the global guarantee follows}.'' Satisfying those hypotheses in unstructured real-world environments—including physical tactile hardware, severe visual occlusion, deformable tool dynamics, and real-motor backlash—cannot be proved on paper and remains the active experimental mission of Milestones~Y--AD and subsequent physical-robot Sim2Real deployment.
+  \item \textbf{Current AGI Status:} \textbf{Human-level open-world Embodied AGI has NOT yet emerged on this machine.} E-GFORT provides the verified mathematical foundation guiding our iterative Proto-AGI laboratory progression.
+\end{enumerate}
+\end{tcolorbox}
+
+\end{document}
