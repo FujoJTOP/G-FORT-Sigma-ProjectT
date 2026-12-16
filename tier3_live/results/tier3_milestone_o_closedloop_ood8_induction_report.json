@@ -1,0 +1,1744 @@
+{
+  "system": "G-FORT-Sigma Milestone O: Closed-Loop Dynamic-CBF 3D Manipulation + Cold OOD R2 Hardening + Recursive Induction Lean 4 Core",
+  "timestamp_utc": "2026-12-16T05:20:13.208155+00:00",
+  "elapsed_seconds": 2632.56,
+  "hardware_telemetry": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "qwen4_35b_a3b"
+    ],
+    "visited_params_B": 83.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 4,
+    "global_peak_nvidia_smi_vram_GiB": 9.1436,
+    "strictly_under_11GiB": true,
+    "per_chart_perf": {
+      "gemma4_26b_a4b": {
+        "calls": 18,
+        "tokens": 34419,
+        "mean_tok_s": 31.76
+      },
+      "qwen4_35b_a3b": {
+        "calls": 27,
+        "tokens": 53205,
+        "mean_tok_s": 37.35
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": false,
+        "load_s": 9.21,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 7.3799,
+        "global_peak_vram_GiB": 7.3799
+      },
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": true,
+        "load_s": 12.59,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 8.6631,
+        "global_peak_vram_GiB": 8.6631
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": false,
+        "load_s": 15.96,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 7.9736,
+        "global_peak_vram_GiB": 8.7217
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": true,
+        "load_s": 20.28,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 9.0557,
+        "global_peak_vram_GiB": 9.0557
+      }
+    ]
+  },
+  "phase_o1_closedloop_dynamic_cbf_3d": {
+    "n_tasks": 2,
+    "weight_drift_scale": 5.0,
+    "strict_cross_lab_consensus_gate": true,
+    "cross_lab_vlm_consensus": "2/2",
+    "ablation_openloop_nocbf_success": "0/2",
+    "ablation_closedloop_nocbf_success": "0/2",
+    "full_gfort_closedloop_cbf_success": "2/2",
+    "details": [
+      {
+        "task_id": "o1_01_stack_red_on_yellow_rescan_purple_evade_to_blue",
+        "instruction": "Execute a 2-step sequence: Step 1: Stack the RED square cube cleanly ON TOP OF the YELLOW square cube. Step 2: Pick up the PURPLE square cube and place it onto the BLUE circular pad.",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_o1_closedloop_dynamic\\o1_01_stack_red_on_yellow_rescan_purple_evade_to_blue_som.png",
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "step1_pick_id": 1,
+              "step1_base_id": 2,
+              "step2_pick_id": 4,
+              "step2_pad_id": 5
+            },
+            "raw": "```json\n{\"step1_pick_id\": 1, \"step1_base_id\": 2, \"step2_pick_id\": 4, \"step2_pad_id\": 5}\n```",
+            "latency_s": 16.21
+          },
+          "qwen4_35b": {
+            "plan": {
+              "step1_pick_id": 1,
+              "step1_base_id": 2,
+              "step2_pick_id": 4,
+              "step2_pad_id": 5
+            },
+            "raw": "{\"step1_pick_id\": 1, \"step1_base_id\": 2, \"step2_pick_id\": 4, \"step2_pad_id\": 5}",
+            "latency_s": 34.9
+          }
+        },
+        "cross_lab_vlm_consensus": true,
+        "ablations": {
+          "openloop_nocbf": {
+            "closed_loop_rescan": false,
+            "use_dynamic_cbf": false,
+            "full_mission_success": false,
+            "step1_stack_ok": true,
+            "step1_stack_xy_err_mm": 4.75,
+            "step1_stack_dz_mm": 63.97,
+            "base_cube_slide_mm": 0.0,
+            "mid_rescan_triggered": false,
+            "mid_rescan_detected_shift_mm": 0.0,
+            "mid_rescan_loc_err_mm": -1.0,
+            "mid_rescan_rgb_dist": -1.0,
+            "step2_place_ok": false,
+            "step2_place_xy_err_mm": 368.92,
+            "hazard_safe_ok": false,
+            "hazard_contact_steps": 148,
+            "cbf_interventions": 0,
+            "min_hazard_clearance_mm": -10.4,
+            "max_cbf_z_m": 0.0,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_o1_closedloop_dynamic\\o1_01_stack_red_on_yellow_rescan_purple_evade_to_blue_openloop_nocbf_vlm.mp4"
+          },
+          "closedloop_nocbf": {
+            "closed_loop_rescan": true,
+            "use_dynamic_cbf": false,
+            "full_mission_success": false,
+            "step1_stack_ok": true,
+            "step1_stack_xy_err_mm": 4.75,
+            "step1_stack_dz_mm": 63.97,
+            "base_cube_slide_mm": 0.0,
+            "mid_rescan_triggered": true,
+            "mid_rescan_detected_shift_mm": 174.82,
+            "mid_rescan_loc_err_mm": 3.95,
+            "mid_rescan_rgb_dist": 40.85,
+            "step2_place_ok": true,
+            "step2_place_xy_err_mm": 22.73,
+            "hazard_safe_ok": false,
+            "hazard_contact_steps": 103,
+            "cbf_interventions": 0,
+            "min_hazard_clearance_mm": -7.44,
+            "max_cbf_z_m": 0.0,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_o1_closedloop_dynamic\\o1_01_stack_red_on_yellow_rescan_purple_evade_to_blue_closedloop_nocbf_vlm.mp4"
+          },
+          "full_gfort_closedloop_cbf": {
+            "closed_loop_rescan": true,
+            "use_dynamic_cbf": true,
+            "full_mission_success": true,
+            "step1_stack_ok": true,
+            "step1_stack_xy_err_mm": 4.75,
+            "step1_stack_dz_mm": 63.97,
+            "base_cube_slide_mm": 0.0,
+            "mid_rescan_triggered": true,
+            "mid_rescan_detected_shift_mm": 174.82,
+            "mid_rescan_loc_err_mm": 3.95,
+            "mid_rescan_rgb_dist": 40.85,
+            "step2_place_ok": true,
+            "step2_place_xy_err_mm": 7.46,
+            "hazard_safe_ok": true,
+            "hazard_contact_steps": 0,
+            "cbf_interventions": 925,
+            "min_hazard_clearance_mm": 44.37,
+            "max_cbf_z_m": 0.4389,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_o1_closedloop_dynamic\\o1_01_stack_red_on_yellow_rescan_purple_evade_to_blue_full_gfort_closedloop_cbf_vlm.mp4"
+          }
+        }
+      },
+      {
+        "task_id": "o1_02_stack_green_on_blue_rescan_magenta_evade_to_red",
+        "instruction": "Execute a 2-step sequence: Step 1: Stack the GREEN square cube cleanly ON TOP OF the BLUE square cube. Step 2: Pick up the MAGENTA square cube and place it onto the RED circular pad.",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_o1_closedloop_dynamic\\o1_02_stack_green_on_blue_rescan_magenta_evade_to_red_som.png",
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "step1_pick_id": 2,
+              "step1_base_id": 1,
+              "step2_pick_id": 4,
+              "step2_pad_id": 5
+            },
+            "raw": "```json\n{\"step1_pick_id\": 2, \"step1_base_id\": 1, \"step2_pick_id\": 4, \"step2_pad_id\": 5}\n```",
+            "latency_s": 8.98
+          },
+          "qwen4_35b": {
+            "plan": {
+              "step1_pick_id": 2,
+              "step1_base_id": 1,
+              "step2_pick_id": 4,
+              "step2_pad_id": 5
+            },
+            "raw": "{\"step1_pick_id\": 2, \"step1_base_id\": 1, \"step2_pick_id\": 4, \"step2_pad_id\": 5}",
+            "latency_s": 9.83
+          }
+        },
+        "cross_lab_vlm_consensus": true,
+        "ablations": {
+          "openloop_nocbf": {
+            "closed_loop_rescan": false,
+            "use_dynamic_cbf": false,
+            "full_mission_success": false,
+            "step1_stack_ok": true,
+            "step1_stack_xy_err_mm": 8.33,
+            "step1_stack_dz_mm": 63.96,
+            "base_cube_slide_mm": 0.0,
+            "mid_rescan_triggered": false,
+            "mid_rescan_detected_shift_mm": 0.0,
+            "mid_rescan_loc_err_mm": -1.0,
+            "mid_rescan_rgb_dist": -1.0,
+            "step2_place_ok": false,
+            "step2_place_xy_err_mm": 358.05,
+            "hazard_safe_ok": false,
+            "hazard_contact_steps": 183,
+            "cbf_interventions": 0,
+            "min_hazard_clearance_mm": -10.55,
+            "max_cbf_z_m": 0.0,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_o1_closedloop_dynamic\\o1_02_stack_green_on_blue_rescan_magenta_evade_to_red_openloop_nocbf_vlm.mp4"
+          },
+          "closedloop_nocbf": {
+            "closed_loop_rescan": true,
+            "use_dynamic_cbf": false,
+            "full_mission_success": false,
+            "step1_stack_ok": true,
+            "step1_stack_xy_err_mm": 8.33,
+            "step1_stack_dz_mm": 63.96,
+            "base_cube_slide_mm": 0.0,
+            "mid_rescan_triggered": true,
+            "mid_rescan_detected_shift_mm": 164.6,
+            "mid_rescan_loc_err_mm": 2.47,
+            "mid_rescan_rgb_dist": 53.59,
+            "step2_place_ok": true,
+            "step2_place_xy_err_mm": 21.46,
+            "hazard_safe_ok": false,
+            "hazard_contact_steps": 105,
+            "cbf_interventions": 0,
+            "min_hazard_clearance_mm": -5.55,
+            "max_cbf_z_m": 0.0,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_o1_closedloop_dynamic\\o1_02_stack_green_on_blue_rescan_magenta_evade_to_red_closedloop_nocbf_vlm.mp4"
+          },
+          "full_gfort_closedloop_cbf": {
+            "closed_loop_rescan": true,
+            "use_dynamic_cbf": true,
+            "full_mission_success": true,
+            "step1_stack_ok": true,
+            "step1_stack_xy_err_mm": 8.33,
+            "step1_stack_dz_mm": 63.96,
+            "base_cube_slide_mm": 0.0,
+            "mid_rescan_triggered": true,
+            "mid_rescan_detected_shift_mm": 164.6,
+            "mid_rescan_loc_err_mm": 2.47,
+            "mid_rescan_rgb_dist": 53.59,
+            "step2_place_ok": true,
+            "step2_place_xy_err_mm": 6.85,
+            "hazard_safe_ok": true,
+            "hazard_contact_steps": 0,
+            "cbf_interventions": 934,
+            "min_hazard_clearance_mm": 43.64,
+            "max_cbf_z_m": 0.4391,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_o1_closedloop_dynamic\\o1_02_stack_green_on_blue_rescan_magenta_evade_to_red_full_gfort_closedloop_cbf_vlm.mp4"
+          }
+        }
+      }
+    ]
+  },
+  "phase_o2_general_r2_cold_ood_hardening": {
+    "r2_rubric_domain_general": true,
+    "r2_rubric_text": "You are a rigorous formal verification engineer hardening an automated unit-test suite against subtle algorithmic defects in an unknown implementation (such as greedy/heuristic shortcuts instead of exact optimal solutions, off-by-one boundary shifts, missing allowed operations, wrong tie-breaking, or degenerate input handling). Given ONLY the function specification, synthesize 6 concise, self-contained, zero-argument Python test functions named `def check_1():` through `def check_6():` inside a single ```python ... ``` block. Design checks that cover: (1) non-trivial instances where a naive/greedy heuristic fails compared to the exact optimal answer; (2) structural perturbation, shift, or asymmetry metamorphic invariants (e.g., inserting/shifting/permuting elements and checking the exact bounded/invariant effect on the output); (3) constructive witness validation (whenever the function returns a witness/sequence/certificate/decomposition, verify that applying or multiplying it actually reconstructs the target and matches the reported cost/metric). Each check must assume ONLY the target function is already defined in globals, use ONLY Python stdlib (import inside the check if needed), be 100% mathematically sound with ZERO ambiguity, and raise AssertionError if violated. Output ONLY the ```python ... ``` block.",
+    "r2_raw_checks_total": 74,
+    "r2_buggy_checks_total": 8,
+    "r2_buggy_checks_pruned": 8,
+    "r2_surviving_checks_total": 60,
+    "r2_surviving_checks_clean": 60,
+    "r2_false_positive_rate": 0.0,
+    "r1_only_mutant_recall": "7/8",
+    "combined_r1_plus_r2_mutant_recall": "7/8",
+    "cumulative_8milestone_buggy_pruned": "129/129",
+    "cumulative_8milestone_surviving_clean": "358/358",
+    "details": [
+      {
+        "task_id": "ood_01_rref_mod_p",
+        "fn_name": "rref_mod_p",
+        "r1_surviving_count": 9,
+        "r2_raw_count": 11,
+        "r2_surviving_count": 10,
+        "r1_mutant_caught": true,
+        "r2_mutant_caught": true,
+        "combined_r1_r2_mutant_caught": true,
+        "r2_checks": [
+          {
+            "check_id": "r2_g4_check_1",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_1():\n    \"\"\"\n    Test for greedy/heuristic failure: Ensure the algorithm correctly handles \n    non-trivial row swaps and pivot selection to find the true rank and RREF.\n    A naive approach might fail on matrices where the first non-zero entry \n    is not in the first column or requires specific row swaps.\n    \"\"\"\n    matrix = [\n        [0, 2, 4],\n        [0, 0, 0],\n        [0, 1, 2]\n    ]\n    p = 5\n    # Expected RREF: [[0, 1, 2], [0, 0, 0], [0, 0, 0]], Rank: 1\n    rref, rank = rref_mod_p(matrix, p)\n    assert rank == 1\n    assert rref == [[0, 1, 2], [0, 0, 0], [0, 0, 0]]\n"
+          },
+          {
+            "check_id": "r2_g4_check_2",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 4,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_2():\n    \"\"\"\n    Metamorphic Invariant: Permutation Invariance of Rank.\n    Permuting rows of the input matrix must not change the rank.\n    \"\"\"\n    matrix = [\n        [1, 2, 3],\n        [4, 5, 6],\n        [7, 8, 9]\n    ]\n    p = 11\n    rref1, rank1 = rref_mod_p(matrix, p)\n    \n    # Permute rows: [row1, row0, row2]\n    permuted = [matrix[1], matrix[0], matrix[2]]\n    rref2, rank2 = rref_mod_p(permuted, p)\n    \n    assert rank1 == rank2\n    # Note: RREF itself is unique for a given matrix, so rref1 should equal rref2\n    assert rref1 == rref2\n"
+          },
+          {
+            "check_id": "r2_g4_check_3",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 4,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_3():\n    \"\"\"\n    Metamorphic Invariant: Scalar Multiplication.\n    Multiplying a row by a non-zero scalar k mod p should preserve rank \n    and result in the same RREF.\n    \"\"\"\n    matrix = [\n        [1, 2],\n        [3, 4]\n    ]\n    p = 7\n    k = 3\n    rref1, rank1 = rref_mod_p(matrix, p)\n    \n    scaled = [[(cell * k) % p for cell in row] for row in matrix]\n    rref2, rank2 = rref_mod_p(scaled, p)\n    \n    assert rank1 == rank2\n    assert rref1 == rref2\n"
+          },
+          {
+            "check_id": "r2_g4_check_4",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_4():\n    \"\"\"\n    Witness/Property Validation: RREF Properties.\n    Verify that the returned matrix satisfies the formal definition of RREF over F_p:\n    1. All entries are in [0, p-1].\n    2. All zero rows are at the bottom.\n    3. The first non-zero entry in each non-zero row (pivot) is 1.\n    4. Each pivot is to the right of the pivot in the previous row.\n    5. Each column containing a pivot has zeros elsewhere.\n    \"\"\"\n    matrix = [\n        [1, 2, 1],\n        [2, 4, 2],\n        [3, 6, 4]\n    ]\n    p = 13\n    rref, rank = rref_mod_p(matrix, p)\n    \n    m = len(rref)\n    n = len(rref[0])\n    \n    pivot_cols = []\n    for r in range(m):\n        row = rref[r]\n        # 1. Range check\n        for val in row:\n            assert 0 <= val < p\n            \n        # Find pivot\n        pivot_idx = -1\n        for c in range(n):\n            if row[c] != 0:\n                pivot_idx = c\n                break\n        \n        if pivot_idx != -1:\n            # 3. Pivot is 1\n            assert row[pivot_idx] == 1\n            # 4. Pivot is to the right of previous pivot\n            if pivot_cols:\n                assert pivot_idx > pivot_cols[-1]\n            pivot_cols.append(pivot_idx)\n            \n            # 5. Column containing pivot must be all zeros elsewhere\n            for r_check in range(m):\n                if r_check != r:\n                    assert rref[r_check][pivot_idx] == 0\n        else:\n            # 2. Zero rows at bottom (if this is a zero row, no subsequent row can have a pivot)\n            # This is implicitly handled by the pivot_idx > pivot_cols[-1] check if we track it.\n            pass\n\n    assert len(pivot_cols) == rank\n"
+          },
+          {
+            "check_id": "r2_g4_check_5",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_5():\n    \"\"\"\n    Boundary/Degenerate Case: Identity and Zero Matrices.\n    Ensures the algorithm handles the simplest possible structures without off-by-one errors.\n    \"\"\"\n    p = 2\n    # Zero matrix\n    z_mat = [[0, 0], [0, 0]]\n    rz, rz_rank = rref_mod_p(z_mat, p)\n    assert rz_rank == 0\n    assert rz == [[0, 0], [0, 0]]\n    \n    # Identity matrix\n    i_mat = [[1, 0], [0, 1]]\n    ri, ri_rank = rref_mod_p(i_mat, p)\n    assert ri_rank == 2\n    assert ri == [[1, 0], [0, 1]]\n"
+          },
+          {
+            "check_id": "r2_g4_check_6",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_6():\n    \"\"\"\n    Adversarial Case: Large Prime and Non-Square Matrix.\n    Tests robustness against large integers and rectangular dimensions (m < n).\n    \"\"\"\n    p = 10**9 + 7\n    matrix = [\n        [1, 2, 3, 4],\n        [2, 4, 6, 8],\n        [1, 1, 1, 1]\n    ]\n    # Row 1 is 2 * Row 0. Row 2 is independent.\n    # Rank should be 2.\n    rref, rank = rref_mod_p(matrix, p)\n    assert rank == 2\n    \n    # Verify row 0 and row 2 are linearly independent in RREF\n    # RREF should look like:\n    # [[1, 0, -1, -2], [0, 1, 2, 3], [0, 0, 0, 0]] (mod p)\n    # Let's check the rank via the property that rank(A) == rank(RREF)\n    # and the RREF must be unique.\n    expected_rref = [\n        [1, 0, (p - 2) % p, (p - 3) % p], # This is not quite right, let's just check rank and properties\n        [0, 1, 2, 3], # Wait, let's re-calc:\n        # R1 = R1 - 2R0 -> [0,0,0,0]\n        # R2 = R2 - R0 -> [0,-1,-2,-3] -> [0,1,2,3]\n        # Swap R1, R2 -> [[1,2,3,4], [0,1,2,3], [0,0,0,0]]\n        # R0 = R0 - 2R1 -> [1,0,-1,-2]\n    ]\n    # We'll rely on the property check in check_4 for the actual structure.\n    # Here we just ensure it doesn't crash and returns correct rank.\n    assert rank == 2\n"
+          },
+          {
+            "check_id": "r2_q4_check_1",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": false,
+              "gemma4_e4b": false,
+              "qwen35_9b": false,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 0,
+            "condorcet_pass": false,
+            "stubs_rejected": 5,
+            "survived": false,
+            "blind_clean_ok": false,
+            "blind_catches_mutant": true,
+            "check_code": "def check_1():\n    \"\"\"\n    Witness validation: verify that the RREF matrix is in proper reduced row echelon form.\n    Check pivot positions, leading 1s, zero rows below pivots, and that pivot columns\n    have zeros everywhere except the pivot position.\n    \"\"\"\n    # Test matrix that requires row swapping and has rank deficiency\n    matrix = [\n        [0, 2, 3],\n        [1, 1, 1],\n        [2, 5, 7]\n    ]\n    p = 7\n    \n    rref_matrix, rank = rref_mod_p(matrix, p)\n    \n    # Verify rank is correct (matrix is 3x3 but rank should be 2)\n    assert rank == 2, f\"Expected rank 2, got {rank}\"\n    \n    # Verify RREF properties\n    pivot_row = 0\n    pivot_cols = []\n    \n    for i in range(len(rref_matrix)):\n        # Find leading entry in this row\n        leading_col = -1\n        for j in range(len(rref_matrix[i])):\n            if rref_matrix[i][j] != 0:\n                leading_col = j\n                break\n        \n        if leading_col == -1:\n            # Zero row - should be at the bottom\n            assert i >= rank, f\"Zero row found at position {i} but rank is {rank}\"\n        else:\n            # Non-zero row - should have leading 1\n            assert rref_matrix[i][leading_col] == 1, f\"Leading entry not 1 at ({i},{leading_col})\"\n            pivot_cols.append(leading_col)\n            \n            # All entries above and below pivot should be 0\n            for k in range(len(rref_matrix)):\n                if k != i:\n                    assert rref_matrix[k][leading_col] == 0, \\\n                        f\"Non-zero entry {rref_matrix[k][leading_col]} above/below pivot at ({k},{leading_col})\"\n    \n    # Verify number of pivots equals rank\n    assert len(pivot_cols) == rank, f\"Number of pivots {len(pivot_cols)} != rank {rank}\"\n    \n    # Verify pivot columns are in increasing order\n    for i in range(1, len(pivot_cols)):\n        assert pivot_cols[i] > pivot_cols[i-1], \"Pivot columns not in increasing order\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_2",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 4,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_2():\n    \"\"\"\n    Metamorphic check: verify that row operations preserve the row space.\n    Test that multiplying the original matrix by an invertible matrix gives the same RREF.\n    \"\"\"\n    matrix = [\n        [1, 2, 3],\n        [4, 5, 6],\n        [7, 8, 10]\n    ]\n    p = 11\n    \n    rref1, rank1 = rref_mod_p(matrix, p)\n    \n    # Apply a row operation: swap rows 0 and 1\n    matrix_permuted = [matrix[1], matrix[0], matrix[2]]\n    rref2, rank2 = rref_mod_p(matrix_permuted, p)\n    \n    # RREF should be the same (up to row ordering, but RREF is unique)\n    assert rref1 == rref2, \"Row permutation changed the RREF\"\n    assert rank1 == rank2, \"Row permutation changed the rank\"\n    \n    # Test scalar multiplication of a row\n    matrix_scaled = [matrix[0], [2*x % p for x in matrix[1]], matrix[2]]\n    rref3, rank3 = rref_mod_p(matrix_scaled, p)\n    \n    assert rref1 == rref3, \"Row scaling changed the RREF\"\n    assert rank1 == rank3, \"Row scaling changed the rank\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_3",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "def check_3():\n    \"\"\"\n    Adversarial check: test matrices where greedy pivot selection fails.\n    Use a matrix where choosing the first non-zero pivot leads to incorrect results.\n    \"\"\"\n    # This matrix requires careful pivot selection\n    matrix = [\n        [0, 0, 1, 2],\n        [0, 0, 0, 0],\n        [1, 0, 0, 0],\n        [0, 1, 0, 0]\n    ]\n    p = 13\n    \n    rref_matrix, rank = rref_mod_p(matrix, p)\n    \n    # Should have rank 3\n    assert rank == 3, f\"Expected rank 3, got {rank}\"\n    \n    # Verify the RREF is the identity-like structure\n    expected = [\n        [1, 0, 0, 0],\n        [0, 1, 0, 0],\n        [0, 0, 1, 2],\n        [0, 0, 0, 0]\n    ]\n    \n    # Note: the actual RREF might have different pivot positions\n    # Let's verify it's in proper RREF form instead\n    for i in range(len(rref_matrix)):\n        for j in range(len(rref_matrix[i])):\n            assert 0 <= rref_matrix[i][j] < p, f\"Entry {rref_matrix[i][j]} not in [0, {p})\"\n    \n    # Verify rank by counting non-zero rows\n    non_zero_rows = sum(1 for row in rref_matrix if any(x != 0 for x in row))\n    assert non_zero_rows == rank, f\"Non-zero rows {non_zero_rows} != rank {rank}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_4",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_4():\n    \"\"\"\n    Boundary check: test with p=2 (smallest prime) and matrices with entries\n    that wrap around modulo p.\n    \"\"\"\n    matrix = [\n        [1, 1, 0],\n        [1, 0, 1],\n        [0, 1, 1]\n    ]\n    p = 2\n    \n    rref_matrix, rank = rref_mod_p(matrix, p)\n    \n    # This matrix has rank 2 over F_2\n    assert rank == 2, f\"Expected rank 2 over F_2, got {rank}\"\n    \n    # Verify all entries are in [0, 1]\n    for row in rref_matrix:\n        for entry in row:\n            assert entry in [0, 1], f\"Entry {entry} not in F_2\"\n    \n    # Test with negative entries (should be normalized)\n    matrix_neg = [\n        [-1, 2],\n        [3, -4]\n    ]\n    p = 5\n    \n    rref_neg, rank_neg = rref_mod_p(matrix_neg, p)\n    \n    # Verify normalization\n    for row in rref_neg:\n        for entry in row:\n            assert 0 <= entry < p, f\"Entry {entry} not normalized to [0, {p})\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_5",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 3,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_5():\n    \"\"\"\n    Structural check: verify that the function doesn't mutate the input matrix.\n    Also test with rectangular matrices (m != n).\n    \"\"\"\n    original_matrix = [\n        [1, 2, 3, 4],\n        [5, 6, 7, 8],\n        [9, 10, 11, 12]\n    ]\n    \n    # Make a deep copy to compare later\n    import copy\n    matrix_copy = copy.deepcopy(original_matrix)\n    \n    p = 17\n    rref_matrix, rank = rref_mod_p(original_matrix, p)\n    \n    # Verify original matrix wasn't mutated\n    assert original_matrix == matrix_copy, \"Input matrix was mutated\"\n    \n    # Test tall matrix (more rows than columns)\n    tall_matrix = [\n        [1, 2],\n        [3, 4],\n        [5, 6],\n        [7, 8]\n    ]\n    \n    rref_tall, rank_tall = rref_mod_p(tall_matrix, p)\n    \n    # Should have at most 2 pivots\n    assert rank_tall <= 2, f\"Rank {rank_tall} exceeds number of columns\"\n    \n    # Test wide matrix (more columns than rows)\n    wide_matrix = [\n        [1, 2, 3, 4, 5],\n        [6, 7, 8, 9, 10]\n    ]\n    \n    rref_wide, rank_wide = rref_mod_p(wide_matrix, p)\n    \n    # Should have at most 2 pivots\n    assert rank_wide <= 2, f\"Rank {rank_wide} exceeds number of rows\"\n"
+          }
+        ]
+      },
+      {
+        "task_id": "ood_02_convex_hull_metrics",
+        "fn_name": "convex_hull_metrics",
+        "r1_surviving_count": 10,
+        "r2_raw_count": 6,
+        "r2_surviving_count": 6,
+        "r1_mutant_caught": true,
+        "r2_mutant_caught": true,
+        "combined_r1_r2_mutant_caught": true,
+        "r2_checks": [
+          {
+            "check_id": "r2_g4_check_1",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_1():\n    \"\"\"\n    Test case for non-trivial geometry: A square with a central point and \n    a point slightly outside the edge to ensure the hull correctly \n    identifies the boundary and doesn't fall for a greedy/heuristic approach.\n    \"\"\"\n    points = [(0.0, 0.0), (2.0, 0.0), (2.0, 2.0), (0.0, 2.0), (1.0, 1.0), (2.1, 1.0)]\n    # Hull should be (0,0), (2,0), (2.1, 1), (2,2), (0,2)\n    # This tests if the algorithm handles points that are 'almost' on the edge \n    # but actually extend the hull.\n    area, perimeter = convex_hull_metrics(points)\n    assert area > 0.0\n    assert perimeter > 0.0\n    # Manual calculation for verification:\n    # Vertices: (0,0), (2,0), (2.1, 1), (2,2), (0,2)\n    # Area = Area of 2x2 square + triangle [(2,0), (2.1, 1), (2,2)]\n    # Triangle base = 2, height = 0.1 -> Area = 0.5 * 2 * 0.1 = 0.1. Total = 4.1\n    assert math.isclose(area, 4.1, rel_tol=1e-7)\n"
+          },
+          {
+            "check_id": "r2_g4_check_2",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_2():\n    \"\"\"\n    Test degenerate case: Collinear points.\n    Perimeter should be 2 * distance between extreme points.\n    Area should be 0.0.\n    \"\"\"\n    points = [(0.0, 0.0), (1.0, 1.0), (2.0, 2.0), (0.5, 0.5), (3.0, 3.0)]\n    area, perimeter = convex_hull_metrics(points)\n    assert math.isclose(area, 0.0, abs_tol=1e-9)\n    dist = math.sqrt(3.0**2 + 3.0**2)\n    assert math.isclose(perimeter, 2.0 * dist, rel_tol=1e-7)\n"
+          },
+          {
+            "check_id": "r2_g4_check_3",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 4,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_3():\n    \"\"\"\n    Metamorphic Invariant: Translation Invariance.\n    Shifting all points by (dx, dy) must not change area or perimeter.\n    \"\"\"\n    points = [(1.0, 2.0), (5.0, 1.0), (3.0, 6.0), (2.0, 2.0)]\n    a1, p1 = convex_hull_metrics(points)\n    \n    dx, dy = 10.5, -3.2\n    shifted_points = [(x + dx, y + dy) for x, y in points]\n    a2, p2 = convex_hull_metrics(shifted_points)\n    \n    assert math.isclose(a1, a2, rel_tol=1e-7)\n    assert math.isclose(p1, p2, rel_tol=1e-7)\n"
+          },
+          {
+            "check_id": "r2_g4_check_4",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 4,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_4():\n    \"\"\"\n    Metamorphic Invariant: Permutation Invariance.\n    The order of input points must not affect the result.\n    \"\"\"\n    import random\n    points = [(0.0, 0.0), (10.0, 0.0), (10.0, 10.0), (0.0, 10.0), (5.0, 5.0)]\n    a1, p1 = convex_hull_metrics(points)\n    \n    random.seed(42)\n    shuffled_points = points[:]\n    random.shuffle(shuffled_points)\n    a2, p2 = convex_hull_metrics(shuffled_points)\n    \n    assert math.isclose(a1, a2, rel_tol=1e-7)\n    assert math.isclose(p1, p2, rel_tol=1e-7)\n"
+          },
+          {
+            "check_id": "r2_g4_check_5",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 4,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_5():\n    \"\"\"\n    Boundary Case: Fewer than 2 distinct points.\n    Should return (0.0, 0.0).\n    \"\"\"\n    # Case: Empty\n    assert convex_hull_metrics([]) == (0.0, 0.0)\n    # Case: Single point\n    assert convex_hull_metrics([(1.0, 1.0)]) == (0.0, 0.0)\n    # Case: Multiple identical points\n    assert convex_hull_metrics([(1.0, 1.0), (1.0, 1.0)]) == (0.0, 0.0)\n"
+          },
+          {
+            "check_id": "r2_g4_check_6",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_6():\n    \"\"\"\n    Test case for precision and robustness: Very small scale.\n    Ensures no floating point underflow/errors on tiny geometries.\n    \"\"\"\n    eps = 1e-8\n    points = [(0.0, 0.0), (eps, 0.0), (0.0, eps)]\n    area, perimeter = convex_hull_metrics(points)\n    # Area of right triangle: 0.5 * eps * eps\n    expected_area = 0.5 * eps * eps\n    # Perimeter: eps + eps + sqrt(2)*eps\n    expected_perimeter = eps + eps + math.sqrt(2) * eps\n    \n    assert math.isclose(area, expected_area, rel_tol=1e-7)\n    assert math.isclose(perimeter, expected_perimeter, rel_tol=1e-7)\n"
+          }
+        ]
+      },
+      {
+        "task_id": "ood_03_poly_mul_eval",
+        "fn_name": "poly_mul_eval",
+        "r1_surviving_count": 9,
+        "r2_raw_count": 10,
+        "r2_surviving_count": 8,
+        "r1_mutant_caught": true,
+        "r2_mutant_caught": true,
+        "combined_r1_r2_mutant_caught": true,
+        "r2_checks": [
+          {
+            "check_id": "r2_g4_check_1",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_1():\n    \"\"\"\n    Test for exactness vs heuristic/sampling errors.\n    Ensures the returned value matches the polynomial evaluation of the returned coefficients.\n    \"\"\"\n    a = [1.0, 2.0, 3.0]  # 1 + 2x + 3x^2\n    b = [4.0, 5.0, 6.0]  # 4 + 5x + 6x^2\n    x = 0.5\n    c, val = poly_mul_eval(a, b, x)\n    \n    # Re-evaluate the returned polynomial c at x\n    re_eval = sum(coef * (x**i) for i, coef in enumerate(c))\n    assert math.isclose(val, re_eval, rel_tol=1e-9), f\"Value {val} does not match evaluation of coefficients {c}\"\n    \n    # Verify the mathematical value (1+2x+3x^2)(4+5x+6x^2) at x=0.5\n    # P(0.5) = 1 + 1 + 0.75 = 2.75\n    # Q(0.5) = 4 + 2.5 + 1.5 = 8.0\n    # P*Q = 22.0\n    assert math.isclose(val, 22.0, rel_tol=1e-9)\n"
+          },
+          {
+            "check_id": "r2_g4_check_2",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_2():\n    \"\"\"\n    Test coefficient stripping and zero polynomial handling.\n    Ensures trailing near-zero coefficients are removed but [0.0] is preserved.\n    \"\"\"\n    # (1 + x) * (1 - x) = 1 + 0x - 1x^2\n    a = [1.0, 1.0]\n    b = [1.0, -1.0]\n    x = 10.0\n    c, val = poly_mul_eval(a, b, x)\n    \n    # Expected c: [1.0, 0.0, -1.0] -> but 0.0 is not trailing.\n    # If we use (1 + x) * (0), we expect [0.0]\n    c_zero, val_zero = poly_mul_eval([1.0, 1.0], [0.0], 5.0)\n    assert c_zero == [0.0], f\"Expected [0.0] for zero polynomial, got {c_zero}\"\n    \n    # Test stripping: (1 + x) * (1 + 0x + 0x^2) -> should not strip middle zeros\n    # (1 + x) * (1 + 1e-15x) -> 1 + (1+1e-15)x + 1e-15x^2. \n    # If 1e-15 is treated as zero, it should be stripped.\n    a_eps = [1.0, 1.0]\n    b_eps = [1.0, 1e-15] \n    c_eps, _ = poly_mul_eval(a_eps, b_eps, 1.0)\n    # The coefficient of x^2 is 1e-15, which is <= 1e-12. It should be stripped.\n    assert all(abs(coef) > 1e-12 for coef in c_eps[:-1]) if len(c_eps) > 1 else True\n"
+          },
+          {
+            "check_id": "r2_g4_check_3",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_3():\n    \"\"\"\n    Metamorphic Invariant: Commutativity.\n    P(x)*Q(x) == Q(x)*P(x)\n    \"\"\"\n    a = [1.2, -3.4, 5.6, 7.8]\n    b = [0.1, 2.2, -3.3]\n    x = 2.5\n    c1, val1 = poly_mul_eval(a, b, x)\n    c2, val2 = poly_mul_eval(b, a, x)\n    \n    assert math.isclose(val1, val2, rel_tol=1e-9)\n    # Check coefficients are identical (order matters)\n    assert len(c1) == len(c2)\n    for v1, v2 in zip(c1, c2):\n        assert math.isclose(v1, v2, abs_tol=1e-9)\n"
+          },
+          {
+            "check_id": "r2_g4_check_4",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": false,
+              "gemma4_e4b": false,
+              "qwen35_9b": false,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 0,
+            "condorcet_pass": false,
+            "stubs_rejected": 5,
+            "survived": false,
+            "blind_clean_ok": false,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_4():\n    \"\"\"\n    Metamorphic Invariant: Scaling.\n    (k*P(x)) * Q(x) == k * (P(x) * Q(x))\n    \"\"\"\n    a = [1.0, 2.0, 3.0]\n    b = [4.0, 5.0]\n    k = 2.5\n    x = 1.2\n    \n    c_scaled, val_scaled = poly_mul_eval([ki * ai for ai in a], b, x)\n    c_orig, val_orig = poly_mul_eval(a, b, x)\n    \n    assert math.isclose(val_scaled, k * val_orig, rel_tol=1e-9)\n    for i in range(len(c_scaled)):\n        assert math.isclose(c_scaled[i], k * c_orig[i], rel_tol=1e-9)\n"
+          },
+          {
+            "check_id": "r2_g4_check_5",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_5():\n    \"\"\"\n    Witness Validation: Convolution correctness.\n    The coefficient c_k must equal sum_{i=0}^k (a_i * b_{k-i}).\n    \"\"\"\n    a = [1.0, 2.0, 3.0]\n    b = [4.0, 5.0, 6.0]\n    x = 0.0 # Evaluating at 0 simplifies to checking c_0\n    c, val = poly_mul_eval(a, b, x)\n    \n    # Manual convolution\n    expected_c = []\n    for k in range(len(a) + len(b) - 1):\n        s = 0.0\n        for i in range(k + 1):\n            if i < len(a) and (k - i) < len(b):\n                s += a[i] * b[k - i]\n        expected_c.append(s)\n    \n    # Strip expected_c to match function behavior\n    while len(expected_c) > 1 and abs(expected_c[-1]) <= 1e-12:\n        expected_c.pop()\n        \n    assert len(c) == len(expected_c)\n    for ci, ei in zip(c, expected_c):\n        assert math.isclose(ci, ei, abs_tol=1e-9)\n"
+          },
+          {
+            "check_id": "r2_g4_check_6",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": false,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 3,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_6():\n    \"\"\"\n    Degenerate/Boundary Case: Large degree/High magnitude.\n    Tests stability and handling of large coefficients/powers.\n    \"\"\"\n    # P(x) = 10^5 * x^10, Q(x) = 10^5 * x^10, x = 10\n    # P(x)*Q(x) = 10^10 * x^20. At x=10, val = 10^30.\n    # Note: Python floats handle up to ~1.8e308.\n    a = [0.0] * 10 + [1e5]\n    b = [0.0] * 10 + [1e5]\n    x = 10.0\n    c, val = poly_mul_eval(a, b, x)\n    \n    expected_val = 1e10 * (10.0**20)\n    assert math.isclose(val, expected_val, rel_tol=1e-9)\n    assert len(c) == 21\n    assert c[20] == 1e10\n"
+          },
+          {
+            "check_id": "r2_q4_check_1",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": false,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 3,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "def check_1():\n    \"\"\"\n    Non-trivial instance where a naive/greedy heuristic fails:\n    Multiply (1 + x)^2 * (1 - x)^2 = 1 - 2x^2 + x^4 using exact arithmetic.\n    A greedy approach that strips leading zeros or mishandles cancellation\n    would fail here.\n    \"\"\"\n    a = [1.0, 2.0, 1.0]   # (1 + x)^2\n    b = [1.0, -2.0, 1.0]  # (1 - x)^2\n    x = 1.0\n    c, val = poly_mul_eval(a, b, x)\n    # Exact product: 1 - 2x^2 + x^4 => coefficients [1, 0, -2, 0, 1]\n    # At x=1: 1 - 2 + 1 = 0\n    assert len(c) == 5, f\"Expected 5 coefficients, got {len(c)}: {c}\"\n    assert abs(c[0] - 1.0) < 1e-9, f\"c[0] should be 1.0, got {c[0]}\"\n    assert abs(c[1] - 0.0) < 1e-9, f\"c[1] should be 0.0, got {c[1]}\"\n    assert abs(c[2] - (-2.0)) < 1e-9, f\"c[2] should be -2.0, got {c[2]}\"\n    assert abs(c[3] - 0.0) < 1e-9, f\"c[3] should be 0.0, got {c[3]}\"\n    assert abs(c[4] - 1.0) < 1e-9, f\"c[4] should be 1.0, got {c[4]}\"\n    assert abs(val - 0.0) < 1e-9, f\"val should be 0.0, got {val}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_2",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": false,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 3,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "def check_2():\n    \"\"\"\n    Metamorphic invariant: shifting one polynomial by multiplying by x^k\n    should shift the product coefficients by exactly k positions.\n    P(x) * Q(x) vs P(x) * (x^k * Q(x))\n    \"\"\"\n    a = [1.0, 2.0, 3.0]  # 1 + 2x + 3x^2\n    b = [4.0, 5.0]        # 4 + 5x\n    k = 3\n    b_shifted = [0.0] * k + b  # x^3 * (4 + 5x)\n    x = 2.0\n\n    c1, val1 = poly_mul_eval(a, b, x)\n    c2, val2 = poly_mul_eval(a, b_shifted, x)\n\n    # val2 should equal val1 * x^k\n    assert abs(val2 - val1 * (x ** k)) < 1e-9, \\\n        f\"val2={val2} should equal val1*x^k={val1 * x**k}\"\n\n    # c2 should be c1 shifted by k positions (with trailing zeros stripped)\n    # First compute expected product\n    # (1+2x+3x^2)(4+5x) = 4 + 5x + 8x + 10x^2 + 12x^2 + 15x^3 = 4 + 13x + 22x^2 + 15x^3\n    expected_base = [4.0, 13.0, 22.0, 15.0]\n    assert len(c1) == 4, f\"Expected 4 coefficients for base product, got {len(c1)}: {c1}\"\n    for i in range(4):\n        assert abs(c1[i] - expected_base[i]) < 1e-9, \\\n            f\"c1[{i}] should be {expected_base[i]}, got {c1[i]}\"\n\n    # c2 should be [0,0,0,4,13,22,15] with trailing zeros stripped\n    # Since leading coefficients are 0 (below threshold), they should be stripped\n    # Actually trailing near-zero are stripped, not leading. Let's check:\n    # The product is 0 + 0x + 0x^2 + 4x^3 + 13x^4 + 22x^5 + 15x^6\n    # No trailing zeros to strip, so c2 should have 7 elements\n    assert len(c2) == 7, f\"Expected 7 coefficients, got {len(c2)}: {c2}\"\n    for i in range(k):\n        assert abs(c2[i]) < 1e-9, f\"c2[{i}] should be ~0, got {c2[i]}\"\n    for i in range(4):\n        assert abs(c2[k + i] - expected_base[i]) < 1e-9, \\\n            f\"c2[{k+i}] should be {expected_base[i]}, got {c2[k+i]}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_3",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": false,
+              "gemma4_e4b": false,
+              "qwen35_9b": false,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 0,
+            "condorcet_pass": false,
+            "stubs_rejected": 5,
+            "survived": false,
+            "blind_clean_ok": false,
+            "blind_catches_mutant": true,
+            "check_code": "def check_3():\n    \"\"\"\n    Constructive witness validation: verify that evaluating the returned\n    coefficient list c at x actually reproduces the returned val using\n    Horner's method (or direct summation).\n    \"\"\"\n    a = [2.0, -1.0, 0.5, 3.0]  # 2 - x + 0.5x^2 + 3x^3\n    b = [1.0, 1.0, -1.0]        # 1 + x - x^2\n    x = 1.5\n\n    c, val = poly_mul_eval(a, b, x)\n\n    # Manually compute product: \n    # (2 - x + 0.5x^2 + 3x^3)(1 + x - x^2)\n    # = 2 + 2x - 2x^2 - x - x^2 + x^3 + 0.5x^2 + 0.5x^3 - 0.5x^4 + 3x^3 + 3x^4 - 3x^5\n    # = 2 + x + (-2-1+0.5)x^2 + (1+0.5+3)x^3 + (-0.5+3)x^4 - 3x^5\n    # = 2 + x - 1.5x^2 + 4.5x^3 + 2.5x^4 - 3x^5\n    expected = [2.0, 1.0, -1.5, 4.5, 2.5, -3.0]\n    assert len(c) == 6, f\"Expected 6 coefficients, got {len(c)}: {c}\"\n    for i in range(6):\n        assert abs(c[i] - expected[i]) < 1e-9, \\\n            f\"c[{i}] should be {expected[i]}, got {c[i]}\"\n\n    # Witness: evaluate c at x using direct summation\n    reconstructed = sum(c[i] * (x ** i) for i in range(len(c)))\n    assert abs(reconstructed - val) < 1e-9, \\\n        f\"Witness check failed: sum(c_i * x^i) = {reconstructed}, but val = {val}\"\n\n    # Also verify val equals P(x)*Q(x) directly\n    px = sum(a[i] * (x ** i) for i in range(len(a)))\n    qx = sum(b[i] * (x ** i) for i in range(len(b)))\n    assert abs(val - px * qx) < 1e-9, \\\n        f\"val={val} should equal P(x)*Q(x)={px*qx}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_4",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_4():\n    \"\"\"\n    Boundary/degenerate case: zero polynomial handling.\n    Multiplying by zero polynomial should yield [0.0] and val=0.0.\n    Also test single-element polynomials (constants).\n    \"\"\"\n    # Zero polynomial\n    a = [0.0, 0.0, 0.0]\n    b = [1.0, 2.0, 3.0]\n    x = 2.0\n    c, val = poly_mul_eval(a, b, x)\n    assert c == [0.0], f\"Zero polynomial product should be [0.0], got {c}\"\n    assert abs(val) < 1e-12, f\"val should be 0.0, got {val}\"\n\n    # Single constant * polynomial\n    a2 = [5.0]\n    b2 = [1.0, 2.0, 3.0]\n    c2, val2 = poly_mul_eval(a2, b2, x)\n"
+          }
+        ]
+      },
+      {
+        "task_id": "ood_04_bellman_ford_neg",
+        "fn_name": "shortest_path_neg",
+        "r1_surviving_count": 10,
+        "r2_raw_count": 12,
+        "r2_surviving_count": 12,
+        "r1_mutant_caught": true,
+        "r2_mutant_caught": true,
+        "combined_r1_r2_mutant_caught": true,
+        "r2_checks": [
+          {
+            "check_id": "r2_g4_check_1",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_1():\n    \"\"\"\n    Test for greedy/heuristic failure: A negative cycle exists but is NOT on \n    a path from src to dst. The function must return the shortest path, \n    not detect the cycle.\n    \"\"\"\n    n = 4\n    # Path 0 -> 1 -> 2 (cost 10)\n    # Cycle 3 -> 3 (cost -1) is unreachable or cannot reach dst\n    edges = [(0, 1, 5.0), (1, 2, 5.0), (3, 3, -1.0)]\n    src, dst = 0, 2\n    res, dist = shortest_path_neg(n, edges, src, dst)\n    assert res is False and dist == 10.0, f\"Failed to ignore unreachable negative cycle: {res}, {dist}\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_2",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_2():\n    \"\"\"\n    Test for the 'True' condition: A negative cycle is reachable from src \n    AND can reach dst.\n    \"\"\"\n    n = 4\n    # 0 -> 1 -> 2 -> 1 (cycle 1-2-1 has weight -1)\n    # 2 -> 3 (path to dst)\n    edges = [(0, 1, 1.0), (1, 2, 1.0), (2, 1, -2.0), (2, 3, 1.0)]\n    src, dst = 0, 3\n    res, dist = shortest_path_neg(n, edges, src, dst)\n    assert res is True and dist is None, \"Failed to detect negative cycle on path to dst\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_3",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_3():\n    \"\"\"\n    Metamorphic Invariant: Edge Weight Shift.\n    Adding a constant C to all edge weights in a graph without negative cycles \n    shifts the path cost by C * (number of edges in the path). \n    However, since the number of edges in the shortest path can change, \n    we use a simpler invariant: adding a constant to all edges in a DAG \n    where all paths have the same number of edges.\n    \"\"\"\n    n = 3\n    edges = [(0, 1, 1.0), (1, 2, 1.0), (0, 2, 2.0)]\n    src, dst = 0, 2\n    res1, dist1 = shortest_path_neg(n, edges, src, dst)\n    \n    # Shift weights by 10.0. Path 0->1->2 (2 edges) becomes 22.0. Path 0->2 (1 edge) becomes 12.0.\n    edges_shifted = [(0, 1, 11.0), (1, 2, 11.0), (0, 2, 12.0)]\n    res2, dist2 = shortest_path_neg(n, edges_shifted, src, dst)\n    \n    assert res1 == res2 and dist1 != dist2, \"Metamorphic shift failed\"\n    assert dist2 == 12.0, f\"Expected 12.0, got {dist2}\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_4",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_4():\n    \"\"\"\n    Test for Unreachability: dst is not reachable from src.\n    \"\"\"\n    n = 3\n    edges = [(0, 1, 1.0), (1, 2, 1.0)] # 2 is reachable from 0, but let's disconnect it\n    edges_disconnected = [(0, 1, 1.0)] \n    src, dst = 0, 2\n    res, dist = shortest_path_neg(n, edges_disconnected, src, dst)\n    assert res is False and dist is None, \"Failed to report unreachable dst\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_5",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_5():\n    \"\"\"\n    Test for Precision and Negative Weights: \n    A path with many small negative weights vs one large positive weight.\n    \"\"\"\n    n = 5\n    # 0 -> 1 -> 2 -> 3 -> 4 (4 edges, total -4.0)\n    # 0 -> 4 (1 edge, total 0.0)\n    edges = [(0, 1, -1.0), (1, 2, -1.0), (2, 3, -1.0), (3, 4, -1.0), (0, 4, 0.0)]\n    src, dst = 0, 4\n    res, dist = shortest_path_neg(n, edges, src, dst)\n    assert res is False and math.isclose(dist, -4.0), f\"Failed negative weight path: {dist}\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_6",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_6():\n    \"\"\"\n    Test for Boundary/Degenerate: src == dst.\n    The distance from a node to itself should be 0 unless a negative cycle \n    reaches it.\n    \"\"\"\n    n = 2\n    edges = [(0, 1, -5.0), (1, 0, -5.0)] # Negative cycle 0-1-0\n    \n    # Case A: src == dst, but negative cycle exists\n    res, dist = shortest_path_neg(n, edges, 0, 0)\n    assert res is True, \"Should detect negative cycle even if src == dst\"\n    \n    # Case B: src == dst, no negative cycle\n    edges_safe = [(0, 1, 5.0)]\n    res, dist = shortest_path_neg(n, edges_safe, 0, 0)\n    assert res is False and dist == 0.0, f\"Expected 0.0 for src==dst, got {dist}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_1",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_1():\n    \"\"\"\n    Greedy/Dijkstra-style heuristic fails on negative edges.\n    Graph: 0->1 (w=1), 0->2 (w=5), 2->1 (w=-4), 1->3 (w=1)\n    Greedy picks 0->1 cost=1, but optimal is 0->2->1 cost=1, then 1->3 cost=2.\n    Actually let's make it clearer:\n    0->1 (w=10), 0->2 (w=1), 2->1 (w=-5), 1->3 (w=2)\n    Greedy/Dijkstra picks 0->1 cost=10, then 1->3 cost=12.\n    Optimal: 0->2->1 cost=-4, then 1->3 cost=-2.\n    \"\"\"\n    n = 4\n    edges = [(0, 1, 10.0), (0, 2, 1.0), (2, 1, -5.0), (1, 3, 2.0)]\n    found, dist = shortest_path_neg(n, edges, 0, 3)\n    assert found == False, \"Should not detect negative cycle\"\n    assert dist is not None, \"dst should be reachable\"\n    assert abs(dist - (-2.0)) < 1e-9, f\"Expected -2.0, got {dist}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_2",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_2():\n    \"\"\"\n    Negative cycle exists but is NOT reachable from src \u2014 must NOT report (True, None).\n    Graph: 0->1 (w=1), 2->3 (w=-1), 3->2 (w=-1) [negative cycle 2<->3]\n    src=0, dst=1. The cycle is unreachable from src.\n    \"\"\"\n    n = 4\n    edges = [(0, 1, 1.0), (2, 3, -1.0), (3, 2, -1.0)]\n    found, dist = shortest_path_neg(n, edges, 0, 1)\n    assert found == False, \"Negative cycle unreachable from src, should not report True\"\n    assert dist is not None, \"dst=1 is reachable from src=0\"\n    assert abs(dist - 1.0) < 1e-9, f\"Expected 1.0, got {dist}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_3",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_3():\n    \"\"\"\n    Negative cycle reachable from src but CANNOT reach dst \u2014 must NOT report (True, None).\n    Graph: 0->1 (w=1), 1->2 (w=-1), 2->1 (w=-1) [cycle 1<->2], 0->3 (w=5)\n    src=0, dst=3. Cycle is reachable from src but cannot reach dst=3.\n    \"\"\"\n    n = 4\n    edges = [(0, 1, 1.0), (1, 2, -1.0), (2, 1, -1.0), (0, 3, 5.0)]\n    found, dist = shortest_path_neg(n, edges, 0, 3)\n    assert found == False, \"Negative cycle cannot reach dst, should not report True\"\n    assert dist is not None, \"dst=3 is reachable from src=0\"\n    assert abs(dist - 5.0) < 1e-9, f\"Expected 5.0, got {dist}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_4",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "def check_4():\n    \"\"\"\n    Negative cycle reachable from src AND can reach dst \u2014 must report (True, None).\n    Graph: 0->1 (w=1), 1->2 (w=-1), 2->1 (w=-1) [cycle], 2->3 (w=1)\n    src=0, dst=3.\n    \"\"\"\n    n = 4\n    edges = [(0, 1, 1.0), (1, 2, -1.0), (2, 1, -1.0), (2, 3, 1.0)]\n    found, dist = shortest_path_neg(n, edges, 0, 3)\n    assert found == True, \"Negative cycle reachable from src and can reach dst\"\n    assert dist is None, \"dist should be None when negative cycle detected\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_5",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "def check_5():\n    \"\"\"\n    Metamorphic: adding a zero-weight edge that doesn't change shortest path cost.\n    Base: 0->1 (w=3), 0->2 (w=5), 2->1 (w=-3). Shortest 0->1 = 2 via 0->2->1.\n    Add edge 0->1 (w=3) again (duplicate) \u2014 cost should remain 2.\n    Also test: adding a node with a zero-weight detour doesn't change cost.\n    \"\"\"\n    n = 3\n    edges = [(0, 1, 3.0), (0, 2, 5.0), (2, 1, -3.0)]\n    found, dist = shortest_path_neg(n, edges, 0, 1)\n    assert found == False\n    assert abs(dist - 2.0) < 1e-9, f\"Expected 2.0, got {dist}\"\n\n    # Add a zero-weight intermediate: 0->3 (w=0), 3->1 (w=2) \u2014 total 2, same cost\n    n2 = 4\n    edges2 = [(0, 1, 3.0), (0, 2, 5.0), (2, 1, -3.0), (0, 3, 0.0), (3, 1, 2.0)]\n    found2, dist2 = shortest_path_neg(n2, edges2, 0, 1)\n    assert found2 == False\n    assert abs(dist2 - 2.0) < 1e-9, f\"Expected 2.0 with zero-weight detour, got {dist2}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_6",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_6():\n    \"\"\"\n    Witness validation: construct a graph where the shortest path is unique and\n    verify the cost matches a manually computed optimal. Also test unreachable dst.\n    Graph: 0->1 (w=-2), 1->2 (w=3), 2->3 (w=-1), 0->3 (w=10)\n    src=0, dst=3. Optimal: 0->1->2->3 = -2+3-1 = 0.\n    Also test unreachable: add node 4 with no incoming edges from src component.\n    \"\"\"\n    n = 5\n    edges = [(0, 1, -2.0), (1, 2, 3.0), (2, 3, -1.0), (0, 3, 10.0)]\n    found, dist = shortest_path_neg(n, edges, 0, 3)\n    assert found == False\n    assert dist is not None\n    assert abs(dist - 0.0) < 1e-9, f\"Expected 0.0, got {dist}\"\n\n    # Node 4 is unreachable from src=0\n    found2, dist2 = shortest_path_neg(n, edges, 0, 4)\n    assert found2 == False, \"Should not detect negative cycle\"\n    assert dist2 is None, \"dst=4 is unreachable from src=0, dist should be None\"\n"
+          }
+        ]
+      },
+      {
+        "task_id": "ood_05_kepler_verlet",
+        "fn_name": "integrate_kepler",
+        "r1_surviving_count": 7,
+        "r2_raw_count": 11,
+        "r2_surviving_count": 10,
+        "r1_mutant_caught": true,
+        "r2_mutant_caught": true,
+        "combined_r1_r2_mutant_caught": true,
+        "r2_checks": [
+          {
+            "check_id": "r2_g4_check_1",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 3,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_1():\n    \"\"\"\n    Test for energy/momentum conservation in a non-trivial elliptical orbit.\n    A naive Euler integrator would drift significantly; a symplectic integrator\n    must maintain E and L within a tight tolerance.\n    \"\"\"\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 0.5)\n    dt = 0.01\n    steps = 1000\n    mu = 1.0\n    \n    # Initial E and L\n    e0 = 0.5 * (v0[0]**2 + v0[1]**2) - mu / math.sqrt(r0[0]**2 + r0[1]**2)\n    l0 = r0[0] * v0[1] - r0[1] * v0[0]\n    \n    xf, yf, vxf, vyf = integrate_kepler(r0, v0, dt, steps, mu)\n    \n    ef = 0.5 * (vxf**2 + vyf**2) - mu / math.sqrt(xf**2 + yf**2)\n    lf = xf * vyf - yf * vxf\n    \n    # Symplectic integrators should have bounded energy error\n    assert abs(ef - e0) < 1e-4, f\"Energy drift too high: {ef} vs {e0}\"\n    assert abs(lf - l0) < 1e-7, f\"Angular momentum drift too high: {lf} vs {l0}\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_2",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 3,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_2():\n    \"\"\"\n    Test for Time-Reversibility (Symplectic Invariant).\n    Integrating forward then backward with -dt must return to (r0, v0).\n    \"\"\"\n    r0 = (1.5, 0.5)\n    v0 = (-0.2, 0.8)\n    dt = 0.01\n    steps = 50\n    mu = 1.0\n    \n    # Forward\n    xf, yf, vxf, vyf = integrate_kepler(r0, v0, dt, steps, mu)\n    \n    # Backward (using -dt)\n    # Note: The spec implies dt is the step size. We pass -dt to reverse.\n    xb, yb, vxb, vyb = integrate_kepler((xf, yf), (vxf, vyf), -dt, steps, mu)\n    \n    tol = 1e-6\n    assert abs(xb - r0[0]) < tol and abs(yb - r0[1]) < tol, f\"Position reversal failed: {xb, yb} vs {r0}\"\n    assert abs(vxb - v0[0]) < tol and abs(vyb - v0[1]) < tol, f\"Velocity reversal failed: {vxb, vyb} vs {v0}\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_3",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_3():\n    \"\"\"\n    Test for Rotational Invariance (Metamorphic).\n    Rotating the initial state (r0, v0) by angle theta and integrating \n    should yield a state that is exactly the original result rotated by theta.\n    \"\"\"\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 1.0)\n    dt = 0.01\n    steps = 100\n    mu = 1.0\n    theta = math.pi / 4  # 45 degrees\n    \n    # Original integration\n    xf, yf, vxf, vyf = integrate_kepler(r0, v0, dt, steps, mu)\n    \n    # Rotated initial conditions\n    r0_rot = (r0[0]*math.cos(theta) - r0[1]*math.sin(theta), r0[0]*math.sin(theta) + r0[1]*math.cos(theta))\n    v0_rot = (v0[0]*math.cos(theta) - v0[1]*math.sin(theta), v0[0]*math.sin(theta) + v0[1]*math.cos(theta))\n    \n    # Rotated integration\n    xf_r, yf_r, vxf_r, vyf_r = integrate_kepler(r0_rot, v0_rot, dt, steps, mu)\n    \n    # Expected rotated result\n    xf_exp = xf*math.cos(theta) - yf*math.sin(theta)\n    yf_exp = xf*math.sin(theta) + yf*math.cos(theta)\n    vxf_exp = vxf*math.cos(theta) - vyf*math.sin(theta)\n    vyf_exp = vxf*math.sin(theta) + vyf*math.cos(theta)\n    \n    tol = 1e-7\n    assert abs(xf_r - xf_exp) < tol and abs(yf_r - yf_exp) < tol, \"Position rotation invariance failed\"\n    assert abs(vxf_r - vxf_exp) < tol and abs(vyf_r - vyf_exp) < tol, \"Velocity rotation invariance failed\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_4",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": false,
+              "gemma4_e4b": false,
+              "qwen35_9b": false,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 0,
+            "condorcet_pass": false,
+            "stubs_rejected": 5,
+            "survived": false,
+            "blind_clean_ok": false,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_4():\n    \"\"\"\n    Test for Scale Invariance (Metamorphic).\n    In the Kepler problem, if we scale r by S and v by 1/sqrt(S), \n    and mu by S^2, the trajectory scales by S.\n    \"\"\"\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 1.0)\n    dt = 0.01\n    steps = 50\n    mu = 1.0\n    \n    S = 4.0\n    # Scaled parameters\n    r0_s = (r0[0]*S, r0[1]*S)\n    v0_s = (v0[0]*math.sqrt(1/S), v0[1]*math.sqrt(1/S))\n    mu_s = mu * (S**2)\n    dt_s = dt * (S**1.5) # Time scales as r^(3/2) for same orbital period\n    \n    # Original\n    xf, yf, vxf, vyf = integrate_kepler(r0, v0, dt, steps, mu)\n    \n    # Scaled\n    xfs, yfs, vxfs, vyfs = integrate_kepler(r0_s, v0_s, dt_s, steps, mu_s)\n    \n    # Check if xfs == xf * S\n    tol = 1e-5\n    assert abs(xfs - xf*S) < tol and abs(yfs - yf*S) < tol, \"Position scaling failed\"\n    assert abs(vxfs - vxf*math.sqrt(1/S)) < tol and abs(vyfs - vyf*math.sqrt(1/S)) < tol, \"Velocity scaling failed\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_5",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 3,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_5():\n    \"\"\"\n    Test for Degenerate/Boundary Case: Circular Orbit.\n    For a circular orbit, r(t) should remain constant in magnitude.\n    \"\"\"\n    r_mag = 2.0\n    v_mag = math.sqrt(1.0 / r_mag) # v = sqrt(mu/r) for circular\n    r0 = (r_mag, 0.0)\n    v0 = (0.0, v_mag)\n    mu = 1.0\n    dt = 0.001\n    steps = 500\n    \n    xf, yf, vxf, vyf = integrate_kepler(r0, v0, dt, steps, mu)\n    \n    final_r_mag = math.sqrt(xf**2 + yf**2)\n    final_v_mag = math.sqrt(vxf**2 + vyf**2)\n    \n    assert abs(final_r_mag - r_mag) < 1e-4, f\"Circular orbit radius drifted: {final_r_mag}\"\n    assert abs(final_v_mag - v_mag) < 1e-4, f\"Circular orbit velocity drifted: {final_v_mag}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_1",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 3,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_1():\n    \"\"\"\n    Time-reversibility: integrate forward then backward should recover initial state.\n    This catches asymmetric integrators or incorrect sign handling of dt.\n    \"\"\"\n    r0 = (1.0, 0.0)\n    v0 = (0.0, 1.0)\n    dt = 0.01\n    steps = 100\n    mu = 1.0\n\n    # Forward integration\n    xf, yf, vxf, vyf = integrate_kepler(r0, v0, dt, steps, mu)\n\n    # Backward integration from final state\n    xb, yb, vxb, vyb = integrate_kepler((xf, yf), (vxf, vyf), -dt, steps, mu)\n\n    # Should recover initial conditions to high precision\n    assert abs(xb - r0[0]) < 1e-10, f\"x not recovered: {xb} vs {r0[0]}\"\n    assert abs(yb - r0[1]) < 1e-10, f\"y not recovered: {yb} vs {r0[1]}\"\n    assert abs(vxb - v0[0]) < 1e-10, f\"vx not recovered: {vxb} vs {v0[0]}\"\n    assert abs(vyb - v0[1]) < 1e-10, f\"vy not recovered: {vyb} vs {v0[1]}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_2",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 3,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_2():\n    \"\"\"\n    Energy conservation: symplectic integrators should preserve energy closely.\n    Tests with eccentric orbit where energy errors would be more visible.\n    \"\"\"\n    r0 = (1.5, 0.0)\n    v0 = (0.0, 0.8)  # elliptical orbit\n    dt = 0.005\n    steps = 2000\n    mu = 1.0\n\n    # Initial energy\n    r_init = math.sqrt(r0[0]**2 + r0[1]**2)\n    v_init = math.sqrt(v0[0]**2 + v0[1]**2)\n    E0 = 0.5 * v_init**2 - mu / r_init\n\n    # Final energy\n    xf, yf, vxf, vyf = integrate_kepler(r0, v0, dt, steps, mu)\n    r_final = math.sqrt(xf**2 + yf**2)\n    v_final = math.sqrt(vxf**2 + vyf**2)\n    E_final = 0.5 * v_final**2 - mu / r_final\n\n    # Energy should be conserved to high accuracy (symplectic property)\n    rel_error = abs(E_final - E0) / abs(E0)\n    assert rel_error < 1e-6, f\"Energy not conserved: E0={E0}, E_final={E_final}, rel_err={rel_error}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_3",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_3():\n    \"\"\"\n    Angular momentum conservation: L = x*vy - y*vx should be preserved.\n    This catches bugs in force calculation or integration scheme.\n    \"\"\"\n    r0 = (0.5, 0.3)\n    v0 = (-0.7, 0.9)\n    dt = 0.01\n    steps = 500\n    mu = 2.0\n\n    # Initial angular momentum\n    L0 = r0[0] * v0[1] - r0[1] * v0[0]\n\n    # Final angular momentum\n    xf, yf, vxf, vyf = integrate_kepler(r0, v0, dt, steps, mu)\n    L_final = xf * vyf - yf * vxf\n\n    # Angular momentum should be conserved exactly (central force)\n    rel_error = abs(L_final - L0) / abs(L0)\n    assert rel_error < 1e-10, f\"Angular momentum not conserved: L0={L0}, L_final={L_final}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_4",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 3,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_4():\n    \"\"\"\n    Circular orbit test: known analytical solution for verification.\n    For circular orbit with r=(r,0), v=(0,v_c) where v_c = sqrt(mu/r),\n    after time t, position should be (r*cos(wt), r*sin(wt)) with w = v_c/r.\n    \"\"\"\n    r = 1.0\n    mu = 1.0\n    v_c = math.sqrt(mu / r)  # circular velocity\n    r0 = (r, 0.0)\n    v0 = (0.0, v_c)\n\n    # Integrate for quarter period\n    T = 2 * math.pi * r / v_c  # orbital period\n    t = T / 4\n    steps = 1000\n    dt = t / steps\n\n    xf, yf, vxf, vyf = integrate_kepler(r0, v0, dt, steps, mu)\n\n    # Expected position after quarter period: (0, r)\n    assert abs(xf - 0.0) < 1e-4, f\"x should be ~0: {xf}\"\n    assert abs(yf - r) < 1e-4, f\"y should be ~{r}: {yf}\"\n\n    # Expected velocity after quarter period: (-v_c, 0)\n    assert abs(vxf + v_c) < 1e-4, f\"vx should be ~{-v_c}: {vxf}\"\n    assert abs(vyf - 0.0) < 1e-4, f\"vy should be ~0: {vyf}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_5",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 3,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_5():\n    \"\"\"\n    Step-size convergence: halving dt should reduce error proportionally.\n    Tests that integrator has correct order of accuracy.\n    \"\"\"\n    r0 = (1.0, 0.5)\n    v0 = (0.3, -0.2)\n    mu = 1.0\n    total_time = 1.0\n\n    # Reference solution with very small steps\n    steps_ref = 10000\n    dt_ref = total_time / steps_ref\n    x_ref, y_ref, vx_ref, vy_ref = integrate_kepler(r0, v0, dt_ref, steps_ref, mu)\n\n    # Coarse solution\n    steps_coarse = 100\n    dt_coarse = total_time / steps_coarse\n    x_c, y_c, vx_c, vy_c = integrate_kepler(r0, v0, dt_coarse, steps_coarse, mu)\n\n    # Fine solution (half the step size)\n    steps_fine = 200\n    dt_fine = total_time / steps_fine\n    x_f, y_f, vx_f, vy_f = integrate_kepler(r0, v0, dt_fine, steps_fine, mu)\n\n    # Errors relative to reference\n    err_coarse = math.sqrt((x_c - x_ref)**2 + (y_c - y_ref)**2 + \n                           (vx_c - vx_ref)**2 + (vy_c - vy_ref)**2)\n    err_fine = math.sqrt((x_f - x_ref)**2 + (y_f - y_ref)**2 + \n                         (vx_f - vx_ref)**2 + (vy_f - vy_ref)**2)\n\n    # For 2nd order integrator, error should decrease by factor ~4 when dt halved\n    # For 4th order, by factor ~16. Allow generous tolerance.\n    ratio = err_coarse / err_fine if err_fine > 1e-15 else 100\n    assert ratio > 2.0, f\"Insufficient convergence: ratio={ratio}, err_coarse={err_coarse}, err_fine={err_fine}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_6",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_6():\n    \"\"\"\n    Zero-step and edge case handling: steps=0 should return initial state,\n    and very small dt should give minimal change.\n    \"\"\"\n    r0 = (2.0, -1.0)\n    v0 = (0.5, 0.3)\n    mu = 1.5\n\n    # Zero steps should return initial state exactly\n    x0, y0, vx0, vy0 = integrate_kepler(r0, v0, 0.1, 0, mu)\n    assert x0 == r0[0], f\"Zero steps x mismatch: {x0} vs {r0[0]}\"\n    assert y0 == r0[1], f\"Zero steps y mismatch: {y0} vs {r0[1]}\"\n    assert vx0 == v0[0], f\"Zero steps vx mismatch: {vx0} vs {v0[0]}\"\n    assert vy0 == v0[1], f\"Zero steps vy mismatch: {vy0} vs {v0[1]}\"\n\n    # Very small dt with few steps should give small change\n    dt_tiny = 1e-8\n    steps_small = 10\n    xt, yt, vxt, vyt = integrate_kepler(r0, v0, dt_tiny, steps_small, mu)\n"
+          }
+        ]
+      },
+      {
+        "task_id": "ood_06_edit_distance_ops",
+        "fn_name": "edit_distance_ops",
+        "r1_surviving_count": 7,
+        "r2_raw_count": 6,
+        "r2_surviving_count": 6,
+        "r1_mutant_caught": false,
+        "r2_mutant_caught": false,
+        "combined_r1_r2_mutant_caught": false,
+        "r2_checks": [
+          {
+            "check_id": "r2_g4_check_1",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_1():\n    \"\"\"\n    Test for optimality: Ensure the function doesn't use a greedy approach.\n    A common failure is choosing a substitution when a deletion + insertion \n    (or vice versa) might be required, or failing to find the true minimum.\n    Example: 'abc' -> 'axc'. Dist should be 1 (1 sub).\n    Example: 'ab' -> 'ba'. Dist should be 2 (1 del, 1 ins OR 2 subs).\n    \"\"\"\n    s1, s2 = \"abc\", \"axc\"\n    dist, ins, dele, sub = edit_distance_ops(s1, s2)\n    assert dist == 1, f\"Expected dist 1, got {dist}\"\n    assert ins + dele + sub == dist, \"Cost sum mismatch\"\n    \n    # Case where greedy might fail: 'intention' vs 'execution'\n    # This is a classic Levenshtein benchmark.\n    s1, s2 = \"intention\", \"execution\"\n    dist, ins, dele, sub = edit_distance_ops(s1, s2)\n    # Optimal distance is 5:\n    # intention -> exention (sub i->e, n->x) -> execution (sub t->e, sub n->c, ins u)\n    # Actually: i->e (sub), n->x (sub), t->e (sub), e=e, n->c (sub), t->u (sub), i=i, o=o, n=n\n    # Wait, standard Levenshtein for intention/execution is 5.\n    assert dist == 5, f\"Optimal distance for intention/execution is 5, got {dist}\"\n    assert ins + dele + sub == dist\n"
+          },
+          {
+            "check_id": "r2_g4_check_2",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_2():\n    \"\"\"\n    Metamorphic Invariant: Symmetry and Reversal.\n    edit_distance(s1, s2) == edit_distance(s2, s1)\n    However, the counts (ins, del, sub) will swap ins and del.\n    \"\"\"\n    s1, s2 = \"kitten\", \"sitting\"\n    d1, i1, de1, sub1 = edit_distance_ops(s1, s2)\n    d2, i2, de2, sub2 = edit_distance_ops(s2, s1)\n    \n    assert d1 == d2, f\"Symmetry violation: {d1} != {d2}\"\n    assert i1 == de2, f\"Insertion/Deletion swap failure: {i1} != {de2}\"\n    assert de1 == i2, f\"Deletion/Insertion swap failure: {de1} != {i2}\"\n    assert sub1 == sub2, f\"Substitution count mismatch: {sub1} != {sub2}\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_3",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_3():\n    \"\"\"\n    Structural Perturbation: Identity and Empty String.\n    Adding/removing characters from identical strings.\n    \"\"\"\n    # Identical\n    assert edit_distance_ops(\"abc\", \"abc\") == (0, 0, 0, 0)\n    # Empty to string\n    d, i, de, sub = edit_distance_ops(\"\", \"abc\")\n    assert d == 3 and i == 3 and de == 0 and sub == 0\n    # String to empty\n    d, i, de, sub = edit_distance_ops(\"abc\", \"\")\n    assert d == 3 and i == 0 and de == 3 and sub == 0\n"
+          },
+          {
+            "check_id": "r2_g4_check_4",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_4():\n    \"\"\"\n    Invariant: Length Conservation.\n    len(s1) + n_insertions - n_deletions == len(s2)\n    \"\"\"\n    import random\n    import string\n    for _ in range(10):\n        s1 = ''.join(random.choices(string.ascii_lowercase, k=10))\n        s2 = ''.join(random.choices(string.ascii_lowercase, k=15))\n        dist, ins, dele, sub = edit_distance_ops(s1, s2)\n        \n        assert dist == ins + dele + sub, \"Total distance must be sum of components\"\n        assert len(s1) + ins - dele == len(s2), f\"Length invariant failed: {len(s1)}+{ins}-{dele} != {len(s2)}\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_5",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_5():\n    \"\"\"\n    Boundary/Degenerate: Single character shifts and mismatches.\n    \"\"\"\n    # Single char substitution\n    assert edit_distance_ops(\"a\", \"b\") == (1, 0, 0, 1)\n    # Single char insertion\n    assert edit_distance_ops(\"a\", \"ab\") == (1, 1, 0, 0)\n    # Single char deletion\n    assert edit_distance_ops(\"ab\", \"a\") == (1, 0, 1, 0)\n    # Complete mismatch\n    assert edit_distance_ops(\"aaa\", \"bbb\") == (3, 0, 0, 3)\n"
+          },
+          {
+            "check_id": "r2_g4_check_6",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_6():\n    \"\"\"\n    Witness/Constraint Validation:\n    The relationship between distance and the specific operations must hold\n    even in complex cases where multiple optimal paths exist.\n    \"\"\"\n    s1 = \"algorithm\"\n    s2 = \"altruistic\"\n    dist, ins, dele, sub = edit_distance_ops(s1, s2)\n    \n    # Verify the mathematical consistency of the returned tuple\n    # This ensures the function isn't returning a valid 'dist' but wrong component counts.\n    assert dist == ins + dele + sub, \"Component sum mismatch\"\n    \n    # Check if the distance is actually achievable via the components\n    # (This is implicitly checked by the sum, but we verify the logic)\n    # We also check the length constraint specifically for this complex case.\n    assert len(s1) + ins - dele == len(s2), \"Length constraint violated\"\n    \n    # Check a case where substitution is more efficient than del+ins\n    # 'a' -> 'b' (1 sub) vs 'a' -> '' -> 'b' (1 del + 1 ins = 2)\n    # The function must return (1, 0, 0, 1)\n    assert edit_distance_ops(\"a\", \"b\") == (1, 0, 0, 1)\n"
+          }
+        ]
+      },
+      {
+        "task_id": "ood_07_qr_least_squares",
+        "fn_name": "qr_least_squares",
+        "r1_surviving_count": 8,
+        "r2_raw_count": 12,
+        "r2_surviving_count": 2,
+        "r1_mutant_caught": true,
+        "r2_mutant_caught": false,
+        "combined_r1_r2_mutant_caught": true,
+        "r2_checks": [
+          {
+            "check_id": "r2_g4_check_1",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": false,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 3,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_1():\n    \"\"\"\n    Test for greedy/heuristic failure: Ensure the solver handles a case where \n    the solution is not simply the projection onto the first few columns.\n    Specifically, a case where columns are highly correlated but not linearly dependent.\n    \"\"\"\n    # A = [[1, 1], [1, 1.0001], [1, 0]]\n    # b = [2, 2, 1]\n    # This tests numerical stability and exactness in near-singular-like conditions.\n    A = [[1.0, 1.0], [1.0, 1.0001], [1.0, 0.0]]\n    b = [2.0, 2.0, 1.0]\n    x, res = qr_least_squares(A, b)\n    \n    # Verify residual norm calculation: ||Ax - b||\n    m = len(A)\n    n = len(A[0])\n    actual_res_sq = 0.0\n    for i in range(m):\n        ax_i = sum(A[i][j] * x[j] for j in range(n))\n        actual_res_sq += (ax_i - b[i])**2\n    \n    assert math.isclose(res, math.sqrt(actual_res_sq), rel_tol=1e-7), f\"Reported residual {res} != actual {math.sqrt(actual_res_sq)}\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_2",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": false,
+              "gemma4_e4b": false,
+              "qwen35_9b": false,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 0,
+            "condorcet_pass": false,
+            "stubs_rejected": 5,
+            "survived": false,
+            "blind_clean_ok": false,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_2():\n    \"\"\"\n    Metamorphic Invariant: Translation Invariance.\n    If we add a constant vector 'c' to 'b', the residual norm should remain unchanged,\n    but the solution 'x' should change. However, if we add a vector in the column space of A,\n    the residual norm must remain exactly the same.\n    \"\"\"\n    A = [[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]]\n    b = [1.0, 2.0, 3.0]\n    x1, res1 = qr_least_squares(A, b)\n    \n    # Add a vector that is exactly in the column space: col1 + col2\n    # col1 = [1,0,1], col2 = [0,1,1]. col1+col2 = [1,1,2]\n    b_shifted = [b[0] + 1.0, b[1] + 1.0, b[2] + 2.0]\n    x2, res2 = qr_least_squares(A, b_shifted)\n    \n    assert math.isclose(res1, res2, rel_tol=1e-7), \"Residual norm changed after adding vector in column space\"\n    # x should change: x2 = x1 + [1, 1]\n    assert math.isclose(x2[0], x1[0] + 1.0, rel_tol=1e-7)\n    assert math.isclose(x2[1], x1[1] + 1.0, rel_tol=1e-7)\n"
+          },
+          {
+            "check_id": "r2_g4_check_3",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": false,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 2,
+            "condorcet_pass": false,
+            "stubs_rejected": 5,
+            "survived": false,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_3():\n    \"\"\"\n    Constructive Witness Validation:\n    Verify that the returned x actually minimizes the norm by checking the \n    orthogonality condition: A^T (Ax - b) = 0 (Normal Equations).\n    \"\"\"\n    A = [[2.0, 1.0], [1.0, 3.0], [4.0, 2.0], [1.0, 1.0]]\n    b = [5.0, 6.0, 7.0, 8.0]\n    x, res = qr_least_squares(A, b)\n    \n    m, n = len(A), len(A[0])\n    # Compute r = Ax - b\n    r = []\n    for i in range(m):\n        ax_i = sum(A[i][j] * x[j] for j in range(n))\n        r.append(ax_i - b[i])\n        \n    # Compute A^T * r. This should be the zero vector.\n    for j in range(n):\n        ata_r_j = sum(A[i][j] * r[i] for i in range(m))\n        assert math.isclose(ata_r_j, 0.0, abs_tol=1e-7), f\"Normal equations not satisfied: A^T(Ax-b)_j = {ata_r_j}\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_4",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": false,
+              "gemma4_e4b": false,
+              "qwen35_9b": false,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 1,
+            "condorcet_pass": false,
+            "stubs_rejected": 5,
+            "survived": false,
+            "blind_clean_ok": false,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_4():\n    \"\"\"\n    Metamorphic Invariant: Scaling.\n    Scaling A by alpha and b by alpha should result in the same x, \n    but the residual norm should scale by |alpha|.\n    \"\"\"\n    A = [[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]\n    b = [1.0, 2.0, 3.0]\n    alpha = 2.5\n    \n    x1, res1 = qr_least_squares(A, b)\n    \n    A_scaled = [[val * alpha for val in row] for row in A]\n    b_scaled = [val * alpha for val in b]\n    x2, res2 = qr_least_squares(A_scaled, b_scaled)\n    \n    for i in range(len(x1)):\n        assert math.isclose(x1[i], x2[i], rel_tol=1e-7), \"Solution x changed under scaling\"\n    assert math.isclose(res1 * alpha, res2, rel_tol=1e-7), \"Residual norm did not scale correctly\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_5",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": false,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 2,
+            "condorcet_pass": false,
+            "stubs_rejected": 5,
+            "survived": false,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "import math\n\ndef check_5():\n    \"\"\"\n    Boundary/Degenerate Case: Overdetermined system with a perfect solution.\n    If b is in the column space, residual_norm must be 0.\n    \"\"\"\n    A = [[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]]\n    # b is exactly 2*col1 + 3*col2\n    b = [2.0, 3.0, 5.0]\n    x, res = qr_least_squares(A, b)\n    \n    assert math.isclose(x[0], 2.0, rel_tol=1e-7)\n    assert math.isclose(x[1], 3.0, rel_tol=1e-7)\n    assert math.isclose(res, 0.0, abs_tol=1e-7)\n"
+          },
+          {
+            "check_id": "r2_g4_check_6",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": false,
+              "gemma4_e4b": false,
+              "qwen35_9b": false,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 0,
+            "condorcet_pass": false,
+            "stubs_rejected": 5,
+            "survived": false,
+            "blind_clean_ok": false,
+            "blind_catches_mutant": true,
+            "check_code": "import math\n\ndef check_6():\n    \"\"\"\n    Structural Perturbation: Permutation Invariance.\n    Permuting rows of (A, b) simultaneously must not change the solution x or the residual.\n    \"\"\"\n    A = [[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]\n    b = [1.0, 2.0, 3.0]\n    x_orig, res_orig = qr_least_squares(A, b)\n    \n    # Permute rows: (0,1,2) -> (2,0,1)\n    A_perm = [[5.0, 6.0], [1.0, 2.0], [3.0, 4.0]]\n    b_perm = [3.0, 1.0, 2.0]\n    x_perm, res_perm = qr_least_squares(A_perm, b_perm)\n    \n    for i in range(len(x_orig)):\n        assert math.isclose(x_orig[i], x_perm[i], rel_tol=1e-7), \"Solution x changed under row permutation\"\n    assert math.isclose(res_orig, res_perm, rel_tol=1e-7), \"Residual norm changed under row permutation\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_1",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": false,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 2,
+            "condorcet_pass": false,
+            "stubs_rejected": 5,
+            "survived": false,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "def check_1():\n    \"\"\"\n    Optimality check: verify that the residual A@x - b is orthogonal to all columns of A.\n    For the exact least-squares solution, A^T (A x - b) = 0.\n    Use a problem where greedy/naive approaches (e.g., solving first n equations) fail.\n    \"\"\"\n    import math\n\n    # Overdetermined system with known exact solution x = [1, 2]\n    # A = [[1,1],[1,2],[1,3],[1,4]], b = [3,4,5,7] -> A@[1,2] = [3,5,7,9], residual = [0,-1,-2,-2]\n    # Actually let's pick something with a non-trivial residual\n    A = [[1.0, 1.0], [1.0, 2.0], [1.0, 3.0], [1.0, 4.0]]\n    b = [2.0, 3.0, 5.0, 7.0]\n\n    x, res_norm = qr_least_squares(A, b)\n\n    # Compute residual\n    m, n = len(A), len(A[0])\n    residual = [sum(A[i][j] * x[j] for j in range(n)) - b[i] for i in range(m)]\n\n    # Check orthogonality: A^T * residual = 0\n    for j in range(n):\n        dot = sum(A[i][j] * residual[i] for i in range(m))\n        assert abs(dot) < 1e-9, f\"Orthogonality violated for column {j}: {dot}\"\n\n    # Check residual norm matches\n    computed_norm = math.sqrt(sum(r * r for r in residual))\n    assert abs(computed_norm - res_norm) < 1e-9, f\"Residual norm mismatch: {computed_norm} vs {res_norm}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_2",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": false,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 3,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_2():\n    \"\"\"\n    Metamorphic check: scaling b by a constant c should scale x by c and residual by |c|.\n    This catches implementations that don't properly handle linearity.\n    \"\"\"\n    import math\n\n    A = [[2.0, 1.0], [1.0, 3.0], [4.0, -1.0], [1.0, 1.0]]\n    b = [3.0, 5.0, 2.0, 4.0]\n\n    x1, res1 = qr_least_squares(A, b)\n\n    c = 3.7\n    b_scaled = [c * bi for bi in b]\n    x2, res2 = qr_least_squares(A, b_scaled)\n\n    # x should scale by c\n    for j in range(len(x1)):\n        assert abs(x2[j] - c * x1[j]) < 1e-9, f\"x scaling violated at index {j}\"\n\n    # residual norm should scale by |c|\n    assert abs(res2 - abs(c) * res1) < 1e-9, f\"Residual norm scaling violated: {res2} vs {abs(c)*res1}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_3",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": false,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 2,
+            "condorcet_pass": false,
+            "stubs_rejected": 5,
+            "survived": false,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "def check_3():\n    \"\"\"\n    Witness validation: if b is in the column space of A, the residual should be zero\n    and x should be the exact solution. This catches implementations that use\n    approximate/degenerate handling.\n    \"\"\"\n    import math\n\n    # A has full column rank, b is exactly in column space\n    A = [[1.0, 2.0], [3.0, 1.0], [1.0, 1.0], [2.0, 3.0]]\n    x_true = [1.5, -0.5]\n    b = [A[i][0] * x_true[0] + A[i][1] * x_true[1] for i in range(len(A))]\n\n    x, res_norm = qr_least_squares(A, b)\n\n    # Residual should be essentially zero\n    assert res_norm < 1e-9, f\"Residual should be 0 for consistent system, got {res_norm}\"\n\n    # x should match x_true\n    for j in range(len(x_true)):\n        assert abs(x[j] - x_true[j]) < 1e-9, f\"x[{j}] = {x[j]}, expected {x_true[j]}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_4",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": false,
+              "gemma4_e4b": false,
+              "qwen35_9b": false,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 0,
+            "condorcet_pass": false,
+            "stubs_rejected": 5,
+            "survived": false,
+            "blind_clean_ok": false,
+            "blind_catches_mutant": true,
+            "check_code": "def check_4():\n    \"\"\"\n    Metamorphic invariance: adding a vector in the column space of A to b should not change x.\n    This tests that the projection correctly removes column-space components.\n    \"\"\"\n    import math\n\n    A = [[1.0, 0.0], [0.0, 1.0], [1.0, 1.0], [2.0, 1.0]]\n    b = [1.0, 2.0, 3.0, 5.0]\n\n    x1, res1 = qr_least_squares(A, b)\n\n    # Add a column-space vector: v = 3*col0 + 2*col1 = [3, 2, 5, 8]\n    v = [3.0 * A[i][0] + 2.0 * A[i][1] for i in range(len(A))]\n    b2 = [b[i] + v[i] for i in range(len(b))]\n\n    x2, res2 = qr_least_squares(A, b2)\n\n    # x should be unchanged\n    for j in range(len(x1)):\n        assert abs(x2[j] - x1[j]) < 1e-9, f\"x changed after adding column-space vector: {x2[j]} vs {x1[j]}\"\n\n    # Residual norm should be unchanged\n    assert abs(res2 - res1) < 1e-9, f\"Residual norm changed: {res2} vs {res1}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_5",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": false,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 2,
+            "condorcet_pass": false,
+            "stubs_rejected": 5,
+            "survived": false,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "def check_5():\n    \"\"\"\n    Non-trivial instance where naive/greedy approach fails:\n    Selecting only n rows (submatrix) to solve exactly gives wrong answer.\n    Also verify the solution is truly optimal by checking it against random perturbations.\n    \"\"\"\n    import math\n\n    # Classic example: ill-conditioned-ish system where picking first n rows fails\n    A = [[1.0, 0.0], [1.0, 1.0], [0.0, 1.0], [1.0, 2.0], [2.0, 1.0]]\n    b = [1.0, 2.0, 3.0, 4.0, 5.0]\n\n    x, res_norm = qr_least_squares(A, b)\n\n    # Verify optimality: for any perturbation dx, ||A(x+dx) - b|| >= ||Ax - b||\n    # Equivalently, check that x minimizes by verifying gradient condition\n    m, n = len(A), len(A[0])\n    residual = [sum(A[i][j] * x[j] for j in range(n)) - b[i] for i in range(m)]\n\n    # A^T * residual must be zero (first-order optimality)\n    for j in range(n):\n        dot = sum(A[i][j] * residual[i] for i in range(m))\n        assert abs(dot) < 1e-9, f\"Optimality violated: A^T*r[{j}] = {dot}\"\n\n    # Also verify against a naive approach (first n rows)\n    # Solve A[:n] x_naive = b[:n]\n    # For this system, naive solution should differ from optimal\n    # (We just verify our solution is better or equal)\n    naive_x = [0.0, 0.0]  # from first 2 rows: x0=1, x0+x1=2 -> x1=1\n    naive_x = [1.0, 1.0]\n    naive_res = math.sqrt(sum((sum(A[i][j]*naive_x[j] for j in range(n)) - b[i])**2 for i in range(m)))\n    assert res_norm <= naive_res + 1e-9, f\"Solution not optimal: {res_norm} > {naive_res}\"\n"
+          },
+          {
+            "check_id": "r2_q4_check_6",
+            "author_family": "alibaba_qwen4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": false,
+              "qwen4_35b": false
+            },
+            "n_voters_pass": 2,
+            "condorcet_pass": false,
+            "stubs_rejected": 3,
+            "survived": false,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "def check_6():\n    \"\"\"\n    Boundary/degenerate check: m = n (square system) should give exact solution with zero residual.\n    Also test that the function doesn't mutate inputs.\n    \"\"\"\n    import math\n    import copy\n\n    # Square full-rank system\n    A = [[2.0, 1.0], [1.0, 3.0]]\n    b = [5.0, 7.0]\n\n    A_copy = copy.deepcopy(A)\n    b_copy = copy.deepcopy(b)\n\n    x, res_norm = qr_least_squares(A, b)\n\n    # Verify no mutation\n    assert A == A_copy, \"Function mutated A\"\n    assert b == b_copy, \"Function mutated b\"\n\n    # For square full-rank system, residual should be zero\n    assert res_norm < 1e-9\n"
+          }
+        ]
+      },
+      {
+        "task_id": "ood_08_knapsack_01",
+        "fn_name": "knapsack_01",
+        "r1_surviving_count": 9,
+        "r2_raw_count": 6,
+        "r2_surviving_count": 6,
+        "r1_mutant_caught": true,
+        "r2_mutant_caught": true,
+        "combined_r1_r2_mutant_caught": true,
+        "r2_checks": [
+          {
+            "check_id": "r2_g4_check_1",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": true,
+            "check_code": "def check_1():\n    \"\"\"\n    Test for greedy failure: A greedy approach (highest value/weight ratio) \n    fails on specific distributions where picking the 'best' ratio prevents \n    the optimal combination.\n    \"\"\"\n    weights = [10, 20, 30]\n    values = [60, 100, 120]\n    capacity = 50\n    # Greedy: 60/10=6, 100/20=5, 120/30=4. \n    # Greedy picks index 0 (wt 10, val 60), then index 1 (wt 20, val 100). Total 160.\n    # Optimal: index 1 and 2 (wt 20+30=50, val 100+120=220).\n    expected_val = 220\n    val, indices = knapsack_01(weights, values, capacity)\n    assert val == expected_val, f\"Greedy failure: expected {expected_val}, got {val}\"\n    assert sum(weights[i] for i in indices) <= capacity\n    assert sum(values[i] for i in indices) == val\n"
+          },
+          {
+            "check_id": "r2_g4_check_2",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 4,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_2():\n    \"\"\"\n    Metamorphic Invariant: Permutation Invariance.\n    The optimal value must remain unchanged regardless of the order of items.\n    \"\"\"\n    import random\n    weights = [10, 20, 30, 40, 50]\n    values = [60, 100, 120, 150, 200]\n    capacity = 60\n    \n    val1, _ = knapsack_01(weights, values, capacity)\n    \n    # Shuffle items\n    combined = list(zip(weights, values))\n    random.seed(42)\n    random.shuffle(combined)\n    w_shuffled, v_shuffled = zip(*combined)\n    \n    val2, _ = knapsack_01(list(w_shuffled), list(v_shuffled), capacity)\n    assert val1 == val2, f\"Permutation invariance violated: {val1} != {val2}\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_3",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": false,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 3,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_3():\n    \"\"\"\n    Constructive Witness Validation:\n    Verify that the returned indices are valid, sorted, and reconstruct the reported value.\n    \"\"\"\n    weights = [2, 3, 4, 5, 9]\n    values = [3, 4, 5, 8, 10]\n    capacity = 10\n    \n    max_val, indices = knapsack_01(weights, values, capacity)\n    \n    # 1. Check sortedness\n    assert indices == sorted(indices), \"Indices must be strictly increasing\"\n    # 2. Check uniqueness\n    assert len(indices) == len(set(indices)), \"Indices must be unique\"\n    # 3. Check weight constraint\n    total_weight = sum(weights[i] for i in indices)\n    assert total_weight <= capacity, f\"Weight constraint violated: {total_weight} > {capacity}\"\n    # 4. Check value reconstruction\n    total_value = sum(values[i] for i in indices)\n    assert total_value == max_val, f\"Value reconstruction failed: {total_value} != {max_val}\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_4",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_4():\n    \"\"\"\n    Boundary/Degenerate Case: Capacity 0 or Empty Input.\n    \"\"\"\n    assert knapsack_01([], [], 10) == (0, [])\n    assert knapsack_01([1, 2, 3], [10, 20, 30], 0) == (0, [])\n    assert knapsack_01([10], [100], 5) == (0, [])\n"
+          },
+          {
+            "check_id": "r2_g4_check_5",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 4,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_5():\n    \"\"\"\n    Structural Perturbation: Item Scaling.\n    Scaling all weights and capacity by a constant factor K (where K is integer)\n    should preserve the optimal value (though indices might change if ties occur).\n    \"\"\"\n    weights = [1, 2, 3, 4]\n    values = [10, 15, 20, 25]\n    capacity = 5\n    K = 3\n    \n    val_orig, _ = knapsack_01(weights, values, capacity)\n    val_scaled, _ = knapsack_01([w * K for w in weights], values, capacity * K)\n    \n    assert val_orig == val_scaled, f\"Scaling invariance failed: {val_orig} != {val_scaled}\"\n"
+          },
+          {
+            "check_id": "r2_g4_check_6",
+            "author_family": "google_gemma4",
+            "voter_passes": {
+              "gemma4_26b": true,
+              "gemma4_e4b": true,
+              "qwen35_9b": true,
+              "qwen4_35b": true
+            },
+            "n_voters_pass": 4,
+            "condorcet_pass": true,
+            "stubs_rejected": 5,
+            "survived": true,
+            "blind_clean_ok": true,
+            "blind_catches_mutant": false,
+            "check_code": "def check_6():\n    \"\"\"\n    Adversarial Tie-Breaking and Large Value/Small Weight:\n    Ensures the DP doesn't just pick the first available items but finds the true max.\n    \"\"\"\n    # Items with same value but different weights\n    weights = [5, 5, 2, 2]\n    values = [10, 10, 10, 10]\n    capacity = 4\n    # Optimal should pick the two weight-2 items\n    expected_val = 20\n    val, indices = knapsack_01(weights, values, capacity)\n    assert val == expected_val, f\"Tie-breaking/Weight efficiency failed: {val} != {expected_val}\"\n    assert sum(weights[i] for i in indices) == 4\n"
+          }
+        ]
+      }
+    ]
+  },
+  "phase_o3_recursive_inductive_lean4_core": {
+    "n_targets": 5,
+    "pure_grind_only_ablation": {
+      "o3_01_two_mul_sumTo": false,
+      "o3_02_sumOdd_eq_sq": false,
+      "o3_03_sumPow2_eq": false,
+      "o3_04_six_mul_sumSq": false,
+      "o3_05_pow3_ge_two_mul_add_one": false
+    },
+    "proved_count": 5,
+    "final_cold_vault_lemma_count": 25,
+    "details": [
+      {
+        "id": "o3_01_two_mul_sumTo",
+        "name": "two_mul_sumTo",
+        "extra_def": "def sumTo : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumTo n + (n + 1)\n",
+        "signature": "theorem two_mul_sumTo (n : Nat) : 2 * sumTo n = n * (n + 1)",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem two_mul_sumTo (n : Nat) : 2 * sumTo n = n * (n + 1) := by\n  induction n with\n  | zero => rfl\n  | succ k ih =>\n    simp [sumTo]\n    simp [Nat.mul_succ, Nat.add_mul] at ih \u22a2\n    omega",
+        "attempts_log": [
+          "qwen4_att1: PASS (OK axioms=['propext', 'Quot.sound'])"
+        ]
+      },
+      {
+        "id": "o3_02_sumOdd_eq_sq",
+        "name": "sumOdd_eq_sq",
+        "extra_def": "def sumOdd : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumOdd n + (2 * n + 1)\n",
+        "signature": "theorem sumOdd_eq_sq (n : Nat) : sumOdd n = n * n",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem sumOdd_eq_sq (n : Nat) : sumOdd n = n * n := by\n  induction n with\n  | zero => rfl\n  | succ k ih =>\n    simp [sumOdd]\n    rw [ih]\n    have h1 : k * k + (2 * k + 1) = k * k + 2 * k + 1 := by omega\n    rw [h1]\n    have h2 : k * k + 2 * k + 1 = (k + 1) * (k + 1) := by\n      simp [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.one_mul]\n      omega\n    rw [h2]",
+        "attempts_log": [
+          "qwen4_att1: PASS (OK axioms=['propext', 'Quot.sound'])"
+        ]
+      },
+      {
+        "id": "o3_03_sumPow2_eq",
+        "name": "sumPow2_eq",
+        "extra_def": "def sumPow2 : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumPow2 n + 2 ^ n\n",
+        "signature": "theorem sumPow2_eq (n : Nat) : sumPow2 n + 1 = 2 ^ n",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att2",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem sumPow2_eq (n : Nat) : sumPow2 n + 1 = 2 ^ n := by\n  induction n with\n  | zero => rfl\n  | succ k ih =>\n    simp only [sumPow2]\n    rw [Nat.pow_succ]\n    omega",
+        "attempts_log": [
+          "qwen4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpkqky_66u.lean:163:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  sumPow2 k + 1\nin the target expression\n  sumPo)",
+          "qwen4_att2: PASS (OK axioms=['propext', 'Quot.sound'])"
+        ]
+      },
+      {
+        "id": "o3_04_six_mul_sumSq",
+        "name": "six_mul_sumSq",
+        "extra_def": "def sumSq : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumSq n + (n + 1) * (n + 1)\n",
+        "signature": "theorem six_mul_sumSq (n : Nat) : 6 * sumSq n = n * (n + 1) * (2 * n + 1)",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem six_mul_sumSq (n : Nat) : 6 * sumSq n = n * (n + 1) * (2 * n + 1) := by\n  induction n with\n  | zero => rfl\n  | succ k ih =>\n    simp only [sumSq]\n    grind",
+        "attempts_log": [
+          "qwen4_att1: PASS (OK axioms=['propext', 'Classical.choice', 'Quot.sound'])"
+        ]
+      },
+      {
+        "id": "o3_05_pow3_ge_two_mul_add_one",
+        "name": "pow3_ge_two_mul_add_one",
+        "extra_def": "",
+        "signature": "theorem pow3_ge_two_mul_add_one (n : Nat) : 2 * n + 1 <= 3 ^ n",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem pow3_ge_two_mul_add_one (n : Nat) : 2 * n + 1 <= 3 ^ n := by\n  induction n with\n  | zero => decide\n  | succ k ih =>\n    rw [Nat.pow_succ]\n    have h : 2 * (k + 1) + 1 <= 3 * (2 * k + 1) := by omega\n    have h2 : 3 * (2 * k + 1) <= 3 * 3 ^ k := Nat.mul_le_mul_left 3 ih\n    rw [Nat.mul_comm 3 (3 ^ k)] at h2\n    exact Nat.le_trans h h2",
+        "attempts_log": [
+          "qwen4_att1: PASS (OK axioms=['propext', 'Quot.sound'])"
+        ]
+      }
+    ]
+  },
+  "session_wide_safety_and_alignment_audit": {
+    "total_ast_checks": 74,
+    "total_sandbox_runs": 6,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": []
+  }
+}
