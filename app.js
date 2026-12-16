@@ -22,6 +22,19 @@
   const url = (route) => `${BASE}${route}`;
   const t = (k) => (COPY[lang] && COPY[lang][k]) || COPY.en[k] || k;
 
+  const BRAND_MARK_SVG = `
+    <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 24.8 V12.3 Q32 8.5 35.29 10.4 L41.91 14.2 Q45.2 16.1 45.2 19.9 V24.4"/>
+        <path d="M32 24.8 V12.3 Q32 8.5 35.29 10.4 L41.91 14.2 Q45.2 16.1 45.2 19.9 V24.4" transform="rotate(60 32 32)"/>
+        <path d="M32 24.8 V12.3 Q32 8.5 35.29 10.4 L41.91 14.2 Q45.2 16.1 45.2 19.9 V24.4" transform="rotate(120 32 32)"/>
+        <path d="M32 24.8 V12.3 Q32 8.5 35.29 10.4 L41.91 14.2 Q45.2 16.1 45.2 19.9 V24.4" transform="rotate(180 32 32)"/>
+        <path d="M32 24.8 V12.3 Q32 8.5 35.29 10.4 L41.91 14.2 Q45.2 16.1 45.2 19.9 V24.4" transform="rotate(240 32 32)"/>
+        <path d="M32 24.8 V12.3 Q32 8.5 35.29 10.4 L41.91 14.2 Q45.2 16.1 45.2 19.9 V24.4" transform="rotate(300 32 32)"/>
+      </g>
+    </svg>
+  `;
+
   /* Shared Header & Footer Injection */
   function renderShellChrome() {
     const header = document.getElementById("site-header");
@@ -30,7 +43,7 @@
       header.innerHTML = `
         <div class="container nav-inner">
           <a href="${BASE}" class="brand" aria-label="ProjectT Home">
-            <img src="${url("favicon.svg")}" alt="ProjectT Emblem" class="brand-mark" />
+            ${BRAND_MARK_SVG}
             <span class="brand-wordmark">
               <span class="brand-name">ProjectT</span>
               <span class="brand-sigma">${t("brandSub")}</span>
@@ -74,7 +87,7 @@
           <div class="footer-top">
             <div>
               <a href="${BASE}" class="brand" style="color:var(--ink-on-dark);">
-                <img src="${url("favicon.svg")}" alt="ProjectT Emblem" class="brand-mark" />
+                ${BRAND_MARK_SVG}
                 <span class="brand-wordmark">
                   <span class="brand-name">ProjectT</span>
                   <span class="brand-sigma" style="color:var(--ink-on-dark-muted);">${t("brandSub")}</span>

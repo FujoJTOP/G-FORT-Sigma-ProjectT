@@ -188,11 +188,13 @@ code, pre, .mono {
 .brand-mark {
   width: 30px;
   height: 30px;
-  transition: transform 0.4s var(--ease-editorial);
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.65s var(--ease-editorial);
 }
 
 .brand:hover .brand-mark {
-  transform: rotate(-6deg);
+  transform: rotate(60deg);
 }
 
 .brand-wordmark {
