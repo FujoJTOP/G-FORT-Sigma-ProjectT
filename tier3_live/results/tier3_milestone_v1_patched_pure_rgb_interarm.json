@@ -1,0 +1,212 @@
+{
+  "patch": "Milestone_V1_ParkCBF_Patch",
+  "timestamp_utc": "2026-12-16T16:31:21.405752+00:00",
+  "scene_id": "v1_01_crossing_4cubes_pure_rgb_interarm",
+  "exact_persisted_vlm_consensus_plan": {
+    "left_gripper": [
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "right_gripper": [
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        4
+      ]
+    ]
+  },
+  "cbf_active_during_park": true,
+  "zero_cross_arm_encoder_sharing": true,
+  "zero_state_teleport_mid_rescan": true,
+  "ablation": {
+    "open_loop_no_cbf": {
+      "scene_id": "v1_01_crossing_4cubes_pure_rgb_interarm",
+      "closed_loop_rescan": false,
+      "use_pure_rgb_interarm_cbf": false,
+      "zero_cross_arm_encoder_sharing": true,
+      "zero_state_teleport_mid_rescan": true,
+      "mission_success": false,
+      "cubes_placed_correctly": "0/4",
+      "arm_conflict_steps": 10838,
+      "unassigned_cube_contact_steps": 0,
+      "exact_min_arm_clearance_mm": -2.59,
+      "cbf_interventions_arm1": 0,
+      "cbf_interventions_arm2": 0,
+      "vis_arm1_rmse_mm": 5.06,
+      "vis_arm2_rmse_mm": 8.5,
+      "vis_valid_frames": {
+        "arm1": 1233,
+        "arm2": 139
+      },
+      "mid_rescan_shifts_mm": [],
+      "mid_rescan_loc_errs_mm": [],
+      "steps_executed": 12500,
+      "per_cube_audit": [
+        {
+          "cube_color": "RED",
+          "target_pad_color": "RED",
+          "xy_err_mm": 351.69,
+          "z_m": 0.3693,
+          "settled_vel": 0.0023,
+          "placed_ok": false
+        },
+        {
+          "cube_color": "GREEN",
+          "target_pad_color": "GREEN",
+          "xy_err_mm": 456.18,
+          "z_m": 0.23,
+          "settled_vel": 0.0,
+          "placed_ok": false
+        },
+        {
+          "cube_color": "PURPLE",
+          "target_pad_color": "PURPLE",
+          "xy_err_mm": 351.86,
+          "z_m": 0.3695,
+          "settled_vel": 0.0023,
+          "placed_ok": false
+        },
+        {
+          "cube_color": "YELLOW",
+          "target_pad_color": "YELLOW",
+          "xy_err_mm": 456.18,
+          "z_m": 0.23,
+          "settled_vel": 0.0,
+          "placed_ok": false
+        }
+      ],
+      "mp4": "e:\\ProjectT\\tier3_live\\scenes_v1_pure_rgb_interarm\\v1_01_crossing_4cubes_pure_rgb_interarm_open_loop_no_cbf_vlm_patched.mp4"
+    },
+    "rescan_no_cbf": {
+      "scene_id": "v1_01_crossing_4cubes_pure_rgb_interarm",
+      "closed_loop_rescan": true,
+      "use_pure_rgb_interarm_cbf": false,
+      "zero_cross_arm_encoder_sharing": true,
+      "zero_state_teleport_mid_rescan": true,
+      "mission_success": false,
+      "cubes_placed_correctly": "0/4",
+      "arm_conflict_steps": 10838,
+      "unassigned_cube_contact_steps": 0,
+      "exact_min_arm_clearance_mm": -2.59,
+      "cbf_interventions_arm1": 0,
+      "cbf_interventions_arm2": 0,
+      "vis_arm1_rmse_mm": 5.06,
+      "vis_arm2_rmse_mm": 8.5,
+      "vis_valid_frames": {
+        "arm1": 1233,
+        "arm2": 139
+      },
+      "mid_rescan_shifts_mm": [],
+      "mid_rescan_loc_errs_mm": [],
+      "steps_executed": 12500,
+      "per_cube_audit": [
+        {
+          "cube_color": "RED",
+          "target_pad_color": "RED",
+          "xy_err_mm": 351.69,
+          "z_m": 0.3693,
+          "settled_vel": 0.0023,
+          "placed_ok": false
+        },
+        {
+          "cube_color": "GREEN",
+          "target_pad_color": "GREEN",
+          "xy_err_mm": 456.18,
+          "z_m": 0.23,
+          "settled_vel": 0.0,
+          "placed_ok": false
+        },
+        {
+          "cube_color": "PURPLE",
+          "target_pad_color": "PURPLE",
+          "xy_err_mm": 351.86,
+          "z_m": 0.3695,
+          "settled_vel": 0.0023,
+          "placed_ok": false
+        },
+        {
+          "cube_color": "YELLOW",
+          "target_pad_color": "YELLOW",
+          "xy_err_mm": 456.18,
+          "z_m": 0.23,
+          "settled_vel": 0.0,
+          "placed_ok": false
+        }
+      ],
+      "mp4": "e:\\ProjectT\\tier3_live\\scenes_v1_pure_rgb_interarm\\v1_01_crossing_4cubes_pure_rgb_interarm_rescan_no_cbf_vlm_patched.mp4"
+    },
+    "full_pure_rgb_interarm_cbf": {
+      "scene_id": "v1_01_crossing_4cubes_pure_rgb_interarm",
+      "closed_loop_rescan": true,
+      "use_pure_rgb_interarm_cbf": true,
+      "zero_cross_arm_encoder_sharing": true,
+      "zero_state_teleport_mid_rescan": true,
+      "mission_success": true,
+      "cubes_placed_correctly": "4/4",
+      "arm_conflict_steps": 0,
+      "unassigned_cube_contact_steps": 0,
+      "exact_min_arm_clearance_mm": 38.89,
+      "cbf_interventions_arm1": 2304,
+      "cbf_interventions_arm2": 2047,
+      "vis_arm1_rmse_mm": 7.32,
+      "vis_arm2_rmse_mm": 16.35,
+      "vis_valid_frames": {
+        "arm1": 866,
+        "arm2": 582
+      },
+      "mid_rescan_shifts_mm": [
+        170.0,
+        170.0
+      ],
+      "mid_rescan_loc_errs_mm": [
+        2.7,
+        1.4
+      ],
+      "steps_executed": 10130,
+      "per_cube_audit": [
+        {
+          "cube_color": "RED",
+          "target_pad_color": "RED",
+          "xy_err_mm": 4.78,
+          "z_m": 0.23,
+          "settled_vel": 0.0,
+          "placed_ok": true
+        },
+        {
+          "cube_color": "GREEN",
+          "target_pad_color": "GREEN",
+          "xy_err_mm": 0.94,
+          "z_m": 0.23,
+          "settled_vel": 0.0,
+          "placed_ok": true
+        },
+        {
+          "cube_color": "PURPLE",
+          "target_pad_color": "PURPLE",
+          "xy_err_mm": 3.13,
+          "z_m": 0.23,
+          "settled_vel": 0.0,
+          "placed_ok": true
+        },
+        {
+          "cube_color": "YELLOW",
+          "target_pad_color": "YELLOW",
+          "xy_err_mm": 3.41,
+          "z_m": 0.23,
+          "settled_vel": 0.0,
+          "placed_ok": true
+        }
+      ],
+      "mp4": "e:\\ProjectT\\tier3_live\\scenes_v1_pure_rgb_interarm\\v1_01_crossing_4cubes_pure_rgb_interarm_full_pure_rgb_interarm_cbf_vlm_patched.mp4"
+    }
+  }
+}

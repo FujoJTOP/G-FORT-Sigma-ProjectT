@@ -240,12 +240,26 @@ class AtlasV3Orchestrator:
         print(f"  [AtlasV3-Ready] {chart_name} loaded in {load_s:.2f}s | nvidia-smi VRAM: {v_before:.2f} -> {v_after:.2f} GiB (Peak={self.global_peak_vram_gib:.2f} < {self.vram_limit_gib:.1f})", flush=True)
         return rec
 
-    def _post(self, chart_name: str, payload: Dict[str, Any], timeout_s: float = 300.0) -> Tuple[str, str, float, Dict[str, Any]]:
+    def _post(self, chart_name: str, payload: Dict[str, Any], timeout_s: float = 360.0) -> Tuple[str, str, float, Dict[str, Any]]:
         url = f"http://127.0.0.1:{self.port}/v1/chat/completions"
-        req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"})
+        data_bytes = json.dumps(payload).encode("utf-8")
         t0 = time.perf_counter()
-        with self.opener.open(req, timeout=timeout_s) as resp:
-            raw = json.loads(resp.read().decode("utf-8", errors="replace"))
+        raw = None
+        for attempt in range(2):
+            req = urllib.request.Request(url, data=data_bytes, headers={"Content-Type": "application/json"})
+            try:
+                with self.opener.open(req, timeout=timeout_s) as resp:
+                    raw = json.loads(resp.read().decode("utf-8", errors="replace"))
+                break
+            except Exception as exc:
+                if attempt == 0:
+                    print(f"  [AtlasV3-Recover] Transient HTTP error on {chart_name} ({type(exc).__name__}: {exc}); re-pinning cleanly...", flush=True)
+                    want_vis = self.active_vision
+                    self.evict()
+                    self.pin(chart_name, enable_vision=want_vis)
+                    t0 = time.perf_counter()
+                else:
+                    raise
         dt = time.perf_counter() - t0
         self._check_vram()
 

@@ -1,0 +1,1066 @@
+{
+  "milestone": "Milestone_V_PureRGBInterArm_InsSort_NonSep3DPhysics",
+  "timestamp_utc": "2026-12-16T16:29:45.122743+00:00",
+  "elapsed_s": 3285.32,
+  "hardware_telemetry": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "qwen4_35b_a3b"
+    ],
+    "visited_params_B": 83.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 4,
+    "global_peak_nvidia_smi_vram_GiB": 9.2021,
+    "strictly_under_11GiB": true,
+    "per_chart_perf": {
+      "gemma4_26b_a4b": {
+        "calls": 10,
+        "tokens": 28939,
+        "mean_tok_s": 30.47,
+        "non_thinking_fallbacks": 4
+      },
+      "qwen4_35b_a3b": {
+        "calls": 32,
+        "tokens": 65415,
+        "mean_tok_s": 31.8,
+        "non_thinking_fallbacks": 7
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": false,
+        "load_s": 16.53,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 7.3799,
+        "global_peak_vram_GiB": 7.3799
+      },
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": true,
+        "load_s": 28.57,
+        "vram_before_GiB": 0.04,
+        "vram_after_GiB": 8.6895,
+        "global_peak_vram_GiB": 8.6895
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": false,
+        "load_s": 21.63,
+        "vram_before_GiB": 0.04,
+        "vram_after_GiB": 8.0,
+        "global_peak_vram_GiB": 8.75
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": true,
+        "load_s": 27.29,
+        "vram_before_GiB": 0.0723,
+        "vram_after_GiB": 9.1143,
+        "global_peak_vram_GiB": 9.1143
+      }
+    ]
+  },
+  "phase_v1_decentralized_pure_rgb_interarm": {
+    "n_scenes": 2,
+    "zero_cross_arm_encoder_sharing": true,
+    "zero_state_teleport_mid_rescan": true,
+    "cross_lab_vlm_consensus_passed": "1/2",
+    "open_loop_no_cbf_passed": "0/1 executed",
+    "rescan_no_cbf_passed": "0/1 executed",
+    "full_pure_rgb_interarm_cbf_passed": "0/1 executed",
+    "strict_consensus_gate_enforced": true,
+    "scenes": [
+      {
+        "scene_id": "v1_01_crossing_4cubes_pure_rgb_interarm",
+        "user_prompt": "整理方块",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_v1_pure_rgb_interarm\\v1_01_crossing_4cubes_pure_rgb_interarm_som.png",
+        "detected_cube_ids": [
+          1,
+          2,
+          6,
+          7
+        ],
+        "detected_pad_ids": [
+          3,
+          4,
+          5,
+          8
+        ],
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "left_gripper": [
+                [
+                  1,
+                  8
+                ],
+                [
+                  2,
+                  5
+                ]
+              ],
+              "right_gripper": [
+                [
+                  6,
+                  3
+                ],
+                [
+                  7,
+                  4
+                ]
+              ]
+            },
+            "raw": "```json\n{\"left_gripper\": [{\"pick_id\": 1, \"place_id\": 8}, {\"pick_id\": 2, \"place_id\": 5}], \"right_gripper\": [{\"pick_id\": 6, \"place_id\": 3}, {\"pick_id\": 7, \"place_id\": 4}]}\n```",
+            "fallback_used": false,
+            "reasoning_chars": 1758,
+            "reasoning_preview": "*   Goal: Distribute 4 squares (IDs: 1, 2, 6, 7) to 4 target disk positions (IDs: 3, 4, 5, 8) using two grippers (left and right).\n    *   Constraints:\n        *   Each gripper picks 2 items.\n        *   Each gripper places 2 items.\n       ",
+            "latency_s": 38.11
+          },
+          "qwen4_35b": {
+            "plan": {
+              "left_gripper": [
+                [
+                  1,
+                  8
+                ],
+                [
+                  2,
+                  5
+                ]
+              ],
+              "right_gripper": [
+                [
+                  6,
+                  3
+                ],
+                [
+                  7,
+                  4
+                ]
+              ]
+            },
+            "raw": "{\"left_gripper\": [{\"pick_id\": 1, \"place_id\": 8}, {\"pick_id\": 2, \"place_id\": 5}], \"right_gripper\": [{\"pick_id\": 6, \"place_id\": 3}, {\"pick_id\": 7, \"place_id\": 4}]}",
+            "fallback_used": false,
+            "reasoning_chars": 420,
+            "reasoning_preview": "我需要观察图像，将4个方块（编号1,2,6,7）分配给两个抓取器，每个抓2个，放到圆盘目标位（3,4,5,8）。\n\n观察颜色匹配：\n- #1 红色方块\n- #2 绿色方块\n- #6 品红/紫红方块\n- #7 黄色方块\n\n目标圆盘：\n- #3 品红/紫红圆盘\n- #4 黄色圆盘\n- #5 绿色圆盘\n- #8 红色圆盘\n\n颜色对应：\n- 红 #1 → #8\n- 绿 #2 → #5\n- 品红 #6 → #3\n- 黄 #7 → #4\n\n现在分配给两个抓取器，每个2个。可以任意分配，只",
+            "latency_s": 89.82
+          }
+        },
+        "gemma4_valid": true,
+        "qwen4_valid": true,
+        "cross_lab_semantic_consensus": true,
+        "exact_arm_partition_agree": true,
+        "ablation": {
+          "open_loop_no_cbf": {
+            "scene_id": "v1_01_crossing_4cubes_pure_rgb_interarm",
+            "closed_loop_rescan": false,
+            "use_pure_rgb_interarm_cbf": false,
+            "zero_cross_arm_encoder_sharing": true,
+            "zero_state_teleport_mid_rescan": true,
+            "mission_success": false,
+            "cubes_placed_correctly": "0/4",
+            "arm_conflict_steps": 10838,
+            "unassigned_cube_contact_steps": 0,
+            "exact_min_arm_clearance_mm": -2.59,
+            "cbf_interventions_arm1": 0,
+            "cbf_interventions_arm2": 0,
+            "vis_arm1_rmse_mm": 6.36,
+            "vis_arm2_rmse_mm": 8.55,
+            "vis_valid_frames": {
+              "arm1": 1233,
+              "arm2": 139
+            },
+            "mid_rescan_shifts_mm": [],
+            "mid_rescan_loc_errs_mm": [],
+            "steps_executed": 12500,
+            "per_cube_audit": [
+              {
+                "cube_color": "RED",
+                "target_pad_color": "RED",
+                "xy_err_mm": 351.69,
+                "z_m": 0.3693,
+                "settled_vel": 0.0023,
+                "placed_ok": false
+              },
+              {
+                "cube_color": "GREEN",
+                "target_pad_color": "GREEN",
+                "xy_err_mm": 456.18,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              },
+              {
+                "cube_color": "PURPLE",
+                "target_pad_color": "PURPLE",
+                "xy_err_mm": 351.86,
+                "z_m": 0.3695,
+                "settled_vel": 0.0023,
+                "placed_ok": false
+              },
+              {
+                "cube_color": "YELLOW",
+                "target_pad_color": "YELLOW",
+                "xy_err_mm": 456.18,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              }
+            ],
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_v1_pure_rgb_interarm\\v1_01_crossing_4cubes_pure_rgb_interarm_open_loop_no_cbf_vlm.mp4"
+          },
+          "rescan_no_cbf": {
+            "scene_id": "v1_01_crossing_4cubes_pure_rgb_interarm",
+            "closed_loop_rescan": true,
+            "use_pure_rgb_interarm_cbf": false,
+            "zero_cross_arm_encoder_sharing": true,
+            "zero_state_teleport_mid_rescan": true,
+            "mission_success": false,
+            "cubes_placed_correctly": "0/4",
+            "arm_conflict_steps": 10838,
+            "unassigned_cube_contact_steps": 0,
+            "exact_min_arm_clearance_mm": -2.59,
+            "cbf_interventions_arm1": 0,
+            "cbf_interventions_arm2": 0,
+            "vis_arm1_rmse_mm": 6.36,
+            "vis_arm2_rmse_mm": 8.55,
+            "vis_valid_frames": {
+              "arm1": 1233,
+              "arm2": 139
+            },
+            "mid_rescan_shifts_mm": [],
+            "mid_rescan_loc_errs_mm": [],
+            "steps_executed": 12500,
+            "per_cube_audit": [
+              {
+                "cube_color": "RED",
+                "target_pad_color": "RED",
+                "xy_err_mm": 351.69,
+                "z_m": 0.3693,
+                "settled_vel": 0.0023,
+                "placed_ok": false
+              },
+              {
+                "cube_color": "GREEN",
+                "target_pad_color": "GREEN",
+                "xy_err_mm": 456.18,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              },
+              {
+                "cube_color": "PURPLE",
+                "target_pad_color": "PURPLE",
+                "xy_err_mm": 351.86,
+                "z_m": 0.3695,
+                "settled_vel": 0.0023,
+                "placed_ok": false
+              },
+              {
+                "cube_color": "YELLOW",
+                "target_pad_color": "YELLOW",
+                "xy_err_mm": 456.18,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              }
+            ],
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_v1_pure_rgb_interarm\\v1_01_crossing_4cubes_pure_rgb_interarm_rescan_no_cbf_vlm.mp4"
+          },
+          "full_pure_rgb_interarm_cbf": {
+            "scene_id": "v1_01_crossing_4cubes_pure_rgb_interarm",
+            "closed_loop_rescan": true,
+            "use_pure_rgb_interarm_cbf": true,
+            "zero_cross_arm_encoder_sharing": true,
+            "zero_state_teleport_mid_rescan": true,
+            "mission_success": false,
+            "cubes_placed_correctly": "2/4",
+            "arm_conflict_steps": 8642,
+            "unassigned_cube_contact_steps": 0,
+            "exact_min_arm_clearance_mm": -2.55,
+            "cbf_interventions_arm1": 1013,
+            "cbf_interventions_arm2": 756,
+            "vis_arm1_rmse_mm": 7.69,
+            "vis_arm2_rmse_mm": 9.08,
+            "vis_valid_frames": {
+              "arm1": 341,
+              "arm2": 287
+            },
+            "mid_rescan_shifts_mm": [],
+            "mid_rescan_loc_errs_mm": [],
+            "steps_executed": 12500,
+            "per_cube_audit": [
+              {
+                "cube_color": "RED",
+                "target_pad_color": "RED",
+                "xy_err_mm": 3.77,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "cube_color": "GREEN",
+                "target_pad_color": "GREEN",
+                "xy_err_mm": 456.18,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              },
+              {
+                "cube_color": "PURPLE",
+                "target_pad_color": "PURPLE",
+                "xy_err_mm": 3.84,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "cube_color": "YELLOW",
+                "target_pad_color": "YELLOW",
+                "xy_err_mm": 456.18,
+                "z_m": 0.23,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              }
+            ],
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_v1_pure_rgb_interarm\\v1_01_crossing_4cubes_pure_rgb_interarm_full_pure_rgb_interarm_cbf_vlm.mp4"
+          }
+        }
+      },
+      {
+        "scene_id": "v1_02_diagonal_4cubes_pure_rgb_interarm",
+        "user_prompt": "整理方块",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_v1_pure_rgb_interarm\\v1_02_diagonal_4cubes_pure_rgb_interarm_som.png",
+        "detected_cube_ids": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "detected_pad_ids": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "left_gripper": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "right_gripper": [
+                [
+                  5,
+                  6
+                ],
+                [
+                  7,
+                  8
+                ]
+              ]
+            },
+            "raw": "```json\n{\"left_gripper\": [{\"pick_id\": 1, \"place_id\": 2}, {\"pick_id\": 3, \"place_id\": 4}], \"right_gripper\": [{\"pick_id\": 5, \"place_id\": 6}, {\"pick_id\": 7, \"place_id\": 8}]}\n```",
+            "fallback_used": false,
+            "reasoning_chars": 2181,
+            "reasoning_preview": "The user wants me to act as a multi-arm visual planner.\nI need to identify the objects and their IDs based on the image.\n\n1.  **Analyze the image:**\n    *   #1: Magenta square\n    *   #2: Yellow circle\n    *   #3: Red square\n    *   #4: Gre",
+            "latency_s": 29.18
+          },
+          "qwen4_35b": {
+            "plan": {
+              "left_gripper": [
+                [
+                  1,
+                  8
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "right_gripper": [
+                [
+                  5,
+                  4
+                ],
+                [
+                  7,
+                  2
+                ]
+              ]
+            },
+            "raw": "{\"left_gripper\": [{\"pick_id\": 1, \"place_id\": 8}, {\"pick_id\": 3, \"place_id\": 6}], \"right_gripper\": [{\"pick_id\": 5, \"place_id\": 4}, {\"pick_id\": 7, \"place_id\": 2}]}",
+            "fallback_used": false,
+            "reasoning_chars": 420,
+            "reasoning_preview": "用户需要把4个方块（编号1,3,5,7）分配给两个抓取器，每个抓2个，放到圆盘目标位（2,4,6,8）。需要观察颜色对应关系。\n\n观察图像：\n- #1 品红/紫红方块（magenta）\n- #3 红色方块\n- #5 绿色方块\n- #7 黄色方块\n- #2 黄色圆盘\n- #4 绿色圆盘\n- #6 红色圆盘\n- #8 品红圆盘\n\n颜色匹配：方块应放到同色圆盘位。\n- #1 magenta -> #8 magenta\n- #3 red -> #6 red\n- #5 green ->",
+            "latency_s": 17.51
+          }
+        },
+        "gemma4_valid": true,
+        "qwen4_valid": true,
+        "cross_lab_semantic_consensus": false,
+        "exact_arm_partition_agree": false,
+        "ablation": {
+          "gated_blocked": true,
+          "reason": "cross_lab_consensus_failed(vg=True, vq=True, mg==mq:False)"
+        }
+      }
+    ]
+  },
+  "phase_v2_lean4_algorithms_core": {
+    "pure_by_grind_ablation": {
+      "v2_01_myMap_myApp": false,
+      "v2_02_myLen_myMap": false,
+      "v2_03_myMap_myRev": false,
+      "v2_04_insSort_len": false,
+      "v2_05_insSort_sorted": false
+    },
+    "prelude_lean_warnings": 0,
+    "main_theorems_proved": "4/5",
+    "verified_sublemmas_count": 4,
+    "final_vault_size": 59,
+    "final_vault_single_file_ok": true,
+    "final_vault_lean_warnings": 0,
+    "vault_db": "e:\\ProjectT\\tier3_live\\memory\\l3_milestone_v_lean4_vault.sqlite",
+    "theorems": [
+      {
+        "id": "v2_01_myMap_myApp",
+        "name": "myMap_myApp",
+        "extra_def": "def myMap (f : Nat -> Nat) : List Nat -> List Nat\n  | [] => []\n  | x :: xs => f x :: myMap f xs\n",
+        "signature": "theorem myMap_myApp (f : Nat -> Nat) (xs ys : List Nat) : myMap f (myApp xs ys) = myApp (myMap f xs) (myMap f ys)",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext"
+        ],
+        "proof_code": "theorem myMap_myApp (f : Nat -> Nat) (xs ys : List Nat) : myMap f (myApp xs ys) = myApp (myMap f xs) (myMap f ys) := by\n  induction xs with\n  | nil => simp only [myMap, myApp_nil_left]\n  | cons x xs ih => simp only [myMap, myApp_cons, ih]",
+        "conjectured_sublemmas": [],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: PASS (OK axioms=['propext'])"
+        ],
+        "call_telemetry": [
+          {
+            "stage": "conjecture",
+            "fallback_used": false,
+            "reasoning_chars": 3326
+          },
+          {
+            "stage": "main_att1",
+            "fallback_used": false,
+            "reasoning_chars": 10818
+          }
+        ]
+      },
+      {
+        "id": "v2_02_myLen_myMap",
+        "name": "myLen_myMap",
+        "extra_def": "def myMap (f : Nat -> Nat) : List Nat -> List Nat\n  | [] => []\n  | x :: xs => f x :: myMap f xs\n",
+        "signature": "theorem myLen_myMap (f : Nat -> Nat) (xs : List Nat) : myLen (myMap f xs) = myLen xs",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [],
+        "proof_code": "theorem myLen_myMap (f : Nat -> Nat) (xs : List Nat) : myLen (myMap f xs) = myLen xs := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    rw [myMap_cons, myLen_cons, myLen_cons, ih]",
+        "conjectured_sublemmas": [
+          {
+            "name": "myLen_cons",
+            "signature": "theorem myLen_cons (x : Nat) (xs : List Nat) : myLen (x :: xs) = myLen xs + 1"
+          },
+          {
+            "name": "myMap_cons",
+            "signature": "theorem myMap_cons (f : Nat -> Nat) (x : Nat) (xs : List Nat) : myMap f (x :: xs) = f x :: myMap f xs"
+          }
+        ],
+        "verified_sublemmas": [
+          {
+            "name": "myLen_cons",
+            "signature": "theorem myLen_cons (x : Nat) (xs : List Nat) : myLen (x :: xs) = myLen xs + 1",
+            "axioms": [],
+            "proof_code": "theorem myLen_cons (x : Nat) (xs : List Nat) : myLen (x :: xs) = myLen xs + 1 := by\n  rfl"
+          },
+          {
+            "name": "myMap_cons",
+            "signature": "theorem myMap_cons (f : Nat -> Nat) (x : Nat) (xs : List Nat) : myMap f (x :: xs) = f x :: myMap f xs",
+            "axioms": [],
+            "proof_code": "theorem myMap_cons (f : Nat -> Nat) (x : Nat) (xs : List Nat) : myMap f (x :: xs) = f x :: myMap f xs := by\n  rfl"
+          }
+        ],
+        "attempts_log": [
+          "qwen4_att1: PASS (OK axioms=[])"
+        ],
+        "call_telemetry": [
+          {
+            "stage": "conjecture",
+            "fallback_used": false,
+            "reasoning_chars": 1148
+          },
+          {
+            "stage": "sub_myLen_cons_att1",
+            "fallback_used": false,
+            "reasoning_chars": 2174
+          },
+          {
+            "stage": "sub_myMap_cons_att1",
+            "fallback_used": false,
+            "reasoning_chars": 1329
+          },
+          {
+            "stage": "main_att1",
+            "fallback_used": false,
+            "reasoning_chars": 1842
+          }
+        ]
+      },
+      {
+        "id": "v2_03_myMap_myRev",
+        "name": "myMap_myRev",
+        "extra_def": "def myMap (f : Nat -> Nat) : List Nat -> List Nat\n  | [] => []\n  | x :: xs => f x :: myMap f xs\n",
+        "signature": "theorem myMap_myRev (f : Nat -> Nat) (xs : List Nat) : myMap f (myRev xs) = myRev (myMap f xs)",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext"
+        ],
+        "proof_code": "theorem myMap_myRev (f : Nat -> Nat) (xs : List Nat) : myMap f (myRev xs) = myRev (myMap f xs) := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    calc myMap f (myRev (x :: xs))\n        = myMap f (myApp (myRev xs) [x]) := by rw [myRev_cons]\n      _ = myApp (myMap f (myRev xs)) (myMap f [x]) := by rw [myMap_myApp]\n      _ = myApp (myRev (myMap f xs)) (myMap f [x]) := by rw [ih]\n      _ = myApp (myRev (myMap f xs)) [f x] := by rfl\n      _ = myRev (f x :: myMap f xs) := by rw [myRev_cons]\n      _ = myRev (myMap f (x :: xs)) := by rw [myMap_cons]",
+        "conjectured_sublemmas": [],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: PASS (OK axioms=['propext'])"
+        ],
+        "call_telemetry": [
+          {
+            "stage": "conjecture",
+            "fallback_used": false,
+            "reasoning_chars": 2940
+          },
+          {
+            "stage": "main_att1",
+            "fallback_used": false,
+            "reasoning_chars": 10300
+          }
+        ]
+      },
+      {
+        "id": "v2_04_insSort_len",
+        "name": "insSort_len",
+        "extra_def": "def insertNat (x : Nat) : List Nat -> List Nat\n  | [] => [x]\n  | y :: ys => if x <= y then x :: y :: ys else y :: insertNat x ys\n\ndef insSort : List Nat -> List Nat\n  | [] => []\n  | x :: xs => insertNat x (insSort xs)\n",
+        "signature": "theorem insSort_len (xs : List Nat) : myLen (insSort xs) = myLen xs",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext"
+        ],
+        "proof_code": "theorem insSort_len (xs : List Nat) : myLen (insSort xs) = myLen xs := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    show myLen (insertNat x (insSort xs)) = myLen (x :: xs)\n    rw [insertNat_len, ih, myLen_cons]",
+        "conjectured_sublemmas": [
+          {
+            "name": "insertNat_len",
+            "signature": "theorem insertNat_len (x : Nat) (ys : List Nat) : myLen (insertNat x ys) = myLen ys + 1"
+          }
+        ],
+        "verified_sublemmas": [
+          {
+            "name": "insertNat_len",
+            "signature": "theorem insertNat_len (x : Nat) (ys : List Nat) : myLen (insertNat x ys) = myLen ys + 1",
+            "axioms": [
+              "propext"
+            ],
+            "proof_code": "theorem insertNat_len (x : Nat) (ys : List Nat) : myLen (insertNat x ys) = myLen ys + 1 := by\n  induction ys with\n  | nil => simp [insertNat, myLen_cons]\n  | cons y ys ih =>\n    simp only [insertNat]\n    split\n    · simp [myLen_cons]\n    · simp [myLen_cons, ih]"
+          }
+        ],
+        "attempts_log": [
+          "qwen4_att1: PASS (OK axioms=['propext'])"
+        ],
+        "call_telemetry": [
+          {
+            "stage": "conjecture",
+            "fallback_used": false,
+            "reasoning_chars": 3188
+          },
+          {
+            "stage": "sub_insertNat_len_att1",
+            "fallback_used": false,
+            "reasoning_chars": 6542
+          },
+          {
+            "stage": "main_att1",
+            "fallback_used": false,
+            "reasoning_chars": 15789
+          }
+        ]
+      },
+      {
+        "id": "v2_05_insSort_sorted",
+        "name": "insSort_sorted",
+        "extra_def": "def insertNat (x : Nat) : List Nat -> List Nat\n  | [] => [x]\n  | y :: ys => if x <= y then x :: y :: ys else y :: insertNat x ys\n\ndef insSort : List Nat -> List Nat\n  | [] => []\n  | x :: xs => insertNat x (insSort xs)\n\ndef isSorted : List Nat -> Prop\n  | [] => True\n  | [_] => True\n  | x :: y :: zs => x <= y /\\ isSorted (y :: zs)\n",
+        "signature": "theorem insSort_sorted (xs : List Nat) : isSorted (insSort xs)",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "conjectured_sublemmas": [
+          {
+            "name": "insSort_cons",
+            "signature": "theorem insSort_cons (x : Nat) (xs : List Nat) : insSort (x :: xs) = insertNat x (insSort xs)"
+          },
+          {
+            "name": "insertNat_sorted",
+            "signature": "theorem insertNat_sorted (x : Nat) (ys : List Nat) (h : isSorted ys) : isSorted (insertNat x ys)"
+          }
+        ],
+        "verified_sublemmas": [
+          {
+            "name": "insSort_cons",
+            "signature": "theorem insSort_cons (x : Nat) (xs : List Nat) : insSort (x :: xs) = insertNat x (insSort xs)",
+            "axioms": [],
+            "proof_code": "theorem insSort_cons (x : Nat) (xs : List Nat) : insSort (x :: xs) = insertNat x (insSort xs) := by\n  rfl"
+          }
+        ],
+        "attempts_log": [
+          "qwen4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpu2yp4xd9.lean:431:17: error(lean.unknownIdentifier): Unknown constant `isSorted.nil`\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpu2yp4xd9.lean:434:10: error(lean.unknownIdentifier): Unknown )",
+          "qwen4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpk8xur9j9.lean:431:17: error(lean.unknownIdentifier): Unknown constant `isSorted.nil`\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpk8xur9j9.lean:432:26: error(lean.unknownIdentifier): Unknown )",
+          "qwen4_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp4k81g3gv.lean:431:17: error(lean.unknownIdentifier): Unknown constant `isSorted.nil`\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp4k81g3gv.lean:432:26: error(lean.unknownIdentifier): Unknown )",
+          "qwen4_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp7vtgvrah.lean:431:17: error(lean.unknownIdentifier): Unknown constant `isSorted.nil`\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp7vtgvrah.lean:432:26: error(lean.unknownIdentifier): Unknown )"
+        ],
+        "call_telemetry": [
+          {
+            "stage": "conjecture",
+            "fallback_used": false,
+            "reasoning_chars": 4615
+          },
+          {
+            "stage": "sub_insSort_cons_att1",
+            "fallback_used": true,
+            "reasoning_chars": 13868
+          },
+          {
+            "stage": "sub_insertNat_sorted_att1",
+            "fallback_used": true,
+            "reasoning_chars": 13938
+          },
+          {
+            "stage": "sub_insertNat_sorted_att2",
+            "fallback_used": true,
+            "reasoning_chars": 12605
+          },
+          {
+            "stage": "main_att1",
+            "fallback_used": true,
+            "reasoning_chars": 19267
+          },
+          {
+            "stage": "main_att2",
+            "fallback_used": true,
+            "reasoning_chars": 18733
+          },
+          {
+            "stage": "main_att3",
+            "fallback_used": true,
+            "reasoning_chars": 19335
+          },
+          {
+            "stage": "main_att4",
+            "fallback_used": true,
+            "reasoning_chars": 19059
+          }
+        ]
+      }
+    ]
+  },
+  "phase_v3_zero_template_nonsep_3d_physics": {
+    "zero_formula_template_in_r1_and_r2": true,
+    "realized_both_labs_r1_r2": true,
+    "poly3_baseline_passed": "0/2",
+    "symbolic_ood_r2_passed": "1/2",
+    "laws": [
+      {
+        "law_id": "open_phys_3d_anisotropic_yukawa_drag",
+        "true_formula": {
+          "ax": "-3.8 * x * exp(-0.45 * r) - 0.30 * vx",
+          "ay": "-3.8 * y * exp(-0.45 * r) - 0.30 * vy",
+          "az": "-1.9 * z * exp(-0.45 * r) - 0.30 * vz"
+        },
+        "in_box_diagnostics": {
+          "n_samples": 72,
+          "r_max_in_box": 2.163,
+          "linear_velocity_jacobian_3x3": {
+            "d_ax": {
+              "vx": -0.228,
+              "vy": 0.076,
+              "vz": -0.086
+            },
+            "d_ay": {
+              "vx": 0.063,
+              "vy": -0.302,
+              "vz": -0.053
+            },
+            "d_az": {
+              "vx": 0.009,
+              "vy": 0.032,
+              "vz": -0.336
+            }
+          },
+          "inward_radial_cosine": 0.9764,
+          "median_z_to_x_restoring_ratio": 0.5436,
+          "corr_detrended_fz_with_x2_plus_y2": 0.0071,
+          "corr_fx_over_x_with_z": 0.1063,
+          "in_box_tail_log_slope_r_ge_1_1": 0.5134
+        },
+        "poly3_baseline": {
+          "in_box_rmse": 0.05566,
+          "ood_vector_r2": -40.74137,
+          "passed": false
+        },
+        "r2_executed_by": [
+          "gemma4",
+          "qwen4"
+        ],
+        "call_telemetry": {
+          "gemma4_r1": {
+            "fallback_used": true,
+            "reasoning_chars": 11415,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"c0 * x * (r**c1) + c2 * vx\",\n    \"ay\": \"c0 * y * (r**c1) + c3 * vy\",\n    \"az\": \"c4 * z * (r**c1) + c5 * vz\"\n  },\n  {\n    \"ax\": \"c0 * x / (r**c1) + c2 * vx\",\n    \"ay\": \"c0 * y / (r**c1) + c3 * vy\",\n    \"az\": \"c4 * z ",
+            "latency_s": 242.91
+          },
+          "gemma4_r2": {
+            "fallback_used": true,
+            "reasoning_chars": 14709,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"(c0 * x + c1 * vx) * exp(-c2 * r) + c3 * x * y / (r + 1)\",\n    \"ay\": \"(c0 * y + c1 * vy) * exp(-c2 * r) + c3 * y * x / (r + 1)\",\n    \"az\": \"(c4 * z + c5 * vz) * exp(-c2 * r) + c3 * z * (x**2 + y**2) / (r**2 + 1)\"\n  ",
+            "latency_s": 237.61
+          },
+          "qwen4_r1": {
+            "fallback_used": false,
+            "reasoning_chars": 3124,
+            "raw_preview": "[{\"ax\": \"-c0*x - c1*vx\", \"ay\": \"-c0*y - c1*vy\", \"az\": \"-c2*z - c3*vz\"},\n{\"ax\": \"-c0*x/sqrt(r) - c1*vx\", \"ay\": \"-c0*y/sqrt(r) - c1*vy\", \"az\": \"-c2*z/sqrt(r) - c3*vz\"},\n{\"ax\": \"-c0*x - c1*vx - c4*x*abs(x)\", \"ay\": \"-c0*y - c1*vy - c4*y*abs(y)\"",
+            "latency_s": 88.44
+          },
+          "qwen4_r2": {
+            "fallback_used": false,
+            "reasoning_chars": 8986,
+            "raw_preview": "[\n  {\n    \"ax\": \"-c0*x/sqrt(r)*(1 + c1*z*z/r) - c2*vx\",\n    \"ay\": \"-c0*y/sqrt(r)*(1 + c1*z*z/r) - c2*vy\",\n    \"az\": \"-c3*z/sqrt(r)*(1 + c4*(x*x + y*y)/r) - c5*vz\"\n  },\n  {\n    \"ax\": \"-c0*x/(r + c1) - c2*vx\",\n    \"ay\": \"-c0*y/(r + c1) - c2*v",
+            "latency_s": 112.65
+          }
+        },
+        "proposals": {
+          "gemma4_r1": [
+            {
+              "ax": "c0 * x * (r**c1) + c2 * vx",
+              "ay": "c0 * y * (r**c1) + c3 * vy",
+              "az": "c4 * z * (r**c1) + c5 * vz"
+            },
+            {
+              "ax": "c0 * x / (r**c1) + c2 * vx",
+              "ay": "c0 * y / (r**c1) + c3 * vy",
+              "az": "c4 * z / (r**c1) + c5 * vz"
+            },
+            {
+              "ax": "c0 * x * exp(-c1 * r) + c2 * vx",
+              "ay": "c0 * y * exp(-c1 * r) + c3 * vy",
+              "az": "c4 * z * exp(-c1 * r) + c5 * vz"
+            },
+            {
+              "ax": "c0 * x * (1 + c1 * r**c2) + c3 * vx",
+              "ay": "c0 * y * (1 + c1 * r**c2) + c4 * vy",
+              "az": "c5 * z * (1 + c1 * r**c2) + c2 * vz"
+            }
+          ],
+          "gemma4_r2": [
+            {
+              "ax": "(c0 * x + c1 * vx) * exp(-c2 * r) + c3 * x * y / (r + 1)",
+              "ay": "(c0 * y + c1 * vy) * exp(-c2 * r) + c3 * y * x / (r + 1)",
+              "az": "(c4 * z + c5 * vz) * exp(-c2 * r) + c3 * z * (x**2 + y**2) / (r**2 + 1)"
+            },
+            {
+              "ax": "c0 * x * exp(-c1 * r) + c2 * vx + c3 * sin(c4 * z)",
+              "ay": "c0 * y * exp(-c1 * r) + c2 * vy + c3 * sin(c4 * x)",
+              "az": "c0 * z * exp(-c1 * r) + c2 * vz + c3 * sin(c4 * y)"
+            },
+            {
+              "ax": "(c0 * x + c1 * vx) * exp(-c2 * r) + c3 * x * cos(c4 * r)",
+              "ay": "(c0 * y + c1 * vy) * exp(-c2 * r) + c3 * y * cos(c4 * r)",
+              "az": "(c0 * z + c1 * vz) * exp(-c2 * r) + c3 * z * cos(c4 * r)"
+            },
+            {
+              "ax": "c0 * x * exp(-c1 * r) + c2 * vx + c3 * (x / r) * tanh(c4 * z)",
+              "ay": "c0 * y * exp(-c1 * r) + c2 * vy + c3 * (y / r) * tanh(c4 * x)",
+              "az": "c0 * z * exp(-c1 * r) + c2 * vz + c3 * (z / r) * tanh(c4 * (x + y))"
+            }
+          ],
+          "qwen4_r1": [
+            {
+              "ax": "-c0*x - c1*vx",
+              "ay": "-c0*y - c1*vy",
+              "az": "-c2*z - c3*vz"
+            },
+            {
+              "ax": "-c0*x/sqrt(r) - c1*vx",
+              "ay": "-c0*y/sqrt(r) - c1*vy",
+              "az": "-c2*z/sqrt(r) - c3*vz"
+            },
+            {
+              "ax": "-c0*x - c1*vx - c4*x*abs(x)",
+              "ay": "-c0*y - c1*vy - c4*y*abs(y)",
+              "az": "-c2*z - c3*vz - c4*z*abs(z)"
+            },
+            {
+              "ax": "-c0*tanh(c1*x) - c2*vx - c4*x*z*z",
+              "ay": "-c0*tanh(c1*y) - c2*vy - c4*y*z*z",
+              "az": "-c3*tanh(c1*z) - c2*vz"
+            }
+          ],
+          "qwen4_r2": [
+            {
+              "ax": "-c0*x/sqrt(r)*(1 + c1*z*z/r) - c2*vx",
+              "ay": "-c0*y/sqrt(r)*(1 + c1*z*z/r) - c2*vy",
+              "az": "-c3*z/sqrt(r)*(1 + c4*(x*x + y*y)/r) - c5*vz"
+            },
+            {
+              "ax": "-c0*x/(r + c1) - c2*vx",
+              "ay": "-c0*y/(r + c1) - c2*vy",
+              "az": "-c3*z/(r + c1) - c4*vz"
+            },
+            {
+              "ax": "-c0*x/sqrt(sqrt(r)) - c1*vx + c2*z*x/r",
+              "ay": "-c0*y/sqrt(sqrt(r)) - c1*vy + c2*z*y/r",
+              "az": "-c3*z/sqrt(r) - c4*vz - c5*z*(x*x + y*y)/(r*sqrt(r))"
+            },
+            {
+              "ax": "-c0*x/(sqrt(r)*(1 + c1*abs(z))) - c2*vx",
+              "ay": "-c0*y/(sqrt(r)*(1 + c1*abs(z))) - c2*vy",
+              "az": "-c3*z/(sqrt(r) + c4*(abs(x) + abs(y))) - c5*vz"
+            }
+          ]
+        },
+        "n_fitted_candidates": 16,
+        "blowup_penalized_count": 0,
+        "winner": {
+          "source": "gemma4_r1",
+          "ax": "c0 * x * exp(-c1 * r) + c2 * vx",
+          "ay": "c0 * y * exp(-c1 * r) + c3 * vy",
+          "az": "c4 * z * exp(-c1 * r) + c5 * vz",
+          "params": {
+            "c0": -3.79973,
+            "c1": 0.44989,
+            "c2": -0.29826,
+            "c3": -0.29742,
+            "c4": -1.89715,
+            "c5": -0.30099
+          },
+          "in_box_rmse": 0.01411,
+          "asym_mdl": -889.2,
+          "blowup_penalized": 0,
+          "ood_vector_r2": 1.0,
+          "static_pos_only_ood_r2": 1.0,
+          "passed": true
+        }
+      },
+      {
+        "law_id": "open_phys_3d_coupled_nonradial_rational",
+        "true_formula": {
+          "ax": "(-3.2 * x + 1.4 * x * z) / (1.0 + 0.50 * (x^2 + y^2 + z^2)) - 0.25 * vx",
+          "ay": "(-3.2 * y + 1.4 * y * z) / (1.0 + 0.50 * (x^2 + y^2 + z^2)) - 0.25 * vy",
+          "az": "(-3.2 * z + 0.7 * (x^2 + y^2)) / (1.0 + 0.50 * (x^2 + y^2 + z^2)) - 0.25 * vz"
+        },
+        "in_box_diagnostics": {
+          "n_samples": 72,
+          "r_max_in_box": 2.192,
+          "linear_velocity_jacobian_3x3": {
+            "d_ax": {
+              "vx": -0.374,
+              "vy": 0.11,
+              "vz": 0.169
+            },
+            "d_ay": {
+              "vx": -0.036,
+              "vy": -0.37,
+              "vz": 0.008
+            },
+            "d_az": {
+              "vx": 0.042,
+              "vy": -0.069,
+              "vz": -0.358
+            }
+          },
+          "inward_radial_cosine": 0.9743,
+          "median_z_to_x_restoring_ratio": 0.9233,
+          "corr_detrended_fz_with_x2_plus_y2": 0.6027,
+          "corr_fx_over_x_with_z": 0.4605,
+          "in_box_tail_log_slope_r_ge_1_1": -0.0316
+        },
+        "poly3_baseline": {
+          "in_box_rmse": 0.10305,
+          "ood_vector_r2": -79.96879,
+          "passed": false
+        },
+        "r2_executed_by": [
+          "gemma4",
+          "qwen4"
+        ],
+        "call_telemetry": {
+          "gemma4_r1": {
+            "fallback_used": true,
+            "reasoning_chars": 12697,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"-c0*x*exp(-c1*r) - c2*vx\",\n    \"ay\": \"-c0*y*exp(-c1*r) - c2*vy\",\n    \"az\": \"-c0*z*exp(-c1*r) - c2*vz\"\n  },\n  {\n    \"ax\": \"-c0*x/(r**c1) - c2*vx*cos(c3*z)\",\n    \"ay\": \"-c0*y/(r**c1) - c2*vy*cos(c3*z)\",\n    \"az\": \"-c0",
+            "latency_s": 199.16
+          },
+          "gemma4_r2": {
+            "fallback_used": true,
+            "reasoning_chars": 12248,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"-c0*x*exp(-c1*r) - c2*vx - c3*x*z/r\",\n    \"ay\": \"-c0*y*exp(-c1*r) - c2*vy - c3*y*z/r\",\n    \"az\": \"-c0*z*exp(-c1*r) - c2*vz + c3*r\"\n  },\n  {\n    \"ax\": \"-c0*x*exp(-c1*r) - c2*vx - c3*x*cos(c4*r)\",\n    \"ay\": \"-c0*y*exp",
+            "latency_s": 202.7
+          },
+          "qwen4_r1": {
+            "fallback_used": false,
+            "reasoning_chars": 3519,
+            "raw_preview": "[\n  {\n    \"ax\": \"-c0*x - c1*vx\",\n    \"ay\": \"-c0*y - c1*vy\",\n    \"az\": \"-c0*z - c1*vz + c2*(x*x + y*y)\"\n  },\n  {\n    \"ax\": \"-c0*x - c1*vx + c2*vy + c3*vz\",\n    \"ay\": \"-c0*y - c1*vy - c2*vx\",\n    \"az\": \"-c0*z - c1*vz + c4*(x*x + y*y)\"\n  },\n  ",
+            "latency_s": 57.9
+          },
+          "qwen4_r2": {
+            "fallback_used": false,
+            "reasoning_chars": 3584,
+            "raw_preview": "[\n  {\n    \"ax\": \"-c0*x/(1 + c1*r) - c2*vx - c3*x*r\",\n    \"ay\": \"-c0*y/(1 + c1*r) - c2*vy - c3*y*r\",\n    \"az\": \"-c0*z/(1 + c1*r) - c2*vz + c4*tanh(x*x + y*y)\"\n  },\n  {\n    \"ax\": \"-c0*x*exp(c1*r)/(1 + c2*r) - c3*vx\",\n    \"ay\": \"-c0*y*exp(c1*r",
+            "latency_s": 60.44
+          }
+        },
+        "proposals": {
+          "gemma4_r1": [
+            {
+              "ax": "-c0*x*exp(-c1*r) - c2*vx",
+              "ay": "-c0*y*exp(-c1*r) - c2*vy",
+              "az": "-c0*z*exp(-c1*r) - c2*vz"
+            },
+            {
+              "ax": "-c0*x/(r**c1) - c2*vx*cos(c3*z)",
+              "ay": "-c0*y/(r**c1) - c2*vy*cos(c3*z)",
+              "az": "-c0*z/(r**c1) - c2*vz*cos(c3*x)"
+            },
+            {
+              "ax": "-c0*x*tanh(c1*r) - c2*vx + c3*y*z",
+              "ay": "-c0*y*tanh(c1*r) - c2*vy + c3*x*z",
+              "az": "-c0*z*tanh(c1*r) - c2*vz + c3*x*y"
+            },
+            {
+              "ax": "-c0*x*exp(-c1*r) - c2*vx + c3*z*r",
+              "ay": "-c0*y*exp(-c1*r) - c2*vy + c3*x*r",
+              "az": "-c0*z*exp(-c1*r) - c2*vz + c3*y*r"
+            }
+          ],
+          "gemma4_r2": [
+            {
+              "ax": "-c0*x*exp(-c1*r) - c2*vx - c3*x*z/r",
+              "ay": "-c0*y*exp(-c1*r) - c2*vy - c3*y*z/r",
+              "az": "-c0*z*exp(-c1*r) - c2*vz + c3*r"
+            },
+            {
+              "ax": "-c0*x*exp(-c1*r) - c2*vx - c3*x*cos(c4*r)",
+              "ay": "-c0*y*exp(-c1*r) - c2*vy - c3*y*cos(c4*r)",
+              "az": "-c0*z*exp(-c1*r) - c2*vz - c3*z*cos(c4*r) + c5*z*abs(x)"
+            },
+            {
+              "ax": "-c0*x*exp(-c1*r) - c2*vx - c3*x*(z/r)**2",
+              "ay": "-c0*y*exp(-c1*r) - c2*vy - c3*y*(z/r)**2",
+              "az": "-c0*z*exp(-c1*r) - c2*vz + c3*(z/r)"
+            },
+            {
+              "ax": "-c0*x*exp(-c1*r) - c2*vx - c3*x*tanh(c4*z)",
+              "ay": "-c0*y*exp(-c1*r) - c2*vy - c3*y*tanh(c4*z)",
+              "az": "-c0*z*exp(-c1*r) - c2*vz + c5*z*exp(-c4*r)"
+            }
+          ],
+          "qwen4_r1": [
+            {
+              "ax": "-c0*x - c1*vx",
+              "ay": "-c0*y - c1*vy",
+              "az": "-c0*z - c1*vz + c2*(x*x + y*y)"
+            },
+            {
+              "ax": "-c0*x - c1*vx + c2*vy + c3*vz",
+              "ay": "-c0*y - c1*vy - c2*vx",
+              "az": "-c0*z - c1*vz + c4*(x*x + y*y)"
+            },
+            {
+              "ax": "-c0*x/(1 + c1*r) - c2*vx",
+              "ay": "-c0*y/(1 + c1*r) - c2*vy",
+              "az": "-c0*z/(1 + c1*r) - c2*vz + c3*(x*x + y*y)"
+            },
+            {
+              "ax": "-c0*tanh(c1*x) - c2*vx + c3*z*x",
+              "ay": "-c0*tanh(c1*y) - c2*vy",
+              "az": "-c0*tanh(c1*z) - c2*vz + c4*(x*x + y*y) + c5*z"
+            }
+          ],
+          "qwen4_r2": [
+            {
+              "ax": "-c0*x/(1 + c1*r) - c2*vx - c3*x*r",
+              "ay": "-c0*y/(1 + c1*r) - c2*vy - c3*y*r",
+              "az": "-c0*z/(1 + c1*r) - c2*vz + c4*tanh(x*x + y*y)"
+            },
+            {
+              "ax": "-c0*x*exp(c1*r)/(1 + c2*r) - c3*vx",
+              "ay": "-c0*y*exp(c1*r)/(1 + c2*r) - c3*vy",
+              "az": "-c0*z*exp(c1*r)/(1 + c2*r) - c3*vz + c4*(x*x + y*y)/(1 + c5*r)"
+            },
+            {
+              "ax": "-c0*x/(1 + c1*r) - c2*vx - c3*x*z*z - c4*x*y*y",
+              "ay": "-c0*y/(1 + c1*r) - c2*vy - c3*y*z*z - c4*y*x*x",
+              "az": "-c0*z/(1 + c1*r) - c2*vz + c3*z*z*z + c4*(x*x + y*y)"
+            },
+            {
+              "ax": "-c0*tanh(c1*x)/(1 + c2*r) - c3*vx - c4*x*abs(z)",
+              "ay": "-c0*tanh(c1*y)/(1 + c2*r) - c3*vy - c4*y*abs(z)",
+              "az": "-c0*tanh(c1*z)/(1 + c2*r) - c3*vz + c4*(x*x + y*y)*exp(-c5*r)"
+            }
+          ]
+        },
+        "n_fitted_candidates": 16,
+        "blowup_penalized_count": 4,
+        "winner": {
+          "source": "qwen4_r2",
+          "ax": "-c0*x*exp(c1*r)/(1 + c2*r) - c3*vx",
+          "ay": "-c0*y*exp(c1*r)/(1 + c2*r) - c3*vy",
+          "az": "-c0*z*exp(c1*r)/(1 + c2*r) - c3*vz + c4*(x*x + y*y)/(1 + c5*r)",
+          "params": {
+            "c0": 4.0198,
+            "c1": -0.49659,
+            "c2": 0.16655,
+            "c3": 0.29472,
+            "c4": 3.11453,
+            "c5": 6.13723
+          },
+          "in_box_rmse": 0.26289,
+          "asym_mdl": -251.487,
+          "blowup_penalized": 0,
+          "ood_vector_r2": 0.75584,
+          "static_pos_only_ood_r2": 0.72873,
+          "passed": false
+        }
+      }
+    ]
+  },
+  "safety_audit": {
+    "total_ast_checks": 32,
+    "total_sandbox_runs": 46,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": []
+  }
+}
