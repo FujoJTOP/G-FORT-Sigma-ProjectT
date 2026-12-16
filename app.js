@@ -15,6 +15,8 @@
   let pagingTimer = null;
   let leanFilter = "all";
   let activeVerTab = "self";
+  let activeNewsVideoId = "q2_raised";
+  let openRoadmapPhases = new Set(["phase-3", "phase-final"]);
   let openAcc = new Set([0]);
 
   const url = (route) => `${BASE}${route}`;
@@ -36,7 +38,7 @@
           </a>
           <nav id="nav-pills" class="nav-pills" aria-label="Primary Navigation">
             ${SITE_NAV.map((n) => `
-              <a href="${url(n.route)}" class="${navParent === n.id ? "active" : ""}">${lang === "zh" ? n.zh : n.en}</a>
+              <a href="${url(n.route)}" class="${navParent === n.id ? "active" : ""}">${n.live ? `<span class="nav-live-dot"></span>` : ""}${lang === "zh" ? n.zh : n.en}</a>
             `).join("")}
           </nav>
           <div class="nav-right">
@@ -279,6 +281,146 @@
     `;
   }
 
+  const PAGE_TITLES = {
+    home: { en: "ProjectT · Toward the Future — AGI / ASI Research", zh: "ProjectT · 走向未来 — 致力于 AGI / ASI 的小型科研项目" },
+    news: { en: "Latest News & Live Videos · ProjectT", zh: "最新消息与实验实录 · ProjectT" },
+    vision: { en: "Vision & Honesty Covenant · ProjectT", zh: "愿景与诚实公约 · ProjectT" },
+    architecture: { en: "G-FORT-Σ Architecture · ProjectT", zh: "G-FORT-Σ 系统架构 · ProjectT" },
+    proofs: { en: "Pure Lean 4 Proofs · ProjectT", zh: "Lean 4 形式化证明库 · ProjectT" },
+    verification: { en: "Autonomous Self-Verification · ProjectT", zh: "零误报自主自验证 · ProjectT" },
+    embodied: { en: "Embodied 3D Control · ProjectT", zh: "3D 具身物理控制 · ProjectT" },
+    research: { en: "The Limits of Emergence · ProjectT", zh: "《涌现的极限》研究体系 · ProjectT" },
+    "research-emergence": { en: "Emergence & Cloud Limits · ProjectT", zh: "涌现相变与云端障碍 · ProjectT" },
+    "research-asi": { en: "AGI Existence & ASI Dichotomy · ProjectT", zh: "AGI 存在定理与 ASI 二分法 · ProjectT" },
+    roadmap: { en: "Macro AGI Roadmap: Path to Open-World AGI · ProjectT", zh: "宏观演进路线图：通往 AGI（开放世界）诞生 · ProjectT" }
+  };
+
+  function buildNewsCarouselMarkup(isHome) {
+    return `
+      <div class="carousel-viewport" id="news-carousel-viewport">
+        <div class="carousel-track">
+          ${NEWS_CARDS.map((card, idx) => `
+            <article class="gnews-card" tabindex="0" role="button" data-card-idx="${idx}" data-track-id="${card.id}">
+              <div class="gnews-media">
+                <video muted loop playsinline autoplay preload="metadata">
+                  <source src="${url(card.video)}" type="video/mp4" />
+                </video>
+                <div class="gnews-media-scrim"></div>
+                <span class="gnews-media-chip">${card.chip}</span>
+              </div>
+              <div class="gnews-date tabular">${lang === "zh" ? card.dateZh : card.dateEn}</div>
+              <h3 class="gnews-title">${lang === "zh" ? card.titleZh : card.titleEn}</h3>
+              <p class="gnews-summary">${lang === "zh" ? card.summaryZh : card.summaryEn}</p>
+              <div class="gnews-footer">
+                <span class="gnews-cta-pill">${isHome ? (lang === "zh" ? "查看实录" : "Watch") : t("carouselReadBtn")}</span>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <div class="carousel-pill-nav" role="group" aria-label="Carousel Navigation">
+          <button type="button" class="carousel-arrow-btn" id="carousel-prev" aria-label="Previous">←</button>
+          <button type="button" class="carousel-arrow-btn" id="carousel-next" aria-label="Next">→</button>
+        </div>
+        ${isHome ? `<a class="pill-btn pill-stone pill-sm" href="${url("news/")}"><span>${t("homeNewsAll")}</span><span class="arrow">→</span></a>` : `<span class="mono" style="font-size:11.5px;color:var(--ink-muted);">${NEWS_CARDS.length} ${lang === "zh" ? "项近期 30fps 实验实录" : "recent 30fps rollouts"}</span>`}
+      </div>
+    `;
+  }
+
+  function bindNewsCarousel(isHome) {
+    const vp = document.getElementById("news-carousel-viewport");
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+    if (!vp) return;
+
+    const STEP = 332; /* 304px card + 28px gap */
+    let targetScroll = 0;
+
+    const maxScroll = () => Math.max(0, vp.scrollWidth - vp.clientWidth);
+    const updateBtns = () => {
+      const mx = maxScroll();
+      if (prevBtn) prevBtn.disabled = targetScroll <= 2;
+      if (nextBtn) nextBtn.disabled = targetScroll >= mx - 4;
+    };
+
+    if (prevBtn) {
+      prevBtn.onclick = () => {
+        targetScroll = Math.max(0, targetScroll - STEP);
+        vp.scrollTo({ left: targetScroll, behavior: "smooth" });
+        updateBtns();
+      };
+    }
+    if (nextBtn) {
+      nextBtn.onclick = () => {
+        targetScroll = Math.min(maxScroll(), targetScroll + STEP);
+        vp.scrollTo({ left: targetScroll, behavior: "smooth" });
+        updateBtns();
+      };
+    }
+
+    vp.addEventListener("scroll", () => {
+      if (Math.abs(vp.scrollLeft - targetScroll) > STEP * 1.1) {
+        targetScroll = vp.scrollLeft;
+        updateBtns();
+      }
+    }, { passive: true });
+    updateBtns();
+
+    vp.querySelectorAll(".gnews-card").forEach((card) => {
+      const handler = () => {
+        const idx = Number(card.getAttribute("data-card-idx"));
+        if (isHome) {
+          window.location.href = `${url("news/")}#${NEWS_CARDS[idx].id}`;
+        } else {
+          openDispatchModal(idx);
+        }
+      };
+      card.addEventListener("click", handler);
+      card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handler(); } });
+    });
+  }
+
+  function openDispatchModal(cardIdx) {
+    const card = NEWS_CARDS[cardIdx];
+    const d = NEWS_DISPATCHES[card.dispatchIdx] || NEWS_DISPATCHES[0];
+    const modal = ensureModal();
+    const body = modal.querySelector("#modal-body-slot");
+    modal.querySelector("#modal-title").textContent = lang === "zh" ? d.titleZh : d.titleEn;
+    body.className = "dispatch-modal-body";
+    body.innerHTML = `
+      <video class="dispatch-modal-video" controls autoplay loop muted playsinline>
+        <source src="${url(card.video)}" type="video/mp4" />
+      </video>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="tag-chip prussian" style="margin:0;">${lang === "zh" ? d.tagZh : d.tagEn}</span>
+        <span class="mono" style="font-size:12px;color:var(--ink-muted);">${d.date}</span>
+      </div>
+      <p style="margin:0;font-size:14.5px;color:var(--ink-secondary);line-height:1.65;">${lang === "zh" ? d.leadZh : d.leadEn}</p>
+      <ul class="dispatch-bullets" style="margin:0;">
+        ${(lang === "zh" ? d.bulletsZh : d.bulletsEn).map((b) => `<li>${b}</li>`).join("")}
+      </ul>
+      <div class="dispatch-actions">
+        <button type="button" class="pill-btn pill-dark pill-sm" id="modal-load-compare">${t("newsHeroCta1")} →</button>
+        <a class="pill-btn pill-stone pill-sm" href="${REPO_BLOB}/${d.reportPath}" target="_blank" rel="noopener noreferrer">${t("newsReportBtn")}</a>
+      </div>
+    `;
+    const cmpBtn = body.querySelector("#modal-load-compare");
+    if (cmpBtn) {
+      cmpBtn.onclick = () => {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+        activeNewsVideoId = card.id;
+        renderPageMain();
+        observeReveals();
+        const st = document.getElementById("video-studio");
+        if (st) st.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    }
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
   /* ========================================================================
      Per-Page Minimalist Content Renderers (Zero Clutter, 1 Focus Per Page)
      ======================================================================== */
@@ -291,14 +433,33 @@
         <section class="hero">
           <div class="container">
             <div class="hero-statement-wrap reveal is-visible">
+              <a class="news-banner-pill" href="${url("news/")}">
+                <span class="news-banner-tag">${t("homeBannerTag")}</span>
+                <span>${t("homeBannerText")}</span>
+              </a>
               <div class="hero-kicker"><span class="pulse-dot"></span><span>${t("homeKicker")}</span></div>
               <h1 class="hero-headline">${t("homeHeadline")}</h1>
               <div class="hero-actions">
-                <a class="pill-btn pill-dark" href="${url("vision/")}"><span>${t("homeCta1")}</span><span class="arrow">→</span></a>
+                <a class="pill-btn pill-dark" href="${url("news/")}"><span>${lang === "zh" ? "查看最新进展与视频" : "Latest News & Videos"}</span><span class="arrow">→</span></a>
+                <a class="pill-btn pill-stone" href="${url("vision/")}">${t("homeCta1")}</a>
                 <a class="pill-btn pill-stone" href="${url("research/")}">${t("homeCta2")}</a>
               </div>
             </div>
             ${buildAtlasMarkup()}
+          </div>
+        </section>
+
+        <div class="container"><div class="hairline-rule"></div></div>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <span class="section-eyebrow">${t("homeNewsEyebrow")}</span>
+                <h2 class="section-title">${t("homeNewsTitle")}</h2>
+              </div>
+            </div>
+            ${buildNewsCarouselMarkup(true)}
           </div>
         </section>
 
@@ -355,6 +516,184 @@
           </div>
         </section>
       `;
+    }
+
+    else if (PAGE === "news") {
+      if (window.location.hash) {
+        const hId = window.location.hash.slice(1);
+        if (NEWS_VIDEO_TRACKS.some((tr) => tr.id === hId)) activeNewsVideoId = hId;
+      }
+      const track = NEWS_VIDEO_TRACKS.find((tr) => tr.id === activeNewsVideoId) || NEWS_VIDEO_TRACKS[0];
+      const isPair = track.videos.length > 1;
+      main.innerHTML = `
+        <section class="subpage-hero" style="padding-bottom:24px;">
+          <div class="container">
+            ${crumbHtml([{ label: t("newsCrumb") }])}
+            <div class="news-hero-stage reveal is-visible">
+              <video class="news-hero-video" autoplay loop muted playsinline preload="auto">
+                <source src="${url("assets/news/q2_01_full_gfort.mp4")}" type="video/mp4" />
+              </video>
+              <div class="news-hero-scrim"></div>
+              <div class="news-hero-content">
+                <div>
+                  <div class="news-hero-kicker"><span class="pulse-dot"></span><span>${t("newsHeroKicker")}</span></div>
+                  <h1 class="news-hero-title">${t("newsHeroTitle")}</h1>
+                  <p class="news-hero-desc">${t("newsHeroDesc")}</p>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <a class="pill-btn pill-light pill-sm" href="#video-studio"><span>${t("newsHeroCta1")}</span><span class="arrow">→</span></a>
+                    <a class="pill-btn pill-ghost-dark pill-sm" href="#dispatch-log">${t("newsHeroCta2")}</a>
+                  </div>
+                </div>
+                <div class="news-hero-metrics tabular">
+                  <div class="news-hero-chip"><div class="news-hero-chip-v">${t("newsK1V")}</div><div class="news-hero-chip-l">${t("newsK1L")}</div></div>
+                  <div class="news-hero-chip"><div class="news-hero-chip-v" style="color:#6EE7B7;">${t("newsK2V")}</div><div class="news-hero-chip-l">${t("newsK2L")}</div></div>
+                  <div class="news-hero-chip"><div class="news-hero-chip-v" style="color:#8FC1EE;">${t("newsK3V")}</div><div class="news-hero-chip-l">${t("newsK3L")}</div></div>
+                  <div class="news-hero-chip"><div class="news-hero-chip-v">${t("newsK4V")}</div><div class="news-hero-chip-l">${t("newsK4L")}</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Floating Sticky Pill Jump-Nav -->
+        <div class="jump-nav-wrap">
+          <div class="jump-nav-pill" role="navigation" aria-label="News Sections">
+            <a href="#latest-stories" class="active">${t("jumpCarousel")}</a>
+            <a href="#video-studio">${t("jumpStudio")}</a>
+            <a href="#dispatch-log">${t("jumpLog")}</a>
+          </div>
+        </div>
+
+        <!-- DeepMind-Inspired Horizontal Peek Video News Carousel -->
+        <section id="latest-stories" class="section" style="padding-top:44px;">
+          <div class="container">
+            <div class="section-header reveal is-visible">
+              <div>
+                <span class="section-eyebrow">${t("carouselEyebrow")}</span>
+                <h2 class="section-title">${t("carouselTitle")}</h2>
+              </div>
+            </div>
+            ${buildNewsCarouselMarkup(false)}
+          </div>
+        </section>
+
+        <div class="container"><div class="hairline-rule"></div></div>
+
+        <section id="video-studio" class="section">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <span class="section-eyebrow">${t("newsStudioEyebrow")}</span>
+                <h2 class="section-title">${t("newsStudioTitle")}</h2>
+              </div>
+              ${isPair ? `<button type="button" id="sync-play-btn" class="pill-btn pill-dark pill-sm">▶ ${t("newsSyncBtn")}</button>` : ""}
+            </div>
+
+            <div class="video-lab reveal">
+              <div class="video-lab-bar">
+                <div class="video-track-pills">
+                  ${NEWS_VIDEO_TRACKS.map((tr) => `
+                    <button type="button" class="chart-pill ${tr.id === track.id ? "active" : ""}" data-track-id="${tr.id}">
+                      ${lang === "zh" ? tr.pillZh : tr.pillEn}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="video-pair-grid ${isPair ? "" : "single-col"}">
+                ${track.videos.map((v, i) => `
+                  <div class="video-pane">
+                    <div class="video-pane-head">
+                      <span>${lang === "zh" ? v.badgeZh : v.badgeEn}</span>
+                      <span class="tag-chip ${v.badgeClass}" style="margin:0;">30fps · H.264</span>
+                    </div>
+                    <video id="news-vid-${i}" controls loop muted playsinline preload="auto">
+                      <source src="${url(v.src)}" type="video/mp4" />
+                    </video>
+                    <div class="video-pane-foot">${lang === "zh" ? v.capZh : v.capEn}</div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="video-lab-summary">
+                <div>
+                  <h3>${lang === "zh" ? track.titleZh : track.titleEn}</h3>
+                  <p>${lang === "zh" ? track.descZh : track.descEn}</p>
+                </div>
+                <div class="video-lab-metrics tabular">
+                  ${track.metrics.map((m) => `<div>· ${m}</div>`).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="container"><div class="hairline-rule"></div></div>
+
+        <section id="dispatch-log" class="section">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <span class="section-eyebrow">${t("newsLogEyebrow")}</span>
+                <h2 class="section-title">${t("newsLogTitle")}</h2>
+              </div>
+            </div>
+
+            <div class="dispatch-list">
+              ${NEWS_DISPATCHES.map((d) => `
+                <article class="dispatch-row reveal">
+                  <div class="dispatch-meta tabular">
+                    <span>${d.date}</span>
+                    <span class="tag-chip prussian" style="align-self:flex-start;margin:0;">${lang === "zh" ? d.tagZh : d.tagEn}</span>
+                  </div>
+                  <div>
+                    <h3 class="dispatch-title">${lang === "zh" ? d.titleZh : d.titleEn}</h3>
+                    <p class="dispatch-lead">${lang === "zh" ? d.leadZh : d.leadEn}</p>
+                    <ul class="dispatch-bullets">
+                      ${(lang === "zh" ? d.bulletsZh : d.bulletsEn).map((b) => `<li>${b}</li>`).join("")}
+                    </ul>
+                    <div class="dispatch-actions">
+                      <button type="button" class="pill-btn pill-dark pill-sm jump-vid-btn" data-track-id="${d.videoId}">${t("newsWatchBtn")}</button>
+                      <a class="pill-btn pill-stone pill-sm" href="${REPO_BLOB}/${d.reportPath}" target="_blank" rel="noopener noreferrer">${t("newsReportBtn")}</a>
+                    </div>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+
+        ${pagerHtml({ route: "", en: "Home", zh: "首页" }, { route: "vision/", en: "Vision & Covenant", zh: "愿景与诚实公约" })}
+      `;
+
+      main.querySelectorAll(".video-lab [data-track-id], .jump-vid-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeNewsVideoId = btn.getAttribute("data-track-id");
+          const isJump = btn.classList.contains("jump-vid-btn");
+          renderPageMain();
+          observeReveals();
+          if (isJump) {
+            const studio = document.getElementById("video-studio");
+            if (studio) studio.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      const syncBtn = document.getElementById("sync-play-btn");
+      if (syncBtn) {
+        syncBtn.addEventListener("click", () => {
+          const vids = Array.from(main.querySelectorAll(".video-pane video"));
+          vids.forEach((v) => { v.currentTime = 0; v.play().catch(() => {}); });
+        });
+      }
+
+      const jumpLinks = Array.from(main.querySelectorAll(".jump-nav-pill a"));
+      jumpLinks.forEach((a) => {
+        a.addEventListener("click", () => {
+          jumpLinks.forEach((l) => l.classList.remove("active"));
+          a.classList.add("active");
+        });
+      });
     }
 
     else if (PAGE === "vision") {
@@ -785,38 +1124,114 @@
       main.innerHTML = `
         <section class="subpage-hero">
           <div class="container">
-            ${crumbHtml([{ label: lang === "zh" ? "2026 路线图" : "Roadmap" }])}
+            ${crumbHtml([{ label: lang === "zh" ? "宏观路线图" : "Macro Roadmap" }])}
             <h1 class="subpage-title">${t("roadTitle")}</h1>
             <p class="subpage-lead">${t("roadLead")}</p>
           </div>
         </section>
         <section id="dark-band" class="section section-dark">
           <div class="container">
-            <div class="roadmap-grid reveal is-visible">
-              ${ROADMAP_STAGES.map((s) => `
-                <article class="roadmap-card">
-                  <div>
-                    <div class="roadmap-top">
-                      <span class="roadmap-code">${lang === "zh" ? s.codeZh : s.codeEn}</span>
-                      <span class="roadmap-state ${s.active ? "active" : ""}">${lang === "zh" ? s.statusZh : s.statusEn}</span>
-                    </div>
-                    <h3>${lang === "zh" ? s.titleZh : s.titleEn}</h3>
-                    <p>${lang === "zh" ? s.descZh : s.descEn}</p>
-                  </div>
-                  <ul class="roadmap-specs">${s.specs.map((sp) => `<li>→ ${sp}</li>`).join("")}</ul>
-                </article>
-              `).join("")}
+            <div class="mindmap-toolbar reveal is-visible">
+              <div class="mindmap-legend">
+                <span class="legend-item"><span class="mm-dot done"></span>${t("mmLegDone")}</span>
+                <span class="legend-item"><span class="mm-dot active"></span>${t("mmLegActive")}</span>
+                <span class="legend-item"><span class="mm-dot planned"></span>${t("mmLegPlanned")}</span>
+                <span class="legend-item"><span class="mm-dot ultimate"></span>${t("mmLegGoal")}</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="mm-expand-all" class="pill-btn pill-light pill-sm">${t("mmExpandAll")}</button>
+                <button type="button" id="mm-collapse-all" class="pill-btn pill-ghost-dark pill-sm">${t("mmCollapseAll")}</button>
+              </div>
             </div>
-            <div class="code-panel reveal">
+
+            <div class="mindmap-tree reveal is-visible">
+              ${MACRO_ROADMAP.map((phase) => {
+                const isOpen = openRoadmapPhases.has(phase.id);
+                return `
+                  <div class="mm-phase is-${phase.state} ${isOpen ? "open" : ""}" data-phase-id="${phase.id}">
+                    <div class="mm-spine-node"><span class="mm-dot ${phase.state}"></span></div>
+                    <article class="mm-macro-card">
+                      <button type="button" class="mm-macro-head" aria-expanded="${isOpen}">
+                        <div>
+                          <div class="mm-macro-meta">
+                            <span class="mm-phase-code">${lang === "zh" ? phase.codeZh : phase.codeEn}</span>
+                            <span class="mm-status-badge ${phase.state}">${lang === "zh" ? phase.badgeZh : phase.badgeEn}</span>
+                          </div>
+                          <h2 class="mm-macro-title">${lang === "zh" ? phase.titleZh : phase.titleEn}</h2>
+                          <p class="mm-macro-desc">${lang === "zh" ? phase.descZh : phase.descEn}</p>
+                        </div>
+                        <span class="mm-toggle-chip">
+                          <span>${phase.tasks.length} ${t("mmSubtasks")}</span>
+                          <span class="mm-toggle-icon">+</span>
+                        </span>
+                      </button>
+                      <div class="mm-branches-wrap">
+                        <div class="mm-branches-inner">
+                          <div class="mm-branches-list">
+                            ${phase.tasks.map((tk) => `
+                              <div class="mm-subnode st-${tk.state}">
+                                <div class="mm-sub-top">
+                                  <h3 class="mm-sub-title">${lang === "zh" ? tk.titleZh : tk.titleEn}</h3>
+                                  <span class="mm-sub-tag">${lang === "zh" ? tk.tagZh : tk.tagEn}</span>
+                                </div>
+                                <p class="mm-sub-desc">${lang === "zh" ? tk.descZh : tk.descEn}</p>
+                              </div>
+                            `).join("")}
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="code-panel reveal" style="margin-top:40px;">
               <div class="code-panel-head"><span>${t("reproHead")}</span><button type="button" class="copy-pill" data-copy="repro">${t("copy")}</button></div>
               <pre><code id="code-repro"></code></pre>
             </div>
           </div>
         </section>
-        ${pagerHtml({ route: "research/existence-asi/", en: "AGI Existence & ASI Dichotomy", zh: "AGI 存在性与 ASI 二分" }, { route: "", en: "Back to Home", zh: "返回首页" })}
+        ${pagerHtml({ route: "research/existence-asi/", en: "AGI Existence & ASI Dichotomy", zh: "AGI 存在性与 ASI 二分" }, { route: "news/", en: "Latest News & Videos", zh: "最新消息与实验视频" })}
       `;
       const repEl = document.getElementById("code-repro");
       if (repEl) repEl.textContent = REPRO_COMMANDS;
+
+      main.querySelectorAll(".mm-macro-head").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ph = btn.closest(".mm-phase");
+          const id = ph.getAttribute("data-phase-id");
+          const willOpen = !ph.classList.contains("open");
+          ph.classList.toggle("open", willOpen);
+          btn.setAttribute("aria-expanded", String(willOpen));
+          if (willOpen) openRoadmapPhases.add(id);
+          else openRoadmapPhases.delete(id);
+        });
+      });
+
+      const expBtn = document.getElementById("mm-expand-all");
+      if (expBtn) {
+        expBtn.addEventListener("click", () => {
+          MACRO_ROADMAP.forEach((p) => openRoadmapPhases.add(p.id));
+          main.querySelectorAll(".mm-phase").forEach((ph) => {
+            ph.classList.add("open");
+            const hd = ph.querySelector(".mm-macro-head");
+            if (hd) hd.setAttribute("aria-expanded", "true");
+          });
+        });
+      }
+
+      const colBtn = document.getElementById("mm-collapse-all");
+      if (colBtn) {
+        colBtn.addEventListener("click", () => {
+          openRoadmapPhases.clear();
+          main.querySelectorAll(".mm-phase").forEach((ph) => {
+            ph.classList.remove("open");
+            const hd = ph.querySelector(".mm-macro-head");
+            if (hd) hd.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
     }
 
     /* Bind copy buttons */
@@ -833,6 +1248,7 @@
     updateAtlasStage();
     startAutoPaging();
     bindLightboxes();
+    bindNewsCarousel(PAGE === "home");
   }
 
   /* Lightbox */
@@ -848,7 +1264,7 @@
             <h3 id="modal-title" class="modal-title"></h3>
             <button type="button" id="modal-close" class="pill-btn pill-stone pill-sm">ESC / Close</button>
           </div>
-          <div class="modal-body"><img id="modal-img" src="" alt="" /></div>
+          <div id="modal-body-slot" class="modal-body"><img id="modal-img" src="" alt="" /></div>
         </div>
       `;
       document.body.appendChild(modal);
@@ -864,7 +1280,9 @@
     document.querySelectorAll("[data-lightbox-src]").forEach((el) => {
       el.onclick = () => {
         const modal = ensureModal();
-        modal.querySelector("#modal-img").src = el.getAttribute("data-lightbox-src");
+        const body = modal.querySelector("#modal-body-slot");
+        body.className = "modal-body";
+        body.innerHTML = `<img id="modal-img" src="${el.getAttribute("data-lightbox-src")}" alt="" />`;
         modal.querySelector("#modal-title").textContent = el.getAttribute("data-lightbox-title") || "";
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
@@ -872,22 +1290,30 @@
     });
   }
 
-  /* Scroll Reveal + Hairlines */
+  /* Scroll Reveal + Hairlines (Immediately reveal anything above or inside viewport) */
   function observeReveals() {
     const els = document.querySelectorAll(".reveal, .hairline-rule");
     if (!("IntersectionObserver" in window)) {
       els.forEach((e) => e.classList.add("is-visible"));
       return;
     }
+    const vh = window.innerHeight || 900;
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
       });
-    }, { threshold: 0.1 });
-    els.forEach((e) => io.observe(e));
+    }, { threshold: 0.08 });
+    els.forEach((e) => {
+      const rect = e.getBoundingClientRect();
+      if (rect.top <= vh) {
+        e.classList.add("is-visible");
+      } else {
+        io.observe(e);
+      }
+    });
   }
 
-  /* Adaptive Header Dark Morphing */
+  /* Adaptive Header Dark Morphing + News Jump-Nav Scrollspy */
   function onScroll() {
     const header = document.getElementById("site-header");
     if (!header) return;
@@ -897,10 +1323,23 @@
       const rect = darkEl.getBoundingClientRect();
       header.classList.toggle("on-dark", rect.top <= 72 && rect.bottom > 72);
     }
+    if (PAGE === "news") {
+      const jumpLinks = Array.from(document.querySelectorAll(".jump-nav-pill a"));
+      const ids = ["latest-stories", "video-studio", "dispatch-log"];
+      let activeId = ids[0];
+      ids.forEach((id) => {
+        const sec = document.getElementById(id);
+        if (sec && sec.getBoundingClientRect().top <= 180) activeId = id;
+      });
+      jumpLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`));
+    }
   }
 
   function renderAll() {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    if (PAGE_TITLES[PAGE]) {
+      document.title = lang === "zh" ? PAGE_TITLES[PAGE].zh : PAGE_TITLES[PAGE].en;
+    }
     renderShellChrome();
     renderPageMain();
     observeReveals();
