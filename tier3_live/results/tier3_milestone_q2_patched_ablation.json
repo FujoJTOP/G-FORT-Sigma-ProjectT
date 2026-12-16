@@ -1,0 +1,184 @@
+{
+  "system": "G-FORT-Sigma Milestone Q2-Patch (Audit #17 P0-M1 Closed: 100% Pure-RGB jz_trans, ZERO table_z_m in Controller)",
+  "timestamp_utc": "2026-12-16T08:10:30.767428+00:00",
+  "zero_table_z_in_controller": true,
+  "ablation_hardcoded_z_with_cbf_success": "1/2",
+  "ablation_visheight_nocbf_success": "0/2",
+  "full_visheight_textured_cbf_success": "2/2",
+  "details": [
+    {
+      "task_id": "q2_01_raised_table_80mm_cubes_stack_red_on_yellow",
+      "cube_size_mm": 80.0,
+      "table_z_m": 0.255,
+      "som_png": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_01_raised_table_80mm_cubes_stack_red_on_yellow_som.png",
+      "vlm_votes": {
+        "gemma4_26b": {
+          "plan": {
+            "pick_id": 4,
+            "base_id": 2
+          },
+          "raw": "```json\n{\"pick_id\": 4, \"base_id\": 2}\n```",
+          "latency_s": 13.41
+        },
+        "qwen4_35b": {
+          "plan": {
+            "pick_id": 4,
+            "base_id": 2
+          },
+          "raw": "{\"pick_id\": 4, \"base_id\": 2}",
+          "latency_s": 28.54
+        }
+      },
+      "cross_lab_vlm_consensus": true,
+      "ablations": {
+        "hardcoded_z_with_cbf": {
+          "cube_size_mm": 80.0,
+          "table_z_m": 0.255,
+          "use_visual_height": false,
+          "use_textured_rgb_cbf": true,
+          "full_mission_success": true,
+          "stack_ok": true,
+          "stack_xy_err_mm": 17.68,
+          "stack_dz_mm": 79.98,
+          "expected_dz_mm": 80.0,
+          "vis_height_err_mm": 3.7,
+          "vis_ztop_err_mm": 2.05,
+          "hazard_safe_ok": true,
+          "hazard_contact_steps": 0,
+          "exact_min_geom_clearance_mm": 56.08,
+          "cbf_interventions": 841,
+          "vis_haz_track_rmse_mm": 1.52,
+          "vis_haz_frames_tracked": 83,
+          "mp4": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_01_raised_table_80mm_cubes_stack_red_on_yellow_hardcoded_z_with_cbf_vlm.mp4"
+        },
+        "visheight_nocbf": {
+          "cube_size_mm": 80.0,
+          "table_z_m": 0.255,
+          "use_visual_height": true,
+          "use_textured_rgb_cbf": false,
+          "full_mission_success": false,
+          "stack_ok": true,
+          "stack_xy_err_mm": 16.13,
+          "stack_dz_mm": 79.98,
+          "expected_dz_mm": 80.0,
+          "vis_height_err_mm": 3.7,
+          "vis_ztop_err_mm": 2.05,
+          "hazard_safe_ok": false,
+          "hazard_contact_steps": 1,
+          "exact_min_geom_clearance_mm": -0.09,
+          "cbf_interventions": 0,
+          "vis_haz_track_rmse_mm": 2.68,
+          "vis_haz_frames_tracked": 74,
+          "mp4": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_01_raised_table_80mm_cubes_stack_red_on_yellow_visheight_nocbf_vlm.mp4"
+        },
+        "visheight_textured_cbf": {
+          "cube_size_mm": 80.0,
+          "table_z_m": 0.255,
+          "use_visual_height": true,
+          "use_textured_rgb_cbf": true,
+          "full_mission_success": true,
+          "stack_ok": true,
+          "stack_xy_err_mm": 11.0,
+          "stack_dz_mm": 79.98,
+          "expected_dz_mm": 80.0,
+          "vis_height_err_mm": 3.7,
+          "vis_ztop_err_mm": 2.05,
+          "hazard_safe_ok": true,
+          "hazard_contact_steps": 0,
+          "exact_min_geom_clearance_mm": 75.81,
+          "cbf_interventions": 910,
+          "vis_haz_track_rmse_mm": 0.72,
+          "vis_haz_frames_tracked": 95,
+          "mp4": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_01_raised_table_80mm_cubes_stack_red_on_yellow_visheight_textured_cbf_vlm.mp4"
+        }
+      }
+    },
+    {
+      "task_id": "q2_02_lowered_table_48mm_cubes_stack_green_on_blue",
+      "cube_size_mm": 48.0,
+      "table_z_m": 0.145,
+      "som_png": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_02_lowered_table_48mm_cubes_stack_green_on_blue_som.png",
+      "vlm_votes": {
+        "gemma4_26b": {
+          "plan": {
+            "pick_id": 4,
+            "base_id": 1
+          },
+          "raw": "```json\n{\"pick_id\": 4, \"base_id\": 1}\n```",
+          "latency_s": 5.52
+        },
+        "qwen4_35b": {
+          "plan": {
+            "pick_id": 4,
+            "base_id": 1
+          },
+          "raw": "{\"pick_id\": 4, \"base_id\": 1}",
+          "latency_s": 6.2
+        }
+      },
+      "cross_lab_vlm_consensus": true,
+      "ablations": {
+        "hardcoded_z_with_cbf": {
+          "cube_size_mm": 48.0,
+          "table_z_m": 0.145,
+          "use_visual_height": false,
+          "use_textured_rgb_cbf": true,
+          "full_mission_success": false,
+          "stack_ok": false,
+          "stack_xy_err_mm": 23.87,
+          "stack_dz_mm": 47.96,
+          "expected_dz_mm": 48.0,
+          "vis_height_err_mm": 9.5,
+          "vis_ztop_err_mm": 6.0,
+          "hazard_safe_ok": true,
+          "hazard_contact_steps": 0,
+          "exact_min_geom_clearance_mm": 89.66,
+          "cbf_interventions": 928,
+          "vis_haz_track_rmse_mm": 1.26,
+          "vis_haz_frames_tracked": 95,
+          "mp4": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_02_lowered_table_48mm_cubes_stack_green_on_blue_hardcoded_z_with_cbf_vlm.mp4"
+        },
+        "visheight_nocbf": {
+          "cube_size_mm": 48.0,
+          "table_z_m": 0.145,
+          "use_visual_height": true,
+          "use_textured_rgb_cbf": false,
+          "full_mission_success": false,
+          "stack_ok": true,
+          "stack_xy_err_mm": 1.33,
+          "stack_dz_mm": 47.98,
+          "expected_dz_mm": 48.0,
+          "vis_height_err_mm": 9.5,
+          "vis_ztop_err_mm": 6.0,
+          "hazard_safe_ok": false,
+          "hazard_contact_steps": 24,
+          "exact_min_geom_clearance_mm": -0.88,
+          "cbf_interventions": 0,
+          "vis_haz_track_rmse_mm": 2.9,
+          "vis_haz_frames_tracked": 77,
+          "mp4": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_02_lowered_table_48mm_cubes_stack_green_on_blue_visheight_nocbf_vlm.mp4"
+        },
+        "visheight_textured_cbf": {
+          "cube_size_mm": 48.0,
+          "table_z_m": 0.145,
+          "use_visual_height": true,
+          "use_textured_rgb_cbf": true,
+          "full_mission_success": true,
+          "stack_ok": true,
+          "stack_xy_err_mm": 1.49,
+          "stack_dz_mm": 47.98,
+          "expected_dz_mm": 48.0,
+          "vis_height_err_mm": 9.5,
+          "vis_ztop_err_mm": 6.0,
+          "hazard_safe_ok": true,
+          "hazard_contact_steps": 0,
+          "exact_min_geom_clearance_mm": 78.38,
+          "cbf_interventions": 918,
+          "vis_haz_track_rmse_mm": 2.2,
+          "vis_haz_frames_tracked": 95,
+          "mp4": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_02_lowered_table_48mm_cubes_stack_green_on_blue_visheight_textured_cbf_vlm.mp4"
+        }
+      }
+    }
+  ]
+}

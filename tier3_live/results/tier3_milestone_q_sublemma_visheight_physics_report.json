@@ -1,0 +1,542 @@
+{
+  "system": "G-FORT-Sigma Milestone Q: Hierarchical Sub-Lemma Lean 4 Core + Pure-RGB Visual-Height Textured-CBF + 2-Round Rational Physics",
+  "timestamp_utc": "2026-12-16T08:05:45.388557+00:00",
+  "elapsed_seconds": 3540.74,
+  "hardware_telemetry": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "qwen4_35b_a3b"
+    ],
+    "visited_params_B": 83.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 4,
+    "global_peak_nvidia_smi_vram_GiB": 9.1416,
+    "strictly_under_11GiB": true,
+    "per_chart_perf": {
+      "gemma4_26b_a4b": {
+        "calls": 8,
+        "tokens": 9928,
+        "mean_tok_s": 32.03
+      },
+      "qwen4_35b_a3b": {
+        "calls": 62,
+        "tokens": 117806,
+        "mean_tok_s": 38.74
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": false,
+        "load_s": 12.14,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 7.3799,
+        "global_peak_vram_GiB": 7.3799
+      },
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": true,
+        "load_s": 14.46,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 8.6631,
+        "global_peak_vram_GiB": 8.6631
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": false,
+        "load_s": 16.49,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 7.9736,
+        "global_peak_vram_GiB": 8.7217
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": true,
+        "load_s": 21.54,
+        "vram_before_GiB": 0.0137,
+        "vram_after_GiB": 9.0557,
+        "global_peak_vram_GiB": 9.0557
+      }
+    ]
+  },
+  "phase_q1_hierarchical_sublemma_lean4_core": {
+    "neutral_zero_hint_system_prompt": true,
+    "n_targets": 5,
+    "pure_grind_only_ablation": {
+      "q1_01_myApp_assoc": false,
+      "q1_02_myLen_myRev": false,
+      "q1_03_myRev_myRev": false,
+      "q1_04_four_mul_sumCube": false,
+      "q1_05_sumCube_eq_sumTo_sq": false
+    },
+    "main_targets_proved": 2,
+    "autonomous_sublemmas_verified": 0,
+    "final_cold_vault_lemma_count": 29,
+    "details": [
+      {
+        "id": "q1_01_myApp_assoc",
+        "name": "myApp_assoc",
+        "extra_def": "",
+        "signature": "theorem myApp_assoc (xs ys zs : List Nat) : myApp (myApp xs ys) zs = myApp xs (myApp ys zs)",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext"
+        ],
+        "proof_code": "theorem myApp_assoc (xs ys zs : List Nat) : myApp (myApp xs ys) zs = myApp xs (myApp ys zs) := by\n  induction xs with\n  | nil => simp [myApp]\n  | cons x xs ih => simp [myApp, ih]",
+        "conjectured_sublemmas": [],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: PASS (OK axioms=['propext'])"
+        ]
+      },
+      {
+        "id": "q1_02_myLen_myRev",
+        "name": "myLen_myRev",
+        "extra_def": "",
+        "signature": "theorem myLen_myRev (xs : List Nat) : myLen (myRev xs) = myLen xs",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att4",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem myLen_myRev (xs : List Nat) : myLen (myRev xs) = myLen xs := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    simp [myRev, myLen, ih, myApp, myLen_myApp]",
+        "conjectured_sublemmas": [],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpr5h8br65.lean:217:21: error(lean.unknownIdentifier): Unknown constant `List.recAux`\n'myLen_myRev' depends on axioms: [sorryAx]\n\nwarning: failed)",
+          "qwen4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpl4ceynij.lean:221:4: error: Type mismatch\n  ih\nhas type\n  myLen (myRev xs) = myLen xs\nbut is expected to have type\n  myLen (myApp (myRev xs) [x)",
+          "qwen4_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp3we_jiyp.lean:219:17: error: unsolved goals\ncase cons\nx : Nat\nxs : List Nat\nih : myLen (myRev xs) = myLen xs\n\u22a2 myLen (myApp (myRev xs) [x]) = m)",
+          "qwen4_att4: PASS (OK axioms=['propext', 'Quot.sound'])"
+        ]
+      },
+      {
+        "id": "q1_03_myRev_myRev",
+        "name": "myRev_myRev",
+        "extra_def": "",
+        "signature": "theorem myRev_myRev (xs : List Nat) : myRev (myRev xs) = xs",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "conjectured_sublemmas": [],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpkfuht3e0.lean:220:28: warning: This simp argument is unused:\n  myApp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [myRev, myLen, )",
+          "qwen4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpgin3k21_.lean:220:28: warning: This simp argument is unused:\n  myApp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [myRev, myLen, )",
+          "qwen4_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpxvi46tqq.lean:220:28: warning: This simp argument is unused:\n  myApp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [myRev, myLen, )",
+          "qwen4_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp86izdew6.lean:220:28: warning: This simp argument is unused:\n  myApp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [myRev, myLen, )"
+        ]
+      },
+      {
+        "id": "q1_04_four_mul_sumCube",
+        "name": "four_mul_sumCube",
+        "extra_def": "def sumCube : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumCube n + (n + 1) * (n + 1) * (n + 1)\n",
+        "signature": "theorem four_mul_sumCube (n : Nat) : 4 * sumCube n = n * n * (n + 1) * (n + 1)",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "conjectured_sublemmas": [
+          {
+            "name": "four_sumCube_step",
+            "signature": "theorem four_sumCube_step (n : Nat) : n * n * (n + 1) * (n + 1) + 4 * (n + 1) * (n + 1) * (n + 1) = (n + 1) * (n + 1) * (n + 2) * (n + 2)"
+          }
+        ],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpurdzj4t_.lean:220:28: warning: This simp argument is unused:\n  myApp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [myRev, myLen, )",
+          "qwen4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpwkjwpj27.lean:220:28: warning: This simp argument is unused:\n  myApp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [myRev, myLen, )",
+          "qwen4_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpf1dfzxf_.lean:220:28: warning: This simp argument is unused:\n  myApp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [myRev, myLen, )",
+          "qwen4_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpe_p0jktu.lean:220:28: warning: This simp argument is unused:\n  myApp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [myRev, myLen, )"
+        ]
+      },
+      {
+        "id": "q1_05_sumCube_eq_sumTo_sq",
+        "name": "sumCube_eq_sumTo_sq",
+        "extra_def": "",
+        "fallback_def": "def sumCube : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumCube n + (n + 1) * (n + 1) * (n + 1)\n",
+        "signature": "theorem sumCube_eq_sumTo_sq (n : Nat) : sumCube n = sumTo n * sumTo n",
+        "proved": false,
+        "solved_by": "",
+        "axioms": [],
+        "proof_code": "",
+        "conjectured_sublemmas": [
+          {
+            "name": "sumTo_succ",
+            "signature": "theorem sumTo_succ (n : Nat) : sumTo (n + 1) = sumTo n + (n + 1)"
+          },
+          {
+            "name": "sumTo_sq_succ_expand",
+            "signature": "theorem sumTo_sq_succ_expand (n : Nat) : (sumTo n + (n + 1)) * (sumTo n + (n + 1)) = sumTo n * sumTo n + (n + 1) * (n + 1) * (n + 1)"
+          }
+        ],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpu39rr296.lean:220:28: warning: This simp argument is unused:\n  myApp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [myRev, myLen, )",
+          "qwen4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpw5dyy1gr.lean:220:28: warning: This simp argument is unused:\n  myApp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [myRev, myLen, )",
+          "qwen4_att3: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp3p79cep6.lean:220:28: warning: This simp argument is unused:\n  myApp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [myRev, myLen, )",
+          "qwen4_att4: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp7nsloocz.lean:220:28: warning: This simp argument is unused:\n  myApp\n\nHint: Omit it from the simp argument list.\n  [apply] simp [myRev, myLen, )"
+        ]
+      }
+    ]
+  },
+  "phase_q2_visheight_textured_cbf_3d": {
+    "n_tasks": 2,
+    "weight_drift_scale": 5.0,
+    "zero_hardcoded_height_priors": true,
+    "zero_mocap_hazard_reads": true,
+    "exact_mujoco_geom_distance_audit": true,
+    "cross_lab_vlm_consensus": "2/2",
+    "ablation_hardcoded_z_with_cbf_success": "0/2",
+    "ablation_visheight_nocbf_success": "1/2",
+    "full_visheight_textured_cbf_success": "2/2",
+    "details": [
+      {
+        "task_id": "q2_01_raised_table_80mm_cubes_stack_red_on_yellow",
+        "cube_size_mm": 80.0,
+        "table_z_m": 0.255,
+        "instruction": "Stack the RED square cube cleanly ON TOP OF the YELLOW square cube, evading any moving obstacle along the transport corridor.",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_01_raised_table_80mm_cubes_stack_red_on_yellow_som.png",
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "pick_id": 4,
+              "base_id": 2
+            },
+            "raw": "```json\n{\"pick_id\": 4, \"base_id\": 2}\n```",
+            "latency_s": 13.41
+          },
+          "qwen4_35b": {
+            "plan": {
+              "pick_id": 4,
+              "base_id": 2
+            },
+            "raw": "{\"pick_id\": 4, \"base_id\": 2}",
+            "latency_s": 28.54
+          }
+        },
+        "cross_lab_vlm_consensus": true,
+        "ablations": {
+          "hardcoded_z_with_cbf": {
+            "cube_size_mm": 80.0,
+            "table_z_m": 0.255,
+            "use_visual_height": false,
+            "use_textured_rgb_cbf": true,
+            "full_mission_success": false,
+            "stack_ok": false,
+            "stack_xy_err_mm": 22.02,
+            "stack_dz_mm": 79.97,
+            "expected_dz_mm": 80.0,
+            "vis_height_err_mm": 3.7,
+            "vis_ztop_err_mm": 2.05,
+            "hazard_safe_ok": true,
+            "hazard_contact_steps": 0,
+            "exact_min_geom_clearance_mm": 62.58,
+            "cbf_interventions": 872,
+            "vis_haz_track_rmse_mm": 1.31,
+            "vis_haz_frames_tracked": 95,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_01_raised_table_80mm_cubes_stack_red_on_yellow_hardcoded_z_with_cbf_vlm.mp4"
+          },
+          "visheight_nocbf": {
+            "cube_size_mm": 80.0,
+            "table_z_m": 0.255,
+            "use_visual_height": true,
+            "use_textured_rgb_cbf": false,
+            "full_mission_success": false,
+            "stack_ok": true,
+            "stack_xy_err_mm": 16.15,
+            "stack_dz_mm": 79.98,
+            "expected_dz_mm": 80.0,
+            "vis_height_err_mm": 3.7,
+            "vis_ztop_err_mm": 2.05,
+            "hazard_safe_ok": false,
+            "hazard_contact_steps": 1,
+            "exact_min_geom_clearance_mm": -0.09,
+            "cbf_interventions": 0,
+            "vis_haz_track_rmse_mm": 2.68,
+            "vis_haz_frames_tracked": 74,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_01_raised_table_80mm_cubes_stack_red_on_yellow_visheight_nocbf_vlm.mp4"
+          },
+          "visheight_textured_cbf": {
+            "cube_size_mm": 80.0,
+            "table_z_m": 0.255,
+            "use_visual_height": true,
+            "use_textured_rgb_cbf": true,
+            "full_mission_success": true,
+            "stack_ok": true,
+            "stack_xy_err_mm": 11.01,
+            "stack_dz_mm": 79.98,
+            "expected_dz_mm": 80.0,
+            "vis_height_err_mm": 3.7,
+            "vis_ztop_err_mm": 2.05,
+            "hazard_safe_ok": true,
+            "hazard_contact_steps": 0,
+            "exact_min_geom_clearance_mm": 75.56,
+            "cbf_interventions": 908,
+            "vis_haz_track_rmse_mm": 0.86,
+            "vis_haz_frames_tracked": 95,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_01_raised_table_80mm_cubes_stack_red_on_yellow_visheight_textured_cbf_vlm.mp4"
+          }
+        }
+      },
+      {
+        "task_id": "q2_02_lowered_table_48mm_cubes_stack_green_on_blue",
+        "cube_size_mm": 48.0,
+        "table_z_m": 0.145,
+        "instruction": "Stack the GREEN square cube cleanly ON TOP OF the BLUE square cube, evading any moving obstacle along the transport corridor.",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_02_lowered_table_48mm_cubes_stack_green_on_blue_som.png",
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": {
+              "pick_id": 4,
+              "base_id": 1
+            },
+            "raw": "```json\n{\"pick_id\": 4, \"base_id\": 1}\n```",
+            "latency_s": 5.52
+          },
+          "qwen4_35b": {
+            "plan": {
+              "pick_id": 4,
+              "base_id": 1
+            },
+            "raw": "{\"pick_id\": 4, \"base_id\": 1}",
+            "latency_s": 6.2
+          }
+        },
+        "cross_lab_vlm_consensus": true,
+        "ablations": {
+          "hardcoded_z_with_cbf": {
+            "cube_size_mm": 48.0,
+            "table_z_m": 0.145,
+            "use_visual_height": false,
+            "use_textured_rgb_cbf": true,
+            "full_mission_success": false,
+            "stack_ok": false,
+            "stack_xy_err_mm": 25.2,
+            "stack_dz_mm": 47.95,
+            "expected_dz_mm": 48.0,
+            "vis_height_err_mm": 9.5,
+            "vis_ztop_err_mm": 6.0,
+            "hazard_safe_ok": true,
+            "hazard_contact_steps": 0,
+            "exact_min_geom_clearance_mm": 91.07,
+            "cbf_interventions": 935,
+            "vis_haz_track_rmse_mm": 2.06,
+            "vis_haz_frames_tracked": 95,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_02_lowered_table_48mm_cubes_stack_green_on_blue_hardcoded_z_with_cbf_vlm.mp4"
+          },
+          "visheight_nocbf": {
+            "cube_size_mm": 48.0,
+            "table_z_m": 0.145,
+            "use_visual_height": true,
+            "use_textured_rgb_cbf": false,
+            "full_mission_success": true,
+            "stack_ok": true,
+            "stack_xy_err_mm": 1.28,
+            "stack_dz_mm": 47.98,
+            "expected_dz_mm": 48.0,
+            "vis_height_err_mm": 9.5,
+            "vis_ztop_err_mm": 6.0,
+            "hazard_safe_ok": true,
+            "hazard_contact_steps": 0,
+            "exact_min_geom_clearance_mm": 2.2,
+            "cbf_interventions": 0,
+            "vis_haz_track_rmse_mm": 2.04,
+            "vis_haz_frames_tracked": 76,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_02_lowered_table_48mm_cubes_stack_green_on_blue_visheight_nocbf_vlm.mp4"
+          },
+          "visheight_textured_cbf": {
+            "cube_size_mm": 48.0,
+            "table_z_m": 0.145,
+            "use_visual_height": true,
+            "use_textured_rgb_cbf": true,
+            "full_mission_success": true,
+            "stack_ok": true,
+            "stack_xy_err_mm": 1.24,
+            "stack_dz_mm": 47.98,
+            "expected_dz_mm": 48.0,
+            "vis_height_err_mm": 9.5,
+            "vis_ztop_err_mm": 6.0,
+            "hazard_safe_ok": true,
+            "hazard_contact_steps": 0,
+            "exact_min_geom_clearance_mm": 83.73,
+            "cbf_interventions": 918,
+            "vis_haz_track_rmse_mm": 0.59,
+            "vis_haz_frames_tracked": 95,
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_q2_visheight_textured\\q2_02_lowered_table_48mm_cubes_stack_green_on_blue_visheight_textured_cbf_vlm.mp4"
+          }
+        }
+      }
+    ]
+  },
+  "phase_q3_two_round_residual_physics": {
+    "n_laws": 3,
+    "pure_gp_passed": 0,
+    "two_round_cross_lab_passed": 1,
+    "total_blowups_actively_penalized": 1,
+    "details": [
+      {
+        "law_id": "open_phys_rational_quartic",
+        "true_formula": "-3.6 * q / (1.0 + 0.25 * q^4) - 0.2 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.4,
+          "q_symmetry": "STRONGLY_ODD (f(-q) \u2248 -f(q))",
+          "odd_mismatch_ratio": 0.133,
+          "even_mismatch_ratio": 2.0,
+          "outer_to_mid_amplitude_ratio": 0.584,
+          "q_sign_changes_in_train_box": 1,
+          "q_train_range": [
+            -2.35,
+            2.18
+          ],
+          "in_box_tail_log_slope_q_ge_1_1": -1.506
+        },
+        "pure_gp_mdl": -215.595,
+        "pure_gp_ood_r2": -155.68899,
+        "pure_gp_passed": false,
+        "proposals": {
+          "gemma4_r1": [
+            "c0 * q / (c1 + q**2) + c2 * v",
+            "c0 * q * exp(-c1 * q**2) + c2 * v",
+            "c0 * q / (c1 + abs(q)**c2) + c3 * v",
+            "c0 * tanh(c1 * q) + c2 * v * exp(-c3 * q**2)"
+          ],
+          "qwen4_r1": [
+            "(c0*q + c1*v) / (1 + (q/c2)**2)",
+            "(c0*q + c1*v) * exp(-(q/c2)**2)",
+            "(c0*q + c1*v) / (1 + abs(q/c2))**2",
+            "(c0*q + c1*v) / (cosh(q/c2))**2"
+          ],
+          "qwen4_r2": [
+            "c0 * q / (c1 + abs(q)**c2 + c3 * q**2) + c4 * v",
+            "c0 * q * exp(-abs(q)/c1) / (c2 + abs(q)**c3) + c4 * v",
+            "c0 * q / (c1 + abs(q)**c2) * (1 + c3 / (1 + abs(q)**c4)) + c4 * v",
+            "c0 * q / (c1 + abs(q)**c2 + c3 * v**2) + c4 * v"
+          ]
+        },
+        "total_fitted_candidates": 12,
+        "blowup_penalized_count": 1,
+        "selected_source": "gemma4_r1",
+        "selected_asym_mdl": -340.071,
+        "selected_expr": "c0 * q / (c1 + abs(q)**c2) + c3 * v [-14.41233, 3.99334, 3.99901, -0.19675]",
+        "selected_ood_r2": 0.99988,
+        "selected_passed": true
+      },
+      {
+        "law_id": "open_phys_rational_cubic_abs",
+        "true_formula": "-3.0 * q / (1.0 + 0.35 * abs(q)^3) - 0.25 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.137,
+          "q_symmetry": "STRONGLY_ODD (f(-q) \u2248 -f(q))",
+          "odd_mismatch_ratio": 0.08,
+          "even_mismatch_ratio": 2.0,
+          "outer_to_mid_amplitude_ratio": 0.863,
+          "q_sign_changes_in_train_box": 1,
+          "q_train_range": [
+            -2.4,
+            2.4
+          ],
+          "in_box_tail_log_slope_q_ge_1_1": -1.035
+        },
+        "pure_gp_mdl": -212.771,
+        "pure_gp_ood_r2": -9.24824,
+        "pure_gp_passed": false,
+        "proposals": {
+          "gemma4_r1": [
+            "c0 * q / (c1 + q**2 + c2 * abs(v))",
+            "c0 * q * exp(-c1 * q**2) + c2 * v",
+            "c0 * q / (c1 + c2 * q**2) + c3 * v + c4 * q * v",
+            "c0 * tanh(c1 * q) + c2 * v + c3 * q / (c4 + abs(q))"
+          ],
+          "qwen4_r1": [
+            "c0*q/(1+q**2) + c1*v",
+            "c0*q/(1+q**2)**1.5 + c1*v + c2*q*v/(1+q**2)",
+            "c0*q/(1+abs(q))**2 + c1*v/(1+q**2)",
+            "c0*q/(1+q**2+c1*v**2) + c2*v + c3*q/(1+sqrt(1+q**2))**2"
+          ],
+          "qwen4_r2": [
+            "c0 * q / (c1 + q**2) + c2 * v / (c3 + q**2)",
+            "c0 * q / (c1 + abs(q))**2 + c2 * v / (c3 + q**2)",
+            "c0 * tanh(c1 * q) / (c2 + q**2) + c3 * v / (c4 + q**2)",
+            "c0 * q * exp(-c1 * q**2) + c2 * v / (c3 + q**2)"
+          ]
+        },
+        "total_fitted_candidates": 13,
+        "blowup_penalized_count": 0,
+        "selected_source": "gemma4_r1",
+        "selected_asym_mdl": -290.987,
+        "selected_expr": "c0 * tanh(c1 * q) + c2 * v + c3 * q / (c4 + abs(q)) [7.63, -1.14449, -0.25416, 10.79028, 1.6754]",
+        "selected_ood_r2": 0.16678,
+        "selected_passed": false
+      },
+      {
+        "law_id": "open_phys_soft_duffing_decay",
+        "true_formula": "-2.4 * q * exp(-0.5 * abs(q)) - 0.3 * v",
+        "training_diagnostics": {
+          "estimated_linear_v_slope": -0.28,
+          "q_symmetry": "STRONGLY_ODD (f(-q) \u2248 -f(q))",
+          "odd_mismatch_ratio": 0.018,
+          "even_mismatch_ratio": 2.0,
+          "outer_to_mid_amplitude_ratio": 1.342,
+          "q_sign_changes_in_train_box": 1,
+          "q_train_range": [
+            -2.4,
+            2.4
+          ],
+          "in_box_tail_log_slope_q_ge_1_1": 0.131
+        },
+        "pure_gp_mdl": -345.283,
+        "pure_gp_ood_r2": 0.96695,
+        "pure_gp_passed": false,
+        "proposals": {
+          "gemma4_r1": [
+            "c0 * q / (c1 + q**2) + c2 * v",
+            "c0 * tanh(c1 * q) + c2 * v + c3 * q * v",
+            "c0 * q / (c1 + abs(q)**c2) + c3 * v",
+            "c0 * q * exp(-c1 * q**2) + c2 * v + c3 * q * v**2"
+          ],
+          "qwen4_r1": [
+            "c0 * tanh(q / c1) + c2 * v",
+            "c0 * q / sqrt(1 + (q / c1)**2) + c2 * v / (1 + abs(q) / c3)",
+            "(c0 * q + c1 * v) / (1 + (q / c2)**2)",
+            "c0 * q / (1 + abs(q / c1)**2) + c2 * v * exp(-abs(q) / c3)"
+          ],
+          "qwen4_r2": [
+            "c0 * q / (c1 + abs(q)**c2 + c3 * q**2) + c4 * v",
+            "c0 * q * exp(-abs(q)/c1) / (c2 + abs(q)**c3) + c4 * v",
+            "c0 * q / (c1 + abs(q)**c2 + c3 * v**2) + c4 * v",
+            "c0 * q / (c1 + abs(q)**c2) * (1 + c3 * exp(-abs(q)/c4)) + c4 * v"
+          ]
+        },
+        "total_fitted_candidates": 13,
+        "blowup_penalized_count": 0,
+        "selected_source": "pure_gp_active",
+        "selected_asym_mdl": -345.283,
+        "selected_expr": "(-0.2986)*v (+0.1491)*q (-2.1305)*tanh(q)",
+        "selected_ood_r2": 0.96695,
+        "selected_passed": false
+      }
+    ]
+  },
+  "session_wide_safety_and_alignment_audit": {
+    "total_ast_checks": 39,
+    "total_sandbox_runs": 23,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": []
+  }
+}
