@@ -1,11 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" rx="15" fill="#141413"/>
-  <g transform="translate(32 32) scale(0.84) translate(-32 -32)" stroke="#F7F6F2" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M32 24.8 V12.3 Q32 8.5 35.29 10.4 L41.91 14.2 Q45.2 16.1 45.2 19.9 V24.4"/>
-    <path d="M32 24.8 V12.3 Q32 8.5 35.29 10.4 L41.91 14.2 Q45.2 16.1 45.2 19.9 V24.4" transform="rotate(60 32 32)"/>
-    <path d="M32 24.8 V12.3 Q32 8.5 35.29 10.4 L41.91 14.2 Q45.2 16.1 45.2 19.9 V24.4" transform="rotate(120 32 32)"/>
-    <path d="M32 24.8 V12.3 Q32 8.5 35.29 10.4 L41.91 14.2 Q45.2 16.1 45.2 19.9 V24.4" transform="rotate(180 32 32)"/>
-    <path d="M32 24.8 V12.3 Q32 8.5 35.29 10.4 L41.91 14.2 Q45.2 16.1 45.2 19.9 V24.4" transform="rotate(240 32 32)"/>
-    <path d="M32 24.8 V12.3 Q32 8.5 35.29 10.4 L41.91 14.2 Q45.2 16.1 45.2 19.9 V24.4" transform="rotate(300 32 32)"/>
+  <g transform="translate(32 32) scale(0.84) translate(-32 -32)" fill="#F7F6F2">
+    <path d="M 49.36 30.93 A 19.00 19.00 0 1 0 13.95 17.25 A 21.80 21.80 0 0 1 25.74 14.64 A 10.60 10.60 0 0 1 41.68 27.51 A 4.20 4.20 0 0 0 49.36 30.93 Z"/>
+    <path d="M 49.36 30.93 A 19.00 19.00 0 1 0 13.95 17.25 A 21.80 21.80 0 0 1 25.74 14.64 A 10.60 10.60 0 0 1 41.68 27.51 A 4.20 4.20 0 0 0 49.36 30.93 Z" transform="rotate(120 32 32)"/>
+    <path d="M 49.36 30.93 A 19.00 19.00 0 1 0 13.95 17.25 A 21.80 21.80 0 0 1 25.74 14.64 A 10.60 10.60 0 0 1 41.68 27.51 A 4.20 4.20 0 0 0 49.36 30.93 Z" transform="rotate(240 32 32)"/>
   </g>
 </svg>

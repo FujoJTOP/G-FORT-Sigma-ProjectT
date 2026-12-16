@@ -190,11 +190,11 @@ code, pre, .mono {
   height: 30px;
   display: block;
   flex-shrink: 0;
-  transition: transform 0.65s var(--ease-editorial);
+  transition: transform 0.72s var(--ease-editorial);
 }
 
 .brand:hover .brand-mark {
-  transform: rotate(60deg);
+  transform: rotate(120deg);
 }
 
 .brand-wordmark {
