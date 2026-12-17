@@ -167,6 +167,19 @@ def extract_lean_errors_only(raw_out: str, max_chars: int = 650) -> str:
     return raw_out[-max_chars:]
 
 
+def _normalize_lean_sig(s: str) -> str:
+    """Normalize ASCII/Unicode logical connectives and whitespace for signature matching (zero code mutation!)."""
+    rep = (
+        s.replace("<->", "↔")
+        .replace("\\/", "∨")
+        .replace("/\\", "∧")
+        .replace("<=", "≤")
+        .replace(">=", "≥")
+        .replace("->", "→")
+    )
+    return " ".join(rep.split())
+
+
 def verify_lean4_error_focused(
     prelude_lemmas: List[str],
     extra_def: str,
@@ -180,7 +193,8 @@ def verify_lean4_error_focused(
     for bad in ("sorry", "admit", "axiom ", "import ", "unsafe ", "implemented_by", "native_decide", "ofReduceBool"):
         if bad in candidate_code:
             return False, f"forbidden_token:{bad.strip()}", []
-    if target_sig.strip() not in candidate_code:
+    exact_present = target_sig.strip() in candidate_code
+    if not exact_present and _normalize_lean_sig(target_sig) not in _normalize_lean_sig(candidate_code):
         return False, "missing_exact_target_signature", []
 
     cleaned_code = candidate_code
@@ -188,6 +202,8 @@ def verify_lean4_error_focused(
         def_head = extra_def.strip().splitlines()[0].strip()
         if def_head in cleaned_code:
             idx = cleaned_code.find(target_sig.strip())
+            if idx < 0:
+                idx = cleaned_code.find(f"theorem {thm_name}")
             if idx >= 0:
                 cleaned_code = cleaned_code[idx:]
 
@@ -479,8 +495,11 @@ def fit_3d_vector_symbolic_26ray(
 
     blowup_pen = 0
     if diag["in_box_tail_log_slope_r_ge_1_1"] < 0.50:
-        pr = np.array([1.5, 6.0])
-        zr = np.zeros(2)
+        # Asymptotic 26-ray spherical blowup guard (`r = [1.5, 6.0, 14.0, 22.0]`, closes Audit #30 P1-5!):
+        # Allows genuinely decaying multipole Yukawa laws `r^k * exp(-c*r)` that peak near `r ~ 4..6` and decay to ~0 by `r = 22`,
+        # while strictly penalizing diverging polynomial / non-decaying rational blowups!
+        pr = np.array([1.5, 6.0, 14.0, 22.0])
+        zr = np.zeros(4)
         for ux, uy, uz in UNIT_RAYS_26:
             px_p = eval_3d_expr(cand["ax"], pr * ux, pr * uy, pr * uz, zr, zr, zr, pmap)
             py_p = eval_3d_expr(cand["ay"], pr * ux, pr * uy, pr * uz, zr, zr, zr, pmap)
@@ -489,7 +508,11 @@ def fit_3d_vector_symbolic_26ray(
                 blowup_pen = 1
                 break
             mag = np.sqrt(px_p ** 2 + py_p ** 2 + pz_p ** 2)
-            if mag[1] > 1.85 * max(float(mag[0]), 0.5):
+            if (
+                mag[3] > 1.35 * max(float(mag[2]), 0.5)
+                or mag[3] > 1.85 * max(float(mag[1]), 0.5)
+                or mag[3] > 12.0 * max(float(mag[0]), 0.5)
+            ):
                 blowup_pen = 1
                 break
         if blowup_pen:
@@ -599,10 +622,20 @@ def check_strict_parsimonious_canonical_3d(
     static_r2: float,
     n_true_params: int,
     true_vel_jac: List[List[float]],
+    envelope_kind: str = "rational",
 ) -> Dict[str, Any]:
     all_str = f"{cand['ax']} {cand['ay']} {cand['az']}"
-    no_trans = all(fn not in all_str for fn in ("exp", "tanh", "sin", "cos"))
-    has_div = "/" in cand["ax"] and "/" in cand["ay"] and "/" in cand["az"]
+    if envelope_kind == "exponential":
+        env_ok = (
+            all("exp" in cand[c] for c in ("ax", "ay", "az"))
+            and all(fn not in all_str for fn in ("tanh", "sin", "cos"))
+            and "/" not in all_str
+        )
+    else:
+        env_ok = (
+            all(fn not in all_str for fn in ("exp", "tanh", "sin", "cos"))
+            and ("/" in cand["ax"] and "/" in cand["ay"] and "/" in cand["az"])
+        )
     sym_locals = {
         k: sp.Symbol(k, real=True)
         for k in ("x", "y", "z", "vx", "vy", "vz", "r", "c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7")
@@ -635,10 +668,10 @@ def check_strict_parsimonious_canonical_3d(
     parsimonious = bool(0 < n_params <= n_true_params)
     no_nuisance = bool(pvals and min(abs(v) for v in pvals) >= 0.05)
     high_ood = bool(joint_r2 >= 0.999 and static_r2 >= 0.999)
-    exact_parsim = bool(no_trans and has_div and (not bad_exponent) and vel_jacobian_ok and parsimonious and no_nuisance and high_ood)
+    exact_parsim = bool(env_ok and (not bad_exponent) and vel_jacobian_ok and parsimonious and no_nuisance and high_ood)
     return {
         "exact_parsimonious_canonical": exact_parsim,
-        "superset_rational_recovery": bool(no_trans and has_div and (not bad_exponent) and vel_jacobian_ok and high_ood),
+        "superset_rational_recovery": bool(env_ok and (not bad_exponent) and vel_jacobian_ok and high_ood),
         "n_params": n_params,
         "n_true_params": n_true_params,
         "bad_or_noninteger_exponent": bad_exponent,

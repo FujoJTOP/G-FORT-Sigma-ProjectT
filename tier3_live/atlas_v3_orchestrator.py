@@ -8,7 +8,7 @@ Single-chart paging orchestrator over `llama-server.exe b13346` (CUDA 12.4) unit
 Princeton, Microsoft) totaling 110.4B real pretrained parameters strictly under `<= 11.0 GiB` physical
 GPU VRAM (live `nvidia-smi` enforced on every chart pin and every generation call!):
 
-  1. `qwen4_35b_a3b`     : Alibaba Qwen4-35B-A3B       (~57B total / 3.8B active + 20.5B PLE + Vision, <= 9.4 GiB)
+  1. `qwen4_35b_a3b`     : Alibaba Qwen4-35B-A3B       (~57B total / 3.8B active + 20.5B PLE + Vision, <= 9.4 GiB txt / <= 10.0 GiB vis)
   2. `gemma4_26b_a4b`    : Google Gemma-4-26B-A4B-it   (26B MoE / 4B active + Native Vision,           <= 9.8 GiB)
   3. `goedel_prover_8b`  : Princeton Goedel-Prover-V2  (8B Lean 4 Verifier-RL Specialist,              <= 6.5 GiB)
   4. `gemma4_e4b_omni`   : Google Gemma-4-E4B-it       (8B total / 4B eff Native Text+Vision+Audio,    <= 7.2 GiB)
@@ -78,7 +78,7 @@ ATLAS_V3_SPECS: Dict[str, Dict[str, Any]] = {
         "active_B": 3.8,
         "model": Q4_CACHE / "UD-IQ4_XS" / "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
         "mmproj": Q4_CACHE / "mmproj-F16.gguf",
-        "overrides": ["per_layer_token_embd=CPU", r"blk\.(1[5-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
+        "overrides": ["per_layer_token_embd=CPU", r"blk\.(1[4-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
         # Verified zero-CUDA-OOM text-only GPU offload: 16 MoE layers in GDDR6 (~9.2-9.4 GiB < 11.0 GiB; closes Audit #27 P1-1!)
         "text_only_overrides": ["per_layer_token_embd=CPU", r"blk\.(1[6-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
         "ctx_size": 8192,
@@ -247,12 +247,13 @@ class AtlasV3Orchestrator:
         model_path: Path = spec["model"]
         assert model_path.exists(), f"Chart {chart_name} GGUF not found: {model_path}"
 
+        eff_ctx = min(int(spec["ctx_size"]), 4096) if (self.low_ram_mode and want_vis) else int(spec["ctx_size"])
         cmd = [
             str(LLAMA_SERVER_EXE),
             "-m", str(model_path),
             "--host", "127.0.0.1",
             "--port", str(self.port),
-            "-c", str(spec["ctx_size"]),
+            "-c", str(eff_ctx),
             "-ngl", "99",
             "-t", str(self.n_threads),
             "-tb", str(self.n_threads),
@@ -262,8 +263,8 @@ class AtlasV3Orchestrator:
             "-np", "1",
         ]
         if self.low_ram_mode:
-            # Eliminates Windows duplicate mmap file cache + caps prompt-cache RAM (8192 -> 256 MiB; 0% decode loss!)
-            cmd.extend(["--load-mode", "none", "--cache-ram", "256"])
+            # Eliminates Windows duplicate mmap file cache + caps prompt-cache RAM (128 MiB vis / 256 MiB txt; 0% decode loss!)
+            cmd.extend(["--load-mode", "none", "--cache-ram", "128" if want_vis else "256"])
         eff_overrides = (
             spec.get("text_only_overrides", spec["overrides"])
             if (self.lossless_turbo and not want_vis)
