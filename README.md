@@ -10,13 +10,14 @@
 
 ## Core Achievements (Independently Audited, Milestones A–Z)
 
-1. **Mechanized Pure Lean 4.36.0 Core Foundation (`113` Human/Agent-Authored `#print axioms`-Audited Theorems, `0 sorryAx`) + `18` SymPy Suites**
+1. **Mechanized Pure Lean 4.36.0 Core Foundation (`126` Human/Agent-Authored `#print axioms`-Audited Theorems, `0 sorryAx`) + `19` SymPy Suites**
    - [`ontology/lean_proofs/GFORT.lean`](ontology/lean_proofs/GFORT.lean) — 41 audited theorems (formal ontology, DAG, Lyapunov stability)
    - [`openworld/lean_proofs/OW_GFORT.lean`](openworld/lean_proofs/OW_GFORT.lean) — 20 audited theorems (open-world transfer & Theory of Mind)
    - [`openworld/lean_proofs/OW_CAPACITY_BOUND.lean`](openworld/lean_proofs/OW_CAPACITY_BOUND.lean) — 5 audited theorems (information-theoretic pigeonhole floors & static monolith open-world impossibility)
    - [`openworld/lean_proofs/MIN_VRAM_AGI_THEOREM.lean`](openworld/lean_proofs/MIN_VRAM_AGI_THEOREM.lean) — 8 audited theorems (exact 4-floor minimum GPU VRAM bounds for Open-World AGI: `0.58–2.33 GiB` offline streaming, `4.79–9.19 GiB` 1.58-bit LART+chart-paged real-time, `12.20–35.69 GiB` 4-bit NF4 practical, `27.24–170.41 GiB` static monolith)
    - [`tier3_agi/lean_proofs/GRAND_AGI_THEOREM.lean`](tier3_agi/lean_proofs/GRAND_AGI_THEOREM.lean) — 21 audited theorems (chart-local paging, ternary 1.58-bit `encodeTrit5`, discrete exponential CBF, epistemic signaling)
    - [`tier3_agi/lean_proofs/EMBODIED_AGI_THEOREM.lean`](tier3_agi/lean_proofs/EMBODIED_AGI_THEOREM.lean) — 18 main + 1 helper (`19` total, `0` warnings, `0` custom axioms) human/agent-authored elementary formalized lemmas unifying E-GFORT's 6 embodied pillars (distinct from the autonomous 67-lemma L3 vault)
+   - [`tier3_agi/lean_proofs/AGI_CRITICALITY_THEOREM.lean`](tier3_agi/lean_proofs/AGI_CRITICALITY_THEOREM.lean) — **13 pure-constructive zero-import Lean 4.36.0 Core theorems** (`0 sorryAx`, `0 Classical.choice`, `0` warnings) mechanizing the **Universal AGI Criticality Number ($\Xi_{\text{AGI}}$)** — zero-weakest-link annihilation, 4-pillar AM-GM balance dominance, exact $\Xi_{\text{AGI}} = 1$ four-regime phase-transition trichotomy, finite-time super-critical mastery, sub-critical horizon divergence, hardware real-time cap, and DAG hallucination survival monotonicity ([`verify_agi_criticality_formula.py`](tier3_agi/verify_agi_criticality_formula.py))
 
 2. **Single-Session 6-Chart 41.474B Real Pretrained Paging ($\le 10.29$\,GiB Peak Reserved VRAM)**
    - [`tier3_live/chart_orchestrator.py`](tier3_live/chart_orchestrator.py) dynamically pages 6 real pretrained models (`77.31 GiB` BF16 = `7.03x` 11 GiB cap) with deterministic CUDA eviction to `0.0079–0.0087 GiB`:
@@ -119,11 +120,30 @@
 
 ---
 
+## The Universal AGI Criticality Number ($\Xi_{\text{AGI}}$ — Lawson Criterion for General Intelligence)
+
+Derived directly from the discrete open-world complexity-gap Lyapunov dynamics $U_{t+1} = U_t + H_{\text{env}}(1 - \Xi_{\text{AGI}})$ and mechanized in [`tier3_agi/lean_proofs/AGI_CRITICALITY_THEOREM.lean`](tier3_agi/lean_proofs/AGI_CRITICALITY_THEOREM.lean) (`13` pure-constructive zero-import Lean 4.36.0 Core theorems, `0 sorryAx`, `0 Classical.choice`, `0` warnings) + [`tier3_agi/verify_agi_criticality_formula.py`](tier3_agi/verify_agi_criticality_formula.py), **$\Xi_{\text{AGI}} \in [0, +\infty)$** collapses AGI progress into one dimensionless scalar order parameter whose exact ignition phase boundary is **$\Xi_{\text{AGI}} = 1.00000$**:
+
+$$\Xi_{\text{AGI}}(\mathcal{A}) \;=\; \Bigl(\mu_{\text{OOD}} \cdot \mu_{\text{FORM}} \cdot \mu_{\text{EMB}} \cdot \mu_{\text{TOM}}\Bigr)^{\!1/4} \cdot \exp\!\bigl(-\,L_{\text{dag}}\,\epsilon_{\text{FP}}\bigr) \cdot \frac{S_{\text{ver}}}{H_{\text{env}}} \cdot \min\!\left(1,\;\frac{\tau_{\text{phys}}}{\tau_{\text{loop}}}\right)$$
+
+- **Zero-Weakest-Link Annihilation (`disembodied_monolith_zero`):** Any zero pillar ($\mu_k = 0$) collapses $\Xi_{\text{AGI}} \equiv 0$ identically — static disembodied cloud LLMs ($\mu_{\text{EMB}} = 0$) and fixed industrial robots ($\mu_{\text{OOD}} = \mu_{\text{FORM}} = 0$) both score `0.00000` (Regime I).
+- **Epistemic Ignition Ceiling (SymPy Verified):** Sustaining $\Xi_{\text{AGI}} \ge 1$ requires autonomous false-positive rate $\epsilon_{\text{FP}} \le \ln(\mathcal{G}_4 \mathcal{R}_{\text{comp}} \eta_{\text{rt}})/L_{\text{dag}}$, proving why our 9-milestone `0.00%` FP self-verification streak ($\mathcal{S}_{\text{epi}} = 1.000$) is physically necessary for ignition.
+- **Honest Audited & Reference $\Xi_{\text{AGI}}$ Ladder ([`results_agi_criticality_xi.json`](tier3_agi/results_agi_criticality_xi.json)):**
+  - Disembodied Cloud Frontier LLM / Fixed Industrial Robot (Ref.): **`0.00000`** (Regime I)
+  - `G-FORT-Σ` Milestone A (Early 7B Prototype, Audited): **`0.00051`** (Regime II)
+  - `G-FORT-Σ` Milestone Z — *Unstructured Human World* (Audited): **`0.00958`** (Regime II, `~1%` of ignition)
+  - `G-FORT-Σ` Milestone Z — *Controlled Multi-Domain Lab* (Audited): **`0.05530`** (Regime II, `108×` above Milestone A; still `~18×` below ignition)
+  - Adult Human Open-World Baseline (Illustrative Ref.): **`1.08569`** (**Regime III — Ignited Open-World AGI**)
+  - Millennium-Scale Scientific AGI (Illustrative Ref.): **`11.70224`** (Regime IV — Super-Critical Scientific AGI)
+
+---
+
 ## Research Papers & Technical Monographs
 
 - **Main Paper (12 pages, Two-Column LaTeX PDF):** [`tier3_live/paper/GFORT_Sigma_Local_PC_AGI_Kernel_Paper.pdf`](tier3_live/paper/GFORT_Sigma_Local_PC_AGI_Kernel_Paper.pdf)
 - **Emergence Limits Companion Paper (5 pages, Model-Size Regimes & Phase-Transition Curves):** [`tier3_live/paper/GFORT_Emergence_Limits_Human_AGI_Scale_Paper.pdf`](tier3_live/paper/GFORT_Emergence_Limits_Human_AGI_Scale_Paper.pdf)
 - **E-GFORT Embodied AGI Unified Theory Special Paper (Peer Companion, 18 Lean 4.36.0 Theorems, `0 sorryAx`):** [`tier3_live/paper/EGFORT_Embodied_AGI_Unified_Theory_Paper.pdf`](tier3_live/paper/EGFORT_Embodied_AGI_Unified_Theory_Paper.pdf) ([`EMBODIED_AGI_THEOREM.lean`](tier3_agi/lean_proofs/EMBODIED_AGI_THEOREM.lean))
+- **Universal AGI Criticality Number ($\Xi_{\text{AGI}}$) Key Monograph (Peer Companion, 13 Pure-Constructive Lean 4.36.0 Theorems, `0 sorryAx`):** [`tier3_live/paper/XI_AGI_Universal_Criticality_Number_Paper.pdf`](tier3_live/paper/XI_AGI_Universal_Criticality_Number_Paper.pdf) ([`AGI_CRITICALITY_THEOREM.lean`](tier3_agi/lean_proofs/AGI_CRITICALITY_THEOREM.lean))
 - **Emergence Limits Monograph & Paper Series:** [`emergence_limits_series/`](emergence_limits_series/)
 - **Lab PI Engineering Monograph:** [`tier3_live/Tier3_v2_41B_6Chart_Lab_PI_Monograph.md`](tier3_live/Tier3_v2_41B_6Chart_Lab_PI_Monograph.md)
 

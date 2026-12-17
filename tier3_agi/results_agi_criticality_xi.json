@@ -1,0 +1,73 @@
+{
+  "formula_name": "G-FORT Universal AGI Criticality Number (Xi_AGI)",
+  "sympy_verified_identities": {
+    "symmetric_pillar_elasticity": "d(ln Xi)/d(ln mu_k) = 1/4 for all k in {OOD, FORM, EMB, TOM}",
+    "hallucination_exponential_decay": "(d Xi / d eps_FP) / Xi = -L_dag",
+    "critical_fp_ceiling": "eps_FP_max = ln(G4 * (S_ver / H_env) * eta_rt) / L_dag"
+  },
+  "empirical_anchors": {
+    "Static_Cloud_Frontier_LLM_Disembodied": {
+      "G4_closure": 0.0,
+      "S_epi_survival": 0.67032,
+      "R_comp_ratio": 0.0,
+      "eta_rt_hardware": 0.5,
+      "Xi_AGI": 0.0,
+      "regime": "Regime I (Narrow / Disembodied / Static Tool)",
+      "eps_fp_critical_ceiling": 0.0
+    },
+    "Industrial_Fixed_Script_Robot": {
+      "G4_closure": 0.0,
+      "S_epi_survival": 1.0,
+      "R_comp_ratio": 0.0,
+      "eta_rt_hardware": 1.0,
+      "Xi_AGI": 0.0,
+      "regime": "Regime I (Narrow / Disembodied / Static Tool)",
+      "eps_fp_critical_ceiling": 0.0
+    },
+    "GFORT_Sigma_Milestone_A_Early_7B": {
+      "G4_closure": 0.23029,
+      "S_epi_survival": 0.36788,
+      "R_comp_ratio": 0.04,
+      "eta_rt_hardware": 0.15152,
+      "Xi_AGI": 0.000513,
+      "regime": "Regime II (Sub-Critical Proto-AGI)",
+      "eps_fp_critical_ceiling": 0.0
+    },
+    "GFORT_Sigma_Milestone_Z_Controlled_Lab": {
+      "G4_closure": 0.6144,
+      "S_epi_survival": 1.0,
+      "R_comp_ratio": 0.18,
+      "eta_rt_hardware": 0.5,
+      "Xi_AGI": 0.055296,
+      "regime": "Regime II (Sub-Critical Proto-AGI)",
+      "eps_fp_critical_ceiling": 0.0
+    },
+    "GFORT_Sigma_Milestone_Z_Unstructured_Human_World": {
+      "G4_closure": 0.31931,
+      "S_epi_survival": 1.0,
+      "R_comp_ratio": 0.06,
+      "eta_rt_hardware": 0.5,
+      "Xi_AGI": 0.009579,
+      "regime": "Regime II (Sub-Critical Proto-AGI)",
+      "eps_fp_critical_ceiling": 0.0
+    },
+    "Adult_Human_OpenWorld_Baseline": {
+      "G4_closure": 0.8888,
+      "S_epi_survival": 0.90484,
+      "R_comp_ratio": 1.35,
+      "eta_rt_hardware": 1.0,
+      "Xi_AGI": 1.085694,
+      "regime": "Regime III (Ignited Human-Level Open-World AGI)",
+      "eps_fp_critical_ceiling": 0.03644
+    },
+    "Regime_IV_Millennium_Scientific_AGI": {
+      "G4_closure": 0.98499,
+      "S_epi_survival": 0.99005,
+      "R_comp_ratio": 12.0,
+      "eta_rt_hardware": 1.0,
+      "Xi_AGI": 11.702238,
+      "regime": "Regime IV (Super-Critical Scientific AGI / ASI)",
+      "eps_fp_critical_ceiling": 0.12349
+    }
+  }
+}
