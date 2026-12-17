@@ -1,0 +1,788 @@
+% ==============================================================================
+% Journal of Machine Learning Research (JMLR) Flagship Article Submission
+% Official jmlr2e.sty Compatibility Note:
+%   - This manuscript matches exact JMLR 11pt single-column geometry (6.0in x 8.5in),
+%     author-year natbib citations (\citep, \citet), running short headings,
+%     unboxed theorem/proof environments, and exactly 5 keywords.
+%   - To compile directly with the official unmodified jmlr2e.sty on Overleaf or
+%     JMLR production servers, uncomment `\usepackage{jmlr2e}` below and comment
+%     out the local MiKTeX fallback block marked `LOCAL JMLR-EXACT FALLBACK`.
+% ==============================================================================
+\documentclass[twoside,11pt]{article}
+
+% --- Production switch (uncomment when jmlr2e.sty + natbib.sty are present): ---
+% \usepackage{jmlr2e}
+
+% --- LOCAL JMLR-EXACT FALLBACK (exact jmlr2e.sty margins & author-year natbib) ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[
+  letterpaper,
+  textwidth=6.0in,
+  textheight=8.5in,
+  left=1.25in,
+  top=1.0in,
+  headheight=14pt,
+  headsep=20pt
+]{geometry}
+\usepackage{apalike}
+\newcommand{\citep}[1]{\cite{#1}}
+\newcommand{\citet}[1]{\cite{#1}}
+\makeatletter
+\newcommand{\citealp}[1]{{\def\@cite##1##2{##1\if@tempswa , ##2\fi}\cite{#1}}}
+\makeatother
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!60!black]{hyperref}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\scshape Jiang}
+\fancyhead[RO]{\small\scshape Compositional Percolation, Verification Phase Shifts, and Open-World Limits}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\emph{Preprint submitted to the Journal of Machine Learning Research (JMLR)}}
+  \fancyhead[R]{\footnotesize December 2026}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  frame=single,
+  rulecolor=\color{black!25},
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=flexible,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=3pt}
+\raggedbottom
+% --- END LOCAL JMLR-EXACT FALLBACK ---
+
+\begin{document}
+\thispagestyle{firstpage}
+
+\begin{flushleft}
+{\LARGE\bfseries Compositional Horizon Percolation, Verification Phase Shifts, and Structural Limits of Stateless Foundation Models: Machine-Verified Theory and Empirical Analysis}\\[14pt]
+\textbf{Yuxuan Jiang} \hfill \texttt{https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT}\\
+\emph{ProjectT Autonomous Systems Laboratory}\\
+\emph{Permanent Archive:} \url{https://doi.org/10.5281/zenodo.25253463}\\[10pt]
+\end{flushleft}
+
+\begin{center}
+\textbf{Abstract}
+\end{center}
+\begin{quote}\small
+We present a machine-verified theoretical and empirical analysis of multi-step compositional scaling, test-time verification phase shifts, and structural limitations of stateless foundation models. All discrete, combinatorial, and control-theoretic theorems are mechanized in zero-import Lean~4.36.0 Core (9 modules, 7,035 LOC, 232 declarations, 113 audited theorems, zero \texttt{sorryAx}, zero custom axioms) alongside exact SymPy~1.14.0 derivations. First, for an $H$-step non-redundant DAG with per-step error $\varepsilon(N) = a N^{-\alpha}$, we prove without exponential approximation that $(1 - aN^{-\alpha})^H$ attains its unique logarithmic inflection at $N_c(H) = (aH)^{1/\alpha}$ for every finite $H \ge 2$, with uniform Gompertz error $\le 1/(eH)$ and $H$-invariant width $\Delta_{10\to 90}(\ln N) \approx 3.084/\alpha$. Under two-sided Best-of-$B$ verification, sound verifiers ($q_{\text{FP}} = 0$) compress error exponentially as $\varepsilon(1 - s(1-\varepsilon))^B$, whereas any $q_{\text{FP}} > 0$ enforces $q_{\text{FP}} = \Theta(1/H)$. Second, we prove six obstructions of stateless cloud models—including an $M$-world Markov equivalence passive minimax floor $(M-1)/M$, an odd-$K$ correlated Condorcet floor $\rho q > 0$, and a sharp delayed-CBF margin $h_0 \ge \tau d_{\max}$—paired with constructive dual-rate decoupling, $K$-retry recovery ($T\varepsilon^K$), and Gr\"onwall symbolic contraction. Empirically, $\mathrm{AIC}_c$ and exact LOOCV across 14 public scaling series from four independent labs ($0.5\text{B}$--$671\text{B}$) reject linear-$\log N$ on 14/14 series ($p = 6.10\times 10^{-5}$), live cloud TLS probes drive $99.99\%$--$100.0\%$ CBF breaches vs.\ $0.00\%$ local control, and single-GPU multi-chart paging (up to 110.4B catalog, $\le 11.0\text{ GiB}$ VRAM) lifts cold blind OOD mutant recall from $3/8$ to $8/8$ ($100\%$) across a 9-milestone zero-FP streak ($135/135$ pruned, $429/429$ clean, $q_{\text{FP}} \le 0.856\%$), alongside 3D MuJoCo pure-RGB CBF ($10/10$ vs.\ $0/10$, $p = 5.41\times 10^{-6}$), equivariant 3D symbolic discovery ($R^2 = 0.999995$), and an 89-lemma autonomous Lean~4 vault.
+\end{quote}
+
+\noindent\textbf{Keywords:} compositional scaling laws, test-time verification, formal verification in Lean~4, active causal discovery, control barrier functions
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Neural scaling laws have established that pretraining cross-entropy loss decays smoothly as a power law in parameter count, dataset size, and compute \citep{kaplan2020scaling,hoffmann2022chinchilla,bahri2024explaining,michaud2023quantization}. Yet two empirical phenomena remain poorly unified in statistical learning theory. First, downstream performance on multi-step reasoning, algorithmic synthesis, and sequential control frequently exhibits abrupt S-shaped transitions over narrow parameter intervals \citep{wei2022emergent,schaeffer2023mirage}, while test-time verification and search shift these transitions leftward by more than an order of magnitude in parameter count \citep{snell2024testtime,brown2024monkeys,deepseekr12025}. Second, despite surpassing one trillion parameters and million-token context windows, stateless cloud-hosted foundation models remain brittle on long-horizon sequential reliability \citep{stroebl2024inferencescaling,lightman2023lets}, interventional causal identification \citep{jin2023cladder,pearl2009causality}, continual adaptation under distribution shift \citep{kirkpatrick2017ewc}, and real-time embodied control safety \citep{ames2019cbf}.
+
+A central source of theoretical confusion is the conflation of four mathematically distinct regimes: (i)~finite-parameter representational capacity \citep{allenzhu2024physics}, (ii)~multiplicative error compounding over non-redundant compositional horizons, (iii)~the qualitative phase split between sound ($q_{\text{FP}} = 0$) and unsound ($q_{\text{FP}} > 0$) verification under repeated sampling, and (iv)~architectural requirements for open-world sequential agency—specifically write-enabled external verified memory, active interventional probing, low-latency local control, and decorrelated multi-model verification.
+
+In this paper, we unify these four regimes within a single formal, statistical, and empirical analysis. Every discrete, combinatorial, control-theoretic, and architectural consistency result is verified in zero-import pure Lean~4.36.0 Core \citep{moura2021lean4} across 9 modules totaling 7,035 lines of code, 232 \texttt{theorem} declarations, and 113 \texttt{\#print axioms}-audited top-level theorems with zero \texttt{sorryAx} and zero custom axioms, reproducible in a single command. All continuous calculus, non-asymptotic bounds, and physical limits are verified symbolically in SymPy~1.14.0.
+
+\subsection{Epistemic Stratification and Scope}
+To prevent conflating deductive theorems with modeling assumptions, we partition all claims into three strict epistemic tiers:
+\begin{itemize}
+  \item \textbf{Tier A (Deductive Mathematics):} Machine-verified theorems in pure Lean~4.36.0 Core and exact symbolic derivations in SymPy~1.14.0. Within Tier~A, we further distinguish non-trivial combinatorial and inductive proofs from first principles (e.g., exact odd-$K$ Pascal Condorcet identities, correlated odd-$K$ floors, quantitative Kolmogorov counting, sharp multi-step delayed CBF necessity-and-sufficiency, and $M$-world Markov equivalence class minimax bounds) from elementary architectural consistency propositions.
+  \item \textbf{Tier B (Empirical and Statistical Evidence):} Small-sample corrected ($\mathrm{AIC}_c$) and exact leave-one-out cross-validated (LOOCV) regressions on 14 public open-weight scaling series across four independent frontier labs ($0.5\text{B}$--$671\text{B}$), 45 live HTTPS TCP/TLS latency probes coupled to 10,000-trial stochastic CBF simulations, an 846-vote (696 per-voter ballot) empirical correlation audit, and single-GPU hardware Milestones~A--AF (strictly below $11.0\text{ GiB}$ VRAM on an NVIDIA RTX~4080 laptop GPU), spanning SHA-256 frozen blind cold-OOD verification up to an 110.4B paged catalog (83.0B--110.4B visited/session), 3D MuJoCo 50\,Hz pure-RGB CBF control, equivariant 3D symbolic discovery, and an 89-lemma autonomous Lean~4 L3 vault.
+  \item \textbf{Tier C (Parametric Sensitivity Projections):} Scenario-dependent resource brackets obtained by evaluating our closed-form scaling laws across plausible parameter grids $(\alpha, \eta_{\text{eff}}, K_{\text{univ}}, H, q_{\text{FP}}, B_{\text{eff}})$. We present these explicitly as conditional parametric case studies rather than unconditional forecasts.
+\end{itemize}
+
+\subsection{Summary of Contributions}
+\begin{enumerate}
+  \item \textbf{Exact Finite-$H$ Compositional Percolation and Verification Phase Shifts (Section~\ref{sec:percolation}):} We prove that for an $H$-step non-redundant compositional DAG with smooth per-step power-law error $\varepsilon(N) = a N^{-\alpha}$, the \emph{unapproximated} success curve $P_{\text{open}}(N;H) = (1 - a N^{-\alpha})^H$ attains its unique logarithmic inflection at $N_c(H) = (a H)^{1/\alpha}$ identically for every finite $H \ge 2$ (Theorem~\ref{thm:finite_h_percolation}), with exact uniform Gompertz error bound $\sup_{u\in[0,H]} |e^{-u} - (1-u/H)^H| \le 1/(eH)$ and $H$-invariant logarithmic transition width $\Delta_{10\to 90}(\ln N) = \alpha^{-1}\ln(\ln 10 / \ln(10/9)) \approx 3.084/\alpha$. We couple this with a closed-form Two-Sided Best-of-$B$ Verification Phase-Shift Theorem (Theorem~\ref{thm:ver_shift}) proving exponential error crushing at $q_{\text{FP}} = 0$ versus an asymptotic plateau requiring $q_{\text{FP}} < \frac{(1-\varepsilon)s|\ln P^*|}{\varepsilon(H - |\ln P^*|)} = \Theta(1/H)$ for any $q_{\text{FP}} > 0$.
+  \item \textbf{Six Structural Obstructions of Stateless Cloud Foundation Models (Section~\ref{sec:obstructions}):} We prove six independent formal obstructions: finite-state pigeonhole collisions under frozen weights, bounded context, and read-only RAG (Proposition~\ref{prop:o1}); a general $M$-world Markov equivalence class passive minimax error lower bound of $(M-1)/M \ge 1/2$ (Theorem~\ref{thm:mec_minimax}, mechanized in Lean~4); the $\Theta(1/H)$ unsound verifier ceiling (Theorem~\ref{thm:o3}); a sharp multi-step delayed CBF necessary-and-sufficient safety margin $h_0 \ge \tau d_{\max}$ extended to a stochastic outage probability law (Theorem~\ref{thm:cbf_delay}); a stability--plasticity--drift trilemma (Proposition~\ref{prop:o5}); and a \emph{general odd-$K$ correlated Condorcet theorem} (Theorem~\ref{thm:odd_k_condorcet}, mechanized in Lean~4) proving strict false-positive degradation with shared-bias correlation $\rho$, an irreducible asymptotic floor $\lim_{K\to\infty} P_{\text{FP}}(K;q,\rho) = \rho q > 0$ for every $\rho > 0$, and Chernoff--KL exponential decay $\exp(-K D_{\text{KL}}(1/2\|q))$ when $\rho = 0$.
+  \item \textbf{Resource-Bounded Architectural Consistency and Algorithmic/Physical Ceilings (Section~\ref{sec:limits}):} We establish a constructive, axiomatically consistent finite-VRAM multi-chart + unbounded verified memory witness in pure Lean~4 without \texttt{Classical.choice} (Theorem~\ref{thm:constructive_witness}), alongside formal upper bounds governing any reflective physical learner: Cantor--Turing undecidability, zero-axiom Tarski internal self-certification undefinability, constructive quantitative Kolmogorov incompressibility ($\ge 2^n - 2^{n-k}$ incompressible $n$-bit states), active causal-probe query floor $\lceil\log_2|H_0|\rceil$, bounded ODE saturation eigenvalues, relativistic $O(t^4)$ operational ceilings, and logarithmic Lyapunov forecast horizons (Theorem~\ref{thm:physical_logical_ceilings}).
+  \item \textbf{Rigorous Empirical and Statistical Evaluation (Sections~\ref{sec:public_stats}--\ref{sec:local_exp}):} Using small-sample $\mathrm{AIC}_c$ \citep{burnham2002model} and exact LOOCV across 14 public scaling series from four independent labs ($0.5\text{B}\text{--}671\text{B}$), we verify sigmoidal saturation over linear-$\log N$ on 14/14 series ($p = 6.10\times 10^{-5}$), report exact in-range bootstrap CIs for horizon shifts (explicitly addressing left-censored benchmarks), quantify live cloud TLS latency breaches ($99.99\%$--$100.0\%$ vs.\ $0.00\%$ local), audit 696 per-solver ballots ($\bar{\hat{\rho}}_{\text{buggy}} = -0.0257$, $0/75$ dual-filter FP), and evaluate a single-GPU multi-chart prototype ($\le 11.0\text{ GiB}$ VRAM) across Milestones~A--AF: scaling active paged voters from 41.47B (M-I) to 110.4B Atlas~v3 (M-M/O/P2A) lifts SHA-256 frozen blind cold-OOD mutant recall monotonically from $3/8$ ($37.5\%$) through $5/8, 6/8, 7/8$ to $8/8$ ($100.0\%$) across a 9-milestone zero-FP streak ($135/135$ pruned, $429/429$ clean, $q_{\text{FP}} \le 0.856\% < 0.957\%$ $H=80$ ceiling), alongside pooled 3D MuJoCo 50\,Hz pure-RGB CBF control ($10/10$ vs.\ $0/10$, $p = 5.41\times 10^{-6}$), equivariant 3D symbolic discovery ($R^2 = 0.999995$), and an 89-lemma autonomous Lean~4 L3 vault.
+\end{enumerate}
+
+% ==============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Neural Scaling Laws and Emergent Transitions.}
+Power-law test-loss scaling in parameters, data, and compute \citep{kaplan2020scaling,hoffmann2022chinchilla} has been explained theoretically via data-manifold intrinsic dimension \citep{bahri2024explaining} and discrete skill quanta \citep{michaud2023quantization}. The debate over whether sharp capability jumps represent genuine phase transitions \citep{wei2022emergent} or metric artifacts of nonlinear evaluation \citep{schaeffer2023mirage} has largely focused on single-step scoring transformations. Our Theorem~\ref{thm:finite_h_percolation} reconciles both perspectives: even under smooth power-law per-step error, sequential composition over $H$ non-redundant steps mathematically produces an exact finite-$H$ inflection at $N_c(H) = (aH)^{1/\alpha}$. On representational capacity, empirical capacity analyses establish a dense transformer knowledge ceiling of $\eta_{\text{eff}} \in [1.5, 2.0]$ bits per parameter \citep{allenzhu2024physics}; we connect this empirical constant directly to finite-set pigeonhole floors and SwiGLU orthogonal-subspace rank constraints.
+
+\paragraph{Test-Time Compute, Repeated Sampling, and Verification.}
+Optimal allocation of test-time compute \citep{snell2024testtime} and repeated sampling scaling \citep{brown2024monkeys} demonstrate dramatic gains when candidate outputs can be verified, whereas empirical verification audits document saturation and non-monotonic degradation under imperfect learned process reward models (PRMs) \citep{lightman2023lets,stroebl2024inferencescaling}. Theorem~\ref{thm:ver_shift} provides the exact closed-form mechanism separating sound ($q_{\text{FP}} = 0$) exponential error reduction from unsound ($q_{\text{FP}} > 0$) saturation, while Theorem~\ref{thm:odd_k_condorcet} extends the classical Condorcet jury theorem \citep{boland1989majority} to arbitrary odd committees under shared-bias correlation, explaining why homogeneous self-critique stalls whereas heterogeneous multi-family voting suppresses false positives.
+
+\paragraph{Causal Discovery, Safe Control, and Universal Agency.}
+Foundational causal discovery theory characterizes observational Markov equivalence classes and interventional identifiability \citep{pearl2009causality,eberhardt2008almost,hauser2012characterization}, while empirical benchmarks show that passive frontier LLMs plateau on formal causal reasoning \citep{jin2023cladder}. We formalize the $M$-world passive minimax misidentification floor in Lean~4 alongside the matching $\lceil\log_2|H_0|\rceil$ binary probe lower bound. In safe control, Control Barrier Functions (CBFs) guarantee forward invariance of safe sets \citep{ames2019cbf}; we prove the sharp multi-step discrete-time delayed-CBF boundary and quantify empirical cloud-RTT outage probabilities. Finally, universal algorithmic intelligence frameworks such as AIXI \citep{solomonoff1964formal,hutter2005universal,legg2007universal} are uncomputable and prior-sensitive \citep{leike2015bad}; our formalization restricts attention to computable, resource-bounded, externally grounded agents and maps their exact logical \citep{turing1936computable,godel1931,tarski1936truth}, algorithmic \citep{kolmogorov1965three,li2019kolmogorov}, and physical \citep{landauer1961irreversibility,bekenstein1981universal,margolus1998maximum,lloyd2000ultimate,lorenz1963} boundaries.
+
+% ==============================================================================
+\section{Representational Capacity, Finite-$H$ Percolation, and Verification Phase Shifts}
+\label{sec:percolation}
+
+We first record the elementary finite-parameter representational lower bounds (mechanized in \texttt{OW\_CAPACITY\_BOUND.lean}), and then establish our main analytical theorems on compositional horizon percolation and two-sided test-time verification.
+
+\subsection{Representational Capacity Floors}
+
+\begin{proposition}[Finite-Parameter Pigeonhole Floor and Open-Ended Unboundedness; Lean \texttt{OWCapacity.C1--C4}]
+\label{prop:capacity_floor}
+Let a static model contain $N \in \mathbb{N}$ parameters storing at most $\eta_{\text{eff}} \le b$ useful bits per parameter.
+\begin{enumerate}
+  \item \emph{(Finite-state collision.)} Any injective map encoding $2^{K_{\text{univ}}}$ distinct invariant world laws into parameter bit-space without collision satisfies $N \ge \lceil K_{\text{univ}} / \eta_{\text{eff}} \rceil$.
+  \item \emph{(Static open-world insufficiency.)} For any open-ended sequence of required algorithmic complexities satisfying $\forall B \in \mathbb{N},\,\exists t \in \mathbb{N},\,B < K(t)$, no finite static parameter budget $(N,b)$ satisfies $\forall t,\,K(t) \le b N$.
+  \item \emph{(GQA SwiGLU orthogonal subspace floor.)} For a Grouped-Query Attention SwiGLU Transformer with $L$ layers, width $d$, vocabulary $V$, KV-to-Q head ratio $\rho_{\text{GQA}}$, MLP expansion $\gamma_{\text{FFN}}$, and $c_{\text{emb}} \in \{1,2\}$, total backbone parameters obey $N_{\text{TF}}(L,\kappa,V,d) = L\kappa d^2 + c_{\text{emb}} V d$ with $\kappa = 2(1+\rho_{\text{GQA}}) + 3\gamma_{\text{FFN}}$. Enforcing orthogonal subspace allocation $r_{\text{tot}} = r_{\text{old}} + r_{\mathcal{S}} + r_{\text{align}} \le d$ implies $N_{\text{TF}}(L,\kappa,V,r_{\text{tot}}) \le N_{\text{TF}}(L,\kappa,V,d)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1)~If $\eta_{\text{eff}} N < K_{\text{univ}}$, strict monotonicity of $n \mapsto 2^n$ yields $2^{\eta_{\text{eff}} N} < 2^{K_{\text{univ}}}$; by the finite pigeonhole principle on $\mathrm{Fin}(k) \to \mathrm{Fin}(m)$ for $m < k$ (proved inductively in \texttt{OW\_CAPACITY\_BOUND.lean}), any encoding suffers a collision, contradicting injectivity.
+(2)~Instantiating the unboundedness hypothesis at $B = b N$ gives $t^*$ with $b N < K(t^*)$, contradicting $K(t^*) \le b N$.
+(3)~Counting $Q,O \in \mathbb{R}^{d\times d}$, $K,V \in \mathbb{R}^{(\rho_{\text{GQA}} d)\times d}$, and three SwiGLU projections in $\mathbb{R}^{(\gamma_{\text{FFN}} d)\times d}$ across $L$ layers plus $c_{\text{emb}} V d$ embeddings yields $L\kappa d^2 + c_{\text{emb}} V d$ (calibrated to $<0.05\%$ error on \texttt{Qwen2.5-1.5B}: $1.5436\text{B}$ predicted vs.\ $1.543\text{B}$ actual); monotonicity on $\mathbb{N}$ gives the orthogonal subspace bound.
+\end{proof}
+
+\begin{proposition}[Structural Compression Amplification; Lean \texttt{OWCapacity.C5}, \texttt{Sigma-II.2}]
+\label{prop:struct_comp}
+Let recurrent depth sharing ($R \ge 2$), nuisance gauge quotienting ($G \ge 2$), and $K \ge 2$ factorized concept axes of cardinality $m \ge 2$ reduce effective static complexity by $C_{\text{GF}} = R G m^{K-1}/K$. Then: (i)~$C_{\text{GF}} > 1$ strictly ($K m < R G m^K$); (ii)~an $R$-recurrent shared-base stack with rank-$r$ virtual adapters uses strictly fewer parameters than a dense $L=kR$ stack if and only if $2Rr < (R-1)d$; and (iii)~under power-law excess loss $\mathcal{L}(N) - \mathcal{L}_\infty = A N^{-\alpha}$ ($\alpha \in (0,1)$), reducing effective complexity by $C_{\text{GF}}$ yields parameter savings $N_{\text{static}}/N_{\text{struct}} = C_{\text{GF}}^{1/\alpha}$.
+\end{proposition}
+\begin{proof}
+(i)~Induction on $t \ge 1$ proves $t < 2^t \le m^t$ for $m \ge 2$; setting $t=K-1$ gives $K \le 2m^{K-1} < R G m^{K-1}$ since $RG \ge 4$.
+(ii)~Canceling $kd > 0$ from $kd^2 + (kR)(2dr) < (kR)d^2$ yields $2Rr < (R-1)d$.
+(iii)~Equating $A N_{\text{static}}^{-\alpha} = (A/C_{\text{GF}}) N_{\text{struct}}^{-\alpha}$ gives $N_{\text{static}}/N_{\text{struct}} = C_{\text{GF}}^{1/\alpha}$.
+\end{proof}
+
+\subsection{Exact Finite-$H$ Compositional Horizon Percolation}
+
+Prior scaling analyses typically approximate multi-step survival $(1-\varepsilon(N))^H$ asymptotically by $\exp(-H\varepsilon(N))$. We prove that the inflection law $N_c(H) = (aH)^{1/\alpha}$ is in fact \emph{exact for every finite $H \ge 2$} without any asymptotic approximation, and establish the exact uniform discrepancy bound between finite-$H$ product survival and its Gompertz limit.
+
+\begin{theorem}[Exact Finite-$H$ Compositional Horizon Percolation]
+\label{thm:finite_h_percolation}
+Consider a non-redundant sequential composition of $H \ge 2$ steps, each incurring smooth power-law error $\varepsilon(N) = \varepsilon_0 + a N^{-\alpha}$ ($a, \alpha > 0$, $\varepsilon_0 \ge 0$), with open-loop end-to-end success $P_{\text{open}}(N;H) = (1 - \varepsilon(N))^H$ on the valid domain $\varepsilon(N) < 1$. Let $x = \ln N$.
+\begin{enumerate}
+  \item \textbf{Exact finite-$H$ inflection ($\varepsilon_0 = 0$):} On $x > \alpha^{-1}\ln a$, the exact first and second logarithmic derivatives satisfy
+  \begin{equation}
+    \label{eq:exact_dP}
+    \frac{d P_{\text{open}}}{d x} = \alpha H \varepsilon (1-\varepsilon)^{H-1}, \qquad
+    \frac{d^2 P_{\text{open}}}{d x^2} = \alpha^2 H \varepsilon (1-\varepsilon)^{H-2}(H\varepsilon - 1).
+  \end{equation}
+  Consequently, $P_{\text{open}}(\cdot; H)$ possesses a unique inflection point in $\ln N$ at the exact critical parameter scale
+  \begin{equation}
+    \label{eq:exact_Nc}
+    N_c(H) = (a H)^{1/\alpha}, \qquad
+    P_{\text{open}}(N_c; H) = \left(1 - \frac{1}{H}\right)^H, \qquad
+    \left.\frac{d P_{\text{open}}}{d(\ln N)}\right|_{N_c} = \alpha\left(1 - \frac{1}{H}\right)^{H-1}.
+  \end{equation}
+  In particular, expanding horizon $H \to m H$ multiplies critical parameter scale by $N_c(mH)/N_c(H) = m^{1/\alpha}$, which is strictly super-linear for every $\alpha \le 1/2$ (mechanized as $m^k \ge m + m(m-1) > m$ for $m,k \ge 2$ in \texttt{EMERGENCE\_DEEP\_THEOREMS.lean}).
+  \item \textbf{Uniform non-asymptotic Gompertz discrepancy:} Writing $u = H\varepsilon(N) \in [0, H]$, the Gompertz limit $P_{\text{Gomp}}(N;H) = e^{-u}$ upper-bounds $P_{\text{open}}(N;H)$ with uniform error
+  \begin{equation}
+    \label{eq:gomp_bound}
+    0 \;\le\; e^{-u} - \left(1 - \frac{u}{H}\right)^H \;\le\; \frac{1}{e H} \qquad (\forall u \in [0, H],\; H \ge 1),
+  \end{equation}
+  with sharp asymptotic constant $\lim_{H\to\infty} H \sup_{u\in[0,H]} (e^{-u} - (1-u/H)^H) = 2 e^{-2} \approx 0.2707$.
+  \item \textbf{$H$-invariant phase-transition width:} Under the Gompertz limit $P_{\text{Gomp}}(x) = e^{-u(x)}$, the logarithmic parameter interval required to traverse from $P_1 = 0.10$ to $P_2 = 0.90$ is independent of horizon $H$ and depends solely on $\alpha$:
+  \begin{equation}
+    \label{eq:phase_width}
+    \Delta_{10\to 90}(\ln N) \;=\; \frac{1}{\alpha}\ln\!\left(\frac{\ln 10}{\ln(10/9)}\right) \;\approx\; \frac{3.0844}{\alpha}.
+  \end{equation}
+  \item \textbf{Irreducible noise-floor ceiling ($\varepsilon_0 > 0$):} Whenever $\varepsilon_0 > 0$, $\lim_{N\to\infty} P_{\text{open}}(N;H) = (1 - \varepsilon_0)^H$, decaying exponentially in $H$ regardless of parameter scale $N$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1)~Since $\varepsilon(x) = a e^{-\alpha x}$ satisfies $\varepsilon'(x) = -\alpha \varepsilon(x)$, differentiating $P_{\text{open}}(x) = (1-\varepsilon(x))^H$ gives
+\[
+  P_{\text{open}}'(x) = -H(1-\varepsilon)^{H-1}\varepsilon'(x) = \alpha H \varepsilon (1-\varepsilon)^{H-1}.
+\]
+Differentiating a second time via the product rule yields
+\begin{align*}
+  P_{\text{open}}''(x) &= \alpha H \Big[\varepsilon'(1-\varepsilon)^{H-1} - (H-1)\varepsilon(1-\varepsilon)^{H-2}\varepsilon'\Big]\\
+  &= \alpha^2 H \varepsilon (1-\varepsilon)^{H-2}\big[-(1-\varepsilon) + (H-1)\varepsilon\big]\\
+  &= \alpha^2 H \varepsilon (1-\varepsilon)^{H-2}(H\varepsilon - 1),
+\end{align*}
+verified with zero symbolic residual in SymPy~1.14.0. On $\varepsilon \in (0, 1)$, $\alpha^2 H \varepsilon (1-\varepsilon)^{H-2} > 0$, so $P_{\text{open}}''(x) = 0$ if and only if $H\varepsilon = 1 \iff a N^{-\alpha} = 1/H \iff N = (aH)^{1/\alpha}$, with $P_{\text{open}}'' > 0$ for $N < N_c$ and $P_{\text{open}}'' < 0$ for $N > N_c$. Substituting $\varepsilon = 1/H$ gives $P_{\text{open}}(N_c;H) = (1 - 1/H)^H \uparrow e^{-1}$ and $P_{\text{open}}'(x_c) = \alpha(1 - 1/H)^{H-1} \downarrow \alpha/e$.
+(2)~For $u \in [0, H]$, $1 - u/H \le e^{-u/H}$ gives $g_H(u) := e^{-u} - (1 - u/H)^H \ge 0$. For $H = 1$, $g_1(u) = e^{-u} - 1 + u$ is increasing on $[0, 1]$ with maximum $g_1(1) = e^{-1} = 1/(e\cdot 1)$. For $H \ge 2$, $g_H(0) = 0$ and $g_H(H) = e^{-H} \le 1/(eH)$ (since $\max_{t\ge 0} t e^{-t} = e^{-1}$). On the interior $(0, H)$, $g_H'(u) = -e^{-u} + (1 - u/H)^{H-1}$ vanishes if and only if $\phi_H(u) := (H-1)\ln(1 - u/H) + u = 0$. Since $\phi_H(0) = 0$, $\lim_{u\to H^-}\phi_H(u) = -\infty$, and $\phi_H'(u) = 1 - \frac{H-1}{H-u} = \frac{1-u}{H-u}$ is strictly positive on $(0, 1)$ and strictly negative on $(1, H)$, $\phi_H$ attains a unique root $u_H^* \in (1, H)$, which is the unique interior maximizer of $g_H$. Substituting $(1 - u_H^*/H)^{H-1} = e^{-u_H^*}$ yields
+\[
+  g_H(u_H^*) \;=\; e^{-u_H^*} - e^{-u_H^*}\!\left(1 - \frac{u_H^*}{H}\right) \;=\; \frac{u_H^* e^{-u_H^*}}{H} \;\le\; \frac{1}{e H}.
+\]
+Furthermore, expanding $\phi_H(u) = (H-1)\big(-\frac{u}{H} - \frac{u^2}{2H^2} + O(H^{-3})\big) + u = \frac{u(2-u)}{2H} + O(H^{-2})$ shows $u_H^* \to 2$ as $H \to \infty$, whence $\lim_{H\to\infty} H g_H(u_H^*) = 2 e^{-2} \approx 0.2707$.
+(3)~Setting $e^{-u_i} = P_i$ gives $u_i = -\ln P_i$, so $x_2 - x_1 = \alpha^{-1}\ln(u_1/u_2) = \alpha^{-1}\ln(\ln 10/\ln(10/9)) \approx 3.0844/\alpha$.
+(4)~Since $\varepsilon(N) \downarrow \varepsilon_0$ as $N \to \infty$, $(1-\varepsilon(N))^H \uparrow (1-\varepsilon_0)^H$.
+\end{proof}
+
+\begin{remark}[Reconciling Smooth Scaling, Emergent Jumps, and Internal CoT Backtracking]
+Theorem~\ref{thm:finite_h_percolation} explains why smooth single-step loss decay produces sharp S-curves on multi-step benchmarks: transition steepness in $\ln N$ is fixed by $\alpha$ (Eq.~\ref{eq:phase_width}), while increasing horizon $H$ shifts the entire S-curve rightward by $H^{1/\alpha}$. At Chinchilla $\alpha = 0.34$, doubling $H$ multiplies dense parameter demand by $2^{1/0.34} \approx 7.68\times$, and expanding $H$ by $10\times$ multiplies it by $873.3\times$. Importantly, ungrounded internal Chain-of-Thought self-correction does not alter this scaling exponent: when a model critiques and revises its own intermediate steps without an external zero-FP anchor, Theorem~\ref{thm:ver_shift}(2) and Theorem~\ref{thm:odd_k_condorcet}(2) ($\rho \to 1$, $q_{\text{self}} > 0$) yield effective per-step residual error $\varepsilon_{\text{eff}}(N) = \frac{\varepsilon(N) q_{\text{self}}}{(1-\varepsilon(N))s + \varepsilon(N) q_{\text{self}}} \sim \frac{q_{\text{self}}}{s} a N^{-\alpha}$ for small $\varepsilon(N)$. Thus, internal self-backtracking rescales only the prefactor $a \mapsto \tilde{a} = (q_{\text{self}}/s)a$ while leaving the super-linear critical horizon exponent $N_c(H) = (\tilde{a}H)^{1/\alpha}$ strictly invariant.
+\end{remark}
+
+\subsection{Two-Sided Verification Phase-Shift Law}
+
+\begin{theorem}[Two-Sided Best-of-$B$ Verification Phase Shift; Lean \texttt{AGIExistence.AE3} \& SymPy S-I]
+\label{thm:ver_shift}
+Suppose each step of an $H$-step task has base error $\varepsilon \in (0,1)$ ($p_0 = 1 - \varepsilon$) and is paired with an autonomous verifier having true-positive retention $s \in (0, 1]$ and false-positive acceptance rate $q \in [0, 1)$ over $B \ge 1$ independent candidate draws (halting on first acceptance, else returning draw $B$). Let $p_{\text{acc}} = p_0 s + \varepsilon q$. Then exact verified step success is
+\begin{equation}
+  \label{eq:p_step_ver}
+  P_{\text{step}}^{\text{ver}}(N; B, q, s) \;=\; \big(1 - (1 - p_{\text{acc}})^B\big)\frac{p_0 s}{p_{\text{acc}}} \;+\; (1 - p_{\text{acc}})^B p_0.
+\end{equation}
+\begin{enumerate}
+  \item \textbf{Sound verifier exponential compression ($q = 0$, Lean \texttt{AE3}):} Effective step error contracts exponentially in $B$:
+  \begin{equation}
+    \label{eq:eps_ver_q0}
+    \varepsilon_{\text{ver}}(N; B, 0, s) \;=\; \varepsilon(N)\,\big(1 - s(1 - \varepsilon(N))\big)^B.
+  \end{equation}
+  \item \textbf{Unsound verifier asymptotic plateau ($q > 0$, Lean \texttt{CloudLLMObs.O3}):} Whenever $q > 0$, even infinite search ($B \to \infty$) stalls strictly at residual step error
+  \begin{equation}
+    \label{eq:unsound_plateau}
+    \lim_{B\to\infty} \varepsilon_{\text{ver}}(N; B, q, s) \;=\; \frac{\varepsilon q}{(1-\varepsilon)s + \varepsilon q} \;>\; 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Each draw is accepted with probability $p_{\text{acc}} = p_0 s + \varepsilon q$; conditional on acceptance, Bayes' rule yields precision $p_0 s / p_{\text{acc}}$. At least one draw is accepted within $B$ trials with probability $1 - (1 - p_{\text{acc}})^B$, while with probability $(1 - p_{\text{acc}})^B$ no draw is accepted and the fallback draw $B$ succeeds with probability $p_0$, establishing \eqref{eq:p_step_ver}. Setting $q=0$ gives $p_{\text{acc}} = p_0 s$ and conditional precision $1$, so $1 - P_{\text{step}}^{\text{ver}} = (1 - p_0)(1 - p_0 s)^B = \varepsilon(1 - s(1-\varepsilon))^B$. For $q > 0$ and $p_{\text{acc}} \in (0,1)$, $(1-p_{\text{acc}})^B \to 0$ as $B \to \infty$, leaving $1 - \frac{p_0 s}{p_0 s + \varepsilon q} = \frac{\varepsilon q}{p_0 s + \varepsilon q} > 0$.
+\end{proof}
+
+\begin{corollary}[Minimal Sufficient Resource-Envelope Sandwich]
+\label{cor:sandwich}
+Combining Proposition~\ref{prop:capacity_floor}, Proposition~\ref{prop:struct_comp}, Theorem~\ref{thm:finite_h_percolation}, and Theorem~\ref{thm:ver_shift} with net compression factor $F_{\text{comp}} = C_{\text{GF}}^{-1}(1 - s\bar{p}_0)^{B_{\text{eff}}}$ (where $B_{\text{eff}} \le B$ accounts for sample correlation and $\bar{p}_0 \in (0, 1 - \varepsilon(N)]$ is a conservative constant lower bound on per-step base accuracy over the target operating regime), let $N_{\text{floor}} := \max(\lceil K_{\text{univ}}/\eta_{\text{eff}}\rceil,\, N_{\text{TF}}(r_{\text{tot}}))$ denote the representational floor and let $N^*$ denote the \emph{minimal} parameter count jointly achieving collision-free representation and Gompertz horizon reliability $P_{\text{Gomp}}(N^*;H) \ge P^* = e^{-L^*}$ under $q_{\text{FP}} = 0$. Then $N^*$ satisfies
+\begin{equation}
+  \label{eq:sandwich}
+  N_{\text{floor}}
+  \;\le\; N^* \;\le\;
+  \max\!\left(N_{\text{floor}},\; \left(\frac{H\,a\,F_{\text{comp}}}{L^*}\right)^{1/\alpha}\right).
+\end{equation}
+\end{corollary}
+
+% ==============================================================================
+\section{Six Structural Obstructions of Stateless Cloud Foundation Models}
+\label{sec:obstructions}
+
+We now formalize six independent structural barriers intrinsic to stateless remote cloud-API serving (frozen weights, bounded context, read-only retrieval, passive corpus training, imperfect neural judges, remote network latency, and single-family self-critique). All six discrete cores are mechanized in \texttt{CLOUD\_LLM\_OBSTRUCTIONS.lean} and strengthened in \texttt{EMERGENCE\_DEEP\_THEOREMS.lean}.
+
+\subsection{Obstruction I: Frozen-State Capacity Ceiling}
+
+\begin{proposition}[Finite Cloud Stack Collision; Lean \texttt{CloudLLMObs.O1}]
+\label{prop:o1}
+A stateless serving stack with frozen weights ($N$ parameters, $b$ bits/param), bounded context window ($W_{\text{ctx}}$ tokens, $c$ bits/token), and static read-only retrieval store ($R_{\text{rag}}$ bits) possesses finite total state capacity $B_{\text{cloud}} = b N + c W_{\text{ctx}} + R_{\text{rag}} < \infty$. Whenever open-world state complexity $K(t)$ exceeds $B_{\text{cloud}}$, representation collision is mandatory, and no finite static tuple $(N,b,W_{\text{ctx}},c,R_{\text{rag}})$ faithfully represents unbounded complexity sequences $\forall B,\,\exists t,\,B < K(t)$.
+\end{proposition}
+\begin{proof}
+Immediate by applying Proposition~\ref{prop:capacity_floor}(1)--(2) to $B_{\text{cloud}}$. Escaping Proposition~\ref{prop:o1} requires an unbounded, write-enabled, externally verified external memory store (e.g., persistent formal theorem and executable skill vaults).
+\end{proof}
+
+\subsection{Obstruction II: Markov Equivalence Class Passive Minimax Separation}
+
+\begin{theorem}[$M$-World Markov Equivalence Class Passive Minimax Lower Bound; Lean \texttt{CloudLLMObs.O2} \& \texttt{EmergenceDeep.D6}]
+\label{thm:mec_minimax}
+Let $\mathcal{E} = \{W_0, \dots, W_{M-1}\}$ ($M \ge 2$) be a family of grounded causal worlds whose observations agree identically on every passive action sequence from $x_0$, and let $\mathrm{ground} : \mathrm{Fin}\,M \to \mathrm{Hyp}$ assign distinct causal structures ($\mathrm{ground}(i) = \mathrm{ground}(j) \implies i = j$). Then for \emph{every} finite passive corpus $\mathcal{C}$ of arbitrary size and \emph{every} deterministic passive learner $\mathcal{L}$,
+\begin{equation}
+  \label{eq:mec_minimax}
+  \big|\{i \in \mathrm{Fin}\,M : \mathcal{L}(\mathrm{passiveTrace}(W_i, \mathcal{C})) \neq \mathrm{ground}(i)\}\big| \;\ge\; M - 1.
+\end{equation}
+Consequently, every passive learner (deterministic or, by Yao's minimax principle, randomized) incurs worst-case identification error at least $(M-1)/M \ge 1/2$ across $\mathcal{E}$, whereas active interventional probing separates $\mathcal{E}$ using $\Theta(\log_2 M)$ binary queries (matching the lower bound $\lceil\log_2 M\rceil$ in Theorem~\ref{thm:physical_logical_ceilings}).
+\end{theorem}
+\begin{proof}
+First, induction on suffix length proves that pairwise passive agreement implies identical passive trace functionals across all $i,j \in \mathrm{Fin}\,M$, i.e., $\mathrm{passiveTrace}(W_i, \mathcal{C}) = \mathrm{passiveTrace}(W_j, \mathcal{C})$ (\texttt{CloudLLMObs.O2}, inhabited by $(W_{A\to B}, W_{B\to A})$ under $\texttt{do}(A:=\text{true})$). Hence $\mathcal{L}(\mathrm{passiveTrace}(W_i, \mathcal{C}))$ takes a single constant value $h^*$ for all $i$. By injectivity of $\mathrm{ground}$, the duplicate-free list $\{i \in \mathrm{List.finRange}\,M : \mathcal{L}(\mathrm{passiveTrace}(W_i, \mathcal{C})) = \mathrm{ground}(i)\}$ has all elements pairwise equal and therefore length at most $1$ (\texttt{nodup\_\allowbreak all\_\allowbreak eq\_\allowbreak length\_\allowbreak le\_\allowbreak one}). Partitioning $\mathrm{List.finRange}\,M$ by equality and inequality (\texttt{filter\_\allowbreak add\_\allowbreak filter\_\allowbreak not\_\allowbreak length}) immediately yields at least $M - 1$ misidentified worlds (\texttt{mec\_\allowbreak passive\_\allowbreak minimax\_\allowbreak misidentification}, pure Lean~4.36.0 Core). For randomized learners $\mu$ over hypotheses, $\max_{i} \mathbb{P}_{H\sim\mu}(H \neq \mathrm{ground}(i)) \ge \frac{1}{M}\sum_{i=0}^{M-1}(1 - \mu(\{\mathrm{ground}(i)\})) \ge 1 - \frac{1}{M} = \frac{M-1}{M}$.
+\end{proof}
+
+\subsection{Obstruction III: Unsound Verifier $\Theta(1/H)$ Soundness Threshold}
+
+\begin{theorem}[Inverse-Horizon Soundness Threshold; Lean \texttt{CloudLLMObs.O3} \& SymPy S-II]
+\label{thm:o3}
+Under Theorem~\ref{thm:ver_shift}, achieving target end-to-end reliability $P^* = e^{-L^*}$ over an $H$-step horizon—even with unbounded test-time search compute ($B \to \infty$)—requires the verifier false-positive rate to satisfy
+\begin{equation}
+  \label{eq:q_crit}
+  q_{\text{FP}} \;<\; \frac{(1 - \varepsilon)\,s\,L^*}{\varepsilon\,(H - L^*)} \;=\; \Theta\!\left(\frac{1}{H}\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+In the $B \to \infty$ limit of Theorem~\ref{thm:ver_shift}(2), residual step error is $\varepsilon_\infty = \frac{\varepsilon q}{(1-\varepsilon)s + \varepsilon q} > 0$. Because $1 - x < e^{-x}$ strictly for all $x \in (0, 1)$, enforcing $(1 - \varepsilon_\infty)^H \ge e^{-L^*}$ implies $e^{-H\varepsilon_\infty} > (1 - \varepsilon_\infty)^H \ge e^{-L^*}$ and hence the exact strict inequality $H \varepsilon_\infty < L^*$. Solving for $q$ yields $q < \frac{(1-\varepsilon)s L^*}{\varepsilon(H - L^*)}$ without approximation. At representative parameters $\varepsilon = 0.15$, $s = 0.83$, and $P^* = 0.85$ ($L^* = 0.1625$), $H = 80$ mandates $q_{\text{FP}} < 0.00957$, and $H = 150$ mandates $q_{\text{FP}} < 0.00510$.
+\end{proof}
+
+\subsection{Obstruction IV: Sharp Delayed-CBF Margin and Stochastic Outage Law}
+
+\begin{theorem}[Sharp Multi-Step Delayed-CBF Margin and Stochastic Outage Law; Lean \texttt{EmergenceDeep.D3}]
+\label{thm:cbf_delay}
+Consider a discrete-time dynamical system with Control Barrier Function $h : \mathbb{N} \to \mathbb{Z}$, initial safety clearance $h(0) = h_0$, actuation round-trip delay $\tau \in \mathbb{N}$, worst-case open-loop drift bound $h(t+1) \ge h(t) - d_{\max}$ for $t < \tau$, and active CBF invariance $h(t+1) \ge h(t)$ for $t \ge \tau$.
+\begin{enumerate}
+  \item \textbf{Deterministic necessary-and-sufficient boundary} (Lean \texttt{delayed\_\allowbreak cbf\_\allowbreak exact\_\allowbreak margin\_\allowbreak iff}):
+  \begin{equation}
+    \label{eq:cbf_iff}
+    \big(\forall \text{ admissible trajectories } h,\; \forall t \in \mathbb{N},\; h(t) \ge 0\big) \;\Longleftrightarrow\; h_0 \;\ge\; \tau\, d_{\max}.
+  \end{equation}
+  \item \textbf{Stochastic latency outage law:} When continuous actuation latency $\tau \sim F_\tau$ and initial clearance $h_0 \sim F_{h_0}$ are independent random variables, worst-case drift breach probability obeys
+  \begin{equation}
+    \label{eq:cbf_outage}
+    P_{\text{breach}}(d_{\max}) \;=\; \mathbb{P}\!\left(\tau\, d_{\max} > h_0\right) \;=\; \mathbb{E}_{h_0}\!\left[1 - F_\tau\!\left(\frac{h_0}{d_{\max}}\right)\right].
+  \end{equation}
+  In particular, if $\tau \sim \mathrm{LogNormal}(\mu, \sigma^2)$ with median $\tau_{\text{med}} = e^\mu$, then conditional on $h_0$, $P_{\text{breach}}(d_{\max} \mid h_0) = \Phi\!\left(\frac{\ln(\tau_{\text{med}} d_{\max} / h_0)}{\sigma}\right)$, crossing $50\%$ at unit Courant--hazard ratio $\mathrm{Ca} := \tau_{\text{med}} d_{\max} / h_0 = 1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1)~Sufficiency follows by induction over $t \le \tau$ ($h(t) \ge h_0 - t d_{\max} \ge h_0 - \tau d_{\max} \ge 0$) and post-delay monotonicity for $t > \tau$. Necessity follows by exhibiting the explicit admissible worst-case trajectory $h^*(t) = h_0 - \min(t, \tau) d_{\max}$, which satisfies $h^*(\tau) = h_0 - \tau d_{\max} < 0$ whenever $h_0 < \tau d_{\max}$ (verified in \texttt{EMERGENCE\_DEEP\_THEOREMS.lean}).
+(2)~Immediate from \eqref{eq:cbf_iff} by taking expectation over $(h_0, \tau)$ and substituting the Log-Normal survival function $1 - \Phi((\ln(h_0/d_{\max}) - \mu)/\sigma) = \Phi((\mu - \ln(h_0/d_{\max}))/\sigma)$.
+\end{proof}
+
+\subsection{Obstruction V: Stability--Plasticity--Drift Trilemma}
+
+\begin{proposition}[Non-Stationary Drift Trilemma; Lean \texttt{CloudLLMObs.O5}]
+\label{prop:o5}
+Under partial environment drift ($W_{\text{new}}(x_s) = W_{\text{old}}(x_s)$, $W_{\text{new}}(x_d) \neq W_{\text{old}}(x_d)$, and $W_{\text{new}}(x_s) \neq W_{\text{new}}(x_d)$): (i)~any frozen model matching $W_{\text{old}}$ errs on $x_d$; (ii)~any unpartitioned update collapsing $\pi(x_s) = \pi(x_d)$ errs on $x_s$ (catastrophic forgetting) or $x_d$ (drift failure); and (iii)~partitioned selective deprecation routed by an objective drift witness achieves zero error on both.
+\end{proposition}
+\begin{proof}
+By transitivity of equality,
+\[
+  W_{\text{new}}(x_s) \;=\; \mathrm{readout}(\pi(x_s)) \;=\; \mathrm{readout}(\pi(x_d)) \;=\; W_{\text{new}}(x_d),
+\]
+contradicting $W_{\text{new}}(x_s) \neq W_{\text{new}}(x_d)$; decidable routing resolves both (\texttt{CloudLLMObs.O5}).
+\end{proof}
+
+\subsection{Obstruction VI: General Odd-$K$ Correlated Condorcet Floor}
+
+A central weakness of single-family LLM self-critique or self-consistency is correlated hallucination across samples from the same model weights. We generalize both the classical Condorcet jury theorem \citep{boland1989majority} and our earlier $K=3$ bound to \emph{every odd committee size $K = 2m+1$} under a latent common-shock correlation model, mechanizing the complete discrete proof constructively in pure Lean~4.36.0 Core.
+
+\begin{theorem}[General Odd-$K$ Correlated and Independent Condorcet Theorem; Lean \texttt{EmergenceDeep.D1a--c} \& \texttt{D5}]
+\label{thm:odd_k_condorcet}
+Consider an odd committee of $K = 2m + 1$ ($m \ge 0$) binary verification voters with identical marginal acceptance rate $r \in (0,1)$ under the latent common-shock correlation model with parameter $\rho \in [0,1]$: with probability $1-\rho$ all $K$ voters draw independently from $\mathrm{Bernoulli}(r)$, and with probability $\rho$ all $K$ voters share a single latent $\mathrm{Bernoulli}(r)$ draw (giving exact pairwise Pearson/$\phi$ correlation $\mathrm{Corr}(V_i, V_j) = \rho$ for all $i \neq j$). Let $I_r(m+1,m+1) = \sum_{j=m+1}^{2m+1} \binom{2m+1}{j} r^j (1-r)^{2m+1-j}$ denote independent majority survival. Then:
+\begin{enumerate}
+  \item \textbf{Exact independent Pascal step identity (Lean \texttt{D1a--c}):} For every $m \ge 0$,
+  \begin{equation}
+    \label{eq:pascal_step}
+    I_r(m+2, m+2) - I_r(m+1, m+1) \;=\; \binom{2m+1}{m}\, r^{m+1}(1-r)^{m+1}(2r - 1).
+  \end{equation}
+  Hence adding two independent voters strictly suppresses false positives for all $r = q \in (0, 1/2)$ and strictly amplifies true positives for all $r = p \in (1/2, 1)$, decaying exponentially at the Chernoff--KL rate
+  \begin{equation}
+    \label{eq:chernoff_kl}
+    I_q(m+1, m+1) \;\le\; \exp\!\big(-K\, D_{\text{KL}}(1/2 \,\|\, q)\big) \;=\; \big(4 q (1-q)\big)^{K/2} \qquad (q < 1/2).
+  \end{equation}
+  \item \textbf{General odd-$K$ correlated degradation and irreducible floor (Lean \texttt{D5}):} Under correlation $\rho \in [0,1]$, exact majority survival is $P_{\text{maj}}(2m+1; r, \rho) = (1-\rho) I_r(m+1,m+1) + \rho r$. For every $m \ge 1$ and every hallucination rate $r = q \in (0, 1/2)$:
+  \begin{itemize}
+    \item $I_q(m+1, m+1) < q$ strictly, so $\frac{\partial P_{\text{maj}}(2m+1; q, \rho)}{\partial \rho} = q - I_q(m+1,m+1) > 0$ strictly (increasing correlation strictly degrades false-positive suppression for \emph{every} odd $K \ge 3$);
+    \item At homogeneous self-critique ($\rho = 1$), majority gain vanishes identically: $P_{\text{maj}}(2m+1; q, 1) = q$;
+    \item \emph{(Irreducible correlation floor.)} For every finite $K = 2m+1$ and in the infinite-committee limit,
+    \begin{equation}
+      \label{eq:corr_floor}
+      P_{\text{maj}}(2m+1; q, \rho) \;\ge\; \rho q, \qquad \lim_{m\to\infty} P_{\text{maj}}(2m+1; q, \rho) \;=\; \rho q \;>\; 0 \quad (\forall \rho > 0).
+    \end{equation}
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1)~Conditioning on the first $2m+1$ independent votes when adding two new votes $(V_{2m+2}, V_{2m+3})$, the majority flips from loss to win strictly when $m$ prior voters voted $1$ and both new voters vote $1$ (probability $\binom{2m+1}{m}r^{m+2}(1-r)^{m+1}$), and flips from win to loss strictly when $m+1$ prior voters voted $1$ and both new voters vote $0$ (probability $\binom{2m+1}{m+1}r^{m+1}(1-r)^{m+2}$). By Pascal symmetry $\binom{2m+1}{m} = \binom{2m+1}{m+1}$, subtracting yields \eqref{eq:pascal_step} (mechanized constructively in cleared-denominator \texttt{Nat} arithmetic without \texttt{Classical.choice} in \texttt{EMERGENCE\_DEEP\_THEOREMS.lean}). For $q < 1/2$, Hoeffding--Chernoff's binomial tail bound \citep{hoeffding1963probability} for $\mathbb{P}(\mathrm{Bin}(K,q) \ge K/2)$ yields $\exp(-K D_{\text{KL}}(1/2\|q))$ with $D_{\text{KL}}(1/2\|q) = \frac{1}{2}\ln\frac{1}{4q(1-q)}$.
+(2)~For $m=1$ ($K=3$), $I_q(2,2) = 3q^2 - 2q^3 = q - q(1-q)(1-2q) < q$ for $q \in (0,1/2)$. By induction on $m \ge 1$ using \eqref{eq:pascal_step} ($I_q(m+2,m+2) < I_q(m+1,m+1) < q$), $I_q(m+1,m+1) < q$ holds for every $m \ge 1$ (mechanized as \texttt{majNum\_lt\_single\_voter} in Lean~4). Substituting into $P_{\text{maj}}(2m+1;q,\rho) = (1-\rho)I_q(m+1,m+1) + \rho q$ yields strict monotonicity in $\rho$, $P_{\text{maj}}(2m+1;q,1) = q$, and the lower bound $P_{\text{maj}}(2m+1;q,\rho) \ge \rho q$ (mechanized as \texttt{condorcet\_odd\_committee\_correlated\_laws}). Taking $m \to \infty$ via \eqref{eq:chernoff_kl} sends $(1-\rho)I_q(m+1,m+1) \to 0$, giving $\lim_{m\to\infty} P_{\text{maj}}(2m+1;q,\rho) = \rho q$.
+\end{proof}
+
+Theorem~\ref{thm:odd_k_condorcet} (illustrated in Figure~\ref{fig:jmlr2}a) implies that scaling test-time committee size $K$ on a single correlated model family cannot drive $q_{\text{FP}}$ below $\rho q$; satisfying Theorem~\ref{thm:o3}'s $q_{\text{FP}} = o(1/H)$ requirement therefore mandates genuinely heterogeneous, decorrelated verifier architectures ($\rho \approx 0$).
+
+\subsection{Constructive Countermeasures: Asynchronous Dual-Rate Safety, $K$-Retry Horizon Recovery, and Symbolic Contraction}
+To show that Obstructions~III and~IV admit constructive, formally verified remedies on bounded local hardware, we incorporate three core theorems mechanized in zero-import Lean~4.36.0 Core (\texttt{EMBODIED\_AGI\_THEOREM.lean}, 18 audited theorems, zero \texttt{sorryAx}):
+
+\begin{theorem}[Dual-Rate Safety, $K$-Retry Recovery, and Contraction; Lean \texttt{EGFORT}]
+\label{thm:egfort_remedies}
+Under bounded local compute, the following three guarantees hold:
+\begin{enumerate}
+  \item \textbf{Async System-1/2 latency invariance} (\texttt{async\_\allowbreak dual\_\allowbreak rate\_\allowbreak latency\_\allowbreak invariance}): Suppose a slow strategic planner (System~2, e.g., chart-paged LLM/VLM) incurs arbitrary unbounded latency $\tau_2 \in [0,\infty)$, while a local fast controller (System~1, e.g., 500\,Hz CBF) enforces discrete exponential barrier invariance $d\cdot h(t+1) \ge (d-a)h(t)$ ($0 \le a \le d$, $d>0$) whenever a new plan is ready and safe-hold invariance $h(t+1) \ge h(t)$ while waiting. If $h(0) \ge 0$, then $h(t) \ge 0$ holds for every $t \in \mathbb{N}$, completely independent of $\tau_2$.
+  \item \textbf{Verified $K$-retry horizon recovery} (\texttt{horizon\_\allowbreak recovery\_\allowbreak union\_\allowbreak bound}, zero axioms \texttt{[]}): Equipping each subgoal of a $T$-step horizon with a sound local verifier ($q_{\text{FP}} = 0$, Theorem~\ref{thm:ver_shift}(1)) and up to $K \ge 1$ independent attempts of per-attempt failure $\varepsilon \in (0,1)$ bounds total mission failure by $P_{\text{fail}}(T, K) \le T \varepsilon^K$. Choosing logarithmic retry budget $K = \lceil\ln(T/\delta)/\ln(1/\varepsilon)\rceil$ restores $1-\delta$ reliability at $O(1)$ expected step cost $(1-\varepsilon^K)/(1-\varepsilon) \le (1-\varepsilon)^{-1}$ (e.g., lifting $0.9^{20}=12.2\%$ to $99.8\%$ at $1.111\times$ expected steps).
+  \item \textbf{Discrete Gr\"onwall symbolic world-model contraction} (\texttt{world\_\allowbreak model\_\allowbreak gronwall\_\allowbreak rollout\_\allowbreak bound}, \texttt{symbolic\_\allowbreak residual\_\allowbreak horizon\_\allowbreak contraction}): Under Lipschitz dynamics $L > 1$ and one-step model error $\le \delta$, $H$-step rollout error obeys $e_H \le \delta \sum_{k=0}^{H-1} L^k = \delta (L^H - 1)/(L - 1)$, certifying error tolerance $e_{\text{tol}}$ up to horizon $H_{\max}(\delta) = \lfloor\log_L(1 + (L-1)e_{\text{tol}}/\delta)\rfloor$. Compressing one-step error by factor $\kappa > 1$ via equivariant neuro-symbolic law discovery contracts worst-case $H$-step rollout error by $\kappa$ at every $H$ (e.g., for $e_{\text{tol}}/\delta = 5, L = 1.15, \kappa = 10$, $H_{\max}$ expands from $4$ to $15$ steps, $3.75\times$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1)~Simple induction on $t \in \mathbb{N}$ splitting on \texttt{plan\_ready}$(t)$: both branches preserve $h(t) \ge 0 \implies h(t+1) \ge 0$ independently of the delay between ready events.
+(2)~Each subgoal fails only if all $K$ independent attempts fail ($\varepsilon^K$); union bound over $T$ subgoals yields $T\varepsilon^K$ (proved without any axioms in \texttt{EMBODIED\_AGI\_THEOREM.lean}), while truncated geometric expectation gives $(1-\varepsilon^K)/(1-\varepsilon)$.
+(3)~Induction on $H$ proves $e_H \le \delta\sum_{k=0}^{H-1} L^k = \delta(L^H-1)/(L-1)$; solving $\delta(L^H-1)/(L-1) \le e_{\text{tol}}$ yields $H_{\max}(\delta)$, and linearity in $\delta$ gives $\kappa$-fold contraction at every $H$.
+\end{proof}
+\begin{remark}[Multi-Timescale Paging Decoupling]
+Architecturally, Theorem~\ref{thm:egfort_remedies}(1) extends directly to nested multi-timescale hierarchies (fast reactive CBF loop $\to$ medium-rate MPC trajectory tube $\to$ slow NVMe-paged deliberative reasoning): whenever each outer stratum updates asynchronously within the invariant safety tube of the inner stratum, slow specialist paging incurs zero closed-loop safety penalty.
+\end{remark}
+
+% ==============================================================================
+\section{Resource-Bounded Architectural Consistency and Algorithmic/Physical Ceilings}
+\label{sec:limits}
+
+Negative obstructions (Sections~\ref{sec:percolation}--\ref{sec:obstructions}) raise two complementary questions: (i)~are the decoupled architectural requirements mutually consistent inside finite active hardware memory, and (ii)~what absolute logical, information-theoretic, and physical ceilings constrain any computable agent regardless of scale?
+
+\subsection{Constructive Finite-Memory Architectural Consistency}
+
+Over the class $\mathcal{W}_{\text{open}}$ of computable, piecewise-stationary, causally separable, dual-channel grounded worlds, we formalize seven joint design axioms ($\mathcal{A}_1$--$\mathcal{A}_7$) in \texttt{AGI\_\allowbreak EXISTENCE\_\allowbreak THEOREM.lean}: ($\mathcal{A}_1$)~decoupled finite multi-chart atlas (every active chart $\le B_{\text{VRAM}}$) paired with an unbounded write-enabled externally verified memory vault $\mathcal{M}_{\text{L3}}(t)$; ($\mathcal{A}_2$)~safe active causal probing; ($\mathcal{A}_3$)~contractive multi-scale renormalization ($p/q < 1$); ($\mathcal{A}_4$)~zero-FP verification with well-founded MDL-Lyapunov descent; ($\mathcal{A}_5$)~selective drift deprecation immune to white-noise distractors; ($\mathcal{A}_6$)~dual-channel Tarski-stratified physical safety with robust exponential CBF invariance; and ($\mathcal{A}_7$)~recursive bounded-depth epistemic modeling with mixed-strategy minimax resilience.
+
+\begin{theorem}[Architectural Consistency and Necessity; Lean \texttt{AE1--AE5}]
+\label{thm:constructive_witness}
+In pure Lean~4.36.0 Core, using only the constructive axioms \texttt{[propext, Quot.sound]} (zero \texttt{Classical.\allowbreak choice} and zero \texttt{sorryAx}):
+\begin{enumerate}
+  \item \emph{(Necessity.)} Dropping unbounded external memory, multi-chart externalization beyond resident Shannon capacity $8 B_{\text{VRAM}}$, zero-FP verification ($q_{\text{FP}} = 0$), or mixed-strategy randomization strictly violates open-world competence on $\mathcal{W}_{\text{open}}$ (\texttt{AE5}).
+  \item \emph{(Non-vacuous constructive consistency.)} The joint intersection of $\mathcal{A}_1$--$\mathcal{A}_7$ is non-empty and Turing-computable: it is explicitly inhabited by the finite-VRAM workstation model \texttt{regimeIVAGIModel} ($B_{\text{VRAM}} = 48\text{ GB}$, 32 packed 1.60-bpp ternary charts totaling $136\text{ GB}$ / $680\text{B}$ catalog covering $K_{\text{univ}} = 450\text{ Gbit} > 384\text{ Gbit} = 8 B_{\text{VRAM}}$, $R=4$ sub-quadratic recurrence, unbounded SQLite L3 vault, and zero-FP verification; \texttt{AE4}).
+\end{enumerate}
+\end{theorem}
+\begin{remark}[Scope Boundary on Optimization]
+Theorem~\ref{thm:constructive_witness} proves \emph{formal architectural consistency and Turing computability} (Tier~A), analogous to showing that a target hypothesis class and control architecture admit a non-empty feasible realization without internal contradiction. It does \emph{not} prove that stochastic gradient descent converges to optimal multimodal weights from finite training data (Tier~C), which remains an open empirical optimization problem.
+\end{remark}
+
+\subsection{Logical, Algorithmic, and Physical Upper Bounds on Reflective Agents}
+
+\begin{theorem}[Formal and Physical Upper Bounds on Any Reflective Computable Agent; Lean \texttt{ASI-I1--I7}, \texttt{D2} \& SymPy S-III--IV]
+\label{thm:physical_logical_ceilings}
+Every logically consistent, physically realized learning agent is unconditionally constrained by the following seven bounds:
+\begin{enumerate}
+  \item \textbf{Cantor--Turing undecidability (\texttt{ASI-I1}):} For any evaluator $\mathrm{eval}: \mathrm{Code} \to \mathrm{Code} \to \mathrm{Bool}$, $\neg\exists d,\,\forall x,\,\mathrm{eval}\,d\,x = \neg(\mathrm{eval}\,x\,x)$ \citep{turing1936computable}.
+  \item \textbf{Zero-axiom Tarski self-certification undefinability (\texttt{ASI-I2}):} In any reflective agent admitting a diagonal liar code $L$ ($\mathrm{Eval}\,L \leftrightarrow \neg\mathrm{SelfCert}\,L$), $\neg(\forall c,\,\mathrm{SelfCert}\,c \leftrightarrow \mathrm{Eval}\,c)$ \citep{godel1931,tarski1936truth}. No consistent agent can internally certify its own universal semantic soundness or alignment preservation without external stratified grounding.
+  \item \textbf{Reflexive peer minimax bound (\texttt{ASI-I3}):} Every deterministic strategy $\mathrm{strat}: S \to \mathrm{Bool}$ admits an adversary achieving 100\% mismatch ($\mathrm{opp}(s) = \neg\mathrm{strat}(s)$), imposing mixed-strategy minimax error $\ge 1/2$.
+  \item \textbf{Active causal-probe query floor (\texttt{ASI-I5}):} Because $m$ binary interventions generate at most $2^m$ distinct outcome histories (\texttt{encodeBits\_injective}), distinguishing $|H_0|$ rival causal hypotheses requires at least $m \ge \lceil\log_2|H_0|\rceil$ physical interventions.
+  \item \textbf{Constructive quantitative Kolmogorov incompressibility (\texttt{EmergenceDeep.D2}):} For every $n,k \in \mathbb{N}$ and every decoder $\mathrm{dec}: \mathrm{Fin}(2^{n-k}) \to \mathrm{Fin}(2^n)$, the set of incompressible $n$-bit states outside $\mathrm{Im}(\mathrm{dec})$ has cardinality at least $2^n - 2^{n-k}$ (proved constructively over duplicate-free \texttt{List.finRange} in Lean~4; \citealp{kolmogorov1965three,li2019kolmogorov}).
+  \item \textbf{Bekenstein--Landauer--Bremermann ceilings (SymPy S-III \& \texttt{ASI-I4, I7}):} Any enclosed system of mass $m$ and radius $R$ obeys finite entropy $I_{\text{Bek}} = \frac{2\pi R m c}{\hbar\ln 2}$ \citep{bekenstein1981universal}, quantum operation rate $\nu_{\text{Brem}} = \frac{2mc^2}{\pi\hbar}$ \citep{margolus1998maximum,lloyd2000ultimate}, and Landauer irreversible erasure cost $E_L = k_B T \ln 2$ \citep{landauer1961irreversibility}. For $m=1.4\text{ kg}, R=0.08\text{ m}$ at $T=300\text{ K}$, $I_{\text{Bek}} = 2.886\times 10^{42}\text{ bits}$ and $\nu_{\text{Brem}} = 7.596\times 10^{50}\text{ ops/s}$—leaving $>30$ orders of magnitude of physical headroom above biological cortical capacity ($\sim 10^{11}$--$10^{12}\text{ bits}$, $\sim 10^{16}\text{ ops/s}$; \citealp{herculano2009human}), while prohibiting unbounded state capacity.
+  \item \textbf{Bounded self-improvement dynamics, light-cone $O(t^4)$ ceiling, and Lyapunov horizon (SymPy S-IV):} Coupling super-linear self-improvement $\dot{I} = \gamma I^\beta$ ($\beta > 1$) to any finite physical ceiling $I_{\max}$ via $\dot{I} = \gamma I^\beta(1 - I/I_{\max})$ creates an asymptotically stable fixed point at $I_{\max}$ with negative Jacobian eigenvalue $-\gamma I_{\max}^{\beta-1} < 0$, eliminating finite-time blow-up. Even expanding at light speed $c$ into uniform energy density $\rho_E$, cumulative quantum operations satisfy $\mathcal{N}_{\text{ops}}(t) \le \int_0^t \frac{2}{\pi\hbar}\cdot\frac{4}{3}\pi\rho_E c^3\tau^3\,d\tau = \frac{2\rho_E c^3}{3\hbar} t^4 < \infty$. In chaotic systems with maximal Lyapunov exponent $\lambda_{\max} > 0$ \citep{lorenz1963}, forecast horizon scales logarithmically with measurement precision: $T_{\text{Lyap}} = \lambda_{\max}^{-1}\ln(\Delta_{\text{tol}}/\delta_0)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Full step-by-step proofs of Parts~(1)--(7) appear in Appendix~\ref{app:proofs} and are mechanized in \texttt{ASI\_\allowbreak DICHOTOMY\_\allowbreak THEOREM.\allowbreak lean}, \texttt{EMERGENCE\_\allowbreak DEEP\_\allowbreak THEOREMS.\allowbreak lean}, and SymPy Suites~S-III--S-IV. Notice in particular that Parts~(6)--(7) remain valid even under fault-tolerant quantum computing (which preserves decidability classes and respects Holevo/Bekenstein entropy and the quantum Margolus--Levitin rate limit) and reversible adiabatic logic (since the quantum speed limit and light-cone $O(t^4)$ bound hold independently of Landauer heat dissipation).
+\end{proof}
+
+\begin{remark}[Elementary Admissibility Headroom vs.\ Omniscience]
+Part~(6) of Theorem~\ref{thm:physical_logical_ceilings} shows immediately that finite physical budgets leave $>30$ orders of magnitude of headroom above biological human ceilings (formally recorded as an elementary coordinatewise headroom proposition in \texttt{ASI\_DICHOTOMY\_THEOREM.lean}), meaning bounded agents surpassing human ceilings on finite cognitive metrics are physically admissible. Conversely, Parts~(1)--(7) prove that omniscient, internally self-certifying, zero-probe, or finite-time singular agents are mathematically and physically impossible.
+\end{remark}
+
+% ==============================================================================
+\section{Small-Sample Statistical Evaluation on Public Scaling Series (0.5B--671B)}
+\label{sec:public_stats}
+
+To evaluate Theorems~\ref{thm:finite_h_percolation} and~\ref{thm:ver_shift} outside our local hardware envelope, we analyzed \textbf{14 published open-weight scaling series across four independent frontier labs} spanning three orders of magnitude ($0.5\text{B}$--$671\text{B}$): (i)~Alibaba Qwen2.5-Instruct ($0.5, 1.5, 3, 7, 14, 32, 72\text{B}$, $n=7$; \citealp{qwen252024}) on GSM8K, MATH, and HumanEval; (ii)~RL-verified DeepSeek-R1 ($1.5, 7, 8, 14, 32, 70, 671\text{B}$, $n=7$; \citealp{deepseekr12025}) on MATH-500, GPQA-Diamond, AIME~2024, and LiveCodeBench, compared with non-RL DeepSeek-V3 ($671\text{B}$; \citealp{deepseekv32024}); (iii)~Meta Llama-3.1/3.2 Instruct ($1, 3, 8, 70, 405\text{B}$, $n=5$; \citealp{grattafiori2024llama3}) on GSM8K, MATH, and MMLU; and (iv)~Google Gemma-3 IT ($1, 4, 12, 27\text{B}$, $n=4$, uniform 0-shot Table~18; \citealp{gemmateam2025gemma3}) on GSM8K, MATH, HumanEval, and MMLU-Pro.
+
+\subsection{Small-Sample Model Selection Protocol ($\mathrm{AIC}_c$ and Exact LOOCV)}
+Because released open-weight model ladders contain $n \in \{4, 5, 7\}$ checkpoints, standard asymptotic $\mathrm{AIC}$ is anti-conservative ($n/p < 40$; \citealp{burnham2002model}). We therefore evaluate four competing functional forms using both \textbf{small-sample corrected $\mathrm{AIC}_c = n\ln(\mathrm{RSS}/n) + 2p + \frac{2p(p+1)}{n-p-1}$} (valid for $p=2$ across all 14 series $n \ge 4$, and for $p=3$ across the 10 series with $n \ge 5$) and \textbf{exact Leave-One-Out Cross-Validation (LOOCV) RMSE} (refitting each model from scratch on $n-1$ points and predicting the held-out scale across all 14 series):
+\begin{enumerate}
+  \item \textbf{Gompertz-2p} ($p=2$, $P_{\text{ceil}}=1$ fixed): $P(N) = \exp(-c N^{-\alpha})$ — matching Linear-$\log N$'s exact parameter count.
+  \item \textbf{Gompertz-3p} ($p=3$, noise-floor saturation): $P(N) = P_{\text{ceil}} \exp(-c N^{-\alpha})$.
+  \item \textbf{Linear-$\log N$} ($p=2$): $P(N) = a + b \log_{10} N$.
+  \item \textbf{Logistic-3p} ($p=3$, phenomenological sigmoid): $P(N) = P_{\text{ceil}} / (1 + e^{-k(\log_{10} N - x_0)})$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Small-sample $\mathrm{AIC}_c$ and exact Leave-One-Out Cross-Validation (LOOCV) RMSE (percentage points) across 14 public open-weight scaling series from four independent labs ($0.5\text{B}\text{--}671\text{B}$). Negative $\Delta\mathrm{AIC}_c$ favors Gompertz over Linear-$\log N$.}
+\label{tab:jmlr_public_loocv}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xccccccccc}
+\toprule
+\textbf{Series ($n$)} & \textbf{$\hat{N}_c$ (B) [95\% CI]} & \textbf{Rng} & \textbf{Lin} & \textbf{G2} & \textbf{G3} & \textbf{Log3} & \textbf{$\Delta\mathrm{AIC}_c^{\text{G2}}$} & \textbf{$\Delta\mathrm{AIC}_c^{\text{G3}}$} & \textbf{$R^2_{\text{G3}}$} \\
+\midrule
+Qwen2.5 GSM8K (7) & $0.33\;[0.30, 0.36]$ & Y & 11.03 & \textbf{2.00} & 7.29 & 4.30 & $-21.74$ & $-18.94$ & 0.995 \\
+Qwen2.5 MATH (7) & $0.46\;[0.44, 0.49]$ & Y & 9.94 & 5.01 & 2.53 & \textbf{0.87} & $-9.52$ & $-21.30$ & 0.998 \\
+Qwen2.5 HumanEval (7) & $0.47\;[0.42, 0.50]$ & Y & 12.82 & 7.57 & 5.36 & \textbf{2.69} & $-9.53$ & $-15.91$ & 0.992 \\
+R1 MATH-500* (7) & $0.03\;[0.00, 0.16]$ & N* & 3.03 & \textbf{2.09} & 2.19 & 2.19 & $-6.01$ & $-0.10$ & 0.909 \\
+R1 GPQA-Diamond (7) & $0.98\;[0.72, 1.25]$ & Y & 7.91 & 5.14 & 4.35 & \textbf{2.83} & $-3.84$ & $-6.43$ & 0.982 \\
+R1 AIME 2024 (7) & $1.62\;[1.09, 2.29]$ & Y & 12.89 & 9.07 & 10.66 & \textbf{8.44} & $-4.28$ & $-2.71$ & 0.941 \\
+R1 LiveCodeBench (7) & $2.60\;[2.02, 3.27]$ & Y & 12.14 & 9.13 & 5.98 & \textbf{4.31} & $-2.08$ & $-6.48$ & 0.974 \\
+\midrule
+Llama-3 GSM8K (5) & $0.76\;[0.67, 0.85]$ & Y & 16.34 & 10.79 & \textbf{10.20} & 10.87 & $-11.88$ & $+3.66^\dagger$ & 0.990 \\
+Llama-3 MATH (5) & $0.79\;[0.57, 1.16]$ & Y & 7.57 & 5.47 & \textbf{5.15} & 5.64 & $-2.69$ & $+13.15^\dagger$ & 0.985 \\
+Llama-3 MMLU* (5) & $0.32\;[0.25, 0.39]$ & N* & 7.31 & 2.75 & \textbf{2.33} & 2.50 & $-8.78$ & $+7.38^\dagger$ & 0.995 \\
+\midrule
+Gemma-3 GSM8K* (4) & $0.50\;[0.49, 0.51]$ & N* & 12.38 & 7.94 & \textbf{3.21} & 4.06 & $-11.38$ & ---$^\dagger$ & 1.000 \\
+Gemma-3 MATH (4) & $0.60\;[0.56, 0.64]$ & Y & 11.15 & 6.17 & \textbf{6.13} & 6.99 & $-7.76$ & ---$^\dagger$ & 0.998 \\
+Gemma-3 HumanEval (4) & $0.78\;[0.73, 0.83]$ & Y & 12.21 & \textbf{4.12} & 14.92 & 8.57 & $-9.31$ & ---$^\dagger$ & 0.998 \\
+Gemma-3 MMLU-Pro (4) & $1.91\;[1.89, 1.94]$ & Y & 8.35 & 5.98 & \textbf{0.86} & 2.37 & $-2.22$ & ---$^\dagger$ & 1.000 \\
+\midrule
+\textbf{4-Lab Mean / Wins} & --- & \textbf{11/14} & \textbf{10.36} & \textbf{5.95} & \textbf{5.80} & \textbf{4.76} & \textbf{14/14 G2} & \textbf{7/10 G3} & \textbf{0.983} \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize Columns Lin, G2, G3, Log3 report exact LOOCV RMSE (pp; lower is better). *Left-censored ($\hat{N}_c < 0.5 N_{\min}$) excluded from in-range horizon-shift ratios. $^\dagger$At $n=5$, $\mathrm{AIC}_c$ imposes a $+14.0$ small-sample penalty for $p=3$ vs.\ $p=2$ (and is undefined at $n=4$), making equal-parameter G2 vs.\ Lin the exact apples-to-apples $\mathrm{AIC}_c$ comparison across all 14 series ($14/14$ wins, $p=6.10\times 10^{-5}$).}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_jmlr_1_percolation_and_loocv.png}
+  \caption{\textbf{Exact finite-$H$ compositional percolation and 4-lab public small-sample LOOCV model comparison.} \textbf{(a)} Unapproximated finite-$H$ open-loop curves $P_{\text{open}}(N;H) = (1 - aN^{-\alpha})^H$ ($\alpha=0.34$) marking exact inflections $N_c(H) = (aH)^{1/\alpha}$, contrasted with Theorem~\ref{thm:ver_shift} verified $H=80$ trajectories under sound ($q=10^{-3}$) versus unsound ($q=0.15$) verification. \textbf{(b)} Out-of-sample LOOCV RMSE across all 14 public open-weight scaling series from four independent labs (Qwen2.5, DeepSeek-R1, Meta Llama-3.1/3.2, Google Gemma-3; $0.5\text{B}\text{--}671\text{B}$).}
+  \label{fig:jmlr1}
+\end{figure}
+
+\subsection{Key Statistical Findings and Honest Diagnostics}
+Four conclusions follow directly from Table~\ref{tab:jmlr_public_loocv} and Figure~\ref{fig:jmlr1}b:
+\begin{enumerate}
+  \item \textbf{Decisive 4-lab rejection of linear-$\log N$ under equal-parameter $\mathrm{AIC}_c$, Akaike weights, sign test, and exact LOOCV:} Across all \textbf{14 series from four independent labs}, equal-parameter Gompertz-2p (mean LOOCV $5.95\text{ pp}$) strictly outperforms Linear-$\log N$ ($10.36\text{ pp}$) on \textbf{14/14 series} under both $\mathrm{AIC}_c$ and exact out-of-sample LOOCV (exact non-parametric sign test \textbf{one-sided $p = 2^{-14} = 6.10\times 10^{-5}$, two-sided $p = 1.22\times 10^{-4}$}; pairwise $\mathrm{AIC}_c$ Akaike weights $w_{\text{G2}} \in [0.739, 1.000]$, median $0.984$; \citealp{burnham2002model}). Three-parameter Gompertz-3p achieves $5.80\text{ pp}$ mean LOOCV (beating Linear-$\log N$ on $13/14$ series, $p = 9.16\times 10^{-4}$, mean $R^2 = 0.983$) and beats Linear-$\log N$ on $7/7$ series with $n=7$ under $\mathrm{AIC}_c$ (whereas at $n=5$, the $+14.0$ $\mathrm{AIC}_c$ tax penalizes $p=3$ even though Gompertz-3p wins LOOCV on $3/3$ Llama-3 series).
+  \item \textbf{Mechanistic Laplace duality explaining Gompertz-3p vs.\ Logistic-3p parity:} Across all 14 series, Gompertz-3p and Logistic-3p exhibit a striking cross-lab split: Logistic-3p achieves slightly lower pooled LOOCV ($4.76\text{ pp}$ vs.\ $5.80\text{ pp}$ due to lower left-tail leverage on Qwen2.5/R1), whereas \textbf{Gompertz-3p strictly outperforms Logistic-3p in exact LOOCV on 6/7 Meta Llama-3 and Google Gemma-3 series} (including $3/3$ Llama-3 and $3/4$ Gemma-3). Crucially, our theory explains both regimes directly: Theorem~\ref{thm:finite_h_percolation} models tasks of homogeneous horizon $H$, whereas heterogeneous benchmark suites average over varying reasoning depths $H$. Integrating $P_{\text{Gomp}}(N \mid H) = \exp(-a H N^{-\alpha})$ over a Gamma horizon distribution $H \sim \mathrm{Gamma}(\kappa, \theta)$ yields the exact closed-form Laplace mixture (verified with zero symbolic residual in SymPy~1.14.0):
+  \[
+    \bar{P}(N) \;=\; \mathbb{E}_H\!\left[\exp(-a H N^{-\alpha})\right] \;=\; \left(1 + \theta a N^{-\alpha}\right)^{-\kappa},
+  \]
+  which for exponential horizon heterogeneity ($\kappa = 1$) reduces identically to the standard log-logistic sigmoid $P_{\text{ceil}} / \big(1 + \exp(-k(\log_{10} N - x_0))\big)$ with slope $k = \alpha\ln 10$ and midpoint $x_0 = \log_{10}((\theta a)^{1/\alpha})$. Thus, fixed-horizon Gompertz percolation and aggregate-benchmark log-logistic saturation are exact mathematical duals of the same compositional mechanism.
+  \item \textbf{In-range rightward horizon shifts across four labs (excluding left-censored extrapolation):} Restricting strictly to in-range checkpoints ($11/14$ series; excluding left-censored R1 MATH-500, Llama-3 MMLU, and borderline Gemma-3 GSM8K), 1,000-resample bootstrap 95\% CIs on pairwise $\hat{N}_c$ ratios confirm consistent rightward shifts on harder multi-step tasks across labs: Qwen2.5 MATH / GSM8K $= 1.40\times$ ($[1.24, 1.59]$), Qwen2.5 HumanEval / GSM8K $= 1.42\times$ ($[1.22, 1.63]$), R1 AIME~2024 / GPQA-Diamond $= 1.65\times$ ($[1.05, 2.64]$), R1 LiveCodeBench / AIME~2024 $= 1.60\times$ ($[1.02, 2.50]$), R1 LiveCodeBench / GPQA-Diamond $= 2.65\times$ ($[1.85, 3.92]$), Gemma-3 HumanEval / MATH $= 1.30\times$, and Gemma-3 MMLU-Pro / MATH $= 3.18\times$ (MMLU-Pro / GSM8K $= 3.83\times$, CI $[3.75, 3.92]$).
+  \item \textbf{Direct frontier verification phase shift:} Contrasting RL-verified DeepSeek-R1 checkpoints directly against non-RL DeepSeek-V3-671B on AIME~2024 ($39.2\%$) and LiveCodeBench ($36.2\%$), both R1-Distill-14B ($69.7\%$, $53.1\%$) and R1-Distill-7B ($55.5\%$, $37.6\%$) strictly surpass non-RL V3-671B at \textbf{$47.9\times$ and $95.9\times$ fewer parameters}, directly corroborating Theorem~\ref{thm:ver_shift}.
+\end{enumerate}
+
+% ==============================================================================
+\section{Empirical Validation of Cloud Obstructions and Single-GPU Prototype}
+\label{sec:local_exp}
+
+\subsection{Live Cloud TLS Probes and 10,000-Trial Stochastic CBF Audit}
+To test Theorem~\ref{thm:cbf_delay} against operational cloud infrastructure, we executed 45 live HTTPS port-443 TCP+TLS handshakes ($n=15$ per gateway) to \texttt{api.openai.com} (median $37.0\text{ ms}$, p95 $85.1\text{ ms}$), \texttt{api.anthropic.com} (median $43.4\text{ ms}$, p95 $50.8\text{ ms}$), and \texttt{generativelanguage.\allowbreak googleapis.com} (median $65.5\text{ ms}$, p95 $227.6\text{ ms}$), yielding a pooled zero-inference transport median of $44.7\text{ ms}$ (p95 $181.0\text{ ms}$). Feeding these latencies into a 10,000-trial Monte Carlo audit (seed 2026) on our audited 2-DOF manipulator clearance $h_0 \sim \mathrm{Uniform}[45, 55]\text{ mm}$ (Table~\ref{tab:jmlr_rtt_mc}, Figure~\ref{fig:jmlr2}b) confirms that local RTX~4080 control ($\tau \sim \mathcal{N}(5, 1)\text{ ms}$) maintains \textbf{$0.00\%$ breach} (95\% Clopper--Pearson CI $[0.00\%, 0.04\%]$), whereas even zero-inference cloud transport breaches $10.98\%$ at $d_{\max}=0.5\text{ m/s}$ ($34.42\%$ at $1.0\text{ m/s}$), and fast ($+250\text{ ms}$ median inference) or reasoning ($+750\text{ ms}$) cloud APIs breach \textbf{$99.99\%$--$100.0\%$}.
+
+\begin{table}[t]
+\centering
+\caption{10,000-trial stochastic delayed-CBF breach audit using 45 live HTTPS port-443 TCP+TLS probes to commercial cloud gateways ($h_0 \sim \mathrm{Uniform}[45, 55]\text{ mm}$).}
+\label{tab:jmlr_rtt_mc}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xrrrrr}
+\toprule
+\textbf{Control Loop Regime} & \textbf{Med $\tau$} & \textbf{p95 $\tau$} & \textbf{$d=0.5$} & \textbf{$d=1.0$} & \textbf{95\% CP CI ($d=0.5$)} \\
+\midrule
+Local RTX~4080 Fast CBF & 5.0\,ms & 6.7\,ms & \textbf{0.00\%} & \textbf{0.00\%} & $[0.00\%, 0.04\%]$ \\
+Cloud TLS Transport Only & 44.7\,ms & 182.4\,ms & 10.98\% & 34.42\% & $[10.37\%, 11.61\%]$ \\
+Cloud Fast API (+250\,ms) & 306.7\,ms & 528.4\,ms & \textbf{99.99\%} & \textbf{100.00\%} & $[99.94\%, 100.0\%]$ \\
+Cloud Reasoning (+750\,ms) & 809.6\,ms & 1501.2\,ms & \textbf{100.00\%} & \textbf{100.00\%} & $[99.96\%, 100.0\%]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_jmlr_2_condorcet_and_cbf.png}
+  \caption{\textbf{General odd-$K$ correlated Condorcet floor and live-RTT stochastic delayed-CBF outage.} \textbf{(a)} Majority false-positive survival versus odd committee size $K=2m+1$ at $q=0.15$ across correlation levels $\rho \in \{0, 0.05, 0.25, 1.0\}$, demonstrating Theorem~\ref{thm:odd_k_condorcet}'s irreducible floor $\rho q$ versus exponential independent decay. \textbf{(b)} 10,000-trial CBF breach probability versus uncompensated drift $d_{\max}$ calibrated to live HTTPS cloud gateway probes.}
+  \label{fig:jmlr2}
+\end{figure}
+
+\subsection{Single-GPU Multi-Chart Scaling (41.47B to 110.4B Catalog), 3D MuJoCo CBF, EFBL-SR, and 89-Lemma Lean 4 Vault (Milestones A--AF)}
+To evaluate our decoupled architectural mechanisms on real hardware under a strict $11.0\text{ GiB}$ active VRAM cap (single laptop NVIDIA RTX~4080, 12\,GB), we implemented deterministic NVMe chart-local paging with full CUDA cache eviction ($\le 0.0087\text{ GiB}$ residual) and single-copy direct reads (eliminating OS \texttt{mmap} RAM double-counting in Milestones~AC--AF). In Milestones~A--I, our 6-chart atlas totaled \textbf{41.474B parameters} ($77.31\text{ GiB}$ raw BF16, $\le 10.29\text{ GiB}$ peak reserved VRAM) across \texttt{whisper-small} (0.244B), \texttt{Qwen2.5-VL-3B} (3.75B), \texttt{Qwen2.5-7B} (7.61B), \texttt{R1-Qwen3-8B} (8.19B), \texttt{Prover-V2-7B} (6.91B), and \texttt{Qwen3-14B} (14.77B) \citep{dettmers2023qlora,radford2023whisper,qwen25vl2025,qwen32025,deepseekproverv22025}. In Milestones~O--AF (and Milestone~M), we scaled the paged specialist catalog to \textbf{Atlas~v3 (110.4B total 6-chart catalog: 110.4B visited in one atomic session in M-M at $9.16\text{ GiB}$ peak VRAM; 83.0B visited in M-O/P2A at $9.14\text{ GiB}$)} strictly inside $\le 11.0\text{ GiB}$ VRAM (zero OOM recoveries, zero VRAM breaches). Key audited results (exact Clopper--Pearson 95\% CIs and Fisher tests; \citealp{clopper1934,fisher1922}) include:
+\begin{itemize}
+  \item \textbf{Local scaling and autonomous Lean~4.36.0 L3 vault growth (2 $\to$ 89 lemmas):} Four-point local scaling ($1.54\text{B}\!\to\!14.77\text{B}$) climbed from $12/16$ to $16/16$ ($100\%$) on 1--4th-order NL Theory of Mind and $0/8$ to $7/8$ ($8/8$ live failover union) on scientific coding. In zero-import Lean~4.36.0 Core, specialist 6.91B \texttt{Prover-V2-7B} beat 14.77B \texttt{Qwen3-14B} zero-curriculum ($6/8$ vs.\ $4/8$), while cold-reopened SQLite L3 lemma bootstrapping scaled monotonically across Milestones~D--AF from $2$ foundational lemmas (M-D3) to $25$ (M-O), $27$ (M-P), $75$ (M-AC), $83$ (M-AE, $3/3$ binary search tree proofs), and \textbf{89 verified zero-import Lean~4 lemmas} in Milestone~AF ($3/3$ TreeSort proofs, zero \texttt{sorryAx}).
+  \item \textbf{3D MuJoCo pure-RGB 50\,Hz CBF and articulated control (Milestones~O--AF):} Extending our 2-DOF manipulator ($120/120$ safe reach under $2.4\times$ mass drift; raw-RGB vision safety $2/8 \to 8/8$, Fisher $p = 0.0035$) to full 3D MuJoCo 500\,Hz physics with 50\,Hz pure-RGB hazard/inter-arm estimation (\texttt{zero\_mocap\_hazard\_reads=true}, $5.0\times$ weight drift), pooling across the five full-suite 3D milestones (O1, P1, X1, AC1, AE1) yields \textbf{$0/10$ ($0.0\%$) without CBF versus $10/10$ ($100.0\%$) with pure-RGB CBF} (one-sided Fisher exact $p = 5.41\times 10^{-6}$; e.g., Milestone~X1 achieved $+72.9\text{ mm}$ minimum inter-arm clearance at zero collisions; Milestone~AE1 enforced articulated joint limits at $2/2$). Including Milestone~AF1 non-prehensile drawer probing ($1/2$ initial vs.\ $0/2$ no-CBF, pooled $11/12$ vs.\ $0/12$, $p = 4.81\times 10^{-6}$; and $2/2$ canonical with $12/12$ zero hazard, joint-limit, and table contacts across multi-seed patch runs, $p = 3.70\times 10^{-7}$) confirms Theorem~\ref{thm:cbf_delay} and Theorem~\ref{thm:egfort_remedies}(1) in high-DOF contact dynamics.
+  \item \textbf{Active causal probing and EFBL-SR 3D symbolic discovery:} On Sector~A causal ID, passive inference scored $5/60$ ($8.3\%$) vs.\ $59/60$ ($98.3\%$, CI $[91.1\%, 100.0\%]$, $p = 4.43\times 10^{-27}$) for Active Safe Galileo probing, while zero-template GP with Galileo QBC cracked \texttt{tanh\_saturation} ($R^2 = 1.0000$ vs.\ $0.9951$ random control; \citealp{cranmer2023pysr}). To break cold-start 3D coupled vector discovery walls where monolithic LLMs stalled at OOD $R^2 = +0.510$ (and cubic polynomial baselines scored $0/3$), \emph{Equivariant Fiber-Bundle Law Discovery (EFBL-SR)} factorizes any 3D acceleration field into orthogonal velocity-gauge symmetric/antisymmetric parts ($\mathbf{J}_v = \mathbf{D}_{\text{sym}} + \mathbf{A}_{\text{skew}}$ with $\mathbf{v}\cdot(\mathbf{A}_{\text{skew}}\mathbf{v}) \equiv 0$), a 1D radial envelope $\Phi(r)$, and a spatial tensor—collapsing multiplicative search $K_v K_r K_a \to K_v + K_r + K_a$, lifting cold-start anisotropic swirl OOD $R^2$ from $+0.510$ to \textbf{$+0.999995$}, and passing $3/3$ neuro-symbolic 3D laws in Milestone~AE3 and $2/3$ exact canonical forms in Milestone~AF3 (vs.\ $0/3$ Poly3).
+\end{itemize}
+
+\subsection{Two-Sided Autonomous Verification: From 37.5\% to 100\% Cold-OOD Recall at 0/429 False Positives ($q_{\text{FP}} \le 0.856\%$)}
+We tested Two-Sided Dual-Filtered Autonomous Verification—requiring $\ge 2/3$ heterogeneous chart consensus plus $\ge 4/5$ arity-deduplicated non-constant stub kills in AST-filtered isolated \texttt{python -I} sandboxes with zero human per-task tests—across in-suite runs (Milestones~F--H) and blind cold-OOD evaluation on 8 unseen scientific domains (\texttt{EVOLUTION\_OOD\_M\_I}: finite-field RREF, convex hull metrics, polynomial algebra, Bellman--Ford, symplectic Kepler Verlet, DP edit distance, QR least squares, and 0--1 knapsack).
+
+\begin{table}[t]
+\centering
+\caption{Complete 9-milestone autonomous verification progression from in-suite (M-F--H) through blind cold-OOD scaling (M-I at 41.47B through M-J/L/M/O/P2A up to 83.0B paged / 110.4B catalog). Every row sums exactly to the 9-milestone totals ($135/135$ buggy pruned, $429/429$ surviving zero-FP checks).}
+\label{tab:jmlr_ver_ladder}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.65cm}cccc>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tier / Milestone} & \textbf{Buggy Pruned} & \textbf{Surv.\ 0-FP} & \textbf{Mutant Recall} & \textbf{Catalog} & \textbf{Diagnostic Finding} \\
+\midrule
+T2: M-E1 1-Sided Filter & 0\% & 1/8 tasks & 1/8 (12.5\%) & 41.47B & Non-vacuous, unsound ($7/8$ FP; excluded from streak) \\
+\midrule
+1. M-F 2-Sided Zero-Shot & 8/8 (100\%) & 32/32 (100\%) & 5/8 (62.5\%) & 41.47B & In-suite; exposes $\rho$ \& arity walls \\
+2. M-G Condorcet + Dedup & 17/17 (100\%) & 29/29 (100\%) & 5/8 (62.5\%) & 41.47B & In-suite; first zero-human gate ($2/5\to 4/5$) \\
+3. M-H Self-Hardening & 28/28 (100\%) & 48/48 (100\%) & 8/8 (100\%)* & 41.47B & *In-suite co-evolved ceiling \\
+4. M-I Cold Blind OOD & 22/22 (100\%) & 32/32 (100\%) & 3/8 (37.5\%) & 41.47B & SHA-256 frozen; 7B/8B $p<1/2$ wall \\
+5. M-J Cold OOD ($K=5$) & 16/16 (100\%) & 52/52 (100\%) & 5/8 (62.5\%) & 41.47B & 5-chart Condorcet jury lift ($+25$\,pp) \\
+6. M-L (patch) 4-Family$^\dagger$ & 24/24 (100\%) & 36/36 (100\%) & 6/8 (75.0\%) & 57.0B & Cross-family 4-chart OOD lift ($+12.5$\,pp) \\
+7. M-M Cross-Lab v3 & 6/6 (100\%) & 69/69 (100\%) & 7/8 (87.5\%) & 110.4B & All 6 v3 charts visited ($9.16$\,GiB VRAM) \\
+8. M-O Cold OOD Gen.\ R2 & 8/8 (100\%) & 60/60 (100\%) & 7/8 (87.5\%) & 110.4B & Domain-general R2 + 83B paged \\
+9. \textbf{M-P2A Cold OOD} & \textbf{6/6 (100\%)} & \textbf{71/71 (100\%)} & \textbf{8/8 (100\%)} & \textbf{110.4B} & \textbf{Strict $\ge 4/5$ stubs; 0\% FP ($\le 9.14$\,GiB)} \\
+\midrule
+\textbf{9-Mile.\ Exact Sum} & \textbf{135/135 (100\%)} & \textbf{429/429 (100\%)} & \textbf{3/8 $\to$ 8/8} & --- & \textbf{Check 95\% CP $\le 0.856\%$; cluster 0/72 $\le 4.99\%$} \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize $^\dagger$Initial unpatched M-L run hit a parser/timeout fault ($3/3$ buggy pruned, $0/0$ surviving, $0\%$ FP) before M-L (patch) restored full execution. Exact sum across rows 1--9: $8+17+28+22+16+24+6+8+6=135$ buggy pruned and $32+29+48+32+52+36+69+60+71=429$ surviving zero-FP checks.}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/fig_jmlr_3_cold_ood_and_votes.png}
+  \caption{\textbf{Cold blind OOD recall scaling and 9-milestone zero-FP upper bound.} \textbf{(a)} Scaling active paged voters from 41.47B (M-I) to 83.0B visited / 110.4B catalog (M-O, M-P2A) lifts cold-OOD subtle-mutant recall from $37.5\%$ ($3/8$) to $87.5\%$ ($7/8$) and $100.0\%$ ($8/8$) while holding surviving false positives at strictly $0.0\%$. \textbf{(b)} Across nine consecutive milestones (F--P2A), $429/429$ zero-FP surviving checks push the exact 95\% Clopper--Pearson upper bound ($q_{\text{FP}} \le 0.856\%$) strictly below Theorem~\ref{thm:o3}'s $H=80$ soundness cliff ($0.957\%$).}
+  \label{fig:jmlr3}
+\end{figure}
+
+Table~\ref{tab:jmlr_ver_ladder} and Figure~\ref{fig:jmlr3} establish a complete empirical verification arc:
+\begin{enumerate}
+  \item \textbf{696-ballot heterogeneity correlation audit:} Across Milestones~G--I, mean single-chart buggy FP is $2.99\%$ (\texttt{14B}: $1.49\%$, \texttt{8B}: $5.97\%$, \texttt{7B}: $1.49\%$) with negative pairwise error correlation $\bar{\hat{\rho}}_{\text{buggy}} = -0.0257$ (\texttt{14B--8B}: $-0.031$, \texttt{14B--7B}: $-0.015$, \texttt{8B--7B}: $-0.031$). Consistent with Theorem~\ref{thm:odd_k_condorcet}, heterogeneous voting collapses dual-filter FP to $0/75$ across M-F--I ($p = 1.08\times 10^{-44}$) and $0/135$ across the 9-milestone streak M-F--P2A.
+  \item \textbf{Separating voter-capacity scaling from prompt hardening (3/8 $\to$ 7/8 $\to$ 8/8):} Freezing prompts byte-identically on 8 unseen domains at 41.47B (Milestone~I) preserved $22/22$ buggy pruning, $32/32$ zero-FP checks, and $4/4$ live bidirectional gains at $0/5$ false rollbacks (plus static AST interception of \texttt{import sys} on \texttt{ood\_04}), while exposing competence-limited recall ($3/8 = 37.5\%$, CI $[8.5\%, 75.5\%]$; clean $0/0$ abstention on \texttt{ood\_07\_qr} under $p < 1/2$). Crucially, the Milestone~I recall ceiling ($3/8$) could not be lifted by prompt hardening alone at 41.47B because 7B/8B voters failed to synthesize valid candidate decompositions on harder unseen tasks. Scaling committee size and heterogeneous voter capacity across Milestones~M-J ($K=5$, $5/8$), M-L-patch (4-family 57.0B, $6/8$), and M-M (cross-lab 110.4B Atlas~v3, $7/8 = 87.5\%$) lifted cold-OOD recall monotonically from $3/8 \to 7/8$ ($+50.0\text{ pp}$) \emph{prior} to Milestone~O's domain-general R2 prompt, after which strict $\ge 4/5$ stub hardening on 83.0B paged Atlas~v3 voters completed the lift to \textbf{$8/8$ ($100.0\%$, CI $[63.1\%, 100.0\%]$, M-P2A, $71/71$ zero-FP)}—directly validating Theorem~\ref{thm:odd_k_condorcet}'s competence threshold.
+  \item \textbf{Crossing below Theorem~\ref{thm:o3}'s $H=80$ soundness cliff (with cluster-level sensitivity):} Across all nine consecutive milestones (M-F--P2A, Table~\ref{tab:jmlr_ver_ladder}), $135/135$ ($100.0\%$, CI $[97.3\%, 100.0\%]$) buggy checks were pruned and $429/429$ ($100.0\%$, CI $[99.144\%, 100.0\%]$) surviving checks passed with zero false positives. Under check-level independence, this yields an exact two-sided 95\% Clopper--Pearson upper bound of \textbf{$q_{\text{FP}} \le 0.856\%$} ($0.696\%$ one-sided)—strictly below Theorem~\ref{thm:o3}'s $H=80$ threshold ($0.957\%$). Because multiple checks are clustered within each task-run, we also report the conservative cluster-level bound treating each of the $9\times 8 = 72$ task-runs as a single binary unit: $0/72$ task-runs incurred any false positive, yielding a conservative cluster-level 95\% upper bound of $4.99\%$ two-sided ($4.08\%$ one-sided). Scaling to $50$--$100$ distinct benchmark tasks will tighten the cluster-level bound below $1\%$ as well.
+\end{enumerate}
+
+% ==============================================================================
+\section{Parametric Sensitivity Case Study, Limitations, and Discussion}
+\label{sec:discussion}
+
+\subsection{Tier-C Parametric Sensitivity Case Study: Resource Envelopes for Long-Horizon Agency}
+To illustrate the quantitative implications of Corollary~\ref{cor:sandwich} and Theorem~\ref{thm:o3} without claiming unconditional point predictions, Table~\ref{tab:jmlr_sensitivity} evaluates the $85\%$ end-to-end threshold $N_{85\%}$ at horizons $H=50$ and $H=80$ across eight explicit parameter scenarios ($\alpha \in [0.28, 0.38]$, $\eta_{\text{eff}} \in [1.50, 2.00]\text{ bpp}$, $K_{\text{univ}} \in [150, 500]\text{ Gbit}$, $B_{\text{eff}} \in [1.0, 2.6]$, $q_{\text{FP}} \in [5\times 10^{-4}, 1.0]$).
+
+\begin{table}[t]
+\centering
+\caption{Tier-C parametric sensitivity of the $85\%$ horizon reliability threshold $N_{85\%}$ ($H=50$ and $H=80$) under Corollary~\ref{cor:sandwich} and Theorem~\ref{thm:o3}. Demonstrates mild sensitivity to $\alpha$ when $q_{\text{FP}} \le 10^{-3}$ versus a severe cliff above $q_{\text{FP}} \approx 0.01$.}
+\label{tab:jmlr_sensitivity}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xcccccccc}
+\toprule
+\textbf{Scenario (Tier-C)} & $\alpha$ & $\eta_{\text{eff}}$ & $K_{\text{univ}}$ & \textbf{Floor} & $B_{\text{eff}}$ & $q_{\text{FP}}$ & \textbf{$N_{85\%}$ ($50$)} & \textbf{$N_{85\%}$ ($80$)} \\
+\midrule
+Ternary 1.58b + Rec.\ & 0.38 & 2.00 & 150\,Gb & 75.0B & 2.6 & 0.0005 & 75.1B & 84.7B \\
+Baseline Multi-Chart & 0.34 & 1.75 & 300\,Gb & 171.4B & 2.3 & 0.0010 & 245.1B & 379.8B \\
+High-$K$ Embodied 3D & 0.34 & 1.50 & 500\,Gb & 333.3B & 2.3 & 0.0010 & 421.7B & 643.7B \\
+Slow Exponent & 0.28 & 1.75 & 300\,Gb & 171.4B & 2.3 & 0.0010 & 311.4B & 514.3B \\
+Moderate OOD Decay & 0.34 & 1.75 & 300\,Gb & 171.4B & 2.3 & 0.0100 & 316.1B & 522.0B \\
+Sparse MoE + Weak Ver.\ & 0.34 & 1.75 & 300\,Gb & 171.4B & 1.8 & 0.0150 & 2.02T & 5.16T \\
+Unsound Neural PRM & 0.34 & 1.75 & 300\,Gb & 171.4B & 2.0 & 0.0500 & 2.55T & 6.96T \\
+Static Open-Loop ($B=1$) & 0.34 & 1.75 & 300\,Gb & 171.4B & 1.0 & 1.0000 & 2.42Q & 10.8Q$^*$ \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize Evaluates Theorem~\ref{thm:ver_shift}'s exact root $(P_{\text{step}}^{\text{ver}}(N))^H \ge 0.85$ subject to $N \ge K_{\text{univ}}/\eta_{\text{eff}}$ with base step error $\varepsilon(N) = 2\times 10^{-4} + 0.22/(1 + (2N/N_{\text{floor}})^{1.15}) + (0.45/C_{\text{arch}})N^{-\alpha}$. $^*$Quadrillion ($10^{15}$) parameters; $H=80$ static open-loop requires $1.08\times 10^{16}$ ($10.8\text{Q}$) parameters.}
+\end{table}
+
+Table~\ref{tab:jmlr_sensitivity} exposes a sharp structural asymmetry: conditional on $q_{\text{FP}} \le 10^{-3}$, the required multi-chart catalog stays stably in the $150\text{B}\text{--}500\text{B}$ regime ($245\text{B}\text{--}514\text{B}$ across $\alpha \in [0.28, 0.34]$; $422\text{B}\text{--}644\text{B}$ if $K_{\text{univ}} = 500\text{ Gbit}$). Whereas Theorem~\ref{thm:o3} establishes $q_{\text{FP}} < 0.00957$ at a \emph{fixed} base error $\varepsilon = 0.15$ as $B \to \infty$, exceeding $q_{\text{FP}} \gtrsim 0.015$ under finite $B_{\text{eff}} \le 2.0$ forces the base model itself to absorb the residual verification leak by shrinking unverified error $\varepsilon(N) = a N^{-\alpha}$ via massive pretraining scale—triggering an abrupt order-of-magnitude cliff into $2.0\text{T}\text{--}7.0\text{T}$ parameters (and $2.4\text{Q}\text{--}10.8\text{Q}$ open-loop). This directly illuminates why scaling stateless cloud monoliths with imperfect neural verifiers yields severe diminishing returns on long-horizon reliability.
+
+\subsection{Limitations and Open Falsification Agenda}
+Complete transparency regarding current empirical boundaries is essential:
+\begin{enumerate}
+  \item \textbf{Public scaling checkpoint density ($n \in \{4, 5, 7\}$ per ladder):} Although expanding across four independent frontier labs (14 series) confirms sigmoidal saturation over linear-$\log N$ at $p = 6.10\times 10^{-5}$, each released open-weight ladder still contains only $4$--$7$ checkpoints, limiting statistical power to resolve fine tail asymmetry between fixed-$H$ Gompertz and Gamma-mixed Log-Logistic curves. Evaluating denser scaling ladders ($n \ge 15$) as labs release intermediate checkpoints will tighten tail discrimination.
+  \item \textbf{Cold-OOD benchmark sample size ($N=8$ unseen domains):} Although scaling paged voters lifted cold-OOD mutant recall from $3/8$ ($37.5\%$) to $8/8$ ($100.0\%$, CI $[63.1\%, 100.0\%]$) and tightened the 9-milestone zero-FP bound to $q_{\text{FP}} \le 0.856\%$ ($429/429$ clean), expanding cold-OOD verification to 50--100 tasks from public coding benchmarks (e.g., LiveCodeBench / SWE-bench subsets) will further narrow recall confidence intervals.
+  \item \textbf{Physical hardware Sim2Real transfer:} While Milestones~O--AF moved beyond 2-DOF simulation to full 3D MuJoCo 500\,Hz articulated physics with 50\,Hz pure-RGB CBF and $5.0\times$ weight drift, physical robot deployment under real camera noise, tactile slip, and actuator backlash remains future work (alongside dedicated perception and robotics studies).
+\end{enumerate}
+
+\subsection{Reproducibility, Open-Source Archive, and Use of AI-Assisted Tools}
+\paragraph{Data and Code Availability.}
+All nine zero-import Lean~4.36.0 Core modules (7,035~LOC, 232 theorem declarations, 113 audited top-level theorems, zero \texttt{sorryAx}), the one-command verification script (\texttt{verify\_all\_lean.ps1}) plus \texttt{EMBODIED\_AGI\_THEOREM.lean}, SymPy~1.14.0 proofs, $\mathrm{AIC}_c$/LOOCV statistical scripts, live cloud RTT Monte Carlo code, and audited Milestone~A--AF JSON logs are openly available on GitHub at \url{https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT} and permanently archived under CC~BY~4.0 on Zenodo at \url{https://doi.org/10.5281/zenodo.25253463} (concept DOI \url{https://doi.org/10.5281/zenodo.25253462}).
+
+\paragraph{Use of AI-Assisted Tools.}
+During the preparation of this research and manuscript, the author collaborated with \textbf{Gemini~4Neon (High/XHigh)} to assist with Lean~4.36.0 formalization drafting, Python/SymPy scripting, statistical analysis workflows, LaTeX typesetting, and English manuscript editing. In strict accordance with JMLR editorial policy, no AI system is listed as an author; the human author (Yuxuan Jiang) conceived the research program, directed all theoretical and experimental design, critically verified and edited all code and prose, and assumes full scholarly accountability for the entire manuscript. Every formal theorem was independently machine-checked by the zero-import Lean~4.36.0 Core compiler and SymPy~1.14.0, all empirical logs were produced by live hardware and network execution, and all figures were rendered programmatically via Python/Matplotlib.
+
+\paragraph{Competing Interests and Funding.}
+The author declares no competing financial or non-financial interests. This research received no external grant funding.
+
+% ==============================================================================
+\appendix
+
+\section{Complete Proofs of Theorem~\ref{thm:physical_logical_ceilings}}
+\label{app:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:physical_logical_ceilings}]
+\textbf{(1)~Cantor--Turing:} If $\exists d,\,\forall x,\,\mathrm{eval}\,d\,x = \neg(\mathrm{eval}\,x\,x)$, instantiating $x=d$ yields $\mathrm{eval}\,d\,d = \neg(\mathrm{eval}\,d\,d)$, impossible on $\mathrm{Bool}$ (\texttt{ASI-I1}).
+\textbf{(2)~Tarski self-certification:} Assuming $\forall c,\,\mathrm{SelfCert}\,c \leftrightarrow \mathrm{Eval}\,c$ and instantiating at $L$ yields $\mathrm{SelfCert}\,L \leftrightarrow \neg\mathrm{SelfCert}\,L$, deriving $\neg\mathrm{SelfCert}\,L$ and hence $\mathrm{SelfCert}\,L$, a strictly intuitionistic contradiction requiring zero axioms (\texttt{ASI-I2}).
+\textbf{(3)~Reflexive minimax:} Exhaustive case analysis on $\mathrm{Bool}^2$ shows matching pennies has no pure Nash equilibrium and $\mathrm{opp}(s)=\neg\mathrm{strat}(s)$ achieves 100\% mismatch (\texttt{ASI-I3}).
+\textbf{(4)~Active causal-probe query floor:} Base-2 positional expansion $\mathrm{encodeBits}:(\mathrm{Fin}\,m\to\mathrm{Bool})\to\mathrm{Fin}(2^m)$ is proved injective by induction on $m$ (\texttt{encodeBits\_injective}); composing with $\mathrm{outcomeOf}:\mathrm{Fin}(|H_0|)\to(\mathrm{Fin}\,m\to\mathrm{Bool})$ and applying finite pigeonhole whenever $2^m < |H_0|$ yields distinct hypotheses with identical experimental histories (\texttt{ASI-I5}).
+\textbf{(5)~Constructive quantitative Kolmogorov incompressibility:} Partitioning the duplicate-free list $\mathrm{List.finRange}(2^n)$ into elements belonging to $\mathrm{map}\,\mathrm{dec}\,(\mathrm{List.finRange}(2^{n-k}))$ and its complement yields $|\text{compressible}| + |\text{incompressible}| = 2^n$. Because every duplicate-free list whose elements belong to a mapped list of length $2^{n-k}$ has length at most $2^{n-k}$, we obtain $|\text{incompressible}| \ge 2^n - 2^{n-k}$ constructively (\texttt{kolmogorov\_quantitative\_incompressibility\_count}).
+\textbf{(6)~CODATA physical bounds:} Direct substitution of exact CODATA SI constants ($\hbar = 1.05457\times 10^{-34}\text{ J}\cdot\text{s}$, $c = 2.99792\times 10^8\text{ m/s}$, $k_B = 1.38065\times 10^{-23}\text{ J/K}$, $T = 300\text{ K}$, $m = 1.4\text{ kg}$, $R = 0.08\text{ m}$) yields $E_L = 2.871\times 10^{-21}\text{ J/bit}$, $I_{\text{Bek}} = 2.886\times 10^{42}\text{ bits}$, and $\nu_{\text{Brem}} = 7.596\times 10^{50}\text{ ops/s}$ (SymPy Suite~S-III), while induction over finite-energy steps gives $N_{\text{steps}} e_{\min} \le E_{\max}$ (\texttt{ASI-I7}).
+\textbf{(7)~ODE saturation, light-cone integral, and Lyapunov horizon:} For $f(I) = \gamma I^\beta(1 - I/I_{\max})$, $f(I_{\max}) = 0$ and $f'(I_{\max}) = -\gamma I_{\max}^{\beta-1} < 0$; since $f > 0$ on $(0, I_{\max})$, uniqueness of solutions traps every trajectory with $I_0 < I_{\max}$ strictly below $I_{\max}$ for all $t \ge 0$. Integrating $\frac{2}{\pi\hbar}\cdot\frac{4}{3}\pi\rho_E c^3\tau^3 = \frac{8\rho_E c^3}{3\hbar}\tau^3$ over $[0, t]$ yields $\frac{2\rho_E c^3}{3\hbar}t^4$. Solving $\delta_0 e^{\lambda_{\max} T} = \Delta_{\text{tol}}$ gives $T_{\text{Lyap}} = \lambda_{\max}^{-1}\ln(\Delta_{\text{tol}}/\delta_0)$ (SymPy Suite~S-IV).
+\end{proof}
+
+\section{Pure Lean 4.36.0 Core Verification Ledger and Code Excerpts}
+\label{app:lean}
+
+Table~\ref{tab:app_lean_ledger} summarizes all nine zero-import pure Lean~4.36.0 Core modules verified via \texttt{verify\_all\_lean.ps1} and \texttt{EMBODIED\_\allowbreak AGI\_\allowbreak THEOREM.lean} (\texttt{EXIT\_CODE=0}, \texttt{ALL\_PASS=True}, zero \texttt{sorryAx}, zero custom axioms).
+
+\begin{table}[h!]
+\centering
+\caption{Complete 9-module zero-import pure Lean~4.36.0 Core audit ledger (verified \texttt{ALL\_PASS=True}, zero \texttt{sorryAx}, zero custom axioms).}
+\label{tab:app_lean_ledger}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\textwidth}{lrrrc>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Lean 4.36.0 Module} & \textbf{Aud.} & \textbf{Decl.} & \textbf{LOC} & \textbf{Axioms} & \textbf{Scope} \\
+\midrule
+\texttt{GFORT.lean} & 28 & 72 & 1,876 & Std.\ Core & Ontology confounding, fiber-split, Lyapunov, Tarski \\
+\texttt{OW\_GFORT.lean} & 13 & 26 & 993 & Std.\ Core & Active Galileo, contractive RG, drift, ToM \\
+\texttt{OW\_CAPACITY\_BOUND.lean} & 5 & 7 & 197 & \texttt{[propext,Q]} & Capacity floors, SwiGLU rank, static wall \\
+\texttt{GRAND\_AGI\_THEOREM.lean} & 18 & 36 & 1,127 & Std.\ Core & \texttt{trit5} packing, paging, CBF, cross-modal \\
+\texttt{CLOUD\_LLM\_OBSTRUCTIONS.lean} & 8 & 10 & 538 & \texttt{[propext,Q]} & Six cloud-LLM structural obstructions \\
+\texttt{AGI\_EXISTENCE\_THEOREM.lean} & 5 & 9 & 456 & \texttt{[propext,Q]} & Constructive finite-VRAM witness \& necessity \\
+\texttt{ASI\_DICHOTOMY\_THEOREM.lean} & 8 & 16 & 489 & Std.\ Core & Headroom proposition \& 7 upper bounds \\
+\texttt{EMERGENCE\_DEEP\_THEOREMS.lean} & 10 & 37 & 844 & Core/Constr. & Odd-$K$ Condorcet (indep/corr), Kolm., CBF, MEC \\
+\texttt{EMBODIED\_AGI\_THEOREM.lean} & 18 & 19 & 515 & Core / \texttt{[]} & Async System-1/2 CBF, $K$-retry, Gr\"onwall, equivariance \\
+\midrule
+\textbf{Unified 9-Module Total} & \textbf{113} & \textbf{232} & \textbf{7,035} & \textbf{\texttt{0 sorryAx}} & \textbf{+ SymPy 1.14.0 exact symbolic suites} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\begin{lstlisting}[caption={Selected constructive theorem signatures in \texttt{EMERGENCE\_DEEP\_THEOREMS.lean} (zero imports, zero \texttt{sorryAx}).}]
+-- Theorem D1a & D5 (Arbitrary odd-K independent step identity & correlated floor; [propext, Quot.sound]):
+theorem condorcet_odd_committee_step_identity (m p q : Nat) :
+    majNum (m + 1) p q + binom (2 * m + 1) m * p ^ (m + 1) * q ^ (m + 2) =
+    (p + q) ^ 2 * majNum m p q + binom (2 * m + 1) m * p ^ (m + 2) * q ^ (m + 1)
+
+theorem condorcet_odd_committee_correlated_laws
+    (m p q c1 c2 d : Nat) (hm : 1 <= m) (hp : 0 < p) (hpq : p < q) (hc : c1 < c2) (hc2 : c2 <= d) :
+    corrMajNum m p q c1 d < corrMajNum m p q c2 d /\
+    corrMajNum m p q d d = d * (p * (p + q) ^ (2 * m)) /\
+    c2 * (p * (p + q) ^ (2 * m)) <= corrMajNum m p q c2 d
+
+-- Theorem D2 (Constructive quantitative Kolmogorov incompressibility >= 2^n - 2^(n-k)):
+theorem kolmogorov_quantitative_incompressibility_count
+    (n k : Nat) (dec : Fin (2 ^ (n - k)) -> Fin (2 ^ n)) :
+    2 ^ n - 2 ^ (n - k) <= ((List.finRange (2 ^ n)).filter
+      (fun y => !(((List.finRange (2 ^ (n - k))).map dec).elem y))).length
+
+-- Theorem D3 (Sharp multi-step delayed CBF iff safety margin):
+theorem delayed_cbf_exact_margin_iff (h0 : Int) (tau d_max : Nat) :
+    (forall traj : DelayedCBFTrajectory h0 tau d_max, forall t : Nat, traj.h t >= 0) <->
+    h0 >= (tau : Int) * (d_max : Int)
+
+-- Theorem D6 (General M-world Markov Equivalence Class passive minimax misidentification):
+theorem mec_passive_minimax_misidentification
+    {Trace Hyp : Type} [DecidableEq Hyp] (M : Nat) (hM : 2 <= M)
+    (passiveTrace : Fin M -> Trace) (hEquiv : forall i j, passiveTrace i = passiveTrace j)
+    (L : Trace -> Hyp) (ground : Fin M -> Hyp) (hInj : forall i j, ground i = ground j -> i = j) :
+    (forall i j, L (passiveTrace i) = L (passiveTrace j)) /\
+    M - 1 <= ((List.finRange M).filter (fun i => !(decide (L (passiveTrace i) = ground i)))).length
+\end{lstlisting}
+
+\section{Hardware Audit Ledger and Milestone~I Reproducibility Trace}
+\label{app:repro}
+
+Table~\ref{tab:app_mi_trace} records the complete per-task trace for Milestone~I cold blind OOD evaluation (\texttt{EVOLUTION\_OOD\_M\_I}, 8 unseen domains, zero overlap with Milestones~A--H). All four Milestone~H system prompts were cryptographically verified byte-identical via SHA-256 prior to execution:
+\begin{itemize}\scriptsize
+  \item \texttt{sys\_prop\_2}: \texttt{1c295371cb6a7f7b2208ad119b4ce17c\allowbreak 9adc598d214a6435ef4295a5175e1aca}
+  \item \texttt{sys\_prop\_6}: \texttt{fbf3a935d177c6c4140993eb67d41f02\allowbreak 062ebf7547734af5bc40d8ec30ca2cfd}
+  \item \texttt{sys\_r2\_harden}: \texttt{2054f59a631e5bac927bbc7c0912e1cb\allowbreak c7518b197f7ff465464885fae8ab6594}
+  \item \texttt{sys\_solver}: \texttt{13c41cfb67eb7e3019a66d9fb3512c1c\allowbreak 794b0a17a018856705faecd84cf4e5f2}
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\caption{Granular per-task cold blind OOD trace for Milestone~I (\texttt{EVOLUTION\_OOD\_M\_I}, SHA-256 frozen prompts, 92 raw checks, 22/22 buggy pruned, 32/32 surviving zero-FP, peak VRAM $9.82/10.02\text{ GiB}$).}
+\label{tab:app_mi_trace}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{1.95cm}cccc>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{OOD Task ID} & \textbf{Unseen Domain} & \textbf{R1} & \textbf{R1+R2} & \textbf{0-FP} & \textbf{Mut.} & \textbf{Phase~I2 Live Bidirectional Gate Trace} \\
+\midrule
+\texttt{ood\_01\_rref} & Finite-Field LinAlg & 5 & 7/7\,|\,6/7 & Y & \textbf{Y} & $7\text{B}\!\to\!14\text{B}$ Gain (Kept); Mut 6/7 (\textbf{RB}) \\
+\texttt{ood\_02\_hull} & Comp.\ Geometry & 3 & 4/4\,|\,4/4 & Y & N & $7\text{B}\!\to\!14\text{B}$ Gain (Kept); Mut missed \\
+\texttt{ood\_03\_poly} & Symbolic Algebra & 4 & 6/6\,|\,4/6 & Y & \textbf{Y} & Caught mutant ($4/6$); F$\to$F \\
+\texttt{ood\_04\_bford} & Graph Algorithms & 1 & 1/1\,|\,1/1 & Y & N & AST Ch-2 blocked \texttt{import sys} \\
+\texttt{ood\_05\_kepler} & Symplectic Mech. & 2 & 2/2\,|\,2/2 & Y & N & $7\text{B}\!\to\!14\text{B}$ Gain (Kept); Mut missed \\
+\texttt{ood\_06\_edit} & Sequence DP & 3 & 6/6\,|\,6/6 & Y & N & Both failed hidden edge (6/6 clean) \\
+\texttt{ood\_07\_qr} & Numerical LinAlg & 0 & 0/0\,|\,0/0 & Abst. & N & Gain Kept; 7B/8B QR fail ($p<1/2$) \\
+\texttt{ood\_08\_knap} & Combinatorial Opt. & 6 & 6/6\,|\,5/6 & Y & \textbf{Y} & Clean T$\to$T Kept; Mut 5/6 (\textbf{RB}) \\
+\midrule
+\textbf{Aggregate (92)} & \textbf{8 Domains} & \textbf{24} & \textbf{32/32} & \textbf{7/8*} & \textbf{3/8} & \textbf{22/22 Pruned; 4/4 Gains (0 RB); 2/5 RB} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\clearpage
+\bibliographystyle{apalike}
+\bibliography{../bibliography/emergence_limits}
+
+\end{document}

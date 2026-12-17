@@ -142,7 +142,7 @@ warning: failed to query latest release, using existing version 'leanprover/lean
 'ASIDichotomy.grand_asi_dichotomy_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 
---- EMERGENCE_DEEP_THEOREMS.lean     | LOC= 689 | Decls= 32 | Audited=  8 | PASS (0 sorryAx) ---
+--- EMERGENCE_DEEP_THEOREMS.lean     | LOC= 844 | Decls= 37 | Audited= 10 | PASS (0 sorryAx) ---
 warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
 'EmergenceDeepTheorems.condorcet_odd_committee_step_identity' depends on axioms: [propext, Quot.sound]
 'EmergenceDeepTheorems.condorcet_odd_committee_strict_amplification' depends on axioms: [propext, Quot.sound]
@@ -156,6 +156,8 @@ warning: failed to query latest release, using existing version 'leanprover/lean
 'EmergenceDeepTheorems.delayed_cbf_exact_margin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EmergenceDeepTheorems.superlinear_horizon_scale_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EmergenceDeepTheorems.superlinear_horizon_cubic_lower_bound' depends on axioms: [propext, Quot.sound]
+'EmergenceDeepTheorems.condorcet_odd_committee_correlated_laws' depends on axioms: [propext, Quot.sound]
+'EmergenceDeepTheorems.mec_passive_minimax_misidentification' depends on axioms: [propext, Quot.sound]
 
 
-TOTAL (8 Modules)                | LOC=6365 | Decls=208 | Audited= 93 | ALL_PASS=True
+TOTAL (8 Modules)                | LOC=6520 | Decls=213 | Audited= 95 | ALL_PASS=True

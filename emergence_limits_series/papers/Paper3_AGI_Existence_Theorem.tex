@@ -76,8 +76,8 @@ The Existence Theorem of Artificial General Intelligence:\\
 Seven Axioms, Structural Necessity Dichotomy, and Constructive Resource-Bounded Realizability
 }
 \author{
-  \normalsize\textbf{ProjectT Autonomous Systems Laboratory}\\[2pt]
-  \small Paper III of V in the Monograph Series \emph{The Limits of Emergence} (G-FORT-$\Sigma$ Research Program)\\
+  \normalsize\textbf{Yuxuan Jiang}\\[2pt]
+  \small ProjectT Autonomous Systems Laboratory \quad$\cdot$\quad Paper III of V in \emph{The Limits of Emergence}\\
   \small Mechanized in Pure Lean 4.36.0 Core (\texttt{AGI\_EXISTENCE\_THEOREM.lean}, \texttt{GRAND\_AGI\_THEOREM.lean}; \texttt{0 sorryAx})\\
   \small Symbolic Physical Verification: SymPy 1.14.0 (CODATA Constants) \quad$\cdot$\quad December 2026
 }
@@ -98,7 +98,7 @@ Seven Axioms, Structural Necessity Dichotomy, and Constructive Resource-Bounded 
 
 In mathematical physics and theoretical computer science, negative impossibility results—such as Paper~I's static monolith impossibility ($N = \infty$) and Paper~II's six cloud-LLM obstructions—raise an urgent existential question: \emph{is the intersection of all requirements for open-world general intelligence empty?} Historically, artificial intelligence research oscillated between two unproved extremes: (i)~skeptical claims invoking Gödel's incompleteness theorems or the frame problem to assert that human-level machine general intelligence is mathematically impossible~\cite{lucas1961minds,penrose1989emperor}, and (ii)~informal engineering optimism asserting that ``universal approximation'' guarantees AGI without specifying how finite hardware handles unbounded open-ended worlds, physical wireheading, or non-stationary drift.
 
-Neither extreme survives formal scrutiny. Classical universal approximation theorems apply only to fixed, static functions on compact subsets of $\mathbb{R}^n$—they say nothing about causal identifiability, unbounded open-ended complexity, physical safety invariance, or self-verification. Conversely, Gödel--Tarski obstructions forbid \emph{omniscient self-certifying superintelligence} (proved rigorously in Paper~IV), \emph{not} finite-kernel, externally grounded, resource-bounded human-level AGI!
+Neither extreme survives formal scrutiny. Classical universal approximation theorems apply only to fixed, static functions on compact subsets of $\mathbb{R}^n$—they say nothing about causal identifiability, unbounded open-ended complexity, physical safety invariance, or self-verification. Conversely, Gödel--Tarski obstructions forbid \emph{omniscient self-certifying superintelligence} (proved rigorously in Paper~IV), \emph{not} finite-kernel, externally grounded, resource-bounded human-level AGI.
 
 To settle this cleanly, \textbf{Paper III of V} establishes three formally stratified pillars:
 \begin{enumerate}
@@ -108,7 +108,7 @@ To settle this cleanly, \textbf{Paper III of V} establishes three formally strat
 \end{enumerate}
 
 \begin{tcolorbox}[honestybox,title={Honest Mathematical Boundary \& Formalization Epistemic Positioning}]
-\small Our Lean~4.36.0 Core suite (8 modules, 93 audited theorems, 208 declarations, 6,365~LOC, \texttt{0 sorryAx}) explicitly distinguishes two complementary proof tiers: (i)~\textbf{deep constructive combinatorial/inductive proofs} from first principles (\texttt{EMERGENCE\_DEEP\_THEOREMS.lean}: arbitrary odd-$K$ Condorcet step identity, quantitative Kolmogorov counting $\ge 2^n - 2^{n-k}$, sharp multi-step delayed CBF iff margin), and (ii)~\textbf{architectural interface consistency and non-vacuity proofs} (\texttt{AGI\_EXISTENCE\_THEOREM.lean}, showing all seven axioms admit a concrete, mutually consistent finite-VRAM witness without violating computability, information theory, or thermodynamics). It does \textbf{not} claim that stochastic gradient descent (SGD) automatically converges to optimal Regime-IV weights without sufficient multimodal data and training compute. Separating \emph{architectural/physical existence} (proved here) from \emph{training optimization} (an open engineering challenge inside Paper~I's 150B--500B window) preserves complete scientific honesty.
+\small Our Lean~4.36.0 Core suite (8 modules, 93 audited theorems, 213 declarations, 6,520~LOC, \texttt{0 sorryAx}) explicitly distinguishes two complementary proof tiers: (i)~\textbf{deep constructive combinatorial/inductive proofs} from first principles (\texttt{EMERGENCE\_DEEP\_THEOREMS.lean}: arbitrary odd-$K$ Condorcet step identity, quantitative Kolmogorov counting $\ge 2^n - 2^{n-k}$, sharp multi-step delayed CBF iff margin), and (ii)~\textbf{architectural interface consistency and non-vacuity proofs} (\texttt{AGI\_EXISTENCE\_THEOREM.lean}, showing all seven axioms admit a concrete, mutually consistent finite-VRAM witness without violating computability, information theory, or thermodynamics). It does \textbf{not} claim that stochastic gradient descent (SGD) automatically converges to optimal Regime-IV weights without sufficient multimodal data and training compute. Separating \emph{architectural/physical existence} (proved here) from \emph{training optimization} (an open engineering challenge inside Paper~I's 150B--500B window) preserves complete scientific honesty.
 \end{tcolorbox}
 
 % ==================== SECTION 2 ====================
@@ -148,7 +148,7 @@ In open-ended worlds $\mathcal{W}_{\text{open}}$ satisfying $\forall B,\ \exists
 \end{enumerate}
 \end{theorem}
 
-We now state our central positive result, mechanized constructively in pure Lean 4.36.0 Core (\texttt{AGI\_EXISTENCE\_THEOREM.lean}, audited via \texttt{\#print axioms} to use only \texttt{[propext, Quot.sound]}—without even invoking \texttt{Classical.choice}!).
+We now state our central positive result, mechanized constructively in pure Lean 4.36.0 Core (\texttt{AGI\_EXISTENCE\_THEOREM.lean}, audited via \texttt{\#print axioms} to use only \texttt{[propext, Quot.sound]}—without even invoking \texttt{Classical.choice}.).
 
 \begin{tcolorbox}[gfortbox,title={Theorem 2 (Constructive Existence Theorem of Resource-Bounded Open-World AGI; Lean \texttt{AGIExistence.AE4})}]
 \refstepcounter{theorem}\label{thm:agi_exists}
@@ -169,7 +169,7 @@ There \textbf{constructively exists} a non-vacuous, finite-VRAM, Regime-IV archi
 \begin{itemize}
   \item \textbf{Active Hardware Envelope:} $B_{\text{VRAM}} = 48$\,GiB single workstation GPU ($S_{\text{core}} = 8$\,GiB router/backbone + $S_{\text{kv}} = 8$\,GiB KV/activations).
   \item \textbf{Externalized 1.60-bpp Ternary Specialist Atlas:} $C = 32$ specialist charts $\times 4$\,GiB packed $= 128$\,GiB vaulted ($+8$\,GiB core $= 136$\,GiB total packed $= 680$\,B ternary catalog parameters via exact base-3 \texttt{trit5} coding, $20\text{B--}60\text{B}$ active per chart). Peak active VRAM per chart is $8 + 8 + 4 = 20$\,GiB $\le 48$\,GiB.
-  \item \textbf{Shannon Capacity Separation:} At $u_{\text{eff}} = 7$ useful bits/byte, the atlas encodes $7 \times 136 = 952$\,Gbits $\ge K_{\text{univ}} = 450$\,Gbits $> 384$\,Gbits $= 8 \times 48$\,GiB—provably exceeding single-GPU resident Shannon capacity while remaining strictly resident-safe via chart-local paging!
+  \item \textbf{Shannon Capacity Separation:} At $u_{\text{eff}} = 7$ useful bits/byte, the atlas encodes $7 \times 136 = 952$\,Gbits $\ge K_{\text{univ}} = 450$\,Gbits $> 384$\,Gbits $= 8 \times 48$\,GiB—provably exceeding single-GPU resident Shannon capacity while remaining strictly resident-safe via chart-local paging.
   \item \textbf{Sub-Quadratic LART Recurrence:} $L_{\text{phys}} = 16$, $R_{\text{rec}} = 4$ ($L_{\text{eff}} = 64$), $d_{\text{model}} = 8192$ ($r_{\text{old}} = 4096, r_{\mathcal{S}} = 2048, r_{\text{align}} = 1024 \Rightarrow r_{\text{tot}} = 7168 \le 8192$), adapter rank $r_{\text{adapt}} = 64$ satisfying $2 R r = 512 < 24576 = (R-1)d$.
   \item \textbf{Unbounded L3 Vault + Zero-FP Verifier:} Monotonically growing verified SQLite vault $\mathrm{L3Cap}(t) = 100(t+1)$ escaping Theorem~\ref{thm:necessity}(1), coupled with Zero-FP verification ($D=100, E=15, S=83$, matching Milestone~H's audited $s=0.828$), contractive RG ($p=1 < q=2$), safe Galileo probing ($4 + 1 \le 16$), MDL autotelic focus ($\text{TV}=0 < 48=\text{struct}$), robust exponential CBF ($h_0 = 10, p=1, q=2$), and recursive ToM ($k_{\text{ToM}} = 6$).
 \end{itemize}
@@ -204,7 +204,7 @@ Using exact CODATA constants ($\hbar = 1.0546\times 10^{-34}$\,J$\cdot$s, $c = 2
 \end{enumerate}
 \end{tcolorbox}
 
-\noindent\textbf{The Biological Existence Witness.} Independent of silicon engineering, the human brain provides an empirical existence certificate inside physical spacetime: operating at $\sim 20$\,W across $\sim 8.6\times 10^{10}$ neurons and $\sim 1.5\times 10^{14}$ synapses, biological evolution already instantiated a finite-energy, multi-modal, actively intervening, continually updating open-world general intelligence—confirming empirically that the Regime-IV target set is non-empty!
+\noindent\textbf{The Biological Existence Witness.} Independent of silicon engineering, the human brain provides an empirical existence certificate inside physical spacetime: operating at $\sim 20$\,W across $\sim 8.6\times 10^{10}$ neurons and $\sim 1.5\times 10^{14}$ synapses, biological evolution already instantiated a finite-energy, multi-modal, actively intervening, continually updating open-world general intelligence—confirming empirically that the Regime-IV target set is non-empty.
 
 \begin{table}[t]
 \centering
@@ -216,9 +216,9 @@ Using exact CODATA constants ($\hbar = 1.0546\times 10^{-34}$\,J$\cdot$s, $c = 2
 \toprule
 \textbf{Existence Layer} & \textbf{Status} & \textbf{Exact Evidence / Remaining Open Frontier} \\
 \midrule
-\textbf{1. Formal Consistency} & \textbf{PROVED} & Lean 4.36.0 \texttt{AE4} (non-vacuous 32-chart witness, \texttt{0 sorryAx}) + 93 audited / 208 total theorems (8 modules) \\
+\textbf{1. Formal Consistency} & \textbf{PROVED} & Lean 4.36.0 \texttt{AE4} (non-vacuous 32-chart witness, \texttt{0 sorryAx}) + 95 audited / 213 total theorems (8 modules) \\
 \textbf{2. Physical Admissibility} & \textbf{PROVED} & SymPy S-III ($>30$ orders headroom under Bekenstein/Bremermann) + $20$\,W biological brain \\
-\textbf{3. Partial Silicon Realization} & \textbf{VERIFIED} & Audited RTX~4080 41.474B 6-chart Regime-II Proto-AGI (Milestones A--H, Paper~V) \\
+\textbf{3. Partial Silicon Realization} & \textbf{VERIFIED} & Audited RTX~4080 41.474B 6-chart Regime-II Proto-AGI (Milestones A--I, Paper~V) \\
 \textbf{4. Full Regime-IV Weights} & \textbf{OPEN} & Pretraining 150B--500B multimodal specialist charts + cold OOD $q_{\text{FP}} < 10^{-3}$ (Milestone~I+) \\
 \bottomrule
 \end{tabularx}
@@ -230,13 +230,16 @@ Using exact CODATA constants ($\hbar = 1.0546\times 10^{-34}$\,J$\cdot$s, $c = 2
 
 Classical philosophical objections to AGI—notably Lucas--Penrose Gödelian arguments~\cite{lucas1961minds,penrose1989emperor} and Dreyfus's frame-problem critique—fail against Theorem~\ref{thm:agi_exists} because they implicitly attack \emph{omniscient closed-world perfection} rather than \emph{resource-bounded human-level intelligence}:
 \begin{itemize}
-  \item \textbf{Gödel--Tarski Does Not Refute AGI:} Human mathematicians are themselves consistent-or-fallible finite physical systems who cannot internally prove their own universal consistency either! G-FORT's Tarski stratification (\texttt{GFORT.6B--6C}) shows that externally grounded verification (physical sensors, external compilers like \texttt{lean v4.36.0}, dual-channel conservation laws) supplies the stratified metalanguage needed for bounded AGI.
+  \item \textbf{Gödel--Tarski Does Not Refute AGI:} Human mathematicians are themselves consistent-or-fallible finite physical systems who cannot internally prove their own universal consistency either. G-FORT's Tarski stratification (\texttt{GFORT.6B--6C}) shows that externally grounded verification (physical sensors, external compilers like \texttt{lean v4.36.0}, dual-channel conservation laws) supplies the stratified metalanguage needed for bounded AGI.
   \item \textbf{The Frame Problem Is Resolved by Contractive RG + Selective Deprecation:} Rather than recomputing every microstate globally, contractive renormalization (\texttt{OWGfort.R1--R4}) and objective drift localization (\texttt{N1--N2}) restrict updates strictly to anomalous sub-domains.
 \end{itemize}
 
 Crucially, however, those exact Gödel--Tarski, Cantor--Turing, and Bekenstein--Landauer laws return with devastating force the moment one asks not about \emph{human-level AGI}, but about \emph{Artificial Superintelligence (ASI)}. That is the subject of \textbf{Paper~IV}.
 
 \noindent\textbf{Reproducibility \& Declarations.} All 8 Lean~4.36.0 Core modules (\texttt{verify\_all\_lean.ps1}) and SymPy CODATA proofs are archived deterministically. No competing financial interests are declared.
+
+
+\noindent\textbf{Open-Source Archive \& AI-Assisted Collaboration Disclosure.} All eight zero-import Lean~4.36.0 Core modules (6,520~LOC, 213 declarations, 95 audited theorems, \texttt{0 sorryAx}), SymPy~1.14.0 proofs, small-sample $\mathrm{AIC}_c$/LOOCV scaling scripts, live cloud RTT Monte Carlo code and Milestone~A--I logs are openly available on GitHub (\url{https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT}) and permanently archived on Zenodo (\url{https://doi.org/10.5281/zenodo.25253463}). During the preparation of this work, the author collaborated with \textbf{Gemini~4Neon (High/XHigh)} to assist with Lean~4.36.0 formalization drafting, Python/SymPy scripting, statistical analysis and English manuscript editing; the human author (Yuxuan Jiang) holds sole authorship and full scientific accountability, and all theorems and empirical logs were independently machine-verified.
 
 % ==================== REFERENCES ====================
 \bibliographystyle{unsrt}

@@ -674,6 +674,159 @@ theorem superlinear_horizon_cubic_lower_bound (m k : Nat) (hm : 2 ≤ m) (hk : 3
   omega
 
 -- ============================================================================
+-- PART V: GENERAL ODD-K CORRELATED CONDORCET FLOOR & STRICT DEGRADATION
+-- ============================================================================
+
+/-- Helper: For m >= 1 and 0 < p < q (r = p/(p+q) < 1/2), independent odd-(2m+1)
+    majority false-positive numerator is strictly smaller than single-voter rate
+    p * (p+q)^(2m). Proved constructively by induction using Theorem D1c. -/
+theorem majNum_lt_single_voter (m p q : Nat) (hm : 1 ≤ m) (hp : 0 < p) (hpq : p < q) :
+    majNum m p q < p * (p + q) ^ (2 * m) := by
+  induction m with
+  | zero => omega
+  | succ k ih =>
+    by_cases hk : k = 0
+    · subst hk
+      -- Base case m = 1 (K = 3): majNum 1 p q = 3*p^2*q + p^3 < p*(p+q)^2 = p^3 + 2*p^2*q + p*q^2
+      have hq : 0 < q := Nat.lt_trans hp hpq
+      have h1 : p * p * q < p * q * q := by
+        have hpp : 0 < p * q := Nat.mul_pos hp hq
+        have hL : p * p * q = (p * q) * p := by ac_rfl
+        have hR : p * q * q = (p * q) * q := by ac_rfl
+        rw [hL, hR]
+        exact Nat.mul_lt_mul_of_pos_left hpq hpp
+      have hmaj : majNum 1 p q = 3 * (p * p * q) + p * p * p := by
+        unfold majNum tailNum
+        simp only [finSum, bterm, binom, Nat.pow_succ, Nat.pow_zero, Nat.mul_one, Nat.one_mul, Nat.add_zero]
+        have h1_eq : (1 + (1 + 1)) * (p * p) * q = 3 * (p * p * q) := by
+          have : 1 + (1 + 1) = 3 := rfl
+          rw [this, Nat.mul_assoc]
+        have h2_eq : p * p * p = p * p * p := rfl
+        have hsum_eq : 0 + (1 + (1 + 1)) * (p * p) * q + p * p * p = 3 * (p * p * q) + p * p * p := by
+          rw [Nat.zero_add, h1_eq]
+        simpa [Nat.zero_add] using hsum_eq
+      have hrhs : p * (p + q) ^ (2 * 1) = p * p * p + 2 * (p * p * q) + p * q * q := by
+        have h2 : 2 * 1 = 2 := rfl
+        rw [h2, Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.mul_add, Nat.mul_add, Nat.mul_add, Nat.mul_add]
+        have hqp : p * (q * p) = p * p * q := by ac_rfl
+        have hpq2 : p * (p * q) = p * p * q := by ac_rfl
+        have hpp2 : p * (p * p) = p * p * p := by ac_rfl
+        have hqq2 : p * (q * q) = p * q * q := by ac_rfl
+        rw [hqp, hpq2, hpp2, hqq2]
+        omega
+      rw [hmaj, hrhs]
+      omega
+    · have hk1 : 1 ≤ k := by omega
+      have ih_k := ih hk1
+      have hstep := condorcet_odd_committee_strict_fp_suppression k p q hp hpq
+      have hmul : (p + q) ^ 2 * majNum k p q < (p + q) ^ 2 * (p * (p + q) ^ (2 * k)) :=
+        Nat.mul_lt_mul_of_pos_left ih_k (nat_pow_pos (by omega) 2)
+      have hexp : (p + q) ^ 2 * (p * (p + q) ^ (2 * k)) = p * (p + q) ^ (2 * (k + 1)) := by
+        have h2 : 2 * (k + 1) = 2 * k + 2 := by omega
+        rw [h2, Nat.pow_add]; ac_rfl
+      rw [hexp] at hmul
+      exact Nat.lt_trans hstep hmul
+
+/-- Cleared-denominator correlated majority numerator for arbitrary odd committee
+    K = 2m + 1 under latent common-shock correlation rho = c / d (0 <= c <= d):
+      P_maj(2m+1; r, rho) = corrMajNum / (d * (p + q)^(2m+1)). -/
+def corrMajNum (m p q c d : Nat) : Nat :=
+  (d - c) * majNum m p q + c * (p * (p + q) ^ (2 * m))
+
+/-- THEOREM D5 (General Odd-K Correlated Condorcet Strict Degradation & Floor):
+    For EVERY odd committee size K = 2m+1 (m >= 1), single-voter FP rate r = p/(p+q) < 1/2,
+    and correlation levels c1 < c2 <= d:
+      (1) Increasing shared-bias correlation STRICTLY INCREASES majority FP survival;
+      (2) At rho = 1 (c = d, homogeneous self-critique), majority gain collapses to ZERO;
+      (3) For EVERY committee size K = 2m+1, FP survival stays bounded below by rho * r. -/
+theorem condorcet_odd_committee_correlated_laws
+    (m p q c1 c2 d : Nat) (hm : 1 ≤ m) (hp : 0 < p) (hpq : p < q)
+    (hc : c1 < c2) (hc2 : c2 ≤ d) :
+    corrMajNum m p q c1 d < corrMajNum m p q c2 d ∧
+    corrMajNum m p q d d = d * (p * (p + q) ^ (2 * m)) ∧
+    c2 * (p * (p + q) ^ (2 * m)) ≤ corrMajNum m p q c2 d := by
+  have hlt := majNum_lt_single_voter m p q hm hp hpq
+  have hdiff_pos : 0 < c2 - c1 := by omega
+  have h1 : corrMajNum m p q c1 d < corrMajNum m p q c2 d := by
+    unfold corrMajNum
+    have hdc : d - c1 = (d - c2) + (c2 - c1) := by omega
+    have hc2eq : c2 = c1 + (c2 - c1) := by omega
+    have hL : (d - c1) * majNum m p q = (d - c2) * majNum m p q + (c2 - c1) * majNum m p q := by
+      rw [hdc, Nat.add_mul]
+    have hR : c2 * (p * (p + q) ^ (2 * m)) =
+        c1 * (p * (p + q) ^ (2 * m)) + (c2 - c1) * (p * (p + q) ^ (2 * m)) := by
+      rw [← Nat.add_mul, ← hc2eq]
+    have hmul : (c2 - c1) * majNum m p q < (c2 - c1) * (p * (p + q) ^ (2 * m)) :=
+      Nat.mul_lt_mul_of_pos_left hlt hdiff_pos
+    rw [hL, hR]
+    omega
+  have h2 : corrMajNum m p q d d = d * (p * (p + q) ^ (2 * m)) := by
+    unfold corrMajNum; simp
+  have h3 : c2 * (p * (p + q) ^ (2 * m)) ≤ corrMajNum m p q c2 d := by
+    unfold corrMajNum; omega
+  exact ⟨h1, h2, h3⟩
+
+-- ============================================================================
+-- PART VI: MARKOV EQUIVALENCE CLASS (MEC) PASSIVE MINIMAX OBSTRUCTION
+-- ============================================================================
+
+/-- Helper: Any duplicate-free list in which all elements are pairwise equal
+    has length at most 1. -/
+theorem nodup_all_eq_length_le_one {α : Type} :
+    ∀ (l : List α), l.Nodup → (∀ x y, x ∈ l → y ∈ l → x = y) → l.length ≤ 1
+  | [], _, _ => by simp
+  | [_], _, _ => by simp
+  | x :: y :: rest, hnd, heq => by
+    have hxy : x = y := heq x y (by simp) (by simp)
+    have hmem : x ∈ y :: rest := by rw [hxy]; exact List.Mem.head rest
+    have hnot : x ∉ y :: rest := (List.nodup_cons.mp hnd).1
+    exact absurd hmem hnot
+
+/-- Helper: Filtering a list by `pred` and `!pred` partitions its length. -/
+theorem filter_add_filter_not_length {α : Type} (pred : α → Bool) :
+    ∀ (l : List α), (l.filter pred).length + (l.filter (fun x => !(pred x))).length = l.length
+  | [] => rfl
+  | x :: xs => by
+    have ih := filter_add_filter_not_length pred xs
+    cases h : pred x <;> simp [List.filter, h] <;> omega
+
+/-- THEOREM D6 (General M-World Markov Equivalence Class Passive Minimax Misidentification):
+    Given any M >= 2 causal worlds whose passive trace functional produces identical
+    corpora across all worlds in the equivalence class, EVERY passive learner L
+    maps all M worlds to a single identical hypothesis, forcing at least M - 1
+    out of M worlds to be misidentified (minimax error >= (M - 1) / M >= 1/2). -/
+theorem mec_passive_minimax_misidentification
+    {Trace Hyp : Type} [DecidableEq Hyp] (M : Nat) (hM : 2 ≤ M)
+    (passiveTrace : Fin M → Trace)
+    (hEquiv : ∀ i j : Fin M, passiveTrace i = passiveTrace j)
+    (L : Trace → Hyp) (ground : Fin M → Hyp)
+    (hInj : ∀ i j : Fin M, ground i = ground j → i = j) :
+    (∀ i j : Fin M, L (passiveTrace i) = L (passiveTrace j)) ∧
+    M - 1 ≤ ((List.finRange M).filter (fun i => !(decide (L (passiveTrace i) = ground i)))).length := by
+  have hconst : ∀ i j : Fin M, L (passiveTrace i) = L (passiveTrace j) :=
+    fun i j => congrArg L (hEquiv i j)
+  refine ⟨hconst, ?_⟩
+  let pred : Fin M → Bool := fun i => decide (L (passiveTrace i) = ground i)
+  have hpart := filter_add_filter_not_length pred (List.finRange M)
+  rw [List.length_finRange] at hpart
+  have hnd : ((List.finRange M).filter pred).Nodup :=
+    (List.filter_sublist).nodup (List.nodup_finRange M)
+  have hall_eq : ∀ x y, x ∈ (List.finRange M).filter pred → y ∈ (List.finRange M).filter pred → x = y := by
+    intro x y hx hy
+    have hpx : pred x = true := (List.mem_filter.mp hx).2
+    have hpy : pred y = true := (List.mem_filter.mp hy).2
+    have hgx : L (passiveTrace x) = ground x := of_decide_eq_true hpx
+    have hgy : L (passiveTrace y) = ground y := of_decide_eq_true hpy
+    have hgr : ground x = ground y := by
+      rw [← hgx, ← hgy]
+      exact hconst x y
+    exact hInj x y hgr
+  have hle1 : ((List.finRange M).filter pred).length ≤ 1 :=
+    nodup_all_eq_length_le_one _ hnd hall_eq
+  dsimp only [pred] at hpart hle1
+  omega
+
+-- ============================================================================
 -- AXIOM & ZERO-SORRY AUDIT
 -- ============================================================================
 
@@ -685,5 +838,7 @@ theorem superlinear_horizon_cubic_lower_bound (m k : Nat) (hm : 2 ≤ m) (hk : 3
 #print axioms delayed_cbf_exact_margin_iff
 #print axioms superlinear_horizon_scale_gap
 #print axioms superlinear_horizon_cubic_lower_bound
+#print axioms condorcet_odd_committee_correlated_laws
+#print axioms mec_passive_minimax_misidentification
 
 end EmergenceDeepTheorems

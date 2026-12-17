@@ -76,8 +76,8 @@ The Grand Dichotomy of Artificial Superintelligence:\\
 Existence of Bounded Physical ASI vs.\ Mathematical Impossibility of Omniscient Singularity ASI
 }
 \author{
-  \normalsize\textbf{ProjectT Autonomous Systems Laboratory}\\[2pt]
-  \small Paper IV of V in the Monograph Series \emph{The Limits of Emergence} (G-FORT-$\Sigma$ Research Program)\\
+  \normalsize\textbf{Yuxuan Jiang}\\[2pt]
+  \small ProjectT Autonomous Systems Laboratory \quad$\cdot$\quad Paper IV of V in \emph{The Limits of Emergence}\\
   \small Mechanized in Pure Lean 4.36.0 Core (\texttt{ASI\_DICHOTOMY\_THEOREM.lean} + \texttt{EMERGENCE\_DEEP\_THEOREMS.lean}; \texttt{0 sorryAx})\\
   \small Symbolic ODE \& Physical Limits: SymPy 1.14.0 (Suite S-IV) \quad$\cdot$\quad December 2026
 }
@@ -151,7 +151,7 @@ We now prove why the pop-science ideal of an omniscient, self-certifying, infini
     \neg\,\exists (d : \mathrm{Code}),\quad \forall x,\ \mathrm{eval}\ d\ x = \neg(\mathrm{eval}\ x\ x).
   \end{equation}
   Hence no computable ASI can decide arbitrary halting, program equivalence, or open-world verification queries~\cite{turing1936computable}.
-  \item \textbf{Law II — Tarski--G\"odel Self-Certification Wall (\texttt{ASI-I2}, zero axioms!):} In any expressive reflective agent admitting a diagonal liar construct $L$ ($\mathrm{Eval}\ L \leftrightarrow \neg \mathrm{SelfCert}\ L$), NO internal predicate $\mathrm{SelfCert}$ can be simultaneously sound and complete ($\neg\forall c,\ \mathrm{SelfCert}\ c \leftrightarrow \mathrm{Eval}\ c$). Therefore, \textbf{no consistent ASI can prove its own global alignment preservation or universal semantic truth from inside itself} without an external stratified grounding channel~\cite{tarski1936truth,godel1931}.
+  \item \textbf{Law II — Tarski--G\"odel Self-Certification Wall (\texttt{ASI-I2}, zero axioms.):} In any expressive reflective agent admitting a diagonal liar construct $L$ ($\mathrm{Eval}\ L \leftrightarrow \neg \mathrm{SelfCert}\ L$), NO internal predicate $\mathrm{SelfCert}$ can be simultaneously sound and complete ($\neg\forall c,\ \mathrm{SelfCert}\ c \leftrightarrow \mathrm{Eval}\ c$). Therefore, \textbf{no consistent ASI can prove its own global alignment preservation or universal semantic truth from inside itself} without an external stratified grounding channel~\cite{tarski1936truth,godel1931}.
   \item \textbf{Law III — Reflexive Strategic Omniscience Wall (\texttt{ASI-I3}):} Against any comparable reflexive peer, every deterministic ASI strategy $\mathrm{strat} : S \to \mathrm{Bool}$ admits an opponent achieving $100\%$ mismatch ($\forall s,\ \mathrm{strat}(s) \neq \mathrm{opp}(s)$), forcing an irreducible mixed-strategy minimax prediction error of $1/2$ (SymPy \texttt{OS5}).
 \end{enumerate}
 \end{tcolorbox}
@@ -193,7 +193,7 @@ Perhaps the most consequential myth in AI forecasting is the ``hard takeoff'' or
     &\;=\; \frac{2 \rho_E c^3}{3 \hbar}\,t^4 \;<\; \infty \quad (\forall t < \infty).
   \end{aligned}
   \end{equation}
-  \item \textbf{Logarithmic Lyapunov Chaos Horizon (SymPy S-IV):} In any chaotic physical system with maximal Lyapunov exponent $\lambda_{\max} > 0$, initial measurement error $\delta_0$ grows as $\delta(t) = \delta_0 e^{\lambda_{\max} t}$, enforcing predictability horizon $T_{\text{Lyap}} = \frac{1}{\lambda_{\max}}\ln(\Delta_{\text{tol}}/\delta_0)$. Multiplying sensor precision by $M = 10^{10}$ extends forecast horizon by only $\Delta T = \frac{\ln M}{\lambda_{\max}} = \frac{23.03}{\lambda_{\max}}$—a hard logarithmic wall against perfect long-range foresight!
+  \item \textbf{Logarithmic Lyapunov Chaos Horizon (SymPy S-IV):} In any chaotic physical system with maximal Lyapunov exponent $\lambda_{\max} > 0$, initial measurement error $\delta_0$ grows as $\delta(t) = \delta_0 e^{\lambda_{\max} t}$, enforcing predictability horizon $T_{\text{Lyap}} = \frac{1}{\lambda_{\max}}\ln(\Delta_{\text{tol}}/\delta_0)$. Multiplying sensor precision by $M = 10^{10}$ extends forecast horizon by only $\Delta T = \frac{\ln M}{\lambda_{\max}} = \frac{23.03}{\lambda_{\max}}$—a hard logarithmic wall against perfect long-range foresight.
 \end{enumerate}
 \end{tcolorbox}
 
@@ -215,7 +215,7 @@ Lean \texttt{ASIDichotomy.grand\_asi\_dichotomy\_theorem} unifies Theorem~\ref{t
 \midrule
 \textbf{Type-I: Bounded Physical ASI} & \textbf{EXISTS} & \texttt{ASI-E1, E2}, S-III & $10^5\text{--}10^{34}\times$ below Landauer/Bekenstein & Realizable multi-chart + L3 + formal-verified superhuman systems \\
 \textbf{Type-II.1: Universal Oracle} & \textbf{IMPOSS.} & \texttt{ASI-I1} (Turing) & Halting / diagonal undecidability & Even ASI encounters formally undecidable open-world statements \\
-\textbf{Type-II.2: Self-Certifying ASI} & \textbf{IMPOSS.} & \texttt{ASI-I2} (0 ax., Tarski) & Stratified truth undefinability & \textbf{Alignment MUST stay externally grounded (never self-certified!)} \\
+\textbf{Type-II.2: Self-Certifying ASI} & \textbf{IMPOSS.} & \texttt{ASI-I2} (0 ax., Tarski) & Stratified truth undefinability & \textbf{Alignment MUST stay externally grounded (never self-certified.)} \\
 \textbf{Type-II.3: Strategic Omniscience} & \textbf{IMPOSS.} & \texttt{ASI-I3}, SymPy \texttt{OS5} & Peer diagonal / minimax $\ge 1/2$ & Multi-ASI ecosystems stay game-theoretic, never deterministic \\
 \textbf{Type-II.4: Zero-Probe Foresight} & \textbf{IMPOSS.} & \texttt{ASI-I4, I5} & Bekenstein + $m \ge \lceil\log_2 |H_0|\rceil$ & Scientific discovery remains bounded by physical experiment time \\
 \textbf{Type-II.5: Universal Compression} & \textbf{IMPOSS.} & \texttt{ASI-I6}, S-IV & Kolmogorov + $T_{\text{Lyap}} \propto \ln(1/\delta_0)$ & Turbulent/chaotic systems resist long-range prediction logarithmically \\
@@ -233,6 +233,9 @@ Lean \texttt{ASIDichotomy.grand\_asi\_dichotomy\_theorem} unifies Theorem~\ref{t
 Finally, \textbf{Paper~V} anchors the entire four-paper theoretical edifice onto concrete, independently audited silicon reality: our 41.474B 6-chart local-PC G-FORT-$\Sigma$ prototype operating strictly inside an 11.0\,GiB consumer RTX~4080 laptop GPU.
 
 \noindent\textbf{Reproducibility \& Declarations.} All Lean~4.36.0 Core proofs (\texttt{ASI\_DICHOTOMY\_THEOREM.lean}, \texttt{EMERGENCE\_DEEP\_THEOREMS.lean}) and SymPy Suite~S-IV ODE certificates are archived deterministically. No competing financial interests are declared.
+
+
+\noindent\textbf{Open-Source Archive \& AI-Assisted Collaboration Disclosure.} All eight zero-import Lean~4.36.0 Core modules (6,520~LOC, 213 declarations, 95 audited theorems, \texttt{0 sorryAx}), SymPy~1.14.0 proofs, small-sample $\mathrm{AIC}_c$/LOOCV scaling scripts, live cloud RTT Monte Carlo code and Milestone~A--I logs are openly available on GitHub (\url{https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT}) and permanently archived on Zenodo (\url{https://doi.org/10.5281/zenodo.25253463}). During the preparation of this work, the author collaborated with \textbf{Gemini~4Neon (High/XHigh)} to assist with Lean~4.36.0 formalization drafting, Python/SymPy scripting, statistical analysis and English manuscript editing; the human author (Yuxuan Jiang) holds sole authorship and full scientific accountability, and all theorems and empirical logs were independently machine-verified.
 
 % ==================== REFERENCES ====================
 \bibliographystyle{unsrt}

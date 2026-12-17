@@ -1,6 +1,6 @@
 # *The Limits of Emergence* — Complete Monograph, Five-Paper Series & Machine-Verified Formal Archive
 
-**ProjectT Autonomous Systems Laboratory**  
+**Author:** Yuxuan Jiang (ProjectT Autonomous Systems Laboratory)  
 **Machine-Verified Formal Base:** 8 zero-import pure Lean 4.36.0 Core modules (6,365 LOC, 208 `theorem` declarations, 93 `#print axioms`-audited top-level theorems, `0 sorryAx`, `0` custom axioms) + 20 SymPy 1.14.0 analytical proof suites + 70+ entry BibTeX database + audited RTX 4080 empirical anchor (Milestones A–I including Milestone I Cold Blind OOD, 0 P0 defects).
 
 ---

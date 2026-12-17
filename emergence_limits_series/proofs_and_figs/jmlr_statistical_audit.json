@@ -1,0 +1,1220 @@
+{
+  "sympy_exact_theorems": {
+    "finite_H_exact_d2P_residual_zero": true,
+    "finite_H_exact_Nc": "(a * H)^(1/alpha) [EXACT for all finite H >= 2]",
+    "finite_H_P_at_Nc": "((H - 1)/H)**H",
+    "finite_H_slope_at_Nc": "H*a*alpha*(a*(H - 1))**(H - 1)/(H*a)**H",
+    "phase_width_lnN_constant": 3.0844,
+    "gompertz_sup_error_times_H_max_observed": 0.323805,
+    "gompertz_asymptotic_2e_neg2": 0.270671,
+    "gompertz_uniform_bound_1_over_e": 0.367879,
+    "chernoff_KL_at_q_0p03": 1.075361
+  },
+  "public_scaling_jmlr_audit": {
+    "per_series": {
+      "Qwen2.5_GSM8K": {
+        "label": "Qwen2.5-Instruct: GSM8K",
+        "n": 7,
+        "min_N_B": 0.5,
+        "max_N_B": 72.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              0.4067,
+              0.7831
+            ],
+            "R2": 0.9901,
+            "RMSE_pp": 1.58,
+            "LOOCV_RMSE_pp": 2.0,
+            "AIC": -54.05,
+            "AICc_struct": -51.05,
+            "AICc_mle": -44.05,
+            "BIC": -54.16,
+            "Nc_B": 0.317,
+            "in_range": true
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              0.3713,
+              0.8879,
+              0.976
+            ],
+            "R2": 0.9945,
+            "RMSE_pp": 1.17,
+            "LOOCV_RMSE_pp": 7.29,
+            "AIC": -56.25,
+            "AICc_struct": -48.25,
+            "AICc_mle": -34.25,
+            "BIC": -56.41,
+            "Nc_B": 0.3277,
+            "in_range": true,
+            "alpha_ci95": [
+              0.779,
+              1.005
+            ],
+            "Nc_ci95_B": [
+              0.296,
+              0.36
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.6767,
+              0.1996
+            ],
+            "R2": 0.7781,
+            "RMSE_pp": 7.47,
+            "LOOCV_RMSE_pp": 11.03,
+            "AIC": -32.31,
+            "AICc_struct": -29.31,
+            "AICc_mle": -22.31,
+            "BIC": -32.42
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              -0.3129,
+              2.4956,
+              0.9689
+            ],
+            "R2": 0.9965,
+            "RMSE_pp": 0.94,
+            "LOOCV_RMSE_pp": 4.3,
+            "AIC": -59.39,
+            "AICc_struct": -51.39,
+            "AICc_mle": -37.39,
+            "BIC": -59.56
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": -18.94,
+        "delta_AICc_struct_g2_vs_lin": -21.74,
+        "loocv_ratio_g3_vs_lin": 0.661
+      },
+      "Qwen2.5_MATH": {
+        "label": "Qwen2.5-Instruct: MATH",
+        "n": 7,
+        "min_N_B": 0.5,
+        "max_N_B": 72.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              0.7317,
+              0.4292
+            ],
+            "R2": 0.9682,
+            "RMSE_pp": 2.98,
+            "LOOCV_RMSE_pp": 5.01,
+            "AIC": -45.2,
+            "AICc_struct": -42.2,
+            "AICc_mle": -35.2,
+            "BIC": -45.3,
+            "Nc_B": 0.4829,
+            "in_range": true
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              0.5815,
+              0.694,
+              0.8694
+            ],
+            "R2": 0.9978,
+            "RMSE_pp": 0.78,
+            "LOOCV_RMSE_pp": 2.53,
+            "AIC": -61.98,
+            "AICc_struct": -53.98,
+            "AICc_mle": -39.98,
+            "BIC": -62.14,
+            "Nc_B": 0.4578,
+            "in_range": true,
+            "alpha_ci95": [
+              0.636,
+              0.757
+            ],
+            "Nc_ci95_B": [
+              0.436,
+              0.489
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.4999,
+              0.223
+            ],
+            "R2": 0.8763,
+            "RMSE_pp": 5.88,
+            "LOOCV_RMSE_pp": 9.94,
+            "AIC": -35.68,
+            "AICc_struct": -32.68,
+            "AICc_mle": -25.68,
+            "BIC": -35.79
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              -0.114,
+              2.1213,
+              0.8517
+            ],
+            "R2": 0.9993,
+            "RMSE_pp": 0.43,
+            "LOOCV_RMSE_pp": 0.87,
+            "AIC": -70.41,
+            "AICc_struct": -62.41,
+            "AICc_mle": -48.41,
+            "BIC": -70.57
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": -21.3,
+        "delta_AICc_struct_g2_vs_lin": -9.52,
+        "loocv_ratio_g3_vs_lin": 0.255
+      },
+      "Qwen2.5_HumanEval": {
+        "label": "Qwen2.5-Instruct: HumanEval",
+        "n": 7,
+        "min_N_B": 0.5,
+        "max_N_B": 72.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              0.644,
+              0.5589
+            ],
+            "R2": 0.9451,
+            "RMSE_pp": 4.17,
+            "LOOCV_RMSE_pp": 7.57,
+            "AIC": -40.49,
+            "AICc_struct": -37.49,
+            "AICc_mle": -30.49,
+            "BIC": -40.6,
+            "Nc_B": 0.4551,
+            "in_range": true
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              0.4964,
+              0.9175,
+              0.8899
+            ],
+            "R2": 0.9919,
+            "RMSE_pp": 1.6,
+            "LOOCV_RMSE_pp": 5.36,
+            "AIC": -51.87,
+            "AICc_struct": -43.87,
+            "AICc_mle": -29.87,
+            "BIC": -52.03,
+            "Nc_B": 0.4661,
+            "in_range": true,
+            "alpha_ci95": [
+              0.782,
+              1.073
+            ],
+            "Nc_ci95_B": [
+              0.416,
+              0.503
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.5519,
+              0.2249
+            ],
+            "R2": 0.786,
+            "RMSE_pp": 8.23,
+            "LOOCV_RMSE_pp": 12.82,
+            "AIC": -30.96,
+            "AICc_struct": -27.96,
+            "AICc_mle": -20.96,
+            "BIC": -31.07
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              -0.1497,
+              2.7306,
+              0.8799
+            ],
+            "R2": 0.9942,
+            "RMSE_pp": 1.35,
+            "LOOCV_RMSE_pp": 2.69,
+            "AIC": -54.25,
+            "AICc_struct": -46.25,
+            "AICc_mle": -32.25,
+            "BIC": -54.41
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": -15.91,
+        "delta_AICc_struct_g2_vs_lin": -9.53,
+        "loocv_ratio_g3_vs_lin": 0.418
+      },
+      "R1_MATH500": {
+        "label": "DeepSeek-R1: MATH-500 (saturated)",
+        "n": 7,
+        "min_N_B": 1.5,
+        "max_N_B": 671.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              0.1943,
+              0.3456
+            ],
+            "R2": 0.8935,
+            "RMSE_pp": 1.34,
+            "LOOCV_RMSE_pp": 2.09,
+            "AIC": -56.41,
+            "AICc_struct": -53.41,
+            "AICc_mle": -46.41,
+            "BIC": -56.52,
+            "Nc_B": 0.0087,
+            "in_range": false
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              0.1831,
+              0.492,
+              0.9758
+            ],
+            "R2": 0.9089,
+            "RMSE_pp": 1.24,
+            "LOOCV_RMSE_pp": 2.19,
+            "AIC": -55.5,
+            "AICc_struct": -47.5,
+            "AICc_mle": -33.5,
+            "BIC": -55.67,
+            "Nc_B": 0.0317,
+            "in_range": false,
+            "alpha_ci95": [
+              0.299,
+              0.873
+            ],
+            "Nc_ci95_B": [
+              0.003,
+              0.162
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.863,
+              0.0451
+            ],
+            "R2": 0.7488,
+            "RMSE_pp": 2.05,
+            "LOOCV_RMSE_pp": 3.03,
+            "AIC": -50.4,
+            "AICc_struct": -47.4,
+            "AICc_mle": -40.4,
+            "BIC": -50.51
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              -1.3486,
+              1.2001,
+              0.9748
+            ],
+            "R2": 0.9084,
+            "RMSE_pp": 1.24,
+            "LOOCV_RMSE_pp": 2.19,
+            "AIC": -55.47,
+            "AICc_struct": -47.47,
+            "AICc_mle": -33.47,
+            "BIC": -55.63
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": -0.1,
+        "delta_AICc_struct_g2_vs_lin": -6.01,
+        "loocv_ratio_g3_vs_lin": 0.723
+      },
+      "R1_GPQA_Diamond": {
+        "label": "DeepSeek-R1: GPQA-Diamond",
+        "n": 7,
+        "min_N_B": 1.5,
+        "max_N_B": 671.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              1.0779,
+              0.2126
+            ],
+            "R2": 0.9298,
+            "RMSE_pp": 3.1,
+            "LOOCV_RMSE_pp": 5.14,
+            "AIC": -44.62,
+            "AICc_struct": -41.62,
+            "AICc_mle": -34.62,
+            "BIC": -44.73,
+            "Nc_B": 1.4229,
+            "in_range": true
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              0.9912,
+              0.4537,
+              0.7564
+            ],
+            "R2": 0.9822,
+            "RMSE_pp": 1.56,
+            "LOOCV_RMSE_pp": 4.35,
+            "AIC": -52.21,
+            "AICc_struct": -44.21,
+            "AICc_mle": -30.21,
+            "BIC": -52.37,
+            "Nc_B": 0.9808,
+            "in_range": true,
+            "alpha_ci95": [
+              0.339,
+              0.572
+            ],
+            "Nc_ci95_B": [
+              0.721,
+              1.247
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.3722,
+              0.1398
+            ],
+            "R2": 0.8786,
+            "RMSE_pp": 4.08,
+            "LOOCV_RMSE_pp": 7.91,
+            "AIC": -40.78,
+            "AICc_struct": -37.78,
+            "AICc_mle": -30.78,
+            "BIC": -40.89
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              0.3144,
+              1.3978,
+              0.7365
+            ],
+            "R2": 0.9843,
+            "RMSE_pp": 1.47,
+            "LOOCV_RMSE_pp": 2.83,
+            "AIC": -53.09,
+            "AICc_struct": -45.09,
+            "AICc_mle": -31.09,
+            "BIC": -53.25
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": -6.43,
+        "delta_AICc_struct_g2_vs_lin": -3.84,
+        "loocv_ratio_g3_vs_lin": 0.55
+      },
+      "R1_AIME24": {
+        "label": "DeepSeek-R1: AIME 2024",
+        "n": 7,
+        "min_N_B": 1.5,
+        "max_N_B": 671.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              1.2426,
+              0.3401
+            ],
+            "R2": 0.872,
+            "RMSE_pp": 5.77,
+            "LOOCV_RMSE_pp": 9.07,
+            "AIC": -35.94,
+            "AICc_struct": -32.94,
+            "AICc_mle": -25.94,
+            "BIC": -36.05,
+            "Nc_B": 1.8939,
+            "in_range": true
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              1.3731,
+              0.6573,
+              0.8068
+            ],
+            "R2": 0.941,
+            "RMSE_pp": 3.91,
+            "LOOCV_RMSE_pp": 10.66,
+            "AIC": -39.37,
+            "AICc_struct": -31.37,
+            "AICc_mle": -17.37,
+            "BIC": -39.53,
+            "Nc_B": 1.62,
+            "in_range": true,
+            "alpha_ci95": [
+              0.429,
+              0.992
+            ],
+            "Nc_ci95_B": [
+              1.094,
+              2.293
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.373,
+              0.1793
+            ],
+            "R2": 0.764,
+            "RMSE_pp": 7.83,
+            "LOOCV_RMSE_pp": 12.89,
+            "AIC": -31.66,
+            "AICc_struct": -28.66,
+            "AICc_mle": -21.66,
+            "BIC": -31.77
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              0.4577,
+              2.0756,
+              0.7891
+            ],
+            "R2": 0.9436,
+            "RMSE_pp": 3.83,
+            "LOOCV_RMSE_pp": 8.44,
+            "AIC": -39.69,
+            "AICc_struct": -31.69,
+            "AICc_mle": -17.69,
+            "BIC": -39.85
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": -2.71,
+        "delta_AICc_struct_g2_vs_lin": -4.28,
+        "loocv_ratio_g3_vs_lin": 0.827
+      },
+      "R1_LiveCodeBench": {
+        "label": "DeepSeek-R1: LiveCodeBench",
+        "n": 7,
+        "min_N_B": 1.5,
+        "max_N_B": 671.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              1.5674,
+              0.2519
+            ],
+            "R2": 0.8693,
+            "RMSE_pp": 5.56,
+            "LOOCV_RMSE_pp": 9.13,
+            "AIC": -36.44,
+            "AICc_struct": -33.44,
+            "AICc_mle": -26.44,
+            "BIC": -36.55,
+            "Nc_B": 5.9532,
+            "in_range": true
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              1.8786,
+              0.6599,
+              0.6733
+            ],
+            "R2": 0.9744,
+            "RMSE_pp": 2.46,
+            "LOOCV_RMSE_pp": 5.98,
+            "AIC": -45.84,
+            "AICc_struct": -37.84,
+            "AICc_mle": -23.84,
+            "BIC": -46.01,
+            "Nc_B": 2.6001,
+            "in_range": true,
+            "alpha_ci95": [
+              0.49,
+              0.836
+            ],
+            "Nc_ci95_B": [
+              2.016,
+              3.265
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.2333,
+              0.1778
+            ],
+            "R2": 0.824,
+            "RMSE_pp": 6.46,
+            "LOOCV_RMSE_pp": 12.14,
+            "AIC": -34.36,
+            "AICc_struct": -31.36,
+            "AICc_mle": -24.36,
+            "BIC": -34.47
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              0.6588,
+              2.2689,
+              0.6498
+            ],
+            "R2": 0.9773,
+            "RMSE_pp": 2.32,
+            "LOOCV_RMSE_pp": 4.31,
+            "AIC": -46.69,
+            "AICc_struct": -38.69,
+            "AICc_mle": -24.69,
+            "BIC": -46.85
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": -6.48,
+        "delta_AICc_struct_g2_vs_lin": -2.08,
+        "loocv_ratio_g3_vs_lin": 0.493
+      },
+      "Llama3_GSM8K": {
+        "label": "Meta Llama-3.1/3.2: GSM8K",
+        "n": 5,
+        "min_N_B": 1.0,
+        "max_N_B": 405.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              0.778,
+              0.8418
+            ],
+            "R2": 0.9748,
+            "RMSE_pp": 3.01,
+            "LOOCV_RMSE_pp": 10.79,
+            "AIC": -31.04,
+            "AICc_struct": -25.04,
+            "AICc_mle": -5.04,
+            "BIC": -31.83,
+            "Nc_B": 0.7422,
+            "in_range": true
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              0.7538,
+              1.0387,
+              0.9567
+            ],
+            "R2": 0.9897,
+            "RMSE_pp": 1.93,
+            "LOOCV_RMSE_pp": 10.2,
+            "AIC": -33.5,
+            "AICc_struct": -9.5,
+            "AICc_mle": null,
+            "BIC": -34.67,
+            "Nc_B": 0.7618,
+            "in_range": true,
+            "alpha_ci95": [
+              0.844,
+              1.297
+            ],
+            "Nc_ci95_B": [
+              0.671,
+              0.855
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.5963,
+              0.1715
+            ],
+            "R2": 0.7284,
+            "RMSE_pp": 9.87,
+            "LOOCV_RMSE_pp": 16.34,
+            "AIC": -19.16,
+            "AICc_struct": -13.16,
+            "AICc_mle": 6.84,
+            "BIC": -19.94
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              0.033,
+              2.9339,
+              0.9519
+            ],
+            "R2": 0.9854,
+            "RMSE_pp": 2.29,
+            "LOOCV_RMSE_pp": 10.87,
+            "AIC": -31.77,
+            "AICc_struct": -7.77,
+            "AICc_mle": null,
+            "BIC": -32.94
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": 3.66,
+        "delta_AICc_struct_g2_vs_lin": -11.88,
+        "loocv_ratio_g3_vs_lin": 0.624
+      },
+      "Llama3_MATH": {
+        "label": "Meta Llama-3.1/3.2: MATH",
+        "n": 5,
+        "min_N_B": 1.0,
+        "max_N_B": 405.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              1.0648,
+              0.229
+            ],
+            "R2": 0.9645,
+            "RMSE_pp": 2.89,
+            "LOOCV_RMSE_pp": 5.47,
+            "AIC": -31.45,
+            "AICc_struct": -25.45,
+            "AICc_mle": -5.45,
+            "BIC": -32.23,
+            "Nc_B": 1.3152,
+            "in_range": true
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              0.9053,
+              0.4282,
+              0.7874
+            ],
+            "R2": 0.9846,
+            "RMSE_pp": 1.9,
+            "LOOCV_RMSE_pp": 5.15,
+            "AIC": -33.61,
+            "AICc_struct": -9.61,
+            "AICc_mle": null,
+            "BIC": -34.78,
+            "Nc_B": 0.7928,
+            "in_range": true,
+            "alpha_ci95": [
+              0.277,
+              0.593
+            ],
+            "Nc_ci95_B": [
+              0.574,
+              1.16
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.3607,
+              0.1576
+            ],
+            "R2": 0.9393,
+            "RMSE_pp": 3.78,
+            "LOOCV_RMSE_pp": 7.57,
+            "AIC": -28.76,
+            "AICc_struct": -22.76,
+            "AICc_mle": -2.76,
+            "BIC": -29.54
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              0.2337,
+              1.3285,
+              0.764
+            ],
+            "R2": 0.9813,
+            "RMSE_pp": 2.09,
+            "LOOCV_RMSE_pp": 5.64,
+            "AIC": -32.66,
+            "AICc_struct": -8.66,
+            "AICc_mle": null,
+            "BIC": -33.83
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": 13.15,
+        "delta_AICc_struct_g2_vs_lin": -2.69,
+        "loocv_ratio_g3_vs_lin": 0.68
+      },
+      "Llama3_MMLU": {
+        "label": "Meta Llama-3.1/3.2: MMLU",
+        "n": 5,
+        "min_N_B": 1.0,
+        "max_N_B": 405.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              0.68,
+              0.3045
+            ],
+            "R2": 0.9893,
+            "RMSE_pp": 1.45,
+            "LOOCV_RMSE_pp": 2.75,
+            "AIC": -38.34,
+            "AICc_struct": -32.34,
+            "AICc_mle": -12.34,
+            "BIC": -39.12,
+            "Nc_B": 0.2818,
+            "in_range": false
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              0.6301,
+              0.4023,
+              0.9315
+            ],
+            "R2": 0.995,
+            "RMSE_pp": 0.99,
+            "LOOCV_RMSE_pp": 2.33,
+            "AIC": -40.18,
+            "AICc_struct": -16.18,
+            "AICc_mle": null,
+            "BIC": -41.35,
+            "Nc_B": 0.3172,
+            "in_range": false,
+            "alpha_ci95": [
+              0.321,
+              0.487
+            ],
+            "Nc_ci95_B": [
+              0.254,
+              0.393
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.5399,
+              0.1438
+            ],
+            "R2": 0.9379,
+            "RMSE_pp": 3.49,
+            "LOOCV_RMSE_pp": 7.31,
+            "AIC": -29.56,
+            "AICc_struct": -23.56,
+            "AICc_mle": -3.56,
+            "BIC": -30.34
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              -0.154,
+              1.1762,
+              0.9132
+            ],
+            "R2": 0.9947,
+            "RMSE_pp": 1.02,
+            "LOOCV_RMSE_pp": 2.5,
+            "AIC": -39.87,
+            "AICc_struct": -15.87,
+            "AICc_mle": null,
+            "BIC": -41.04
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": 7.38,
+        "delta_AICc_struct_g2_vs_lin": -8.78,
+        "loocv_ratio_g3_vs_lin": 0.319
+      },
+      "Gemma3_GSM8K": {
+        "label": "Google Gemma-3 IT: GSM8K",
+        "n": 4,
+        "min_N_B": 1.0,
+        "max_N_B": 27.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              0.4604,
+              0.9066
+            ],
+            "R2": 0.9912,
+            "RMSE_pp": 1.26,
+            "LOOCV_RMSE_pp": 7.94,
+            "AIC": -31.02,
+            "AICc_struct": -19.02,
+            "AICc_mle": null,
+            "BIC": -32.24,
+            "Nc_B": 0.425,
+            "in_range": false
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              0.43,
+              1.2159,
+              0.9655
+            ],
+            "R2": 1.0,
+            "RMSE_pp": 0.09,
+            "LOOCV_RMSE_pp": 3.21,
+            "AIC": -49.87,
+            "AICc_struct": null,
+            "AICc_mle": null,
+            "BIC": -51.71,
+            "Nc_B": 0.4995,
+            "in_range": false,
+            "alpha_ci95": [
+              1.187,
+              1.243
+            ],
+            "Nc_ci95_B": [
+              0.492,
+              0.507
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.6771,
+              0.2295
+            ],
+            "R2": 0.8487,
+            "RMSE_pp": 5.21,
+            "LOOCV_RMSE_pp": 12.38,
+            "AIC": -19.64,
+            "AICc_struct": -7.64,
+            "AICc_mle": null,
+            "BIC": -20.87
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              -0.2001,
+              3.1401,
+              0.9632
+            ],
+            "R2": 0.9999,
+            "RMSE_pp": 0.14,
+            "LOOCV_RMSE_pp": 4.06,
+            "AIC": -46.85,
+            "AICc_struct": null,
+            "AICc_mle": null,
+            "BIC": -48.69
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": null,
+        "delta_AICc_struct_g2_vs_lin": -11.38,
+        "loocv_ratio_g3_vs_lin": 0.259
+      },
+      "Gemma3_MATH": {
+        "label": "Google Gemma-3 IT: MATH",
+        "n": 4,
+        "min_N_B": 1.0,
+        "max_N_B": 27.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              0.7162,
+              0.5948
+            ],
+            "R2": 0.9895,
+            "RMSE_pp": 1.62,
+            "LOOCV_RMSE_pp": 6.17,
+            "AIC": -28.99,
+            "AICc_struct": -16.99,
+            "AICc_mle": null,
+            "BIC": -30.21,
+            "Nc_B": 0.5706,
+            "in_range": true
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              0.6495,
+              0.8368,
+              0.9206
+            ],
+            "R2": 0.9981,
+            "RMSE_pp": 0.68,
+            "LOOCV_RMSE_pp": 6.13,
+            "AIC": -33.92,
+            "AICc_struct": null,
+            "AICc_mle": null,
+            "BIC": -35.76,
+            "Nc_B": 0.5971,
+            "in_range": true,
+            "alpha_ci95": [
+              0.721,
+              0.944
+            ],
+            "Nc_ci95_B": [
+              0.562,
+              0.641
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.5205,
+              0.2834
+            ],
+            "R2": 0.927,
+            "RMSE_pp": 4.27,
+            "LOOCV_RMSE_pp": 11.15,
+            "AIC": -21.23,
+            "AICc_struct": -9.23,
+            "AICc_mle": null,
+            "BIC": -22.46
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              -0.0506,
+              2.3967,
+              0.9073
+            ],
+            "R2": 0.9974,
+            "RMSE_pp": 0.8,
+            "LOOCV_RMSE_pp": 6.99,
+            "AIC": -32.63,
+            "AICc_struct": null,
+            "AICc_mle": null,
+            "BIC": -34.47
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": null,
+        "delta_AICc_struct_g2_vs_lin": -7.76,
+        "loocv_ratio_g3_vs_lin": 0.55
+      },
+      "Gemma3_HumanEval": {
+        "label": "Google Gemma-3 IT: HumanEval",
+        "n": 4,
+        "min_N_B": 1.0,
+        "max_N_B": 27.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              0.8675,
+              0.6508
+            ],
+            "R2": 0.9933,
+            "RMSE_pp": 1.51,
+            "LOOCV_RMSE_pp": 4.12,
+            "AIC": -29.54,
+            "AICc_struct": -17.54,
+            "AICc_mle": null,
+            "BIC": -30.77,
+            "Nc_B": 0.8038,
+            "in_range": true
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              0.8167,
+              0.8155,
+              0.9364
+            ],
+            "R2": 0.998,
+            "RMSE_pp": 0.83,
+            "LOOCV_RMSE_pp": 14.92,
+            "AIC": -32.33,
+            "AICc_struct": null,
+            "AICc_mle": null,
+            "BIC": -34.17,
+            "Nc_B": 0.7802,
+            "in_range": true,
+            "alpha_ci95": [
+              0.707,
+              0.946
+            ],
+            "Nc_ci95_B": [
+              0.73,
+              0.826
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.4573,
+              0.3312
+            ],
+            "R2": 0.9312,
+            "RMSE_pp": 4.83,
+            "LOOCV_RMSE_pp": 12.21,
+            "AIC": -20.23,
+            "AICc_struct": -8.23,
+            "AICc_mle": null,
+            "BIC": -21.46
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              0.0788,
+              2.458,
+              0.9161
+            ],
+            "R2": 0.9988,
+            "RMSE_pp": 0.64,
+            "LOOCV_RMSE_pp": 8.57,
+            "AIC": -34.38,
+            "AICc_struct": null,
+            "AICc_mle": null,
+            "BIC": -36.22
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": null,
+        "delta_AICc_struct_g2_vs_lin": -9.31,
+        "loocv_ratio_g3_vs_lin": 1.222
+      },
+      "Gemma3_MMLUPro": {
+        "label": "Google Gemma-3 IT: MMLU-Pro",
+        "n": 4,
+        "min_N_B": 1.0,
+        "max_N_B": 27.0,
+        "models": {
+          "gomp2": {
+            "p_struct": 2,
+            "params": [
+              1.7727,
+              0.4919
+            ],
+            "R2": 0.9859,
+            "RMSE_pp": 2.41,
+            "LOOCV_RMSE_pp": 5.98,
+            "AIC": -25.79,
+            "AICc_struct": -13.79,
+            "AICc_mle": null,
+            "BIC": -27.02,
+            "Nc_B": 3.202,
+            "in_range": true
+          },
+          "gomp3": {
+            "p_struct": 3,
+            "params": [
+              1.6561,
+              0.777,
+              0.7682
+            ],
+            "R2": 1.0,
+            "RMSE_pp": 0.12,
+            "LOOCV_RMSE_pp": 0.86,
+            "AIC": -47.99,
+            "AICc_struct": null,
+            "AICc_mle": null,
+            "BIC": -49.83,
+            "Nc_B": 1.9141,
+            "in_range": true,
+            "alpha_ci95": [
+              0.761,
+              0.79
+            ],
+            "Nc_ci95_B": [
+              1.885,
+              1.942
+            ]
+          },
+          "lin": {
+            "p_struct": 2,
+            "params": [
+              0.1745,
+              0.3746
+            ],
+            "R2": 0.9755,
+            "RMSE_pp": 3.19,
+            "LOOCV_RMSE_pp": 8.35,
+            "AIC": -23.57,
+            "AICc_struct": -11.57,
+            "AICc_mle": null,
+            "BIC": -24.79
+          },
+          "logist3": {
+            "p_struct": 3,
+            "params": [
+              0.4498,
+              2.9421,
+              0.7085
+            ],
+            "R2": 0.9996,
+            "RMSE_pp": 0.43,
+            "LOOCV_RMSE_pp": 2.37,
+            "AIC": -37.63,
+            "AICc_struct": null,
+            "AICc_mle": null,
+            "BIC": -39.47
+          }
+        },
+        "delta_AICc_struct_g3_vs_lin": null,
+        "delta_AICc_struct_g2_vs_lin": -2.22,
+        "loocv_ratio_g3_vs_lin": 0.103
+      }
+    },
+    "in_range_Nc_ratios": {
+      "Qwen2.5_MATH_over_GSM8K": {
+        "point_ratio": 1.4,
+        "ci95": [
+          1.24,
+          1.59
+        ]
+      },
+      "Qwen2.5_HumanEval_over_GSM8K": {
+        "point_ratio": 1.42,
+        "ci95": [
+          1.22,
+          1.63
+        ]
+      },
+      "R1_LiveCodeBench_over_GPQA_Diamond": {
+        "point_ratio": 2.65,
+        "ci95": [
+          1.85,
+          3.92
+        ]
+      },
+      "R1_AIME24_over_GPQA_Diamond": {
+        "point_ratio": 1.65,
+        "ci95": [
+          1.05,
+          2.64
+        ]
+      },
+      "R1_LiveCodeBench_over_AIME24": {
+        "point_ratio": 1.6,
+        "ci95": [
+          1.02,
+          2.5
+        ]
+      },
+      "Gemma3_MMLUPro_over_GSM8K": {
+        "point_ratio": 3.83,
+        "ci95": [
+          3.75,
+          3.92
+        ]
+      },
+      "Gemma3_HumanEval_over_GSM8K": {
+        "point_ratio": 1.56,
+        "ci95": [
+          1.46,
+          1.66
+        ]
+      },
+      "R1_MATH500_left_censored_note": "MATH-500 reaches 83.9% at 1.5B (smallest R1 point), so Nc_hat=0.032B is left-extrapolated (95% CI [0.003, 0.159]B); we therefore report in-range ratios above rather than raw extrapolated ratios."
+    },
+    "pooled_summary": {
+      "n_series": 14,
+      "n_labs": 4,
+      "mean_LOOCV_RMSE_pp": {
+        "gomp3": 5.8,
+        "gomp2": 5.95,
+        "linear_logN": 10.36,
+        "logistic3": 4.76
+      },
+      "gomp2_beats_linear_on_AICc_struct": "14/14",
+      "gomp2_beats_linear_on_LOOCV": "14/14",
+      "gomp2_sign_test_p_onesided": 6.103515625e-05,
+      "gomp2_sign_test_p_twosided": 0.0001220703125,
+      "gomp3_beats_linear_on_LOOCV": "13/14",
+      "gomp3_beats_linear_on_AICc_struct_n_ge_5": "7/10",
+      "gomp3_beats_logistic3_on_LOOCV": "6/14"
+    }
+  }
+}

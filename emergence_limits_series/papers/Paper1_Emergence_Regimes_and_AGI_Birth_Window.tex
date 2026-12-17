@@ -76,8 +76,8 @@ The Limits of Emergence (Paper I):\\
 Information-Theoretic Capacity Floors, Compositional Horizon Percolation, and the Exact Parameter Birth Window of Human-Level Open-World AGI
 }
 \author{
-  \normalsize\textbf{ProjectT Autonomous Systems Laboratory}\\[2pt]
-  \small Paper I of V in the Monograph Series \emph{The Limits of Emergence} (G-FORT-$\Sigma$ Research Program)\\
+  \normalsize\textbf{Yuxuan Jiang}\\[2pt]
+  \small ProjectT Autonomous Systems Laboratory \quad$\cdot$\quad Paper I of V in \emph{The Limits of Emergence}\\
   \small Mechanized in Pure Lean 4.36.0 Core (\texttt{OW\_CAPACITY\_BOUND.lean}, \texttt{EMERGENCE\_DEEP\_THEOREMS.lean}; \texttt{0 sorryAx})\\
   \small Symbolic Verification: SymPy 1.14.0 \quad$\cdot$\quad December 2026
 }
@@ -89,7 +89,7 @@ Information-Theoretic Capacity Floors, Compositional Horizon Percolation, and th
 
 % ==================== ABSTRACT ====================
 \begin{abstract}
-\noindent Where on the parameter and architectural spectrum can \emph{human-level open-world Artificial General Intelligence (AGI)} physically emerge—and why do smooth neural pretraining loss curves generate abrupt capability jumps across reasoning horizons? As the inaugural paper of \emph{The Limits of Emergence}, we construct a machine-verified mathematical framework strictly separating (i)~\textbf{Tier-A unconditional theorems} proved in zero-import Lean 4.36.0 Core (\texttt{0 sorryAx}, \texttt{0} custom axioms) and SymPy~1.14.0, (ii)~\textbf{Tier-B audited empirical scaling anchors} measured live from $1.54\text{B}\!\to\!41.474\text{B}$ parameters inside an 11.0\,GiB consumer RTX~4080 laptop GPU (Milestones A--H, zero P0 defects), and (iii)~\textbf{Tier-C parametric emergence brackets} with explicit sensitivity bounds. First, we prove that unbounded open-ended world representation is \emph{mathematically impossible} for any finite static closed-weight monolith ($N_{\text{static}} = \infty$), whereas any faithful universal world-model kernel of invariant algorithmic complexity $K_{\text{univ}}$ at storage density $\eta_{\text{eff}} \in [1.5, 2.0]$\,bits/param obeys both the Shannon pigeonhole floor $N \ge \lceil K_{\text{univ}}/\eta_{\text{eff}} \rceil$ and the SwiGLU orthogonal-subspace floor $L\kappa(r_{\text{old}} + r_{\mathcal{S}} + r_{\text{align}})^2 + c_{\text{emb}}Vd$. Second, we resolve the emergent-abilities debate via closed-form \textbf{Compositional Horizon Percolation}: smooth per-step power-law error $\varepsilon(N) = a N^{-\alpha}$ over an $H$-step non-redundant DAG induces an exact Gompertz transition with unique inflection $N_c(H) = (a H)^{1/\alpha}$, peak logarithmic slope $\alpha/e$, and $P(N_c) = e^{-1} \approx 36.8\%$; at Chinchilla $\alpha=0.34$, doubling reasoning horizon multiplies dense parameter needs by $2^{1/0.34} = 7.68\times$, while a $10\times$ horizon expansion requires $873.3\times$ more static parameters. Third, combining our \textbf{Two-Sided Verification Phase-Shift Law} (zero-FP error crushing $\varepsilon_{\text{ver}} = \varepsilon(1 - s(1-\varepsilon))^B$, empirically validated at $0/141$ FP across four independent runs including Milestone~I blind cold OOD) with G-FORT structural compression ($C_{\text{GF}}^{1/\alpha}$) yields the \textbf{AGI Birth-Window Sandwich Theorem}: human-level open-world AGI cannot emerge below $15\text{B}$ parameters (pigeonhole wall), is provably unreachable by static closed-weight monoliths (quasi-static snapshots require \textbf{2T--20T}), shifts to \textbf{600B--3T} for sparse MoE+CoT with weak verifiers, and compresses by $15\text{--}40\times$ into an empirically anchored \textbf{150B--500B total specialist atlas / 20B--60B active} birth window under G-FORT-$\Sigma$ with unbounded L2/L3 vaults (theoretical 1.58-bit ternary + recurrent lower floor: \textbf{50B--150B total / 15B--30B active}). Our audited 41.474B 6-chart local kernel remains squarely in \textbf{Regime~II} (Local-PC Proto-AGI), establishing honestly that human-level open-world AGI has not yet emerged.
+\noindent Where on the parameter and architectural spectrum can \emph{human-level open-world Artificial General Intelligence (AGI)} physically emerge—and why do smooth neural pretraining loss curves generate abrupt capability jumps across reasoning horizons? As the inaugural paper of \emph{The Limits of Emergence}, we construct a machine-verified mathematical framework strictly separating (i)~\textbf{Tier-A unconditional theorems} proved in zero-import Lean 4.36.0 Core (\texttt{0 sorryAx}, \texttt{0} custom axioms) and SymPy~1.14.0, (ii)~\textbf{Tier-B audited empirical scaling anchors} measured live from $1.54\text{B}\!\to\!41.474\text{B}$ parameters inside an 11.0\,GiB consumer RTX~4080 laptop GPU (Milestones A--I, zero P0 defects), and (iii)~\textbf{Tier-C parametric emergence brackets} with explicit sensitivity bounds. First, we prove that unbounded open-ended world representation is \emph{mathematically impossible} for any finite static closed-weight monolith ($N_{\text{static}} = \infty$), whereas any faithful universal world-model kernel of invariant algorithmic complexity $K_{\text{univ}}$ at storage density $\eta_{\text{eff}} \in [1.5, 2.0]$\,bits/param obeys both the Shannon pigeonhole floor $N \ge \lceil K_{\text{univ}}/\eta_{\text{eff}} \rceil$ and the SwiGLU orthogonal-subspace floor $L\kappa(r_{\text{old}} + r_{\mathcal{S}} + r_{\text{align}})^2 + c_{\text{emb}}Vd$. Second, we resolve the emergent-abilities debate via closed-form \textbf{Compositional Horizon Percolation}: smooth per-step power-law error $\varepsilon(N) = a N^{-\alpha}$ over an $H$-step non-redundant DAG induces an exact Gompertz transition with unique inflection $N_c(H) = (a H)^{1/\alpha}$, peak logarithmic slope $\alpha/e$, and $P(N_c) = e^{-1} \approx 36.8\%$; at Chinchilla $\alpha=0.34$, doubling reasoning horizon multiplies dense parameter needs by $2^{1/0.34} = 7.68\times$, while a $10\times$ horizon expansion requires $873.3\times$ more static parameters. Third, combining our \textbf{Two-Sided Verification Phase-Shift Law} (zero-FP error crushing $\varepsilon_{\text{ver}} = \varepsilon(1 - s(1-\varepsilon))^B$, empirically validated at $0/141$ FP across four independent runs including Milestone~I blind cold OOD) with G-FORT structural compression ($C_{\text{GF}}^{1/\alpha}$) yields the \textbf{AGI Birth-Window Sandwich Theorem}: human-level open-world AGI cannot emerge below $15\text{B}$ parameters (pigeonhole wall), is provably unreachable by static closed-weight monoliths (quasi-static snapshots require \textbf{2T--20T}), shifts to \textbf{600B--3T} for sparse MoE+CoT with weak verifiers, and compresses by $15\text{--}40\times$ into an empirically anchored \textbf{150B--500B total specialist atlas / 20B--60B active} birth window under G-FORT-$\Sigma$ with unbounded L2/L3 vaults (theoretical 1.58-bit ternary + recurrent lower floor: \textbf{50B--150B total / 15B--30B active}). Our audited 41.474B 6-chart local kernel remains squarely in \textbf{Regime~II} (Local-PC Proto-AGI), establishing honestly that human-level open-world AGI has not yet emerged.
 \end{abstract}
 
 % ==================== SECTION 1 ====================
@@ -109,8 +109,8 @@ This paper—\textbf{Paper I of V} in \emph{The Limits of Emergence}—establish
 \begin{tcolorbox}[honestybox,title={Epistemic Stratification Covenant (Series-Wide Standard)}]
 \small Every quantitative statement in this series is strictly partitioned into three epistemic tiers:
 \begin{itemize}
-  \item \textbf{[Tier A — Machine-Checked Mathematics]:} Zero-import Lean 4.36.0 Core theorems (93 \texttt{\#print axioms}-audited top-level theorems across 8 modules, 208 \texttt{theorem} declarations, 6,365 LOC, \texttt{0 sorryAx}, \texttt{0} custom axioms, reproduced by \texttt{verify\_all\_lean.ps1}) and 20 SymPy~1.14.0 exact symbolic proofs.
-  \item \textbf{[Tier B — Audited Empirical Data]:} Persisted JSON logs, CUDA telemetry, and live \texttt{lean v4.36.0} compilations from our RTX 4080 Milestones A--H ($1.54\text{B}\!\to\!41.474\text{B}$, 0 P0 leakage/fabrication defects).
+  \item \textbf{[Tier A — Machine-Checked Mathematics]:} Zero-import Lean 4.36.0 Core theorems (95 \texttt{\#print axioms}-audited top-level theorems across 8 modules, 213 \texttt{theorem} declarations, 6,520 LOC, \texttt{0 sorryAx}, \texttt{0} custom axioms, reproduced by \texttt{verify\_all\_lean.ps1}) and 20 SymPy~1.14.0 exact symbolic proofs.
+  \item \textbf{[Tier B — Audited Empirical Data]:} Persisted JSON logs, CUDA telemetry, and live \texttt{lean v4.36.0} compilations from our RTX 4080 Milestones A--I ($1.54\text{B}\!\to\!41.474\text{B}$, 0 P0 leakage/fabrication defects).
   \item \textbf{[Tier C — Sensitivity-Bounded Projections]:} Parametric Regime III--IV emergence brackets explicitly conditional on $\eta_{\text{eff}}$, $\alpha$, $q_{\text{FP}}$, $B_{\text{eff}}$, and $K_{\text{univ}}$. No calendar dates or unbracketed point predictions are claimed.
 \end{itemize}
 \end{tcolorbox}
@@ -119,7 +119,7 @@ This paper—\textbf{Paper I of V} in \emph{The Limits of Emergence}—establish
 \section{Information-Theoretic Capacity Lower Bounds}
 \label{sec:capacity}
 
-All hard lower bounds in this section are mechanized in zero-import pure Lean 4.36.0 Core~\cite{moura2021lean4} across \texttt{OW\_CAPACITY\_BOUND.lean} (5 audited theorems, \texttt{0 sorryAx}), \texttt{GRAND\_AGI\_THEOREM.lean} (21 audited theorems), and \texttt{AGI\_EXISTENCE\_THEOREM.lean} (5 audited theorems).
+All hard lower bounds in this section are mechanized in zero-import pure Lean 4.36.0 Core~\cite{moura2021lean4} across \texttt{OW\_CAPACITY\_BOUND.lean} (5 audited theorems, \texttt{0 sorryAx}), \texttt{GRAND\_AGI\_THEOREM.lean} (18 audited theorems), and \texttt{AGI\_EXISTENCE\_THEOREM.lean} (5 audited theorems).
 
 \begin{tcolorbox}[gfortbox,title={Theorem 1 (Pigeonhole Capacity Floor \& Static Monolith Impossibility; Lean \texttt{OWCapacity.C1--C3})}]
 \refstepcounter{theorem}\label{thm:pigeonhole}
@@ -220,7 +220,7 @@ Equip each compositional step (base error $\varepsilon$, base success $p_0 = 1 -
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.98\textwidth]{../proofs_and_figs/figs/fig_p1_emergence_curves.png}
-  \caption{\textbf{Master Emergence Curves, Five Parameter-Size Regimes, and Analytical Compositional Percolation (Theorems 1--6).} (A)~Composite open-world task success ($H_{\text{eff}}=50$, $\alpha=0.34$) from $1\text{B}\!\to\!100\text{T}$ parameters comparing Static Dense Monoliths (capped below human level by Theorem~1 + $\varepsilon_0$), Sparse MoE+CoT (crossing 85\% in 600B--3T), and G-FORT-$\Sigma$ Multi-Chart Atlas + L2/L3 + Two-Sided Dual Verifier (anchored through audited RTX~4080 Milestones A--H and entering the 85--95\% Human-Level AGI Band in the \textbf{150B--500B catalog / 20B--60B active} window). (B)~Exact closed-form SymPy percolation curves $P_{\text{open}}(N;H)$ for $H \in \{2, 8, 25, 80\}$ marking exact $P(N_c)=e^{-1}$ inflections, alongside Theorem~5's leftward phase shift on $H=80$ under zero-FP dual filtering ($q_{\text{FP}}=0.001$) vs.\ unsound verification ($q_{\text{FP}}=0.15$).}
+  \caption{\textbf{Master Emergence Curves, Five Parameter-Size Regimes, and Analytical Compositional Percolation (Theorems 1--6).} (A)~Composite open-world task success ($H_{\text{eff}}=50$, $\alpha=0.34$) from $1\text{B}\!\to\!100\text{T}$ parameters comparing Static Dense Monoliths (capped below human level by Theorem~1 + $\varepsilon_0$), Sparse MoE+CoT (crossing 85\% in 600B--3T), and G-FORT-$\Sigma$ Multi-Chart Atlas + L2/L3 + Two-Sided Dual Verifier (anchored through audited RTX~4080 Milestones A--I and entering the 85--95\% Human-Level AGI Band in the \textbf{150B--500B catalog / 20B--60B active} window). (B)~Exact closed-form SymPy percolation curves $P_{\text{open}}(N;H)$ for $H \in \{2, 8, 25, 80\}$ marking exact $P(N_c)=e^{-1}$ inflections, alongside Theorem~5's leftward phase shift on $H=80$ under zero-FP dual filtering ($q_{\text{FP}}=0.001$) vs.\ unsound verification ($q_{\text{FP}}=0.15$).}
   \label{fig:master}
 \end{figure*}
 
@@ -251,7 +251,7 @@ Evaluating Eq.~\eqref{eq:sandwich} across five cognitive horizons ($H_{\text{eff
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{Five-Regime Parameter-Size Birth Map for Open-World AGI (Consistent with Lean 4.36.0 \texttt{OW\_CAPACITY\_BOUND.lean}, \texttt{AGI\_EXISTENCE\_THEOREM.lean} \& Audited RTX~4080 Milestones A--H).} Brackets report total catalog / active parameters in billions (B) or trillions (T), separating verified empirical regimes (R0--R-II) from sensitivity-bounded projections (R-III--R-IV).}
+\caption{\textbf{Five-Regime Parameter-Size Birth Map for Open-World AGI (Consistent with Lean 4.36.0 \texttt{OW\_CAPACITY\_BOUND.lean}, \texttt{AGI\_EXISTENCE\_THEOREM.lean} \& Audited RTX~4080 Milestones A--I).} Brackets report total catalog / active parameters in billions (B) or trillions (T), separating verified empirical regimes (R0--R-II) from sensitivity-bounded projections (R-III--R-IV).}
 \label{tab:regimes}
 \scriptsize
 \setlength{\tabcolsep}{2.7pt}
@@ -273,7 +273,7 @@ Evaluating Eq.~\eqref{eq:sandwich} across five cognitive horizons ($H_{\text{eff
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.98\textwidth]{../proofs_and_figs/figs/fig_p1_capacity_phase.png}
-  \caption{\textbf{Information-Theoretic Capacity Phase Diagram and Audited RTX~4080 Multi-Horizon Scaling Anchors.} (A)~Log-log capacity plane ($N$ vs.\ $K_{\text{univ}}$) demarcating the Lean 4.36.0 Pigeonhole Forbidden Zone ($K_{\text{univ}} > \eta_{\text{eff}} N$), the Allen-Zhu/Li $1.5\text{--}2.0$\,bpp band, SwiGLU architectural tiers, and consumer RTX~4080 hardware paging walls (single-model 15B cap vs.\ verified 41.47B 6-chart atlas vs.\ 500B+ NVMe/ternary frontier). (B)~Audited RTX~4080 scaling curves (Milestones A--H) empirically confirming Theorem~4's horizon shift (ToM saturates by 14.8B while coding/Lean~4 shift right), multi-chart specialist dominance (\texttt{Prover-V2-7B} beating 14.8B by $+25$\,pp), and Theorem~5's orthogonal verification lift ($0\%\!\to\!100\%$ in-suite at fixed 30.57B).}
+  \caption{\textbf{Information-Theoretic Capacity Phase Diagram and Audited RTX~4080 Multi-Horizon Scaling Anchors.} (A)~Log-log capacity plane ($N$ vs.\ $K_{\text{univ}}$) demarcating the Lean 4.36.0 Pigeonhole Forbidden Zone ($K_{\text{univ}} > \eta_{\text{eff}} N$), the Allen-Zhu/Li $1.5\text{--}2.0$\,bpp band, SwiGLU architectural tiers, and consumer RTX~4080 hardware paging walls (single-model 15B cap vs.\ verified 41.47B 6-chart atlas vs.\ 500B+ NVMe/ternary frontier). (B)~Audited RTX~4080 scaling curves (Milestones A--I) empirically confirming Theorem~4's horizon shift (ToM saturates by 14.8B while coding/Lean~4 shift right), multi-chart specialist dominance (\texttt{Prover-V2-7B} beating 14.8B by $+25$\,pp), and Theorem~5's orthogonal verification lift ($0\%\!\to\!100\%$ in-suite at fixed 30.57B).}
   \label{fig:cap}
 \end{figure*}
 
@@ -289,11 +289,11 @@ Four decisive conclusions pinpoint the AGI birth interval:
 \section{Empirical Anchoring on a Single 11\,GiB Consumer GPU}
 \label{sec:empirical}
 
-Table~\ref{tab:anchors} and Fig.~\ref{fig:cap}B anchor Theorems~\ref{thm:pigeonhole}--\ref{thm:sandwich} directly onto five audited local pretrained parameter points executed strictly below $11.0$\,GiB VRAM on a single RTX~4080 laptop GPU across Milestones A--H (full engineering details in Paper~V).
+Table~\ref{tab:anchors} and Fig.~\ref{fig:cap}B anchor Theorems~\ref{thm:pigeonhole}--\ref{thm:sandwich} directly onto five audited local pretrained parameter points executed strictly below $11.0$\,GiB VRAM on a single RTX~4080 laptop GPU across Milestones A--I (full engineering details in Paper~V).
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Audited RTX~4080 Local Scaling Anchors (Milestones A--H, $\le 10.29$\,GiB Reserved VRAM, 0 P0 Defects).} Confirms horizon shift (Thm~4), specialist Pareto dominance, and orthogonal zero-FP verification lift (Thm~5).}
+\caption{\textbf{Audited RTX~4080 Local Scaling Anchors (Milestones A--I, $\le 10.29$\,GiB Reserved VRAM, 0 P0 Defects).} Confirms horizon shift (Thm~4), specialist Pareto dominance, and orthogonal zero-FP verification lift (Thm~5).}
 \label{tab:anchors}
 \scriptsize
 \setlength{\tabcolsep}{2.3pt}
@@ -346,7 +346,7 @@ Qwen2.5 HumanEval & 7 & 0.92 [0.78, 1.07] & 0.47 [0.42, 0.50] & \textbf{0.992} &
 R1 MATH-500 & 7 & 0.49 [0.29, 0.88] & 0.03 [0.003, 0.16] & \textbf{0.909} & 0.765 & \textbf{$-$4.6} & 0.908 & RL-saturated math floor \\
 R1 GPQA-Diamond & 7 & 0.45 [0.33, 0.57] & 0.98 [0.72, 1.24] & \textbf{0.982} & 0.879 & \textbf{$-$11.4} & 0.984 & PhD-science shift \\
 R1 AIME 2024 & 7 & 0.66 [0.44, 0.96] & 1.62 [1.09, 2.33] & \textbf{0.941} & 0.650 & \textbf{$-$10.5} & 0.944 & R1-14B beats V3-671B ($47.9\times$) \\
-R1 LiveCodeBench & 7 & 0.66 [0.49, 0.82] & 2.60 [1.96, 3.31] & \textbf{0.974} & 0.824 & \textbf{$-$11.5} & 0.977 & $81.25\times$ $N_c$ vs.\ MATH-500 \\
+R1 LiveCodeBench & 7 & 0.66 [0.49, 0.82] & 2.60 [1.96, 3.31] & \textbf{0.974} & 0.824 & \textbf{$-$11.5} & 0.977 & $2.65\times$ $N_c$ vs.\ GPQA (in-range) \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -367,6 +367,9 @@ Three concrete experimental measurements test and constrain our Regime~IV birth 
 Crucially, Theorem~\ref{thm:pigeonhole} and Theorem~\ref{thm:ver_shift} already foreshadow a deeper mystery: frontier commercial cloud models already exceed $500\text{B--}2\text{T}$ parameters, yet none has achieved open-world AGI. \textbf{Paper~II} resolves this paradox by proving six structural mathematical obstructions inherent to current cloud LLM architectures.
 
 \noindent\textbf{Reproducibility \& Declarations.} All 8 Lean~4.36.0 modules (\texttt{verify\_all\_lean.ps1}), SymPy~1.14.0 proofs, public regression scripts (\texttt{run\_top\_journal\_empirical\_upgrades.py}), and RTX~4080 JSON logs are archived deterministically. The authors declare no competing financial interests.
+
+
+\noindent\textbf{Open-Source Archive \& AI-Assisted Collaboration Disclosure.} All eight zero-import Lean~4.36.0 Core modules (6,520~LOC, 213 declarations, 95 audited theorems, \texttt{0 sorryAx}), SymPy~1.14.0 proofs, small-sample $\mathrm{AIC}_c$/LOOCV scaling scripts, live cloud RTT Monte Carlo code and Milestone~A--I logs are openly available on GitHub (\url{https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT}) and permanently archived on Zenodo (\url{https://doi.org/10.5281/zenodo.25253463}). During the preparation of this work, the author collaborated with \textbf{Gemini~4Neon (High/XHigh)} to assist with Lean~4.36.0 formalization drafting, Python/SymPy scripting, statistical analysis and English manuscript editing; the human author (Yuxuan Jiang) holds sole authorship and full scientific accountability, and all theorems and empirical logs were independently machine-verified.
 
 % ==================== REFERENCES ====================
 \bibliographystyle{unsrt}
