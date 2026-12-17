@@ -145,6 +145,7 @@ class AtlasV3Orchestrator:
         self.active_vision: bool = False
         self.proc: Optional[subprocess.Popen] = None
         self._log_f: Optional[Any] = None
+        self._pin_counter: int = 0
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         self.global_peak_vram_gib: float = 0.0
         self.swap_log: List[Dict[str, Any]] = []
@@ -232,8 +233,11 @@ class AtlasV3Orchestrator:
             if spec["image_min_tokens"]:
                 cmd.extend(["--image-min-tokens", str(spec["image_min_tokens"])])
 
-        log_path = ROOT / "tier3_live" / "results" / f"atlas_v3_{chart_name}_{'vis' if want_vis else 'txt'}.log"
+        self._pin_counter += 1
+        log_path = ROOT / "tier3_live" / "results" / f"atlas_v3_{chart_name}_{'vis' if want_vis else 'txt'}_pin{self._pin_counter}.log"
         log_f = open(log_path, "w", encoding="utf-8", errors="replace")
+        log_f.write(f"# CMD: {' '.join(cmd)}\n")
+        log_f.flush()
         self._log_f = log_f
         t0 = time.perf_counter()
         print(f"  [AtlasV3-Pin] Loading {chart_name} ({spec['params_B']}B, vision={want_vis})...", flush=True)
