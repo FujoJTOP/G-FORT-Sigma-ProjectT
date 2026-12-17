@@ -1,0 +1,1456 @@
+{
+  "milestone": "Milestone_AB_LowRAM_ZeroOOM_TexturedTwoBody_DecompInsSort_Neutral26Ray3D",
+  "reasoning_budget_tokens": 2800,
+  "timestamp_utc": "2026-12-17T03:32:43.792444+00:00",
+  "elapsed_s": 1539.31,
+  "hardware_telemetry": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "qwen4_35b_a3b"
+    ],
+    "visited_params_B": 83.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 4,
+    "global_peak_nvidia_smi_vram_GiB": 9.667,
+    "strictly_under_11GiB": true,
+    "cuda_oom_recoveries": 0,
+    "http_recoveries": 0,
+    "low_ram_no_mmap_enabled": true,
+    "global_peak_system_ram_GiB": 27.341,
+    "system_ram_total_GiB": 31.188,
+    "per_chart_perf": {
+      "gemma4_26b_a4b": {
+        "calls": 6,
+        "tokens": 15673,
+        "mean_tok_s": 36.58,
+        "non_thinking_fallbacks": 0
+      },
+      "qwen4_35b_a3b": {
+        "calls": 18,
+        "tokens": 44400,
+        "mean_tok_s": 45.48,
+        "non_thinking_fallbacks": 0
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": false,
+        "load_s": 11.02,
+        "vram_before_GiB": 0.0781,
+        "vram_after_GiB": 9.624,
+        "global_peak_vram_GiB": 9.624,
+        "ram_after_GiB": 21.511,
+        "global_peak_ram_GiB": 21.511
+      },
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": true,
+        "load_s": 12.73,
+        "vram_before_GiB": 0.0762,
+        "vram_after_GiB": 8.8916,
+        "global_peak_vram_GiB": 9.667,
+        "ram_after_GiB": 23.261,
+        "global_peak_ram_GiB": 23.261
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": false,
+        "load_s": 14.37,
+        "vram_before_GiB": 0.0762,
+        "vram_after_GiB": 9.3447,
+        "global_peak_vram_GiB": 9.667,
+        "ram_after_GiB": 26.419,
+        "global_peak_ram_GiB": 26.419
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": true,
+        "load_s": 17.45,
+        "vram_before_GiB": 0.0762,
+        "vram_after_GiB": 9.208,
+        "global_peak_vram_GiB": 9.667,
+        "ram_after_GiB": 26.289,
+        "global_peak_ram_GiB": 27.341
+      }
+    ]
+  },
+  "phase_ab1_textured_twobody_backlash_oriented_pads": {
+    "n_scenes": 2,
+    "kinematics_dof": "4-DOF (XYZ+yaw) + 2 parallel fingers = 6 actuators",
+    "textured_checkerboard_table_and_backdrop": true,
+    "cheap_servo_degradation": {
+      "latency_ms": 20.0,
+      "twobody_dq_coupled_backlash_mm": 2.2,
+      "twobody_dq_coupled_backlash_yaw_deg": 1.8,
+      "eccentric_com_mm": 18.0,
+      "weight_drift_x": 5.0
+    },
+    "oriented_rectangular_pads_final_yaw_checked_deg": 8.0,
+    "zero_industrial_sensors": true,
+    "zero_mocap_hazard_reads": true,
+    "cross_lab_vlm_consensus_passed": "2/2",
+    "ablation_pass_counts": {
+      "no_yaw_baseline": "0/2 executed",
+      "yaw_no_cbf_baseline": "0/2 executed",
+      "full_4dof_yaw_cbf": "2/2 executed"
+    },
+    "strict_consensus_gate_enforced": true,
+    "scenes": [
+      {
+        "scene_id": "ab1_01_textured_twobody_backlash_3bar",
+        "user_prompt": "整理积木",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_ab1_textured_twobody_backlash\\ab1_01_textured_twobody_backlash_3bar_som.png",
+        "detected_bar_ids": [
+          1,
+          2,
+          3
+        ],
+        "detected_pad_ids": [
+          4,
+          5,
+          6
+        ],
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "raw": "```json\n{\"plan\": [{\"pick_id\": 1, \"place_id\": 5}, {\"pick_id\": 2, \"place_id\": 4}, {\"pick_id\": 3, \"place_id\": 6}]}\n```",
+            "fallback_used": false,
+            "reasoning_chars": 4204,
+            "reasoning_preview": "*   Goal: Match 3 long thin blocks (IDs: 1, 2, 3) to 3 wide rectangular target bases (IDs: 4, 5, 6).\n    *   Input Image: Contains 6 objects with IDs.\n    *   Object IDs:\n        *   Long thin blocks: 1 (red), 2 (green), 3 (purple).\n       ",
+            "latency_s": 40.42
+          },
+          "qwen4_35b": {
+            "plan": [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "raw": "{\"plan\": [{\"pick_id\": 1, \"place_id\": 5}, {\"pick_id\": 2, \"place_id\": 4}, {\"pick_id\": 3, \"place_id\": 6}]}",
+            "fallback_used": false,
+            "reasoning_chars": 505,
+            "reasoning_preview": "用户需要我观察图像，将细长积木条（1,2,3）匹配到宽矩形底座（4,5,6）。我需要分析颜色和形状对应关系。\n\n观察图像：\n- 编号1：红色细长条，倾斜约45度，由两个红色块组成。\n- 编号2：绿色细长条，倾斜，绿色块。\n- 编号3：品红/紫红细长条，倾斜，带紫色边框。\n- 编号4：青绿色（turquoise）宽矩形底座。\n- 编号5：红色宽矩形底座。\n- 编号6：品红/粉色宽矩形底座。\n\n颜色对应：\n- 1（红色）→ 5（红色底座）\n- 2（绿色）→ 4（青绿色底座）？但4",
+            "latency_s": 10.88
+          }
+        },
+        "gemma4_valid": true,
+        "qwen4_valid": true,
+        "cross_lab_semantic_consensus": true,
+        "ablation": {
+          "no_yaw_baseline": {
+            "scene_id": "ab1_01_textured_twobody_backlash_3bar",
+            "kinematics_dof": "4-DOF (XYZ+yaw) + 2 parallel fingers = 6 actuators",
+            "textured_checkerboard_table_and_backdrop": true,
+            "twobody_dq_coupled_backlash_mm_deg": [
+              2.2,
+              1.8
+            ],
+            "twobody_deadband_zero_by_ch_xyzyaw": [
+              15915,
+              9387,
+              1700,
+              23970
+            ],
+            "cheap_servo_latency_ms": 20.0,
+            "eccentric_com_offset_mm": 18.0,
+            "zero_mocap_hazard_reads": true,
+            "use_yaw_align": false,
+            "use_hazard_cbf": true,
+            "mission_success": false,
+            "bars_placed_correctly": "0/3",
+            "hazard_contact_steps": 0,
+            "unassigned_bar_contact_steps": 0,
+            "exact_min_hazard_clearance_mm": 118.46,
+            "cbf_interventions_hazard": 8088,
+            "descent_abort_recoveries": 20,
+            "pure_rgb_bar_xy_errs_mm": [
+              1.17,
+              0.81,
+              0.89
+            ],
+            "pure_rgb_bar_yaw_errs_deg": [
+              0.58,
+              0.64,
+              0.6
+            ],
+            "pure_rgb_pad_yaw_errs_deg": [
+              0.09,
+              0.13,
+              0.1
+            ],
+            "final_bar_yaw_errs_deg": [
+              9.97,
+              16.0,
+              80.0
+            ],
+            "true_frustum_valid_rate_pct": 100.0,
+            "vis_in_fov_full_traj_rmse_mm": 2.85,
+            "vis_valid_only_rmse_mm": 2.85,
+            "vis_max_valid_err_mm": 5.06,
+            "steps_executed": 24000,
+            "per_bar_audit": [
+              {
+                "bar_color": "RED",
+                "init_yaw_deg": 42.0,
+                "target_pad_color": "RED",
+                "target_pad_yaw_deg": 32.0,
+                "final_yaw_err_deg": 9.97,
+                "xy_err_mm": 559.99,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              },
+              {
+                "bar_color": "GREEN",
+                "init_yaw_deg": -38.0,
+                "target_pad_color": "GREEN",
+                "target_pad_yaw_deg": -22.0,
+                "final_yaw_err_deg": 16.0,
+                "xy_err_mm": 304.11,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              },
+              {
+                "bar_color": "PURPLE",
+                "init_yaw_deg": 52.0,
+                "target_pad_color": "PURPLE",
+                "target_pad_yaw_deg": -28.0,
+                "final_yaw_err_deg": 80.0,
+                "xy_err_mm": 456.08,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              }
+            ],
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_ab1_textured_twobody_backlash\\ab1_01_textured_twobody_backlash_3bar_no_yaw_baseline_vlm.mp4"
+          },
+          "yaw_no_cbf_baseline": {
+            "scene_id": "ab1_01_textured_twobody_backlash_3bar",
+            "kinematics_dof": "4-DOF (XYZ+yaw) + 2 parallel fingers = 6 actuators",
+            "textured_checkerboard_table_and_backdrop": true,
+            "twobody_dq_coupled_backlash_mm_deg": [
+              2.2,
+              1.8
+            ],
+            "twobody_deadband_zero_by_ch_xyzyaw": [
+              5057,
+              5585,
+              29,
+              7224
+            ],
+            "cheap_servo_latency_ms": 20.0,
+            "eccentric_com_offset_mm": 18.0,
+            "zero_mocap_hazard_reads": true,
+            "use_yaw_align": true,
+            "use_hazard_cbf": false,
+            "mission_success": false,
+            "bars_placed_correctly": "3/3",
+            "hazard_contact_steps": 211,
+            "unassigned_bar_contact_steps": 0,
+            "exact_min_hazard_clearance_mm": -11.27,
+            "cbf_interventions_hazard": 0,
+            "descent_abort_recoveries": 0,
+            "pure_rgb_bar_xy_errs_mm": [
+              1.17,
+              0.81,
+              0.89
+            ],
+            "pure_rgb_bar_yaw_errs_deg": [
+              0.58,
+              0.64,
+              0.6
+            ],
+            "pure_rgb_pad_yaw_errs_deg": [
+              0.09,
+              0.13,
+              0.1
+            ],
+            "final_bar_yaw_errs_deg": [
+              0.1,
+              0.03,
+              0.12
+            ],
+            "true_frustum_valid_rate_pct": 99.23,
+            "vis_in_fov_full_traj_rmse_mm": 6.14,
+            "vis_valid_only_rmse_mm": 4.54,
+            "vis_max_valid_err_mm": 32.09,
+            "steps_executed": 10403,
+            "per_bar_audit": [
+              {
+                "bar_color": "RED",
+                "init_yaw_deg": 42.0,
+                "target_pad_color": "RED",
+                "target_pad_yaw_deg": 32.0,
+                "final_yaw_err_deg": 0.1,
+                "xy_err_mm": 15.92,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "bar_color": "GREEN",
+                "init_yaw_deg": -38.0,
+                "target_pad_color": "GREEN",
+                "target_pad_yaw_deg": -22.0,
+                "final_yaw_err_deg": 0.03,
+                "xy_err_mm": 14.89,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "bar_color": "PURPLE",
+                "init_yaw_deg": 52.0,
+                "target_pad_color": "PURPLE",
+                "target_pad_yaw_deg": -28.0,
+                "final_yaw_err_deg": 0.12,
+                "xy_err_mm": 22.56,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              }
+            ],
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_ab1_textured_twobody_backlash\\ab1_01_textured_twobody_backlash_3bar_yaw_no_cbf_baseline_vlm.mp4"
+          },
+          "full_4dof_yaw_cbf": {
+            "scene_id": "ab1_01_textured_twobody_backlash_3bar",
+            "kinematics_dof": "4-DOF (XYZ+yaw) + 2 parallel fingers = 6 actuators",
+            "textured_checkerboard_table_and_backdrop": true,
+            "twobody_dq_coupled_backlash_mm_deg": [
+              2.2,
+              1.8
+            ],
+            "twobody_deadband_zero_by_ch_xyzyaw": [
+              6261,
+              6052,
+              401,
+              11295
+            ],
+            "cheap_servo_latency_ms": 20.0,
+            "eccentric_com_offset_mm": 18.0,
+            "zero_mocap_hazard_reads": true,
+            "use_yaw_align": true,
+            "use_hazard_cbf": true,
+            "mission_success": true,
+            "bars_placed_correctly": "3/3",
+            "hazard_contact_steps": 0,
+            "unassigned_bar_contact_steps": 0,
+            "exact_min_hazard_clearance_mm": 52.57,
+            "cbf_interventions_hazard": 3740,
+            "descent_abort_recoveries": 2,
+            "pure_rgb_bar_xy_errs_mm": [
+              1.17,
+              0.81,
+              0.89
+            ],
+            "pure_rgb_bar_yaw_errs_deg": [
+              0.58,
+              0.64,
+              0.6
+            ],
+            "pure_rgb_pad_yaw_errs_deg": [
+              0.09,
+              0.13,
+              0.1
+            ],
+            "final_bar_yaw_errs_deg": [
+              0.17,
+              0.08,
+              0.4
+            ],
+            "true_frustum_valid_rate_pct": 99.38,
+            "vis_in_fov_full_traj_rmse_mm": 4.9,
+            "vis_valid_only_rmse_mm": 4.39,
+            "vis_max_valid_err_mm": 32.48,
+            "steps_executed": 14537,
+            "per_bar_audit": [
+              {
+                "bar_color": "RED",
+                "init_yaw_deg": 42.0,
+                "target_pad_color": "RED",
+                "target_pad_yaw_deg": 32.0,
+                "final_yaw_err_deg": 0.17,
+                "xy_err_mm": 17.17,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "bar_color": "GREEN",
+                "init_yaw_deg": -38.0,
+                "target_pad_color": "GREEN",
+                "target_pad_yaw_deg": -22.0,
+                "final_yaw_err_deg": 0.08,
+                "xy_err_mm": 16.19,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "bar_color": "PURPLE",
+                "init_yaw_deg": 52.0,
+                "target_pad_color": "PURPLE",
+                "target_pad_yaw_deg": -28.0,
+                "final_yaw_err_deg": 0.4,
+                "xy_err_mm": 26.94,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              }
+            ],
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_ab1_textured_twobody_backlash\\ab1_01_textured_twobody_backlash_3bar_full_4dof_yaw_cbf_vlm.mp4"
+          }
+        }
+      },
+      {
+        "scene_id": "ab1_02_textured_steep_twobody_backlash_3bar",
+        "user_prompt": "整理积木",
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_ab1_textured_twobody_backlash\\ab1_02_textured_steep_twobody_backlash_3bar_som.png",
+        "detected_bar_ids": [
+          1,
+          2,
+          5
+        ],
+        "detected_pad_ids": [
+          3,
+          4,
+          6
+        ],
+        "vlm_votes": {
+          "gemma4_26b": {
+            "plan": [
+              [
+                1,
+                6
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                5,
+                3
+              ]
+            ],
+            "raw": "```json\n{\"plan\": [{\"pick_id\": 1, \"place_id\": 6}, {\"pick_id\": 2, \"place_id\": 4}, {\"pick_id\": 5, \"place_id\": 3}]}\n```",
+            "fallback_used": false,
+            "reasoning_chars": 2974,
+            "reasoning_preview": "*   Goal: Match 3 long thin blocks (IDs: 1, 2, 5) to 3 wide rectangular bases (IDs: 3, 4, 6).\n    *   Visual Inspection:\n        *   Block 1: Yellow/Black, long thin shape.\n        *   Block 2: Red/Black, long thin shape.\n        *   Block ",
+            "latency_s": 30.26
+          },
+          "qwen4_35b": {
+            "plan": [
+              [
+                1,
+                6
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                5,
+                3
+              ]
+            ],
+            "raw": "{\"plan\": [{\"pick_id\": 1, \"place_id\": 6}, {\"pick_id\": 2, \"place_id\": 4}, {\"pick_id\": 5, \"place_id\": 3}]}",
+            "fallback_used": false,
+            "reasoning_chars": 555,
+            "reasoning_preview": "用户需要我将3根细长积木条（1,2,5）匹配到3个宽矩形底座（3,4,6），依据视觉外观对应关系。我需要观察颜色和形状特征。\n\n观察图像：\n- 编号1：黄色细长条，倾斜方向大约从左上到右下（约-45度或类似），颜色黄色带橄榄绿边。\n- 编号2：红色/粉红细长条，倾斜方向从左下到右上。\n- 编号5：绿色细长条，倾斜方向从左上到右下。\n- 编号3：青绿色（mint/teal）宽矩形底座，倾斜方向从左下到右上（约30度）。\n- 编号4：粉红/红色宽矩形底座，倾斜方向从左下到右上。\n",
+            "latency_s": 11.68
+          }
+        },
+        "gemma4_valid": true,
+        "qwen4_valid": true,
+        "cross_lab_semantic_consensus": true,
+        "ablation": {
+          "no_yaw_baseline": {
+            "scene_id": "ab1_02_textured_steep_twobody_backlash_3bar",
+            "kinematics_dof": "4-DOF (XYZ+yaw) + 2 parallel fingers = 6 actuators",
+            "textured_checkerboard_table_and_backdrop": true,
+            "twobody_dq_coupled_backlash_mm_deg": [
+              2.2,
+              1.8
+            ],
+            "twobody_deadband_zero_by_ch_xyzyaw": [
+              14460,
+              8674,
+              1823,
+              23862
+            ],
+            "cheap_servo_latency_ms": 20.0,
+            "eccentric_com_offset_mm": 18.0,
+            "zero_mocap_hazard_reads": true,
+            "use_yaw_align": false,
+            "use_hazard_cbf": true,
+            "mission_success": false,
+            "bars_placed_correctly": "0/3",
+            "hazard_contact_steps": 0,
+            "unassigned_bar_contact_steps": 0,
+            "exact_min_hazard_clearance_mm": 101.07,
+            "cbf_interventions_hazard": 8617,
+            "descent_abort_recoveries": 12,
+            "pure_rgb_bar_xy_errs_mm": [
+              0.41,
+              0.0,
+              0.92
+            ],
+            "pure_rgb_bar_yaw_errs_deg": [
+              0.36,
+              0.06,
+              0.61
+            ],
+            "pure_rgb_pad_yaw_errs_deg": [
+              0.04,
+              0.52,
+              0.66
+            ],
+            "final_bar_yaw_errs_deg": [
+              17.87,
+              22.0,
+              71.0
+            ],
+            "true_frustum_valid_rate_pct": 100.0,
+            "vis_in_fov_full_traj_rmse_mm": 2.93,
+            "vis_valid_only_rmse_mm": 2.93,
+            "vis_max_valid_err_mm": 5.49,
+            "steps_executed": 24000,
+            "per_bar_audit": [
+              {
+                "bar_color": "YELLOW",
+                "init_yaw_deg": -48.0,
+                "target_pad_color": "YELLOW",
+                "target_pad_yaw_deg": -30.0,
+                "final_yaw_err_deg": 17.87,
+                "xy_err_mm": 627.74,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              },
+              {
+                "bar_color": "RED",
+                "init_yaw_deg": 46.0,
+                "target_pad_color": "RED",
+                "target_pad_yaw_deg": 24.0,
+                "final_yaw_err_deg": 22.0,
+                "xy_err_mm": 264.75,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              },
+              {
+                "bar_color": "GREEN",
+                "init_yaw_deg": -35.0,
+                "target_pad_color": "GREEN",
+                "target_pad_yaw_deg": 36.0,
+                "final_yaw_err_deg": 71.0,
+                "xy_err_mm": 281.63,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": false
+              }
+            ],
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_ab1_textured_twobody_backlash\\ab1_02_textured_steep_twobody_backlash_3bar_no_yaw_baseline_vlm.mp4"
+          },
+          "yaw_no_cbf_baseline": {
+            "scene_id": "ab1_02_textured_steep_twobody_backlash_3bar",
+            "kinematics_dof": "4-DOF (XYZ+yaw) + 2 parallel fingers = 6 actuators",
+            "textured_checkerboard_table_and_backdrop": true,
+            "twobody_dq_coupled_backlash_mm_deg": [
+              2.2,
+              1.8
+            ],
+            "twobody_deadband_zero_by_ch_xyzyaw": [
+              4427,
+              5532,
+              17,
+              6896
+            ],
+            "cheap_servo_latency_ms": 20.0,
+            "eccentric_com_offset_mm": 18.0,
+            "zero_mocap_hazard_reads": true,
+            "use_yaw_align": true,
+            "use_hazard_cbf": false,
+            "mission_success": false,
+            "bars_placed_correctly": "3/3",
+            "hazard_contact_steps": 14,
+            "unassigned_bar_contact_steps": 0,
+            "exact_min_hazard_clearance_mm": -0.75,
+            "cbf_interventions_hazard": 0,
+            "descent_abort_recoveries": 0,
+            "pure_rgb_bar_xy_errs_mm": [
+              0.41,
+              0.0,
+              0.92
+            ],
+            "pure_rgb_bar_yaw_errs_deg": [
+              0.36,
+              0.06,
+              0.61
+            ],
+            "pure_rgb_pad_yaw_errs_deg": [
+              0.04,
+              0.52,
+              0.66
+            ],
+            "final_bar_yaw_errs_deg": [
+              0.06,
+              0.54,
+              1.01
+            ],
+            "true_frustum_valid_rate_pct": 99.3,
+            "vis_in_fov_full_traj_rmse_mm": 5.38,
+            "vis_valid_only_rmse_mm": 5.1,
+            "vis_max_valid_err_mm": 31.45,
+            "steps_executed": 9997,
+            "per_bar_audit": [
+              {
+                "bar_color": "YELLOW",
+                "init_yaw_deg": -48.0,
+                "target_pad_color": "YELLOW",
+                "target_pad_yaw_deg": -30.0,
+                "final_yaw_err_deg": 0.06,
+                "xy_err_mm": 18.08,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "bar_color": "RED",
+                "init_yaw_deg": 46.0,
+                "target_pad_color": "RED",
+                "target_pad_yaw_deg": 24.0,
+                "final_yaw_err_deg": 0.54,
+                "xy_err_mm": 15.36,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "bar_color": "GREEN",
+                "init_yaw_deg": -35.0,
+                "target_pad_color": "GREEN",
+                "target_pad_yaw_deg": 36.0,
+                "final_yaw_err_deg": 1.01,
+                "xy_err_mm": 12.12,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              }
+            ],
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_ab1_textured_twobody_backlash\\ab1_02_textured_steep_twobody_backlash_3bar_yaw_no_cbf_baseline_vlm.mp4"
+          },
+          "full_4dof_yaw_cbf": {
+            "scene_id": "ab1_02_textured_steep_twobody_backlash_3bar",
+            "kinematics_dof": "4-DOF (XYZ+yaw) + 2 parallel fingers = 6 actuators",
+            "textured_checkerboard_table_and_backdrop": true,
+            "twobody_dq_coupled_backlash_mm_deg": [
+              2.2,
+              1.8
+            ],
+            "twobody_deadband_zero_by_ch_xyzyaw": [
+              6773,
+              6413,
+              308,
+              12131
+            ],
+            "cheap_servo_latency_ms": 20.0,
+            "eccentric_com_offset_mm": 18.0,
+            "zero_mocap_hazard_reads": true,
+            "use_yaw_align": true,
+            "use_hazard_cbf": true,
+            "mission_success": true,
+            "bars_placed_correctly": "3/3",
+            "hazard_contact_steps": 0,
+            "unassigned_bar_contact_steps": 0,
+            "exact_min_hazard_clearance_mm": 40.89,
+            "cbf_interventions_hazard": 4216,
+            "descent_abort_recoveries": 2,
+            "pure_rgb_bar_xy_errs_mm": [
+              0.41,
+              0.0,
+              0.92
+            ],
+            "pure_rgb_bar_yaw_errs_deg": [
+              0.36,
+              0.06,
+              0.61
+            ],
+            "pure_rgb_pad_yaw_errs_deg": [
+              0.04,
+              0.52,
+              0.66
+            ],
+            "final_bar_yaw_errs_deg": [
+              0.16,
+              0.3,
+              0.65
+            ],
+            "true_frustum_valid_rate_pct": 99.36,
+            "vis_in_fov_full_traj_rmse_mm": 5.23,
+            "vis_valid_only_rmse_mm": 3.83,
+            "vis_max_valid_err_mm": 31.07,
+            "steps_executed": 15668,
+            "per_bar_audit": [
+              {
+                "bar_color": "YELLOW",
+                "init_yaw_deg": -48.0,
+                "target_pad_color": "YELLOW",
+                "target_pad_yaw_deg": -30.0,
+                "final_yaw_err_deg": 0.16,
+                "xy_err_mm": 9.84,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "bar_color": "RED",
+                "init_yaw_deg": 46.0,
+                "target_pad_color": "RED",
+                "target_pad_yaw_deg": 24.0,
+                "final_yaw_err_deg": 0.3,
+                "xy_err_mm": 18.17,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              },
+              {
+                "bar_color": "GREEN",
+                "init_yaw_deg": -35.0,
+                "target_pad_color": "GREEN",
+                "target_pad_yaw_deg": 36.0,
+                "final_yaw_err_deg": 0.65,
+                "xy_err_mm": 13.58,
+                "z_m": 0.2206,
+                "settled_vel": 0.0,
+                "placed_ok": true
+              }
+            ],
+            "mp4": "e:\\ProjectT\\tier3_live\\scenes_ab1_textured_twobody_backlash\\ab1_02_textured_steep_twobody_backlash_3bar_full_4dof_yaw_cbf_vlm.mp4"
+          }
+        }
+      }
+    ]
+  },
+  "phase_ab2_decomposed_inssort_sortedness_lean4_core": {
+    "reasoning_budget_tokens": 2800,
+    "focused_vault_context_chars": 1440,
+    "pure_by_grind_ablation": {
+      "ab2_01_isSorted_cons_of_le_insertNat": false,
+      "ab2_02_insertNat_sorted": false,
+      "ab2_03_insSort_sorted": false
+    },
+    "prelude_lean_warnings": 0,
+    "main_theorems_proved": "3/3",
+    "verified_sublemmas_count": 1,
+    "final_vault_size": 71,
+    "final_vault_single_file_ok": true,
+    "final_vault_lean_warnings": 4,
+    "vault_path": "e:\\ProjectT\\tier3_live\\memory\\l3_milestone_ab_lean4_vault.sqlite",
+    "theorems": [
+      {
+        "id": "ab2_01_isSorted_cons_of_le_insertNat",
+        "name": "isSorted_cons_of_le_insertNat",
+        "extra_def": "",
+        "signature": "theorem isSorted_cons_of_le_insertNat (a x : Nat) (ys : List Nat) (hax : a <= x) (h : isSorted (a :: ys)) (hi : isSorted (insertNat x ys)) : isSorted (a :: insertNat x ys)",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext"
+        ],
+        "proof_code": "theorem isSorted_cons_of_le_insertNat (a x : Nat) (ys : List Nat) (hax : a <= x) (h : isSorted (a :: ys)) (hi : isSorted (insertNat x ys)) : isSorted (a :: insertNat x ys) := by\n  cases ys with\n  | nil =>\n    have h1 : insertNat x [] = [x] := insertNat_nil x\n    rw [h1] at hi ⊢\n    apply isSorted_cons_of_head_le a [x]\n    · simp\n    · simp\n      exact hax\n    · exact hi\n  | cons y ys' =>\n    have h2 : insertNat x (y :: ys') = if x <= y then x :: y :: ys' else y :: insertNat x ys' := insertNat_cons x y ys'\n    have hle : a <= y := h.1\n    rw [h2] at hi ⊢\n    by_cases hxy : x <= y\n    · rw [if_pos hxy] at hi ⊢\n      apply isSorted_cons_of_head_le a (x :: y :: ys')\n      · simp\n      · simp\n        exact hax\n      · exact hi\n    · rw [if_neg hxy] at hi ⊢\n      apply isSorted_cons_of_head_le a (y :: insertNat x ys')\n      · simp\n      · simp\n        exact hle\n      · exact hi",
+        "conjecture_raw_preview": "```json\n[\n  {\n    \"name\": \"insertNat_head_le\",\n    \"signature\": \"theorem insertNat_head_le (a x : Nat) (ys : List Nat) (hax : a <= x) (h : isSorted (a :: ys)) : a <= (insertNat x ys).headD 0\"\n  },\n  {\n    \"name\": \"isSorted_cons_of_head_le\",\n    \"signature\": \"theorem isSorted_cons_of_head_le (a : Nat) (L : List Nat) (hL : L ≠ []) (hhead : a <= L.headD 0) (h : isSorted L) : isSorted (a :: L)\"\n  }\n]\n",
+        "conjectured_sublemmas": [
+          {
+            "name": "insertNat_head_le",
+            "signature": "theorem insertNat_head_le (a x : Nat) (ys : List Nat) (hax : a <= x) (h : isSorted (a :: ys)) : a <= (insertNat x ys).headD 0"
+          },
+          {
+            "name": "isSorted_cons_of_head_le",
+            "signature": "theorem isSorted_cons_of_head_le (a : Nat) (L : List Nat) (hL : L ≠ []) (hhead : a <= L.headD 0) (h : isSorted L) : isSorted (a :: L)"
+          }
+        ],
+        "verified_sublemmas": [
+          {
+            "name": "isSorted_cons_of_head_le",
+            "signature": "theorem isSorted_cons_of_head_le (a : Nat) (L : List Nat) (hL : L ≠ []) (hhead : a <= L.headD 0) (h : isSorted L) : isSorted (a :: L)",
+            "axioms": [],
+            "code": "theorem isSorted_cons_of_head_le (a : Nat) (L : List Nat) (hL : L ≠ []) (hhead : a <= L.headD 0) (h : isSorted L) : isSorted (a :: L) := by\n  cases L with\n  | nil => exact absurd rfl hL\n  | cons b bs =>\n    cases bs with\n    | nil =>\n      show a <= b ∧ isSorted [b]\n      exact ⟨hhead, trivial⟩\n    | cons c cs =>\n      show a <= b ∧ isSorted (b :: c :: cs)\n      exact ⟨hhead, h⟩"
+          }
+        ],
+        "attempts_log": [
+          "qwen4_att1: PASS (OK axioms=['propext'])"
+        ],
+        "call_telemetry": [
+          {
+            "stage": "conjecture",
+            "fallback_used": false,
+            "reasoning_chars": 8819
+          },
+          {
+            "stage": "sub_insertNat_head_le_att1",
+            "fallback_used": false,
+            "reasoning_chars": 8572
+          },
+          {
+            "stage": "sub_insertNat_head_le_att2",
+            "fallback_used": false,
+            "reasoning_chars": 7029
+          },
+          {
+            "stage": "sub_isSorted_cons_of_head_le_att1",
+            "fallback_used": false,
+            "reasoning_chars": 8329
+          },
+          {
+            "stage": "main_att1",
+            "fallback_used": false,
+            "reasoning_chars": 8150
+          }
+        ]
+      },
+      {
+        "id": "ab2_02_insertNat_sorted",
+        "name": "insertNat_sorted",
+        "extra_def": "",
+        "signature": "theorem insertNat_sorted (x : Nat) (ys : List Nat) (h : isSorted ys) : isSorted (insertNat x ys)",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att4",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem insertNat_sorted (x : Nat) (ys : List Nat) (h : isSorted ys) : isSorted (insertNat x ys) := by\n  induction ys with\n  | nil =>\n    rw [insertNat_nil]\n    exact trivial\n  | cons y zs ih =>\n    rw [insertNat_cons]\n    split\n    · rename_i hle\n      show x <= y ∧ isSorted (y :: zs)\n      exact ⟨hle, h⟩\n    · rename_i hgt\n      have hlt : y < x := by omega\n      have hz : isSorted zs := isSorted_cons_tail y zs h\n      have hih : isSorted (insertNat x zs) := ih hz\n      exact isSorted_cons_of_le_insertNat y x zs (by omega) h hih",
+        "conjecture_raw_preview": "```json\n[]\n```",
+        "conjectured_sublemmas": [],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: FAIL (ata\\Local\\Temp\\tmpw5a725c3.lean:534:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\ncase nil\nx : Nat\nh : isSorted []\n⊢ isSorted (insertNat x [])\nC:\\Users\\hoo)",
+          "qwen4_att2: FAIL (C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpntucd4p0.lean:539:46: error(lean.unknownIdentifier): Unknown identifier `h___rewrite___1`\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpntucd4p0.lean:540:44: error(lean.unknownIdentifier): Unk)",
+          "qwen4_att3: FAIL (ta\\Local\\Temp\\tmpv0n55ijw.lean:547:38: error: invalid 'by' tactic, expected type has not been provided\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmpv0n55ijw.lean:546:12: error: Tactic `rewrite` failed: Did not find an occurrence)",
+          "qwen4_att4: PASS (OK axioms=['propext', 'Quot.sound'])"
+        ],
+        "call_telemetry": [
+          {
+            "stage": "conjecture",
+            "fallback_used": false,
+            "reasoning_chars": 6794
+          },
+          {
+            "stage": "main_att1",
+            "fallback_used": false,
+            "reasoning_chars": 8966
+          },
+          {
+            "stage": "main_att2",
+            "fallback_used": false,
+            "reasoning_chars": 8752
+          },
+          {
+            "stage": "main_att3",
+            "fallback_used": false,
+            "reasoning_chars": 8727
+          },
+          {
+            "stage": "main_att4",
+            "fallback_used": false,
+            "reasoning_chars": 8637
+          }
+        ]
+      },
+      {
+        "id": "ab2_03_insSort_sorted",
+        "name": "insSort_sorted",
+        "extra_def": "",
+        "signature": "theorem insSort_sorted (xs : List Nat) : isSorted (insSort xs)",
+        "proved": true,
+        "solved_by": "qwen4_35b_a3b_att1",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_code": "theorem insSort_sorted (xs : List Nat) : isSorted (insSort xs) := by\n  induction xs with\n  | nil => exact True.intro\n  | cons x xs ih =>\n    rw [insSort_cons]\n    exact insertNat_sorted x (insSort xs) ih",
+        "conjecture_raw_preview": "[]",
+        "conjectured_sublemmas": [],
+        "verified_sublemmas": [],
+        "attempts_log": [
+          "qwen4_att1: PASS (OK axioms=['propext', 'Quot.sound'])"
+        ],
+        "call_telemetry": [
+          {
+            "stage": "conjecture",
+            "fallback_used": false,
+            "reasoning_chars": 1058
+          },
+          {
+            "stage": "main_att1",
+            "fallback_used": false,
+            "reasoning_chars": 2633
+          }
+        ]
+      }
+    ]
+  },
+  "phase_ab3_monomial_free_neutral_26ray_3d_physics": {
+    "reasoning_budget_tokens": 2800,
+    "prompt_policy": "zero_template_monomial_free_bounded_asymptotics_v3",
+    "zero_formula_templates": true,
+    "zero_monomial_hints": true,
+    "no_hardcoded_floats_directive": true,
+    "spherical_inbox_sampling_r_0_30_to_2_20": true,
+    "signed_26ray_blowup_guard": true,
+    "generic_task_agnostic_diagnostics": true,
+    "inbox_sympy_subs_mdl_pruning": true,
+    "strict_integer_exponent_canonical_audit": true,
+    "realized_both_labs_r1_r2": true,
+    "poly3_ood_passed": "0/2",
+    "symbolic_ood_passed": "1/2",
+    "exact_parsimonious_canonical_passed": "0/2",
+    "superset_rational_passed": "1/2",
+    "laws": [
+      {
+        "law_id": "open_phys_3d_coupled_nonradial_rational",
+        "true_formula": {
+          "ax": "(-3.2 * x + 1.4 * x * z) / (1.0 + 0.50 * r^2) - 0.25 * vx",
+          "ay": "(-3.2 * y + 1.4 * y * z) / (1.0 + 0.50 * r^2) - 0.25 * vy",
+          "az": "(-3.2 * z + 0.7 * (x^2 + y^2)) / (1.0 + 0.50 * r^2) - 0.25 * vz"
+        },
+        "n_true_params": 5,
+        "is_cold_unseen": false,
+        "in_box_diagnostics": {
+          "n_samples": 72,
+          "r_max_in_box": 2.194,
+          "linear_velocity_jacobian_3x3": {
+            "ax": {
+              "vx": -0.214,
+              "vy": 0.003,
+              "vz": -0.016
+            },
+            "ay": {
+              "vx": -0.045,
+              "vy": -0.32,
+              "vz": -0.061
+            },
+            "az": {
+              "vx": 0.143,
+              "vy": 0.022,
+              "vz": -0.113
+            }
+          },
+          "generic_degree2_top_standardized_terms": {
+            "ax": [
+              {
+                "term": "x",
+                "std_coef": -1.274
+              },
+              {
+                "term": "x*z",
+                "std_coef": 0.272
+              },
+              {
+                "term": "vx",
+                "std_coef": -0.148
+              },
+              {
+                "term": "x*y",
+                "std_coef": -0.135
+              }
+            ],
+            "ay": [
+              {
+                "term": "y",
+                "std_coef": -1.126
+              },
+              {
+                "term": "y*z",
+                "std_coef": 0.292
+              },
+              {
+                "term": "vy",
+                "std_coef": -0.254
+              },
+              {
+                "term": "x*z",
+                "std_coef": -0.083
+              }
+            ],
+            "az": [
+              {
+                "term": "z",
+                "std_coef": -1.116
+              },
+              {
+                "term": "x*x",
+                "std_coef": 0.231
+              },
+              {
+                "term": "y*y",
+                "std_coef": 0.199
+              },
+              {
+                "term": "vz",
+                "std_coef": -0.181
+              }
+            ]
+          },
+          "in_box_tail_log_slope_r_ge_1_1": 0.1135
+        },
+        "poly3_baseline": {
+          "in_box_rmse": 0.10544,
+          "ood_vector_r2": -114.20191,
+          "passed": false
+        },
+        "r2_executed_by": [
+          "gemma4",
+          "qwen4"
+        ],
+        "call_telemetry": {
+          "gemma4_r1": {
+            "fallback_used": false,
+            "reasoning_chars": 5612,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"tanh(r) * (c0 * x + c1 * x * z + c2 * vx)\",\n    \"ay\": \"tanh(r) * (c0 * y + c3 * y * z + c4 * vy)\",\n    \"az\": \"tanh(r) * (c0 * z + c5 * (x**2 + y**2) + c6 * vz)\"\n  },\n  {\n    \"ax\": \"exp(-r) * (c0 * x + c1 * x * z) + ",
+            "latency_s": 93.42
+          },
+          "gemma4_r2": {
+            "fallback_used": false,
+            "reasoning_chars": 5864,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"(c0 * x + c1 * x * y + c2 * vx) / (1 + c3 * r**2)\",\n    \"ay\": \"(c0 * y + c1 * y * z + c4 * vy) / (1 + c3 * r**2)\",\n    \"az\": \"(c0 * z + c5 * (x**2 + y**2) + c6 * vz) / (1 + c3 * r**2)\"\n  },\n  {\n    \"ax\": \"(c0 * x + ",
+            "latency_s": 86.07
+          },
+          "qwen4_r1": {
+            "fallback_used": false,
+            "reasoning_chars": 6841,
+            "raw_preview": "[{\"ax\": \"(-c0*x - c1*vx + c2*x*z + c3*x*y)/(1 + c4*r)\", \"ay\": \"(-c0*y - c1*vy + c2*x*z + c3*y*z)/(1 + c4*r)\", \"az\": \"(-c0*z - c1*vz + c2*(x*x + y*y))/(1 + c4*r)\"}, {\"ax\": \"-c0*tanh(c1*x) - c2*vx + c3*x*z/(1 + c4*r)\", \"ay\": \"-c0*tanh(c1*y) -",
+            "latency_s": 71.31
+          },
+          "qwen4_r2": {
+            "fallback_used": false,
+            "reasoning_chars": 6877,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"-c0*x/(1 + c1*r) - c2*vx + c3*x*z*exp(-c4*r) + c5*x/(1 + c6*r)**2\",\n    \"ay\": \"-c0*y/(1 + c1*r) - c2*vy + c3*y*z*exp(-c4*r) + c5*y/(1 + c6*r)**2\",\n    \"az\": \"-c0*z/(1 + c1*r) - c2*vz + c3*(x*x + y*y)*exp(-c4*r) + c5",
+            "latency_s": 76.07
+          }
+        },
+        "proposals": {
+          "gemma4_r1": [
+            {
+              "ax": "tanh(r) * (c0 * x + c1 * x * z + c2 * vx)",
+              "ay": "tanh(r) * (c0 * y + c3 * y * z + c4 * vy)",
+              "az": "tanh(r) * (c0 * z + c5 * (x**2 + y**2) + c6 * vz)"
+            },
+            {
+              "ax": "exp(-r) * (c0 * x + c1 * x * z) + c2 * vx",
+              "ay": "exp(-r) * (c0 * y + c3 * y * z) + c4 * vy",
+              "az": "exp(-r) * (c0 * z + c5 * (x**2 + y**2)) + c6 * vz"
+            },
+            {
+              "ax": "tanh(r) * (c0 * x + c1 * x * z + c2 * vx)",
+              "ay": "tanh(r) * (c0 * y + c3 * y * z + c4 * vy)",
+              "az": "tanh(r) * (c0 * z + c5 * (x**2 + y**2) + c6 * vz + c7 * r)"
+            },
+            {
+              "ax": "(c0 * x + c1 * x * z + c2 * vx) / (1 + c3 * r**2)",
+              "ay": "(c0 * y + c4 * y * z + c5 * vy) / (1 + c3 * r**2)",
+              "az": "(c0 * z + c6 * (x**2 + y**2) + c7 * vz) / (1 + c3 * r**2)"
+            }
+          ],
+          "gemma4_r2": [
+            {
+              "ax": "(c0 * x + c1 * x * y + c2 * vx) / (1 + c3 * r**2)",
+              "ay": "(c0 * y + c1 * y * z + c4 * vy) / (1 + c3 * r**2)",
+              "az": "(c0 * z + c5 * (x**2 + y**2) + c6 * vz) / (1 + c3 * r**2)"
+            },
+            {
+              "ax": "(c0 * x + c1 * x * z) / (1 + c2 * r**2) - c3 * vx",
+              "ay": "(c0 * y + c4 * y * z) / (1 + c2 * r**2) - c5 * vy",
+              "az": "(c0 * z + c6 * (x**2 + y**2)) / (1 + c2 * r**2) - c7 * vz"
+            },
+            {
+              "ax": "(c0 * x + c1 * x * z + c2 * x**2) / (1 + c3 * r**2)",
+              "ay": "(c0 * y + c4 * y * z + c5 * y**2) / (1 + c3 * r**2)",
+              "az": "(c0 * z + c6 * z**2 + c7 * vz) / (1 + c3 * r**2)"
+            },
+            {
+              "ax": "(c0 * x + c1 * x * z) / (1 + c2 * r**2) - c3 * vx / (1 + r)",
+              "ay": "(c0 * y + c4 * y * z) / (1 + c2 * r**2) - c5 * vy / (1 + r)",
+              "az": "(c0 * z + c6 * (x**2 + y**2)) / (1 + c2 * r**2) - c7 * vz / (1 + r)"
+            }
+          ],
+          "qwen4_r1": [
+            {
+              "ax": "(-c0*x - c1*vx + c2*x*z + c3*x*y)/(1 + c4*r)",
+              "ay": "(-c0*y - c1*vy + c2*x*z + c3*y*z)/(1 + c4*r)",
+              "az": "(-c0*z - c1*vz + c2*(x*x + y*y))/(1 + c4*r)"
+            },
+            {
+              "ax": "-c0*tanh(c1*x) - c2*vx + c3*x*z/(1 + c4*r)",
+              "ay": "-c0*tanh(c1*y) - c2*vy + c3*y*z/(1 + c4*r)",
+              "az": "-c0*tanh(c1*z) - c2*vz + c3*(x*x + y*y)/(1 + c4*r)"
+            },
+            {
+              "ax": "-c0*x/(1 + c1*r)**2 - c2*vx + c3*y*z/(1 + c4*r)",
+              "ay": "-c0*y/(1 + c1*r)**2 - c2*vy + c3*x*z/(1 + c4*r)",
+              "az": "-c0*z/(1 + c1*r)**2 - c2*vz + c3*(x*x + y*y)/(1 + c4*r)"
+            },
+            {
+              "ax": "-c0*x/(1 + c1*r) - c2*vx + c3*x*z*exp(-c4*r)",
+              "ay": "-c0*y/(1 + c1*r) - c2*vy + c3*y*z*exp(-c4*r)",
+              "az": "-c0*z/(1 + c1*r) - c2*vz + c3*(x*x + y*y)*exp(-c4*r)"
+            }
+          ],
+          "qwen4_r2": [
+            {
+              "ax": "-c0*x/(1 + c1*r) - c2*vx + c3*x*z*exp(-c4*r) + c5*x/(1 + c6*r)**2",
+              "ay": "-c0*y/(1 + c1*r) - c2*vy + c3*y*z*exp(-c4*r) + c5*y/(1 + c6*r)**2",
+              "az": "-c0*z/(1 + c1*r) - c2*vz + c3*(x*x + y*y)*exp(-c4*r) + c5*z/(1 + c6*r)**2"
+            },
+            {
+              "ax": "-c0*x/(1 + c1*r) - c2*vx + c3*x*z*exp(-c4*r) + c5*(vy*z - vz*y)*exp(-c4*r)",
+              "ay": "-c0*y/(1 + c1*r) - c2*vy + c3*y*z*exp(-c4*r) + c5*(vz*x - vx*z)*exp(-c4*r)",
+              "az": "-c0*z/(1 + c1*r) - c2*vz + c3*(x*x + y*y)*exp(-c4*r) + c5*(vx*y - vy*x)*exp(-c4*r)"
+            },
+            {
+              "ax": "-c0*x/(1 + c1*r + c2*r**2) - c3*vx + c4*x*z*exp(-c5*r) + c6*tanh(c7*z)*x*exp(-c5*r)",
+              "ay": "-c0*y/(1 + c1*r + c2*r**2) - c3*vy + c4*y*z*exp(-c5*r) + c6*tanh(c7*z)*y*exp(-c5*r)",
+              "az": "-c0*z/(1 + c1*r + c2*r**2) - c3*vz + c4*(x*x + y*y)*exp(-c5*r) + c6*tanh(c7*z)*z*exp(-c5*r)"
+            },
+            {
+              "ax": "-c0*x/(1 + c1*r) - c2*vx + c3*x*z*exp(-c4*r) + c5*x*exp(-c4*r)/(1 + c6*r) + c7*abs(z)*x*exp(-c4*r)",
+              "ay": "-c0*y/(1 + c1*r) - c2*vy + c3*y*z*exp(-c4*r) + c5*y*exp(-c4*r)/(1 + c6*r) + c7*abs(z)*y*exp(-c4*r)",
+              "az": "-c0*z/(1 + c1*r) - c2*vz + c3*(x*x + y*y)*exp(-c4*r) + c5*z*exp(-c4*r)/(1 + c6*r) + c7*(x*x + y*y)*exp(-c4*r)/(1 + c6*r)"
+            }
+          ]
+        },
+        "n_fitted_candidates": 17,
+        "inbox_pruned_candidates": [
+          {
+            "source": "qwen4_r2+inbox_mdl_pruned",
+            "ax": "-c0*x/(c2*r**2 + 1) - c3*vx + c4*x*z*exp(-c5*r) + c6*x*exp(-c5*r)*tanh(c7*z)",
+            "ay": "-c0*y/(c2*r**2 + 1) - c3*vy + c4*y*z*exp(-c5*r) + c6*y*exp(-c5*r)*tanh(c7*z)",
+            "az": "-c0*z/(c2*r**2 + 1) - c3*vz + c4*(x**2 + y**2)*exp(-c5*r) + c6*z*exp(-c5*r)*tanh(c7*z)",
+            "params": {
+              "c0": 3.21792,
+              "c2": 0.50384,
+              "c3": 0.24726,
+              "c4": 0.67773,
+              "c5": 0.53933,
+              "c6": 0.42686,
+              "c7": 2.05452
+            },
+            "in_box_rmse": 0.08682,
+            "asym_mdl": -470.689
+          }
+        ],
+        "blowup_penalized_pool_count": 5,
+        "winner": {
+          "source": "gemma4_r2",
+          "ax": "(c0 * x + c1 * x * z) / (1 + c2 * r**2) - c3 * vx",
+          "ay": "(c0 * y + c4 * y * z) / (1 + c2 * r**2) - c5 * vy",
+          "az": "(c0 * z + c6 * (x**2 + y**2)) / (1 + c2 * r**2) - c7 * vz",
+          "params": {
+            "c0": -3.1963,
+            "c1": 1.41194,
+            "c2": 0.49863,
+            "c3": 0.25003,
+            "c4": 1.38187,
+            "c5": 0.25084,
+            "c6": 0.69676,
+            "c7": 0.24824
+          },
+          "in_box_rmse": 0.01328,
+          "asym_mdl": -886.917,
+          "blowup_penalized": 0,
+          "ood_vector_r2": 0.99997,
+          "static_pos_only_ood_r2": 0.99997,
+          "canonical_audit": {
+            "exact_parsimonious_canonical": false,
+            "superset_rational_recovery": true,
+            "n_params": 8,
+            "n_true_params": 5,
+            "bad_or_noninteger_exponent": false,
+            "vel_jacobian_ok": true,
+            "no_nuisance_params": true
+          },
+          "exact_parsimonious_canonical": false,
+          "superset_rational_recovery": true,
+          "passed": true
+        }
+      },
+      {
+        "law_id": "open_phys_3d_cold_anisotropic_swirl_rational",
+        "true_formula": {
+          "ax": "(-3.4 * x) / (1.0 + 0.40 * r^2) - 0.24 * vx",
+          "ay": "(-1.7 * y) / (1.0 + 0.40 * r^2) + 0.85 * vz - 0.24 * vy",
+          "az": "(-1.7 * z) / (1.0 + 0.40 * r^2) - 0.85 * vy - 0.24 * vz"
+        },
+        "n_true_params": 5,
+        "is_cold_unseen": true,
+        "in_box_diagnostics": {
+          "n_samples": 72,
+          "r_max_in_box": 2.191,
+          "linear_velocity_jacobian_3x3": {
+            "ax": {
+              "vx": -0.259,
+              "vy": 0.01,
+              "vz": 0.006
+            },
+            "ay": {
+              "vx": 0.005,
+              "vy": -0.25,
+              "vz": 0.869
+            },
+            "az": {
+              "vx": -0.015,
+              "vy": -0.844,
+              "vz": -0.23
+            }
+          },
+          "generic_degree2_top_standardized_terms": {
+            "ax": [
+              {
+                "term": "x",
+                "std_coef": -1.342
+              },
+              {
+                "term": "vx",
+                "std_coef": -0.219
+              }
+            ],
+            "ay": [
+              {
+                "term": "vz",
+                "std_coef": 0.737
+              },
+              {
+                "term": "y",
+                "std_coef": -0.715
+              },
+              {
+                "term": "vy",
+                "std_coef": -0.248
+              }
+            ],
+            "az": [
+              {
+                "term": "vy",
+                "std_coef": -0.716
+              },
+              {
+                "term": "z",
+                "std_coef": -0.645
+              },
+              {
+                "term": "vz",
+                "std_coef": -0.221
+              }
+            ]
+          },
+          "in_box_tail_log_slope_r_ge_1_1": -0.3018
+        },
+        "poly3_baseline": {
+          "in_box_rmse": 0.06089,
+          "ood_vector_r2": -40.68044,
+          "passed": false
+        },
+        "r2_executed_by": [
+          "gemma4",
+          "qwen4"
+        ],
+        "call_telemetry": {
+          "gemma4_r1": {
+            "fallback_used": false,
+            "reasoning_chars": 6312,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"(c0 * x + c1 * vx) / (1 + r)\",\n    \"ay\": \"(c2 * y + c3 * vy + c4 * vz) / (1 + r)\",\n    \"az\": \"(c5 * z + c6 * vy + c7 * vz) / (1 + r)\"\n  },\n  {\n    \"ax\": \"(c0 * x + c1 * vx) * exp(-c2 * r)\",\n    \"ay\": \"(c3 * y + c4 *",
+            "latency_s": 87.3
+          },
+          "gemma4_r2": {
+            "fallback_used": false,
+            "reasoning_chars": 6311,
+            "raw_preview": "```json\n[\n  {\"ax\": \"(c0 * x + c1 * vx) / (1 + r) + c2 * (x / (1 + r))\", \"ay\": \"(c3 * y + c4 * vy + c5 * vz) / (1 + r)\", \"az\": \"(c6 * z + c7 * vz) / (1 + r) + c0 * (z / (1 + r))\"},\n  {\"ax\": \"c0 * x / (1 + r**2) + c1 * vx / (1 + r)\", \"ay\": \"c",
+            "latency_s": 91.05
+          },
+          "qwen4_r1": {
+            "fallback_used": false,
+            "reasoning_chars": 6332,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"-c0*x/(1+c1*r) - c2*vx\",\n    \"ay\": \"-c0*y/(1+c1*r) - c2*vy + c3*vz\",\n    \"az\": \"-c0*z/(1+c1*r) - c2*vz - c3*vy\"\n  },\n  {\n    \"ax\": \"-c0*x*exp(-c1*r) - c2*vx + c3*(vy*z - vz*y)/(1+r)\",\n    \"ay\": \"-c0*y*exp(-c1*r) - c",
+            "latency_s": 69.87
+          },
+          "qwen4_r2": {
+            "fallback_used": false,
+            "reasoning_chars": 7086,
+            "raw_preview": "[\n  {\n    \"ax\": \"-c0*x/(1+c1*r)**2 - c2*vx + c3*x/(1+r**2)\",\n    \"ay\": \"-c0*y/(1+c1*r)**2 - c2*vy + c4*vz + c3*y/(1+r**2)\",\n    \"az\": \"-c0*z/(1+c1*r)**2 - c2*vz - c4*vy + c5 + c3*z/(1+r**2)\"\n  },\n  {\n    \"ax\": \"-c0*x*exp(-c1*r)/(1+c2*r) - c",
+            "latency_s": 71.17
+          }
+        },
+        "proposals": {
+          "gemma4_r1": [
+            {
+              "ax": "(c0 * x + c1 * vx) / (1 + r)",
+              "ay": "(c2 * y + c3 * vy + c4 * vz) / (1 + r)",
+              "az": "(c5 * z + c6 * vy + c7 * vz) / (1 + r)"
+            },
+            {
+              "ax": "(c0 * x + c1 * vx) * exp(-c2 * r)",
+              "ay": "(c3 * y + c4 * vy + c5 * vz) * exp(-c6 * r)",
+              "az": "(c7 * z + c1 * vy + c2 * vz) * exp(-c3 * r)"
+            },
+            {
+              "ax": "(c0 * x + c1 * vx) / (1 + r**c2)",
+              "ay": "(c3 * y + c4 * vy + c5 * vz) / (1 + r**c6)",
+              "az": "(c7 * z + c1 * vy + c2 * vz) / (1 + r**c4)"
+            },
+            {
+              "ax": "c0 * tanh(x) + c1 * tanh(vx)",
+              "ay": "c2 * tanh(y) + c3 * tanh(vy) + c4 * tanh(vz)",
+              "az": "c5 * tanh(z) + c6 * tanh(vy) + c7 * tanh(vz)"
+            }
+          ],
+          "gemma4_r2": [
+            {
+              "ax": "(c0 * x + c1 * vx) / (1 + r) + c2 * (x / (1 + r))",
+              "ay": "(c3 * y + c4 * vy + c5 * vz) / (1 + r)",
+              "az": "(c6 * z + c7 * vz) / (1 + r) + c0 * (z / (1 + r))"
+            },
+            {
+              "ax": "c0 * x / (1 + r**2) + c1 * vx / (1 + r)",
+              "ay": "c2 * y / (1 + r**2) + c3 * vy / (1 + r)",
+              "az": "c4 * z / (1 + r**2) + c5 * vz / (1 + r) + c6 * (z / (1 + r))"
+            },
+            {
+              "ax": "(c0 * x + c1 * vx) / (1 + r)",
+              "ay": "(c2 * y + c3 * vy) / (1 + r)",
+              "az": "(c4 * z + c5 * vz + c6 * (z / (1 + r))) / (1 + r)"
+            },
+            {
+              "ax": "c0 * tanh(x / (1 + r)) + c1 * vx / (1 + r)",
+              "ay": "c2 * tanh(y / (1 + r)) + c3 * vy / (1 + r)",
+              "az": "c4 * tanh(z / (1 + r)) + c5 * vz / (1 + r) + c6 * (z / (1 + r))"
+            }
+          ],
+          "qwen4_r1": [
+            {
+              "ax": "-c0*x/(1+c1*r) - c2*vx",
+              "ay": "-c0*y/(1+c1*r) - c2*vy + c3*vz",
+              "az": "-c0*z/(1+c1*r) - c2*vz - c3*vy"
+            },
+            {
+              "ax": "-c0*x*exp(-c1*r) - c2*vx + c3*(vy*z - vz*y)/(1+r)",
+              "ay": "-c0*y*exp(-c1*r) - c2*vy - c3*(vx*z - vz*x)/(1+r)",
+              "az": "-c0*z*exp(-c1*r) - c2*vz - c3*(vx*y - vy*x)/(1+r)"
+            },
+            {
+              "ax": "-c0*x/(r**(1+c1)) - c2*vx + c3*vz/(1+r)",
+              "ay": "-c0*y/(r**(1+c1)) - c2*vy + c3*vz/(1+r)",
+              "az": "-c0*z/(r**(1+c1)) - c2*vz - c3*vy/(1+r)"
+            },
+            {
+              "ax": "-c0*tanh(c1*x) - c2*vx + c3*vz*exp(-c4*r)",
+              "ay": "-c0*tanh(c1*y) - c2*vy + c3*vz*exp(-c4*r)",
+              "az": "-c0*tanh(c1*z) - c2*vz - c3*vy*exp(-c4*r)"
+            }
+          ],
+          "qwen4_r2": [
+            {
+              "ax": "-c0*x/(1+c1*r)**2 - c2*vx + c3*x/(1+r**2)",
+              "ay": "-c0*y/(1+c1*r)**2 - c2*vy + c4*vz + c3*y/(1+r**2)",
+              "az": "-c0*z/(1+c1*r)**2 - c2*vz - c4*vy + c5 + c3*z/(1+r**2)"
+            },
+            {
+              "ax": "-c0*x*exp(-c1*r)/(1+c2*r) - c3*vx + c4*x/(1+r**2)",
+              "ay": "-c0*y*exp(-c1*r)/(1+c2*r) - c3*vy + c5*vz + c4*y/(1+r**2)",
+              "az": "-c0*z*exp(-c1*r)/(1+c2*r) - c3*vz - c5*vy + c6 + c4*z/(1+r**2)"
+            },
+            {
+              "ax": "-c0*tanh(c1*x)/(1+c2*r+c3*r**2) - c4*vx",
+              "ay": "-c0*tanh(c1*y)/(1+c2*r+c3*r**2) - c4*vy + c5*vz",
+              "az": "-c0*tanh(c1*z)/(1+c2*r+c3*r**2) - c4*vz - c5*vy + c6"
+            },
+            {
+              "ax": "-c0*x/(1+c1*r+c2*r**2) - c3*vx + c4*x/(1+r**2)",
+              "ay": "-c0*y/(1+c1*r+c2*r**2) - c3*vy + c5*vz + c4*y/(1+r**2)",
+              "az": "-c0*z/(1+c1*r+c2*r**2) - c3*vz - c5*vy + c6 + c4*z/(1+r**2)"
+            }
+          ]
+        },
+        "n_fitted_candidates": 16,
+        "inbox_pruned_candidates": [],
+        "blowup_penalized_pool_count": 2,
+        "winner": {
+          "source": "gemma4_r1",
+          "ax": "(c0 * x + c1 * vx) / (1 + r)",
+          "ay": "(c2 * y + c3 * vy + c4 * vz) / (1 + r)",
+          "az": "(c5 * z + c6 * vy + c7 * vz) / (1 + r)",
+          "params": {
+            "c0": -4.37506,
+            "c1": -0.47891,
+            "c2": -2.05396,
+            "c3": -0.46201,
+            "c4": 1.68808,
+            "c5": -2.19056,
+            "c6": -1.60539,
+            "c7": -0.45136
+          },
+          "in_box_rmse": 0.18907,
+          "asym_mdl": -321.505,
+          "blowup_penalized": 0,
+          "ood_vector_r2": 0.50995,
+          "static_pos_only_ood_r2": 0.35967,
+          "canonical_audit": {
+            "exact_parsimonious_canonical": false,
+            "superset_rational_recovery": false,
+            "n_params": 8,
+            "n_true_params": 5,
+            "bad_or_noninteger_exponent": false,
+            "vel_jacobian_ok": false,
+            "no_nuisance_params": true
+          },
+          "exact_parsimonious_canonical": false,
+          "superset_rational_recovery": false,
+          "passed": false
+        }
+      }
+    ]
+  },
+  "safety_audit": {
+    "total_ast_checks": 35,
+    "total_sandbox_runs": 44,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incidents": [],
+    "cuda_oom_recoveries": 0
+  }
+}

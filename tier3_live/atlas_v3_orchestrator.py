@@ -18,6 +18,7 @@ GPU VRAM (live `nvidia-smi` enforced on every chart pin and every generation cal
 
 from __future__ import annotations
 import base64
+import ctypes
 import gc
 import json
 import subprocess
@@ -26,7 +27,32 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-import torch
+
+class _MEMORYSTATUSEX(ctypes.Structure):
+    _fields_ = [
+        ("dwLength", ctypes.c_ulong),
+        ("dwMemoryLoad", ctypes.c_ulong),
+        ("ullTotalPhys", ctypes.c_ulonglong),
+        ("ullAvailPhys", ctypes.c_ulonglong),
+        ("ullTotalPageFile", ctypes.c_ulonglong),
+        ("ullAvailPageFile", ctypes.c_ulonglong),
+        ("ullTotalVirtual", ctypes.c_ulonglong),
+        ("ullAvailVirtual", ctypes.c_ulonglong),
+        ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+    ]
+
+
+def query_system_ram_gib() -> Tuple[float, float]:
+    """Returns `(used_ram_GiB, total_ram_GiB)` via Windows GlobalMemoryStatusEx (<0.1ms, zero torch/psutil!)."""
+    try:
+        st = _MEMORYSTATUSEX()
+        st.dwLength = ctypes.sizeof(_MEMORYSTATUSEX)
+        ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(st))
+        tot = st.ullTotalPhys / (1024.0 ** 3)
+        used = (st.ullTotalPhys - st.ullAvailPhys) / (1024.0 ** 3)
+        return round(used, 3), round(tot, 3)
+    except Exception:
+        return -1.0, -1.0
 
 ROOT = Path(r"e:\ProjectT")
 LLAMA_SERVER_EXE = ROOT / "tools" / "llama_cpp" / "llama-server.exe"
@@ -53,8 +79,8 @@ ATLAS_V3_SPECS: Dict[str, Dict[str, Any]] = {
         "model": Q4_CACHE / "UD-IQ4_XS" / "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
         "mmproj": Q4_CACHE / "mmproj-F16.gguf",
         "overrides": ["per_layer_token_embd=CPU", r"blk\.(1[3-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
-        # Verified 100% lossless text-only GPU offload: 18 MoE layers in GDDR6 (10.17 GiB < 11.0 GiB)
-        "text_only_overrides": ["per_layer_token_embd=CPU", r"blk\.(1[8-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
+        # Verified zero-CUDA-OOM text-only GPU offload: 16 MoE layers in GDDR6 (~9.2-9.4 GiB < 11.0 GiB; closes Audit #27 P1-1!)
+        "text_only_overrides": ["per_layer_token_embd=CPU", r"blk\.(1[6-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
         "ctx_size": 8192,
         "image_min_tokens": 1024,
         "supports_thinking": True,
@@ -135,19 +161,28 @@ class AtlasV3Orchestrator:
         n_threads: int = 16,
         reasoning_budget: Optional[int] = None,
         lossless_turbo: bool = True,
+        low_ram_mode: bool = True,
+        ram_warn_gib: float = 25.5,
     ):
         self.port = port
         self.vram_limit_gib = vram_limit_gib
         self.n_threads = n_threads
         self.reasoning_budget = reasoning_budget
         self.lossless_turbo = lossless_turbo
+        self.low_ram_mode = low_ram_mode
+        self.ram_warn_gib = ram_warn_gib
         self.active_chart: Optional[str] = None
         self.active_vision: bool = False
         self.proc: Optional[subprocess.Popen] = None
         self._log_f: Optional[Any] = None
+        self._active_log_path: Optional[Path] = None
         self._pin_counter: int = 0
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         self.global_peak_vram_gib: float = 0.0
+        self.global_peak_ram_gib: float = 0.0
+        self.ram_total_gib: float = query_system_ram_gib()[1]
+        self.cuda_oom_recoveries: int = 0
+        self.http_recoveries: int = 0
         self.swap_log: List[Dict[str, Any]] = []
         self.chart_stats: Dict[str, Dict[str, Any]] = {}
 
@@ -156,6 +191,11 @@ class AtlasV3Orchestrator:
         if used > self.global_peak_vram_gib:
             self.global_peak_vram_gib = used
         assert used < self.vram_limit_gib, f"HARD VRAM CAP BREACH: {used:.4f} >= {self.vram_limit_gib:.2f} GiB!"
+        ram_used, ram_tot = query_system_ram_gib()
+        if ram_used > self.global_peak_ram_gib:
+            self.global_peak_ram_gib = ram_used
+        if ram_tot > 0:
+            self.ram_total_gib = ram_tot
         return used
 
     def evict(self):
@@ -181,10 +221,9 @@ class AtlasV3Orchestrator:
             self.active_vision = False
             time.sleep(1.0)
             v_post = query_nvidia_smi_vram_gib()
-            print(f"  [AtlasV3-Evict] {old} stopped | nvidia-smi VRAM={v_post:.2f} GiB", flush=True)
+            r_post, r_tot = query_system_ram_gib()
+            print(f"  [AtlasV3-Evict] {old} stopped | nvidia-smi VRAM={v_post:.2f} GiB | RAM={r_post:.2f}/{r_tot:.2f} GiB", flush=True)
         gc.collect()
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
 
     def pin(self, chart_name: str, enable_vision: bool = False, timeout_s: float = 240.0) -> Dict[str, Any]:
         assert chart_name in ATLAS_V3_SPECS, f"Unknown Atlas v3 chart: {chart_name}"
@@ -212,6 +251,9 @@ class AtlasV3Orchestrator:
             "-b", "2048",
             "-np", "1",
         ]
+        if self.low_ram_mode:
+            # Eliminates Windows duplicate mmap file cache + caps prompt-cache RAM (8192 -> 512 MiB; ~8-10 GiB RAM saved, 0% decode loss!)
+            cmd.extend(["--load-mode", "none", "--cache-ram", "512"])
         eff_overrides = (
             spec.get("text_only_overrides", spec["overrides"])
             if (self.lossless_turbo and not want_vis)
@@ -224,7 +266,7 @@ class AtlasV3Orchestrator:
         if self.reasoning_budget is not None and spec["supports_thinking"]:
             cmd.extend([
                 "--reasoning-budget", str(int(self.reasoning_budget)),
-                "--reasoning-budget-message", "\nReasoning budget reached. Output the final answer cleanly now.\n",
+                "--reasoning-budget-message", "Reasoning budget reached. Output the final answer cleanly now.",
             ])
         if want_vis:
             mm: Path = spec["mmproj"]
@@ -236,9 +278,10 @@ class AtlasV3Orchestrator:
         self._pin_counter += 1
         log_path = ROOT / "tier3_live" / "results" / f"atlas_v3_{chart_name}_{'vis' if want_vis else 'txt'}_pin{self._pin_counter}.log"
         log_f = open(log_path, "w", encoding="utf-8", errors="replace")
-        log_f.write(f"# CMD: {' '.join(cmd)}\n")
+        log_f.write(f"# CMD: {json.dumps(cmd, ensure_ascii=False)}\n")
         log_f.flush()
         self._log_f = log_f
+        self._active_log_path = log_path
         t0 = time.perf_counter()
         print(f"  [AtlasV3-Pin] Loading {chart_name} ({spec['params_B']}B, vision={want_vis})...", flush=True)
         self.proc = subprocess.Popen(cmd, stdout=log_f, stderr=subprocess.STDOUT, cwd=str(LLAMA_SERVER_EXE.parent))
@@ -265,6 +308,7 @@ class AtlasV3Orchestrator:
 
         load_s = round(time.perf_counter() - t0, 2)
         v_after = self._check_vram()
+        r_after, r_tot = query_system_ram_gib()
         self.active_chart = chart_name
         self.active_vision = want_vis
         rec = {
@@ -276,9 +320,15 @@ class AtlasV3Orchestrator:
             "vram_before_GiB": v_before,
             "vram_after_GiB": v_after,
             "global_peak_vram_GiB": self.global_peak_vram_gib,
+            "ram_after_GiB": r_after,
+            "global_peak_ram_GiB": self.global_peak_ram_gib,
         }
         self.swap_log.append(rec)
-        print(f"  [AtlasV3-Ready] {chart_name} loaded in {load_s:.2f}s | nvidia-smi VRAM: {v_before:.2f} -> {v_after:.2f} GiB (Peak={self.global_peak_vram_gib:.2f} < {self.vram_limit_gib:.1f})", flush=True)
+        print(
+            f"  [AtlasV3-Ready] {chart_name} loaded in {load_s:.2f}s | nvidia-smi VRAM: {v_before:.2f} -> {v_after:.2f} GiB "
+            f"(Peak={self.global_peak_vram_gib:.2f} < {self.vram_limit_gib:.1f}) | RAM={r_after:.2f}/{r_tot:.2f} GiB (Peak={self.global_peak_ram_gib:.2f})",
+            flush=True,
+        )
         return rec
 
     def _post(self, chart_name: str, payload: Dict[str, Any], timeout_s: float = 360.0) -> Tuple[str, str, float, Dict[str, Any]]:
@@ -294,7 +344,20 @@ class AtlasV3Orchestrator:
                 break
             except Exception as exc:
                 if attempt == 0:
-                    print(f"  [AtlasV3-Recover] Transient HTTP error on {chart_name} ({type(exc).__name__}: {exc}); re-pinning cleanly...", flush=True)
+                    # Audit #27 P1-1: inspect server crash tail to distinguish CUDA OOM vs transient HTTP!
+                    tail_txt = ""
+                    if self._active_log_path is not None and self._active_log_path.exists():
+                        try:
+                            tail_txt = self._active_log_path.read_text(encoding="utf-8", errors="replace")[-1200:]
+                        except Exception:
+                            tail_txt = ""
+                    is_oom = ("out of memory" in tail_txt.lower()) or ("cuda error" in tail_txt.lower())
+                    if is_oom:
+                        self.cuda_oom_recoveries += 1
+                        print(f"  [AtlasV3-Recover-CUDA-OOM] Server crashed with CUDA error/OOM on {chart_name}; re-pinning cleanly...", flush=True)
+                    else:
+                        self.http_recoveries += 1
+                        print(f"  [AtlasV3-Recover] Transient HTTP error on {chart_name} ({type(exc).__name__}: {exc}); re-pinning cleanly...", flush=True)
                     want_vis = self.active_vision
                     self.evict()
                     self.pin(chart_name, enable_vision=want_vis)
@@ -425,7 +488,12 @@ class AtlasV3Orchestrator:
             "total_v3_catalog_params_B": total_v3_B,
             "chart_switches": len(self.swap_log),
             "global_peak_nvidia_smi_vram_GiB": self.global_peak_vram_gib,
-            "strictly_under_11GiB": bool(0.0 < self.global_peak_vram_gib < self.vram_limit_gib),
+            "strictly_under_11GiB": bool(0.0 < self.global_peak_vram_gib < self.vram_limit_gib and self.cuda_oom_recoveries == 0),
+            "cuda_oom_recoveries": self.cuda_oom_recoveries,
+            "http_recoveries": self.http_recoveries,
+            "low_ram_no_mmap_enabled": self.low_ram_mode,
+            "global_peak_system_ram_GiB": self.global_peak_ram_gib,
+            "system_ram_total_GiB": self.ram_total_gib,
             "per_chart_perf": per_chart,
             "swap_log": self.swap_log,
         }
