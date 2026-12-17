@@ -1,0 +1,1772 @@
+{
+  "milestone": "Milestone_AC_ZeroTorchParent_UnclippedDarkCheckerInertialBacklash_FullPermInsSort_ParamTie3D",
+  "timestamp_utc": "2026-12-17T04:51:03.288176+00:00",
+  "elapsed_s": 1879.02,
+  "parent_torch_imported": false,
+  "post_cpu_system_ram_GiB": 16.64,
+  "hardware_telemetry": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "qwen4_35b_a3b"
+    ],
+    "visited_params_B": 83.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 4,
+    "global_peak_nvidia_smi_vram_GiB": 9.6631,
+    "strictly_under_11GiB": true,
+    "cuda_oom_recoveries": 0,
+    "http_recoveries": 0,
+    "low_ram_no_mmap_enabled": true,
+    "ram_warn_gib": 25.5,
+    "ram_warn_events": 44,
+    "global_peak_system_ram_GiB": 29.272,
+    "system_ram_total_GiB": 31.188,
+    "milestone_tag": "ac",
+    "per_chart_perf": {
+      "gemma4_26b_a4b": {
+        "calls": 8,
+        "tokens": 20218,
+        "mean_tok_s": 42.24,
+        "non_thinking_fallbacks": 0
+      },
+      "qwen4_35b_a3b": {
+        "calls": 22,
+        "tokens": 48920,
+        "mean_tok_s": 43.09,
+        "non_thinking_fallbacks": 0
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": false,
+        "load_s": 9.7,
+        "vram_before_GiB": 0.0723,
+        "vram_after_GiB": 9.6201,
+        "global_peak_vram_GiB": 9.6201,
+        "ram_after_GiB": 20.651,
+        "global_peak_ram_GiB": 20.651
+      },
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": true,
+        "load_s": 12.87,
+        "vram_before_GiB": 0.0723,
+        "vram_after_GiB": 8.8877,
+        "global_peak_vram_GiB": 9.6631,
+        "ram_after_GiB": 22.338,
+        "global_peak_ram_GiB": 22.338
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": false,
+        "load_s": 13.37,
+        "vram_before_GiB": 0.0723,
+        "vram_after_GiB": 9.3408,
+        "global_peak_vram_GiB": 9.6631,
+        "ram_after_GiB": 25.512,
+        "global_peak_ram_GiB": 25.512
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": true,
+        "load_s": 19.26,
+        "vram_before_GiB": 0.0723,
+        "vram_after_GiB": 9.2041,
+        "global_peak_vram_GiB": 9.6631,
+        "ram_after_GiB": 28.604,
+        "global_peak_ram_GiB": 29.272
+      }
+    ]
+  },
+  "safety_audit": {
+    "total_ast_checks": 89,
+    "total_sandbox_runs": 100,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "cuda_oom_recoveries": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incident_log": []
+  },
+  "phase_ac1_dark_checker_inertial_backlash": {
+    "backlash_unit_test": {
+      "load_coast_disengages_zero_force": true,
+      "u_coast_x": 0.0,
+      "dq_joint_changes_mesh_force": true,
+      "u_dq_neg03": 22.74,
+      "u_dq_pos03": 6.3944
+    },
+    "vlm_consensus_count": 2,
+    "no_yaw_pass_count": 0,
+    "yaw_no_cbf_pass_count": 0,
+    "full_pass_count": 2,
+    "total_scenes": 2,
+    "scenes": [
+      {
+        "scene_id": "ac1_01_dark_checker_inertial_backlash_3bar",
+        "vlm_semantic_consensus": true,
+        "vlm_votes": {
+          "gemma4": {
+            "plan": [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "fallback_used": false,
+            "reasoning_chars": 602,
+            "raw_preview": "```json\n{\"plan\": [{\"pick_id\": 1, \"place_id\": 5}, {\"pick_id\": 2, \"place_id\": 4}, {\"pick_id\": 3, \"place_id\": 6}]}\n```",
+            "latency_s": 8.02
+          },
+          "qwen4": {
+            "plan": [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "fallback_used": false,
+            "reasoning_chars": 670,
+            "raw_preview": "{\"plan\": [{\"pick_id\": 1, \"place_id\": 5}, {\"pick_id\": 2, \"place_id\": 4}, {\"pick_id\": 3, \"place_id\": 6}]}",
+            "latency_s": 9.58
+          }
+        },
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_ac1_dark_checker_inertial_backlash\\ac1_01_dark_checker_inertial_backlash_3bar_som.png",
+        "pre_scan_camera_texture_audits": {
+          "cam_top_table": {
+            "bg_pixels": 119003,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 23.85,
+            "luma_mean": 86.36,
+            "luma_std": 42.58,
+            "luma_min": 22.3,
+            "luma_max": 152.8
+          },
+          "cam_side_haz": {
+            "bg_pixels": 121429,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 48.77,
+            "luma_mean": 54.95,
+            "luma_std": 24.92,
+            "luma_min": 9.2,
+            "luma_max": 109.4
+          },
+          "cam_persp": {
+            "bg_pixels": 120089,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 49.65,
+            "luma_mean": 61.86,
+            "luma_std": 34.12,
+            "luma_min": 15.0,
+            "luma_max": 130.8
+          }
+        },
+        "no_yaw_baseline": {
+          "scene_id": "ac1_01_dark_checker_inertial_backlash_3bar",
+          "use_yaw_align": false,
+          "use_hazard_cbf": true,
+          "cheap_latency_ms": 20.0,
+          "backlash_model": "InertialTwoBodyBacklashPlant_2ndOrder_dqCoupled_SpringDamper",
+          "backlash_deadband_zero_by_ch": [
+            11990,
+            4083,
+            1374,
+            23780
+          ],
+          "backlash_total_channel_steps": 96000,
+          "steps_executed": 24000,
+          "bars_correct": 0,
+          "bars_total": 3,
+          "bar_xy_est_errs_mm": [
+            0.81,
+            3.28,
+            1.9
+          ],
+          "bar_yaw_est_errs_deg": [
+            0.21,
+            0.01,
+            0.04
+          ],
+          "pad_yaw_est_errs_deg": [
+            0.06,
+            0.06,
+            0.12
+          ],
+          "final_yaw_errs_deg": [
+            9.96,
+            16.0,
+            80.0
+          ],
+          "hazard_contact_steps": 0,
+          "unassigned_bar_contact_steps": 0,
+          "exact_min_hazard_clearance_mm": 119.79,
+          "cbf_interventions_haz": 7870,
+          "descent_abort_recoveries": 12,
+          "vis_haz_valid_rmse_mm": 3.05,
+          "vis_haz_in_fov_full_traj_rmse_mm": 4.65,
+          "vis_haz_max_valid_err_mm": 5.74,
+          "true_frustum_valid_rate_pct": 96.92,
+          "td_confirmed_rate_pct": 96.92,
+          "td_confirmed_frames": 2326,
+          "static_fallback_frames": 0,
+          "live_cam_top_texture_audit": {
+            "bg_pixels": 24538,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 22.28,
+            "luma_mean": 85.21,
+            "luma_std": 41.72,
+            "luma_min": 2.1,
+            "luma_max": 152.8
+          },
+          "live_cam_side_texture_audit": {
+            "bg_pixels": 25036,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 48.24,
+            "luma_mean": 54.65,
+            "luma_std": 23.95,
+            "luma_min": 1.1,
+            "luma_max": 108.5
+          },
+          "per_bar_audit": [
+            {
+              "bar_color": "RED",
+              "init_yaw_deg": 42.0,
+              "target_pad_color": "RED",
+              "target_pad_yaw_deg": 32.0,
+              "final_yaw_err_deg": 9.96,
+              "xy_err_mm": 559.97,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": false
+            },
+            {
+              "bar_color": "GREEN",
+              "init_yaw_deg": -38.0,
+              "target_pad_color": "GREEN",
+              "target_pad_yaw_deg": -22.0,
+              "final_yaw_err_deg": 16.0,
+              "xy_err_mm": 304.11,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": false
+            },
+            {
+              "bar_color": "PURPLE",
+              "init_yaw_deg": 52.0,
+              "target_pad_color": "PURPLE",
+              "target_pad_yaw_deg": -28.0,
+              "final_yaw_err_deg": 80.0,
+              "xy_err_mm": 456.08,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": false
+            }
+          ],
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ac1_dark_checker_inertial_backlash\\ac1_01_dark_checker_inertial_backlash_3bar_no_yaw_baseline_vlm.mp4",
+          "success": false
+        },
+        "yaw_no_cbf_baseline": {
+          "scene_id": "ac1_01_dark_checker_inertial_backlash_3bar",
+          "use_yaw_align": true,
+          "use_hazard_cbf": false,
+          "cheap_latency_ms": 20.0,
+          "backlash_model": "InertialTwoBodyBacklashPlant_2ndOrder_dqCoupled_SpringDamper",
+          "backlash_deadband_zero_by_ch": [
+            2995,
+            3467,
+            10,
+            6234
+          ],
+          "backlash_total_channel_steps": 39068,
+          "steps_executed": 9768,
+          "bars_correct": 3,
+          "bars_total": 3,
+          "bar_xy_est_errs_mm": [
+            0.81,
+            3.28,
+            1.9
+          ],
+          "bar_yaw_est_errs_deg": [
+            0.21,
+            0.01,
+            0.04
+          ],
+          "pad_yaw_est_errs_deg": [
+            0.06,
+            0.06,
+            0.12
+          ],
+          "final_yaw_errs_deg": [
+            0.06,
+            0.13,
+            0.12
+          ],
+          "hazard_contact_steps": 26,
+          "unassigned_bar_contact_steps": 0,
+          "exact_min_hazard_clearance_mm": -0.03,
+          "cbf_interventions_haz": 0,
+          "descent_abort_recoveries": 0,
+          "vis_haz_valid_rmse_mm": 8.91,
+          "vis_haz_in_fov_full_traj_rmse_mm": 10.9,
+          "vis_haz_max_valid_err_mm": 224.15,
+          "true_frustum_valid_rate_pct": 96.52,
+          "td_confirmed_rate_pct": 96.52,
+          "td_confirmed_frames": 943,
+          "static_fallback_frames": 0,
+          "live_cam_top_texture_audit": {
+            "bg_pixels": 24538,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 22.28,
+            "luma_mean": 85.21,
+            "luma_std": 41.72,
+            "luma_min": 2.1,
+            "luma_max": 152.8
+          },
+          "live_cam_side_texture_audit": {
+            "bg_pixels": 25036,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 48.24,
+            "luma_mean": 54.65,
+            "luma_std": 23.95,
+            "luma_min": 1.1,
+            "luma_max": 108.5
+          },
+          "per_bar_audit": [
+            {
+              "bar_color": "RED",
+              "init_yaw_deg": 42.0,
+              "target_pad_color": "RED",
+              "target_pad_yaw_deg": 32.0,
+              "final_yaw_err_deg": 0.06,
+              "xy_err_mm": 15.7,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            },
+            {
+              "bar_color": "GREEN",
+              "init_yaw_deg": -38.0,
+              "target_pad_color": "GREEN",
+              "target_pad_yaw_deg": -22.0,
+              "final_yaw_err_deg": 0.13,
+              "xy_err_mm": 13.03,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            },
+            {
+              "bar_color": "PURPLE",
+              "init_yaw_deg": 52.0,
+              "target_pad_color": "PURPLE",
+              "target_pad_yaw_deg": -28.0,
+              "final_yaw_err_deg": 0.12,
+              "xy_err_mm": 15.71,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            }
+          ],
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ac1_dark_checker_inertial_backlash\\ac1_01_dark_checker_inertial_backlash_3bar_yaw_no_cbf_baseline_vlm.mp4",
+          "success": false
+        },
+        "full_4dof_yaw_cbf": {
+          "scene_id": "ac1_01_dark_checker_inertial_backlash_3bar",
+          "use_yaw_align": true,
+          "use_hazard_cbf": true,
+          "cheap_latency_ms": 20.0,
+          "backlash_model": "InertialTwoBodyBacklashPlant_2ndOrder_dqCoupled_SpringDamper",
+          "backlash_deadband_zero_by_ch": [
+            2531,
+            2703,
+            71,
+            8584
+          ],
+          "backlash_total_channel_steps": 48920,
+          "steps_executed": 12231,
+          "bars_correct": 3,
+          "bars_total": 3,
+          "bar_xy_est_errs_mm": [
+            0.81,
+            3.28,
+            1.9
+          ],
+          "bar_yaw_est_errs_deg": [
+            0.21,
+            0.01,
+            0.04
+          ],
+          "pad_yaw_est_errs_deg": [
+            0.06,
+            0.06,
+            0.12
+          ],
+          "final_yaw_errs_deg": [
+            0.07,
+            0.11,
+            0.13
+          ],
+          "hazard_contact_steps": 0,
+          "unassigned_bar_contact_steps": 0,
+          "exact_min_hazard_clearance_mm": 57.04,
+          "cbf_interventions_haz": 3358,
+          "descent_abort_recoveries": 0,
+          "vis_haz_valid_rmse_mm": 3.19,
+          "vis_haz_in_fov_full_traj_rmse_mm": 5.79,
+          "vis_haz_max_valid_err_mm": 16.33,
+          "true_frustum_valid_rate_pct": 95.92,
+          "td_confirmed_rate_pct": 95.92,
+          "td_confirmed_frames": 1174,
+          "static_fallback_frames": 0,
+          "live_cam_top_texture_audit": {
+            "bg_pixels": 24538,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 22.28,
+            "luma_mean": 85.21,
+            "luma_std": 41.72,
+            "luma_min": 2.1,
+            "luma_max": 152.8
+          },
+          "live_cam_side_texture_audit": {
+            "bg_pixels": 25036,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 48.24,
+            "luma_mean": 54.65,
+            "luma_std": 23.95,
+            "luma_min": 1.1,
+            "luma_max": 108.5
+          },
+          "per_bar_audit": [
+            {
+              "bar_color": "RED",
+              "init_yaw_deg": 42.0,
+              "target_pad_color": "RED",
+              "target_pad_yaw_deg": 32.0,
+              "final_yaw_err_deg": 0.07,
+              "xy_err_mm": 21.23,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            },
+            {
+              "bar_color": "GREEN",
+              "init_yaw_deg": -38.0,
+              "target_pad_color": "GREEN",
+              "target_pad_yaw_deg": -22.0,
+              "final_yaw_err_deg": 0.11,
+              "xy_err_mm": 15.28,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            },
+            {
+              "bar_color": "PURPLE",
+              "init_yaw_deg": 52.0,
+              "target_pad_color": "PURPLE",
+              "target_pad_yaw_deg": -28.0,
+              "final_yaw_err_deg": 0.13,
+              "xy_err_mm": 18.81,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            }
+          ],
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ac1_dark_checker_inertial_backlash\\ac1_01_dark_checker_inertial_backlash_3bar_full_4dof_yaw_cbf_vlm.mp4",
+          "success": true
+        }
+      },
+      {
+        "scene_id": "ac1_02_dark_checker_steep_inertial_3bar",
+        "vlm_semantic_consensus": true,
+        "vlm_votes": {
+          "gemma4": {
+            "plan": [
+              [
+                1,
+                6
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                5,
+                3
+              ]
+            ],
+            "fallback_used": false,
+            "reasoning_chars": 736,
+            "raw_preview": "```json\n{\"plan\": [{\"pick_id\": 1, \"place_id\": 6}, {\"pick_id\": 2, \"place_id\": 4}, {\"pick_id\": 5, \"place_id\": 3}]}\n```",
+            "latency_s": 8.43
+          },
+          "qwen4": {
+            "plan": [
+              [
+                1,
+                6
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                5,
+                3
+              ]
+            ],
+            "fallback_used": false,
+            "reasoning_chars": 565,
+            "raw_preview": "{\"plan\": [{\"pick_id\": 1, \"place_id\": 6}, {\"pick_id\": 2, \"place_id\": 4}, {\"pick_id\": 5, \"place_id\": 3}]}",
+            "latency_s": 6.93
+          }
+        },
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_ac1_dark_checker_inertial_backlash\\ac1_02_dark_checker_steep_inertial_3bar_som.png",
+        "pre_scan_camera_texture_audits": {
+          "cam_top_table": {
+            "bg_pixels": 119087,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 24.08,
+            "luma_mean": 85.64,
+            "luma_std": 42.39,
+            "luma_min": 21.4,
+            "luma_max": 152.8
+          },
+          "cam_side_haz": {
+            "bg_pixels": 121337,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 48.95,
+            "luma_mean": 54.82,
+            "luma_std": 24.85,
+            "luma_min": 9.2,
+            "luma_max": 109.4
+          },
+          "cam_persp": {
+            "bg_pixels": 119994,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 50.26,
+            "luma_mean": 61.33,
+            "luma_std": 33.8,
+            "luma_min": 15.0,
+            "luma_max": 130.8
+          }
+        },
+        "no_yaw_baseline": {
+          "scene_id": "ac1_02_dark_checker_steep_inertial_3bar",
+          "use_yaw_align": false,
+          "use_hazard_cbf": true,
+          "cheap_latency_ms": 20.0,
+          "backlash_model": "InertialTwoBodyBacklashPlant_2ndOrder_dqCoupled_SpringDamper",
+          "backlash_deadband_zero_by_ch": [
+            9164,
+            3154,
+            1336,
+            23546
+          ],
+          "backlash_total_channel_steps": 96000,
+          "steps_executed": 24000,
+          "bars_correct": 0,
+          "bars_total": 3,
+          "bar_xy_est_errs_mm": [
+            1.02,
+            3.04,
+            3.19
+          ],
+          "bar_yaw_est_errs_deg": [
+            0.1,
+            0.26,
+            0.25
+          ],
+          "pad_yaw_est_errs_deg": [
+            0.4,
+            0.17,
+            0.17
+          ],
+          "final_yaw_errs_deg": [
+            17.95,
+            22.0,
+            71.0
+          ],
+          "hazard_contact_steps": 0,
+          "unassigned_bar_contact_steps": 0,
+          "exact_min_hazard_clearance_mm": 101.41,
+          "cbf_interventions_haz": 8426,
+          "descent_abort_recoveries": 12,
+          "vis_haz_valid_rmse_mm": 3.09,
+          "vis_haz_in_fov_full_traj_rmse_mm": 7.74,
+          "vis_haz_max_valid_err_mm": 5.16,
+          "true_frustum_valid_rate_pct": 96.88,
+          "td_confirmed_rate_pct": 96.88,
+          "td_confirmed_frames": 2325,
+          "static_fallback_frames": 0,
+          "live_cam_top_texture_audit": {
+            "bg_pixels": 24553,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 22.7,
+            "luma_mean": 84.39,
+            "luma_std": 41.61,
+            "luma_min": 1.1,
+            "luma_max": 152.8
+          },
+          "live_cam_side_texture_audit": {
+            "bg_pixels": 25022,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 48.56,
+            "luma_mean": 54.49,
+            "luma_std": 23.91,
+            "luma_min": 1.1,
+            "luma_max": 108.5
+          },
+          "per_bar_audit": [
+            {
+              "bar_color": "YELLOW",
+              "init_yaw_deg": -48.0,
+              "target_pad_color": "YELLOW",
+              "target_pad_yaw_deg": -30.0,
+              "final_yaw_err_deg": 17.95,
+              "xy_err_mm": 627.73,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": false
+            },
+            {
+              "bar_color": "RED",
+              "init_yaw_deg": 46.0,
+              "target_pad_color": "RED",
+              "target_pad_yaw_deg": 24.0,
+              "final_yaw_err_deg": 22.0,
+              "xy_err_mm": 264.75,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": false
+            },
+            {
+              "bar_color": "GREEN",
+              "init_yaw_deg": -35.0,
+              "target_pad_color": "GREEN",
+              "target_pad_yaw_deg": 36.0,
+              "final_yaw_err_deg": 71.0,
+              "xy_err_mm": 281.63,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": false
+            }
+          ],
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ac1_dark_checker_inertial_backlash\\ac1_02_dark_checker_steep_inertial_3bar_no_yaw_baseline_vlm.mp4",
+          "success": false
+        },
+        "yaw_no_cbf_baseline": {
+          "scene_id": "ac1_02_dark_checker_steep_inertial_3bar",
+          "use_yaw_align": true,
+          "use_hazard_cbf": false,
+          "cheap_latency_ms": 20.0,
+          "backlash_model": "InertialTwoBodyBacklashPlant_2ndOrder_dqCoupled_SpringDamper",
+          "backlash_deadband_zero_by_ch": [
+            2400,
+            3452,
+            10,
+            5947
+          ],
+          "backlash_total_channel_steps": 38436,
+          "steps_executed": 9610,
+          "bars_correct": 3,
+          "bars_total": 3,
+          "bar_xy_est_errs_mm": [
+            1.02,
+            3.04,
+            3.19
+          ],
+          "bar_yaw_est_errs_deg": [
+            0.1,
+            0.26,
+            0.25
+          ],
+          "pad_yaw_est_errs_deg": [
+            0.4,
+            0.17,
+            0.17
+          ],
+          "final_yaw_errs_deg": [
+            0.49,
+            0.21,
+            0.41
+          ],
+          "hazard_contact_steps": 132,
+          "unassigned_bar_contact_steps": 0,
+          "exact_min_hazard_clearance_mm": -32.88,
+          "cbf_interventions_haz": 0,
+          "descent_abort_recoveries": 0,
+          "vis_haz_valid_rmse_mm": 5.44,
+          "vis_haz_in_fov_full_traj_rmse_mm": 14.42,
+          "vis_haz_max_valid_err_mm": 34.17,
+          "true_frustum_valid_rate_pct": 95.11,
+          "td_confirmed_rate_pct": 95.11,
+          "td_confirmed_frames": 914,
+          "static_fallback_frames": 0,
+          "live_cam_top_texture_audit": {
+            "bg_pixels": 24553,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 22.7,
+            "luma_mean": 84.39,
+            "luma_std": 41.61,
+            "luma_min": 1.1,
+            "luma_max": 152.8
+          },
+          "live_cam_side_texture_audit": {
+            "bg_pixels": 25022,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 48.56,
+            "luma_mean": 54.49,
+            "luma_std": 23.91,
+            "luma_min": 1.1,
+            "luma_max": 108.5
+          },
+          "per_bar_audit": [
+            {
+              "bar_color": "YELLOW",
+              "init_yaw_deg": -48.0,
+              "target_pad_color": "YELLOW",
+              "target_pad_yaw_deg": -30.0,
+              "final_yaw_err_deg": 0.49,
+              "xy_err_mm": 17.34,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            },
+            {
+              "bar_color": "RED",
+              "init_yaw_deg": 46.0,
+              "target_pad_color": "RED",
+              "target_pad_yaw_deg": 24.0,
+              "final_yaw_err_deg": 0.21,
+              "xy_err_mm": 12.85,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            },
+            {
+              "bar_color": "GREEN",
+              "init_yaw_deg": -35.0,
+              "target_pad_color": "GREEN",
+              "target_pad_yaw_deg": 36.0,
+              "final_yaw_err_deg": 0.41,
+              "xy_err_mm": 13.13,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            }
+          ],
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ac1_dark_checker_inertial_backlash\\ac1_02_dark_checker_steep_inertial_3bar_yaw_no_cbf_baseline_vlm.mp4",
+          "success": false
+        },
+        "full_4dof_yaw_cbf": {
+          "scene_id": "ac1_02_dark_checker_steep_inertial_3bar",
+          "use_yaw_align": true,
+          "use_hazard_cbf": true,
+          "cheap_latency_ms": 20.0,
+          "backlash_model": "InertialTwoBodyBacklashPlant_2ndOrder_dqCoupled_SpringDamper",
+          "backlash_deadband_zero_by_ch": [
+            1907,
+            2267,
+            197,
+            7893
+          ],
+          "backlash_total_channel_steps": 46496,
+          "steps_executed": 11625,
+          "bars_correct": 3,
+          "bars_total": 3,
+          "bar_xy_est_errs_mm": [
+            1.02,
+            3.04,
+            3.19
+          ],
+          "bar_yaw_est_errs_deg": [
+            0.1,
+            0.26,
+            0.25
+          ],
+          "pad_yaw_est_errs_deg": [
+            0.4,
+            0.17,
+            0.17
+          ],
+          "final_yaw_errs_deg": [
+            0.42,
+            0.07,
+            0.14
+          ],
+          "hazard_contact_steps": 0,
+          "unassigned_bar_contact_steps": 0,
+          "exact_min_hazard_clearance_mm": 53.89,
+          "cbf_interventions_haz": 3106,
+          "descent_abort_recoveries": 0,
+          "vis_haz_valid_rmse_mm": 4.08,
+          "vis_haz_in_fov_full_traj_rmse_mm": 11.37,
+          "vis_haz_max_valid_err_mm": 30.32,
+          "true_frustum_valid_rate_pct": 95.44,
+          "td_confirmed_rate_pct": 95.44,
+          "td_confirmed_frames": 1110,
+          "static_fallback_frames": 0,
+          "live_cam_top_texture_audit": {
+            "bg_pixels": 24553,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 22.7,
+            "luma_mean": 84.39,
+            "luma_std": 41.61,
+            "luma_min": 1.1,
+            "luma_max": 152.8
+          },
+          "live_cam_side_texture_audit": {
+            "bg_pixels": 25022,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 48.56,
+            "luma_mean": 54.49,
+            "luma_std": 23.91,
+            "luma_min": 1.1,
+            "luma_max": 108.5
+          },
+          "per_bar_audit": [
+            {
+              "bar_color": "YELLOW",
+              "init_yaw_deg": -48.0,
+              "target_pad_color": "YELLOW",
+              "target_pad_yaw_deg": -30.0,
+              "final_yaw_err_deg": 0.42,
+              "xy_err_mm": 30.26,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            },
+            {
+              "bar_color": "RED",
+              "init_yaw_deg": 46.0,
+              "target_pad_color": "RED",
+              "target_pad_yaw_deg": 24.0,
+              "final_yaw_err_deg": 0.07,
+              "xy_err_mm": 15.82,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            },
+            {
+              "bar_color": "GREEN",
+              "init_yaw_deg": -35.0,
+              "target_pad_color": "GREEN",
+              "target_pad_yaw_deg": 36.0,
+              "final_yaw_err_deg": 0.14,
+              "xy_err_mm": 12.86,
+              "z_m": 0.2206,
+              "settled_vel": 0.0,
+              "placed_ok": true
+            }
+          ],
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ac1_dark_checker_inertial_backlash\\ac1_02_dark_checker_steep_inertial_3bar_full_4dof_yaw_cbf_vlm.mp4",
+          "success": true
+        }
+      }
+    ]
+  },
+  "phase_ac2_full_perm_inssort_lean4": {
+    "pure_by_grind_ablation": {
+      "ac2_01_insertNat_count": false,
+      "ac2_02_insSort_count": false,
+      "ac2_03_insSort_correct": false
+    },
+    "ab2_deprecation_rows_upgraded": 1,
+    "prelude_vault_count": 71,
+    "prelude_vault_warnings": 0,
+    "main_proved_count": 2,
+    "main_total": 3,
+    "verified_sublemmas": [
+      "insertNat_count_cons_gt",
+      "insertNat_count"
+    ],
+    "final_vault_path": "e:\\ProjectT\\tier3_live\\memory\\l3_milestone_ac_lean4_vault.sqlite",
+    "final_vault_count": 75,
+    "final_vault_lean_warnings": 1,
+    "theorems": [
+      {
+        "id": "ac2_01_insertNat_count",
+        "name": "insertNat_count",
+        "signature": "theorem insertNat_count (a x : Nat) (xs : List Nat) : myCount a (insertNat x xs) = (if a = x then 1 else 0) + myCount a xs",
+        "proved": false,
+        "axioms": [],
+        "conjectured_sublemmas": [
+          "insertNat_count_cons_le",
+          "insertNat_count_cons_gt"
+        ],
+        "conjecture_fallback": false,
+        "conjecture_raw_preview": "[{\"name\": \"insertNat_count_cons_le\", \"signature\": \"theorem insertNat_count_cons_le (a x y : Nat) (ys : List Nat) (hle : x <= y) : myCount a (insertNat x (y :: ys)) = (if a = x then 1 else 0) + myCount a (y :: ys)\"}, {\"name\": \"insertNat_count_cons_gt\", \"signature\": \"theorem insertNat_count_cons_gt (a x y : Nat) (ys : List Nat) (hgt : ¬ x <= y) (ih : myCount a",
+        "conjecture_reasoning_chars": 8400,
+        "conjecture_latency_s": 67.99,
+        "verified_sublemmas": [
+          {
+            "name": "insertNat_count_cons_gt",
+            "axioms": [
+              "propext"
+            ],
+            "attempt": 1
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "ok": false,
+            "fallback_used": false,
+            "reasoning_chars": 7940,
+            "latency_s": 62.3,
+            "msg": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp2o6448x8.lean:568:8: error: unsolved goals\ncase nil\na x : Nat\n⊢ myCount a [x] = (if a = x then 1 else 0) + myCount a []\nC:\\Users\\hooya\\AppData\\Local\\Temp\\tmp2o6448x8.lean:572:4: error: unsolved goals\ncas"
+          },
+          {
+            "attempt": 2,
+            "ok": false,
+            "fallback_used": false,
+            "reasoning_chars": 8633,
+            "latency_s": 62.76,
+            "msg": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmphoxfrd0a.lean:575:6: error: Type mismatch\n  insertNat_count_cons_gt a x y ys h ih\nhas type\n  myCount a (insertNat x (y :: ys)) = (if a = x then 1 else 0) + myCount a (y :: ys)\nbut is expected to have typ"
+          },
+          {
+            "attempt": 3,
+            "ok": false,
+            "fallback_used": false,
+            "reasoning_chars": 6853,
+            "latency_s": 53.45,
+            "msg": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmp29_7zv0f.lean:576:31: error(lean.unknownIdentifier): Unknown identifier `h`"
+          },
+          {
+            "attempt": 4,
+            "ok": false,
+            "fallback_used": false,
+            "reasoning_chars": 7602,
+            "latency_s": 67.78,
+            "msg": "C:\\Users\\hooya\\AppData\\Local\\Temp\\tmpi9ve5lkk.lean:574:47: error(lean.unknownIdentifier): Unknown identifier `h`\n'insertNat_count' depends on axioms: [propext, sorryAx]\n\nwarning: failed to query latest release, using existing version 'leanp"
+          }
+        ]
+      },
+      {
+        "id": "ac2_02_insSort_count",
+        "name": "insSort_count",
+        "signature": "theorem insSort_count (a : Nat) (xs : List Nat) : myCount a (insSort xs) = myCount a xs",
+        "proved": true,
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "conjectured_sublemmas": [
+          "insertNat_count"
+        ],
+        "conjecture_fallback": false,
+        "conjecture_raw_preview": "[{\"name\": \"insertNat_count\", \"signature\": \"theorem insertNat_count (a x : Nat) (ys : List Nat) : myCount a (insertNat x ys) = (if a = x then 1 else 0) + myCount a ys := by\"}]",
+        "conjecture_reasoning_chars": 3200,
+        "conjecture_latency_s": 24.98,
+        "verified_sublemmas": [
+          {
+            "name": "insertNat_count",
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "attempt": 2
+          }
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "ok": true,
+            "fallback_used": false,
+            "reasoning_chars": 3230,
+            "latency_s": 26.0,
+            "msg": "OK axioms=['propext', 'Quot.sound']"
+          }
+        ]
+      },
+      {
+        "id": "ac2_03_insSort_correct",
+        "name": "insSort_correct",
+        "signature": "theorem insSort_correct (xs : List Nat) : isSorted (insSort xs) ∧ (∀ a : Nat, myCount a (insSort xs) = myCount a xs)",
+        "proved": true,
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "conjectured_sublemmas": [],
+        "conjecture_fallback": false,
+        "conjecture_raw_preview": "[]",
+        "conjecture_reasoning_chars": 2759,
+        "conjecture_latency_s": 15.9,
+        "verified_sublemmas": [],
+        "attempts": [
+          {
+            "attempt": 1,
+            "ok": true,
+            "fallback_used": false,
+            "reasoning_chars": 920,
+            "latency_s": 9.37,
+            "msg": "OK axioms=['propext', 'Quot.sound']"
+          }
+        ]
+      }
+    ]
+  },
+  "phase_ac3_paramtie_3d_physics": {
+    "prompt_tier": "monomial_free_asymptotics_guided",
+    "poly3_pass_count": 0,
+    "symbolic_ood_pass_count": 0,
+    "exact_parsimonious_canonical_count": 0,
+    "superset_rational_count": 0,
+    "total_laws": 3,
+    "laws": [
+      {
+        "law_id": "open_phys_3d_coupled_nonradial_rational",
+        "is_cold_unseen": false,
+        "true_formula": {
+          "ax": "(-3.2 * x + 1.4 * x * z) / (1.0 + 0.50 * r^2) - 0.25 * vx",
+          "ay": "(-3.2 * y + 1.4 * y * z) / (1.0 + 0.50 * r^2) - 0.25 * vy",
+          "az": "(-3.2 * z + 0.7 * (x^2 + y^2)) / (1.0 + 0.50 * r^2) - 0.25 * vz"
+        },
+        "n_true_params": 5,
+        "in_box_diagnostics": {
+          "n_samples": 72,
+          "r_max_in_box": 2.191,
+          "linear_velocity_jacobian_3x3": {
+            "ax": {
+              "vx": -0.247,
+              "vy": 0.01,
+              "vz": -0.083
+            },
+            "ay": {
+              "vx": -0.043,
+              "vy": -0.276,
+              "vz": -0.009
+            },
+            "az": {
+              "vx": -0.167,
+              "vy": 0.139,
+              "vz": -0.245
+            }
+          },
+          "generic_degree2_top_standardized_terms": {
+            "ax": [
+              {
+                "term": "x",
+                "std_coef": -1.202
+              },
+              {
+                "term": "x*z",
+                "std_coef": 0.358
+              },
+              {
+                "term": "vx",
+                "std_coef": -0.242
+              },
+              {
+                "term": "x*x",
+                "std_coef": -0.154
+              }
+            ],
+            "ay": [
+              {
+                "term": "y",
+                "std_coef": -1.269
+              },
+              {
+                "term": "y*z",
+                "std_coef": 0.449
+              },
+              {
+                "term": "vy",
+                "std_coef": -0.235
+              },
+              {
+                "term": "x*y",
+                "std_coef": -0.117
+              }
+            ],
+            "az": [
+              {
+                "term": "z",
+                "std_coef": -1.042
+              },
+              {
+                "term": "vz",
+                "std_coef": -0.256
+              },
+              {
+                "term": "y*y",
+                "std_coef": 0.235
+              },
+              {
+                "term": "x*x",
+                "std_coef": 0.216
+              }
+            ]
+          },
+          "in_box_tail_log_slope_r_ge_1_1": -0.181
+        },
+        "poly3_baseline": {
+          "in_box_rmse": 0.12711,
+          "ood_vector_r2": -68.17064,
+          "passed": false
+        },
+        "proposals": {
+          "gemma4_r1": [
+            {
+              "ax": "(c0 * x + c1 * vx + c2 * x * z) / (1 + r**c3)",
+              "ay": "(c0 * y + c1 * vy + c2 * y * z) / (1 + r**c3)",
+              "az": "(c0 * z + c1 * vz + c2 * (x**2 + y**2)) / (1 + r**c3)"
+            },
+            {
+              "ax": "(c0 * x + c1 * vx + c2 * x * z) * exp(-c3 * r)",
+              "ay": "(c0 * y + c1 * vy + c2 * y * z) * exp(-c3 * r)",
+              "az": "(c0 * z + c1 * vz + c2 * (x**2 + y**2)) * exp(-c3 * r)"
+            },
+            {
+              "ax": "(c0 * x + c1 * vx + c2 * x * z + c3 * x**2) * tanh(1 / (1 + r))",
+              "ay": "(c0 * y + c1 * vy + c2 * y * z + c3 * x * y) * tanh(1 / (1 + r))",
+              "az": "(c0 * z + c1 * vz + c2 * (x**2 + y**2) + c3 * z**2) * tanh(1 / (1 + r))"
+            },
+            {
+              "ax": "(c0 * x + c1 * vx + c2 * x * z) / (1 + r**c3) + c4 * x * z * exp(-r)",
+              "ay": "(c0 * y + c1 * vy + c2 * y * z) / (1 + r**c3) + c4 * y * z * exp(-r)",
+              "az": "(c0 * z + c1 * vz + c2 * (x**2 + y**2)) / (1 + r**c3) + c4 * (x**2 + y**2) * exp(-r)"
+            }
+          ],
+          "gemma4_r2": [
+            {
+              "ax": "(c0 * x + c1 * vx + c2 * x * z + c3 * x * r) * exp(-c4 * r)",
+              "ay": "(c0 * y + c1 * vy + c2 * y * z + c3 * y * r) * exp(-c4 * r)",
+              "az": "(c0 * z + c1 * vz + c2 * z * r + c3 * r**2) * exp(-c4 * r)"
+            },
+            {
+              "ax": "(c0 * x + c1 * vx + c2 * x * z) * exp(-c3 * r) * (1 + c4 * r)",
+              "ay": "(c0 * y + c1 * vy + c2 * y * z) * exp(-c3 * r) * (1 + c4 * r)",
+              "az": "(c0 * z + c1 * vz + c2 * (x**2 + y**2)) * exp(-c3 * r) * (1 + c4 * r)"
+            },
+            {
+              "ax": "(c0 * x + c1 * vx + c2 * x * z + c3 * x * y) * exp(-c4 * r)",
+              "ay": "(c0 * y + c1 * vy + c2 * y * z + c3 * y * x) * exp(-c4 * r)",
+              "az": "(c0 * z + c1 * vz + c2 * z**2 + c3 * (x**2 + y**2)) * exp(-c4 * r)"
+            },
+            {
+              "ax": "(c0 * x + c1 * vx + c2 * x * r) * exp(-c3 * r)",
+              "ay": "(c0 * y + c1 * vy + c2 * y * r) * exp(-c3 * r)",
+              "az": "(c0 * z + c1 * vz + c2 * z * r + c3 * r**2) * exp(-c3 * r)"
+            }
+          ],
+          "qwen4_r1": [
+            {
+              "ax": "-c0*x - c1*vx + c2*x*z*exp(-c3*r)",
+              "ay": "-c0*y - c1*vy + c2*y*z*exp(-c3*r)",
+              "az": "-c0*z - c1*vz + c2*(x*x + y*y)*exp(-c3*r)"
+            },
+            {
+              "ax": "-c0*x/(1 + c1*r)**2 - c2*vx + c3*x*z/(1 + c1*r)**2",
+              "ay": "-c0*y/(1 + c1*r)**2 - c2*vy + c3*y*z/(1 + c1*r)**2",
+              "az": "-c0*z/(1 + c1*r)**2 - c2*vz + c3*(x*x + y*y)/(1 + c1*r)**2"
+            },
+            {
+              "ax": "-c0*x*exp(-c1*r) - c2*vx + c3*x*z*exp(-c4*r)/(1 + c5*r)",
+              "ay": "-c0*y*exp(-c1*r) - c2*vy + c3*y*z*exp(-c4*r)/(1 + c5*r)",
+              "az": "-c0*z*exp(-c1*r) - c2*vz + c3*(x*x + y*y)*exp(-c4*r)/(1 + c5*r)"
+            },
+            {
+              "ax": "-c0*x/(1 + c1*r) - c2*vx + c3*x*z/(1 + c1*r)**2",
+              "ay": "-c0*y/(1 + c1*r) - c2*vy + c3*y*z/(1 + c1*r)**2",
+              "az": "-c0*z/(1 + c1*r) - c2*vz - c3*(x*x + y*y)/(1 + c1*r)**2"
+            }
+          ],
+          "qwen4_r2": [
+            {
+              "ax": "-c0*x*exp(-c1*r) - c2*vx + c3*x*z*exp(-c4*r)/(1 + c5*r) + c6*z*exp(-c4*r)",
+              "ay": "-c0*y*exp(-c1*r) - c2*vy + c3*y*z*exp(-c4*r)/(1 + c5*r)",
+              "az": "-c0*z*exp(-c1*r) - c2*vz + c3*(x*x + y*y)*exp(-c4*r)/(1 + c5*r) + c6*x*exp(-c4*r)"
+            },
+            {
+              "ax": "-c0*x*exp(-c1*r*r) - c2*vx + c3*x*z*exp(-c4*r*r)",
+              "ay": "-c0*y*exp(-c1*r*r) - c2*vy + c3*y*z*exp(-c4*r*r)",
+              "az": "-c0*z*exp(-c1*r*r) - c2*vz + c3*(x*x + y*y - z*z)*exp(-c4*r*r)"
+            },
+            {
+              "ax": "-c0*x/(1 + c1*r) - c2*vx + c3*x*z/(1 + c4*r)**2",
+              "ay": "-c0*y/(1 + c1*r) - c2*vy + c3*y*z/(1 + c4*r)**2",
+              "az": "-c0*z/(1 + c1*r) - c2*vz + c3*(x*x + y*y)/(1 + c4*r)**2"
+            },
+            {
+              "ax": "-c0*x*exp(-c1*r)*(1 + c2*tanh(c3*r)) - c4*vx + c5*z*exp(-c1*r)",
+              "ay": "-c0*y*exp(-c1*r)*(1 + c2*tanh(c3*r)) - c4*vy + c5*z*exp(-c1*r)",
+              "az": "-c0*z*exp(-c1*r)*(1 + c2*tanh(c3*r)) - c4*vz + c5*x*exp(-c1*r)"
+            }
+          ]
+        },
+        "call_telemetry": {
+          "gemma4_r1": {
+            "fallback_used": false,
+            "reasoning_chars": 5902,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"(c0 * x + c1 * vx + c2 * x * z) / (1 + r**c3)\",\n    \"ay\": \"(c0 * y + c1 * vy + c2 * y * z) / (1 + r**c3)\",\n    \"az\": \"(c0 * z + c1 * vz + c2 * (x**2 + y**2)) / (1 + r**c3)\"\n  },\n  {\n    \"ax\": \"(c0 * x + c1 * vx + c2",
+            "latency_s": 74.39
+          },
+          "gemma4_r2": {
+            "fallback_used": false,
+            "reasoning_chars": 5863,
+            "raw_preview": "```json\n[\n  {\"ax\": \"(c0 * x + c1 * vx + c2 * x * z + c3 * x * r) * exp(-c4 * r)\", \"ay\": \"(c0 * y + c1 * vy + c2 * y * z + c3 * y * r) * exp(-c4 * r)\", \"az\": \"(c0 * z + c1 * vz + c2 * z * r + c3 * r**2) * exp(-c4 * r)\"},\n  {\"ax\": \"(c0 * x + ",
+            "latency_s": 77.24
+          },
+          "qwen4_r1": {
+            "fallback_used": false,
+            "reasoning_chars": 7933,
+            "raw_preview": "[{\"ax\": \"-c0*x - c1*vx + c2*x*z*exp(-c3*r)\", \"ay\": \"-c0*y - c1*vy + c2*y*z*exp(-c3*r)\", \"az\": \"-c0*z - c1*vz + c2*(x*x + y*y)*exp(-c3*r)\"}, {\"ax\": \"-c0*x/(1 + c1*r)**2 - c2*vx + c3*x*z/(1 + c1*r)**2\", \"ay\": \"-c0*y/(1 + c1*r)**2 - c2*vy + c3",
+            "latency_s": 71.46
+          },
+          "qwen4_r2": {
+            "fallback_used": false,
+            "reasoning_chars": 7514,
+            "raw_preview": "[\n  {\n    \"ax\": \"-c0*x*exp(-c1*r) - c2*vx + c3*x*z*exp(-c4*r)/(1 + c5*r) + c6*z*exp(-c4*r)\",\n    \"ay\": \"-c0*y*exp(-c1*r) - c2*vy + c3*y*z*exp(-c4*r)/(1 + c5*r)\",\n    \"az\": \"-c0*z*exp(-c1*r) - c2*vz + c3*(x*x + y*y)*exp(-c4*r)/(1 + c5*r) + c",
+            "latency_s": 73.83
+          }
+        },
+        "r2_executed_by": [
+          "gemma4",
+          "qwen4"
+        ],
+        "realized_both_labs_r1_r2": true,
+        "n_fitted_candidates": 18,
+        "pool_blowup_penalized_count": 2,
+        "winner": {
+          "ax": "-c0*x*exp(-c1*r) - c2*vx + c3*x*z*exp(-c1*r)",
+          "ay": "-c0*y*exp(-c1*r) - c2*vy + c3*y*z*exp(-c1*r)",
+          "az": "-c0*z*exp(-c1*r) - c2*vz + c3*(x**2 + y**2)*exp(-c1*r)",
+          "params": {
+            "c0": 4.14941,
+            "c1": 0.69183,
+            "c2": 0.25639,
+            "c3": 1.06213
+          },
+          "in_box_rmse": 0.11221,
+          "asym_mdl": -438.834,
+          "blowup_penalized": 0,
+          "source": "qwen4_r1+inbox_mdl_consolidated",
+          "consolidation_actions": [
+            "zero_c5",
+            "tie_c4_to_pos_c1"
+          ]
+        },
+        "ood_joint_vector_r2": 0.88689,
+        "ood_static_only_r2": 0.87984,
+        "passed_ood": false,
+        "canonical_check": {
+          "exact_parsimonious_canonical": false,
+          "superset_rational_recovery": false,
+          "n_params": 4,
+          "n_true_params": 5,
+          "bad_or_noninteger_exponent": false,
+          "vel_jacobian_support_match": true,
+          "no_nuisance_params": true
+        }
+      },
+      {
+        "law_id": "open_phys_3d_cold_anisotropic_swirl_rational",
+        "is_cold_unseen": false,
+        "true_formula": {
+          "ax": "(-3.4 * x) / (1.0 + 0.40 * r^2) - 0.24 * vx",
+          "ay": "(-1.7 * y) / (1.0 + 0.40 * r^2) + 0.85 * vz - 0.24 * vy",
+          "az": "(-1.7 * z) / (1.0 + 0.40 * r^2) - 0.85 * vy - 0.24 * vz"
+        },
+        "n_true_params": 5,
+        "in_box_diagnostics": {
+          "n_samples": 72,
+          "r_max_in_box": 2.193,
+          "linear_velocity_jacobian_3x3": {
+            "ax": {
+              "vx": -0.174,
+              "vy": -0.111,
+              "vz": 0.062
+            },
+            "ay": {
+              "vx": 0.019,
+              "vy": -0.217,
+              "vz": 0.843
+            },
+            "az": {
+              "vx": 0.019,
+              "vy": -0.817,
+              "vz": -0.255
+            }
+          },
+          "generic_degree2_top_standardized_terms": {
+            "ax": [
+              {
+                "term": "x",
+                "std_coef": -1.487
+              },
+              {
+                "term": "x*z",
+                "std_coef": -0.172
+              },
+              {
+                "term": "vx",
+                "std_coef": -0.128
+              },
+              {
+                "term": "z*z",
+                "std_coef": 0.086
+              }
+            ],
+            "ay": [
+              {
+                "term": "vz",
+                "std_coef": 0.714
+              },
+              {
+                "term": "y",
+                "std_coef": -0.636
+              },
+              {
+                "term": "vy",
+                "std_coef": -0.179
+              }
+            ],
+            "az": [
+              {
+                "term": "vy",
+                "std_coef": -0.646
+              },
+              {
+                "term": "z",
+                "std_coef": -0.602
+              },
+              {
+                "term": "vz",
+                "std_coef": -0.194
+              }
+            ]
+          },
+          "in_box_tail_log_slope_r_ge_1_1": 0.2936
+        },
+        "poly3_baseline": {
+          "in_box_rmse": 0.06254,
+          "ood_vector_r2": -43.31178,
+          "passed": false
+        },
+        "proposals": {
+          "gemma4_r1": [
+            {
+              "ax": "c0 * x + c1 * x * z + c2 * vx + c3 * vy + c4 * vz",
+              "ay": "c5 * y + c0 * vy + c1 * vz",
+              "az": "c5 * z + c2 * vy + c3 * vz"
+            },
+            {
+              "ax": "c0 * (x + c1 * x * z) + c2 * vx + c3 * vy + c4 * vz",
+              "ay": "c5 * y + c0 * vy + c1 * vz",
+              "az": "c5 * z + c2 * vy + c3 * vz"
+            },
+            {
+              "ax": "c0 * x * (1 + c1 * z) + c2 * vx + c3 * vy + c4 * vz",
+              "ay": "c5 * y + c0 * vy + c1 * vz",
+              "az": "c5 * z + c2 * vy + c3 * vz"
+            },
+            {
+              "ax": "c0 * x + c1 * x * z + c2 * vx + c3 * vy + c4 * vz",
+              "ay": "c5 * y + (c0 * vy + c1 * vz) * (1 + c6 * r / (1 + r))",
+              "az": "c5 * z + (c2 * vy + c3 * vz) * (1 + c7 * r / (1 + r))"
+            }
+          ],
+          "gemma4_r2": [
+            {
+              "ax": "(c0 * x + c1 * x * y + c2 * x * z) / (1 + r) + c3 * vx + c4 * vy",
+              "ay": "(c0 * y + c1 * y * x + c2 * y * z) / (1 + r) + c3 * vy + c4 * vz",
+              "az": "(c0 * z + c1 * z * x + c2 * z * y) / (1 + r) + c3 * vz + c4 * vx"
+            },
+            {
+              "ax": "c0 * x * tanh(c1 * r) + c2 * vx + c3 * vy + c4 * vz",
+              "ay": "c0 * y * tanh(c1 * r) + c2 * vy + c3 * vz + c4 * vx",
+              "az": "c0 * z * tanh(c1 * r) + c2 * vz + c3 * vx + c4 * vy"
+            },
+            {
+              "ax": "(c0 * x + c1 * x * y + c2 * x * z) / (1 + r) + c3 * vx * (1 + c4 * r / (1 + r))",
+              "ay": "(c0 * y + c1 * y * x + c2 * y * z) / (1 + r) + c3 * vy * (1 + c4 * r / (1 + r))",
+              "az": "(c0 * z + c1 * z * x + c2 * z * y) / (1 + r) + c3 * vz * (1 + c4 * r / (1 + r))"
+            },
+            {
+              "ax": "c0 * x / (1 + c1 * r) + c2 * vx + c3 * vy * z / (1 + r) + c4 * vz",
+              "ay": "c0 * y / (1 + c1 * r) + c2 * vy + c3 * vz * x / (1 + r) + c4 * vx",
+              "az": "c0 * z / (1 + c1 * r) + c2 * vz + c3 * vx * y / (1 + r) + c4 * vy"
+            }
+          ],
+          "qwen4_r1": [
+            {
+              "ax": "-c0*x/(1+c1*r) - c2*vx + c3*(vy - vz)/(1+r)",
+              "ay": "-c0*y/(1+c1*r) - c2*vy + c4*vz",
+              "az": "-c0*z/(1+c1*r) - c2*vz - c4*vy"
+            },
+            {
+              "ax": "-c0*x*exp(-c1*r) - c2*vx + c3*x*z/(1+r**2)",
+              "ay": "-c0*y*exp(-c1*r) - c2*vy + c4*vz",
+              "az": "-c0*z*exp(-c1*r) - c2*vz - c4*vy"
+            },
+            {
+              "ax": "-c0*x/(1+c1*r**2) - c2*vx + c3*(vy - vz)/(1+r)",
+              "ay": "-c0*y/(1+c1*r**2) - c2*vy + c4*vz/(1+c5*r)",
+              "az": "-c0*z/(1+c1*r**2) - c2*vz - c4*vy/(1+c5*r)"
+            },
+            {
+              "ax": "-c0*x/(1+c1*r) - c2*vx + c3*(vy - vz)*exp(-c1*r)",
+              "ay": "-c0*y/(1+c1*r) - c2*vy + c4*vz*exp(-c1*r)",
+              "az": "-c0*z/(1+c1*r) - c2*vz - c4*vy*exp(-c1*r)"
+            }
+          ],
+          "qwen4_r2": [
+            {
+              "ax": "-c0*x/(1+c1*r)**2 - c2*vx + c3*x*z/(1+r**2)",
+              "ay": "-c0*y/(1+c1*r)**2 - c2*vy + c4*vz",
+              "az": "-c0*z/(1+c1*r)**2 - c2*vz - c4*vy"
+            },
+            {
+              "ax": "-c0*x*exp(-c1*r)/(1+c2*r) - c3*vx + c4*x*z/(1+r**2)",
+              "ay": "-c0*y*exp(-c1*r)/(1+c2*r) - c3*vy + c5*vz",
+              "az": "-c0*z*exp(-c1*r)/(1+c2*r) - c3*vz - c5*vy"
+            },
+            {
+              "ax": "-c0*x/(1+c1*r**2) - c2*vx + c3*x*z/(1+r**2)",
+              "ay": "-c0*y/(1+c1*r**2) - c2*vy + c4*vz",
+              "az": "-c0*z/(1+c1*r**2) - c2*vz - c4*vy"
+            },
+            {
+              "ax": "-c0*x*exp(-c1*r) - c2*vx + c3*x*z/(1+r**2) - c4*x*y**2/(1+r**2)**2",
+              "ay": "-c0*y*exp(-c1*r) - c2*vy + c4*vz - c5*x*y/(1+r**2)**2",
+              "az": "-c0*z*exp(-c1*r) - c2*vz - c4*vy - c6*z/(1+r**2)"
+            }
+          ]
+        },
+        "call_telemetry": {
+          "gemma4_r1": {
+            "fallback_used": false,
+            "reasoning_chars": 5661,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"c0 * x + c1 * x * z + c2 * vx + c3 * vy + c4 * vz\",\n    \"ay\": \"c5 * y + c0 * vy + c1 * vz\",\n    \"az\": \"c5 * z + c2 * vy + c3 * vz\"\n  },\n  {\n    \"ax\": \"c0 * (x + c1 * x * z) + c2 * vx + c3 * vy + c4 * vz\",\n    \"ay\": ",
+            "latency_s": 80.13
+          },
+          "gemma4_r2": {
+            "fallback_used": false,
+            "reasoning_chars": 5889,
+            "raw_preview": "```json\n[\n  {\"ax\": \"(c0 * x + c1 * x * y + c2 * x * z) / (1 + r) + c3 * vx + c4 * vy\", \"ay\": \"(c0 * y + c1 * y * x + c2 * y * z) / (1 + r) + c3 * vy + c4 * vz\", \"az\": \"(c0 * z + c1 * z * x + c2 * z * y) / (1 + r) + c3 * vz + c4 * vx\"},\n  {\"",
+            "latency_s": 83.37
+          },
+          "qwen4_r1": {
+            "fallback_used": false,
+            "reasoning_chars": 6411,
+            "raw_preview": "[{\"ax\": \"-c0*x/(1+c1*r) - c2*vx + c3*(vy - vz)/(1+r)\", \"ay\": \"-c0*y/(1+c1*r) - c2*vy + c4*vz\", \"az\": \"-c0*z/(1+c1*r) - c2*vz - c4*vy\"},\n{\"ax\": \"-c0*x*exp(-c1*r) - c2*vx + c3*x*z/(1+r**2)\", \"ay\": \"-c0*y*exp(-c1*r) - c2*vy + c4*vz\", \"az\": \"-c",
+            "latency_s": 75.79
+          },
+          "qwen4_r2": {
+            "fallback_used": false,
+            "reasoning_chars": 5990,
+            "raw_preview": "[\n  {\n    \"ax\": \"-c0*x/(1+c1*r)**2 - c2*vx + c3*x*z/(1+r**2)\",\n    \"ay\": \"-c0*y/(1+c1*r)**2 - c2*vy + c4*vz\",\n    \"az\": \"-c0*z/(1+c1*r)**2 - c2*vz - c4*vy\"\n  },\n  {\n    \"ax\": \"-c0*x*exp(-c1*r)/(1+c2*r) - c3*vx + c4*x*z/(1+r**2)\",\n    \"ay\": ",
+            "latency_s": 75.96
+          }
+        },
+        "r2_executed_by": [
+          "gemma4",
+          "qwen4"
+        ],
+        "realized_both_labs_r1_r2": true,
+        "n_fitted_candidates": 20,
+        "pool_blowup_penalized_count": 8,
+        "winner": {
+          "ax": "-c0*x*exp(-c1*r) - c2*vx + c3*x*z/(r**2 + 1) - c4*x*y**2/(r**2 + 1)**2",
+          "ay": "-c0*y*exp(-c1*r) - c2*vy + c3*x*y/(r**2 + 1)**2 + c4*vz",
+          "az": "-c0*z*exp(-c1*r) - c2*vz - c4*vy - c6*z/(r**2 + 1)",
+          "params": {
+            "c0": 3.31555,
+            "c1": 0.61332,
+            "c2": 0.20396,
+            "c3": 0.78328,
+            "c4": 0.90093,
+            "c6": -1.24914
+          },
+          "in_box_rmse": 0.26078,
+          "asym_mdl": -245.974,
+          "blowup_penalized": 0,
+          "source": "qwen4_r2+inbox_mdl_consolidated",
+          "consolidation_actions": [
+            "tie_c5_to_neg_c3"
+          ]
+        },
+        "ood_joint_vector_r2": 0.9536,
+        "ood_static_only_r2": 0.88604,
+        "passed_ood": false,
+        "canonical_check": {
+          "exact_parsimonious_canonical": false,
+          "superset_rational_recovery": false,
+          "n_params": 6,
+          "n_true_params": 5,
+          "bad_or_noninteger_exponent": false,
+          "vel_jacobian_support_match": true,
+          "no_nuisance_params": true
+        }
+      },
+      {
+        "law_id": "open_phys_3d_cold_helical_coriolis_rational",
+        "is_cold_unseen": true,
+        "true_formula": {
+          "ax": "(-2.8 * x + 1.2 * y * z) / (1.0 + 0.45 * r^2) + 0.90 * vy - 0.30 * vx",
+          "ay": "(-2.8 * y - 1.2 * x * z) / (1.0 + 0.45 * r^2) - 0.90 * vx - 0.30 * vy",
+          "az": "(-1.4 * z) / (1.0 + 0.45 * r^2) - 0.30 * vz"
+        },
+        "n_true_params": 6,
+        "in_box_diagnostics": {
+          "n_samples": 72,
+          "r_max_in_box": 2.194,
+          "linear_velocity_jacobian_3x3": {
+            "ax": {
+              "vx": -0.277,
+              "vy": 0.933,
+              "vz": -0.013
+            },
+            "ay": {
+              "vx": -0.902,
+              "vy": -0.314,
+              "vz": 0.082
+            },
+            "az": {
+              "vx": 0.032,
+              "vy": 0.011,
+              "vz": -0.277
+            }
+          },
+          "generic_degree2_top_standardized_terms": {
+            "ax": [
+              {
+                "term": "x",
+                "std_coef": -1.076
+              },
+              {
+                "term": "vy",
+                "std_coef": 0.796
+              },
+              {
+                "term": "y*z",
+                "std_coef": 0.317
+              },
+              {
+                "term": "vx",
+                "std_coef": -0.161
+              }
+            ],
+            "ay": [
+              {
+                "term": "y",
+                "std_coef": -1.087
+              },
+              {
+                "term": "vx",
+                "std_coef": -0.741
+              },
+              {
+                "term": "x*z",
+                "std_coef": -0.283
+              },
+              {
+                "term": "vy",
+                "std_coef": -0.226
+              }
+            ],
+            "az": [
+              {
+                "term": "z",
+                "std_coef": -0.525
+              },
+              {
+                "term": "vz",
+                "std_coef": -0.239
+              }
+            ]
+          },
+          "in_box_tail_log_slope_r_ge_1_1": -0.172
+        },
+        "poly3_baseline": {
+          "in_box_rmse": 0.0747,
+          "ood_vector_r2": -39.07283,
+          "passed": false
+        },
+        "proposals": {
+          "gemma4_r1": [
+            {
+              "ax": "(c0 * x + c1 * vy + c2 * y * z + c3 * vx) * (1 + r)**(-c4)",
+              "ay": "(c0 * y + c5 * vx + c6 * x * z + c1 * vy) * (1 + r)**(-c4)",
+              "az": "(c7 * z + c3 * vz) * (1 + r)**(-c4)"
+            },
+            {
+              "ax": "(c0 * x + c1 * vy + c2 * y * z) * exp(-c3 * r)",
+              "ay": "(c0 * y + c4 * vx + c5 * x * z) * exp(-c3 * r)",
+              "az": "(c6 * z + c7 * vz) * exp(-c3 * r)"
+            },
+            {
+              "ax": "(c0 * x + c1 * vy + c2 * y * z) / (1 + c3 * r**2)",
+              "ay": "(c0 * y + c4 * vx + c5 * x * z) / (1 + c3 * r**2)",
+              "az": "(c6 * z + c7 * vz) / (1 + c3 * r**2)"
+            },
+            {
+              "ax": "c0 * x * tanh(c1 / (1 + r)) + c2 * vy * tanh(c3 / (1 + r))",
+              "ay": "c0 * y * tanh(c1 / (1 + r)) + c4 * vx * tanh(c3 / (1 + r))",
+              "az": "c5 * z * tanh(c1 / (1 + r)) + c6 * vz * tanh(c3 / (1 + r))"
+            }
+          ],
+          "gemma4_r2": [
+            {
+              "ax": "(c0 * x + c1 * vy + c2 * y * z) / (1 + c3 * r**2)",
+              "ay": "(c0 * y + c1 * vx + c2 * x * z) / (1 + c3 * r**2)",
+              "az": "(c0 * z + c1 * vz + c2 * x * y) / (1 + c3 * r**2)"
+            },
+            {
+              "ax": "(c0 * x + c1 * vy + c2 * y * z) / (1 + c3 * r**2)",
+              "ay": "(c4 * y + c5 * vx + c6 * x * z) / (1 + c3 * r**2)",
+              "az": "(c7 * z + c1 * vz) / (1 + c3 * r**2)"
+            },
+            {
+              "ax": "(c0 * x + c1 * vy + c2 * vz) / (1 + c3 * r**2)",
+              "ay": "(c0 * y + c1 * vx + c2 * vz) / (1 + c3 * r**2)",
+              "az": "(c0 * z + c1 * vz + c2 * x * y) / (1 + c3 * r**2)"
+            },
+            {
+              "ax": "(c0 * x + c1 * vy + c2 * y * z) / (1 + c3 * r**2)**c4",
+              "ay": "(c0 * y + c1 * vx + c2 * x * z) / (1 + c3 * r**2)**c4",
+              "az": "(c0 * z + c1 * vz + c2 * x * y) / (1 + c3 * r**2)**c4"
+            }
+          ],
+          "qwen4_r1": [
+            {
+              "ax": "c0*vy - c1*vx - c2*x/(1 + c3*r)",
+              "ay": "-c0*vx - c1*vy - c2*y/(1 + c3*r)",
+              "az": "-c1*vz - c4*z/(1 + c3*r)"
+            },
+            {
+              "ax": "c0*vy - c1*vx - (c2*x + c5*y*z)/(1 + c3*r)",
+              "ay": "-c0*vx - c1*vy - (c2*y - c5*x*z)/(1 + c3*r)",
+              "az": "-c1*vz - c4*z/(1 + c3*r)"
+            },
+            {
+              "ax": "c0*vy - c1*vx - c2*x*exp(-c3*r)",
+              "ay": "-c0*vx - c1*vy - c2*y*exp(-c3*r)",
+              "az": "-c1*vz - c4*z*exp(-c3*r) + c5*(1 - abs(z))*vz"
+            },
+            {
+              "ax": "(c0*vy - c1*vx)/(1 + c3*r) - c2*x/(1 + c3*r)**2",
+              "ay": "(-c0*vx - c1*vy)/(1 + c3*r) - c2*y/(1 + c3*r)**2",
+              "az": "-c1*vz/(1 + c3*r) - c4*z/(1 + c3*r)**2"
+            }
+          ],
+          "qwen4_r2": [
+            {
+              "ax": "c0*vy - c1*vx - c2*x*exp(-c3*r) - c4*x/(1 + c5*r**2)",
+              "ay": "-c0*vx - c1*vy - c2*y*exp(-c3*r) - c4*y/(1 + c5*r**2)",
+              "az": "-c1*vz - c2*z*exp(-c3*r) - c4*z/(1 + c5*r**2) + c6*(1 - abs(z))*vz"
+            },
+            {
+              "ax": "c0*vy/(1 + c1*r**2) - c2*vx - c3*x*exp(-c4*r) - c5*x/(1 + c6*r**2)",
+              "ay": "-c0*vx/(1 + c1*r**2) - c2*vy - c3*y*exp(-c4*r) - c5*y/(1 + c6*r**2)",
+              "az": "-c2*vz - c3*z*exp(-c4*r) - c5*z/(1 + c6*r**2) + c7*(1 - abs(z))*vz"
+            },
+            {
+              "ax": "c0*vy - c1*vx - c2*x*exp(-c3*r) - c4*vx/(1 + c5*sqrt(vx**2 + vy**2 + vz**2))",
+              "ay": "-c0*vx - c1*vy - c2*y*exp(-c3*r) - c4*vy/(1 + c5*sqrt(vx**2 + vy**2 + vz**2))",
+              "az": "-c1*vz - c2*z*exp(-c3*r) - c4*vz/(1 + c5*sqrt(vx**2 + vy**2 + vz**2)) + c6*(1 - abs(z))*vz"
+            },
+            {
+              "ax": "c0*vy - c1*vx - c2*x*exp(-c3*r) - c4*x/(1 + c5*r)**2",
+              "ay": "-c0*vx - c1*vy - c2*y*exp(-c3*r) - c4*y/(1 + c5*r)**2",
+              "az": "-c1*vz - c2*z*exp(-c3*r) - c4*z/(1 + c5*r)**2 + c6*(1 - abs(z))*vz"
+            }
+          ]
+        },
+        "call_telemetry": {
+          "gemma4_r1": {
+            "fallback_used": false,
+            "reasoning_chars": 5707,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"(c0 * x + c1 * vy + c2 * y * z + c3 * vx) * (1 + r)**(-c4)\",\n    \"ay\": \"(c0 * y + c5 * vx + c6 * x * z + c1 * vy) * (1 + r)**(-c4)\",\n    \"az\": \"(c7 * z + c3 * vz) * (1 + r)**(-c4)\"\n  },\n  {\n    \"ax\": \"(c0 * x + c1 *",
+            "latency_s": 73.98
+          },
+          "gemma4_r2": {
+            "fallback_used": false,
+            "reasoning_chars": 5499,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"(c0 * x + c1 * vy + c2 * y * z) / (1 + c3 * r**2)\",\n    \"ay\": \"(c0 * y + c1 * vx + c2 * x * z) / (1 + c3 * r**2)\",\n    \"az\": \"(c0 * z + c1 * vz + c2 * x * y) / (1 + c3 * r**2)\"\n  },\n  {\n    \"ax\": \"(c0 * x + c1 * vy ",
+            "latency_s": 73.07
+          },
+          "qwen4_r1": {
+            "fallback_used": false,
+            "reasoning_chars": 7003,
+            "raw_preview": "```json\n[\n  {\n    \"ax\": \"c0*vy - c1*vx - c2*x/(1 + c3*r)\",\n    \"ay\": \"-c0*vx - c1*vy - c2*y/(1 + c3*r)\",\n    \"az\": \"-c1*vz - c4*z/(1 + c3*r)\"\n  },\n  {\n    \"ax\": \"c0*vy - c1*vx - (c2*x + c5*y*z)/(1 + c3*r)\",\n    \"ay\": \"-c0*vx - c1*vy - (c2*y",
+            "latency_s": 77.53
+          },
+          "qwen4_r2": {
+            "fallback_used": false,
+            "reasoning_chars": 7119,
+            "raw_preview": "[\n  {\n    \"ax\": \"c0*vy - c1*vx - c2*x*exp(-c3*r) - c4*x/(1 + c5*r**2)\",\n    \"ay\": \"-c0*vx - c1*vy - c2*y*exp(-c3*r) - c4*y/(1 + c5*r**2)\",\n    \"az\": \"-c1*vz - c2*z*exp(-c3*r) - c4*z/(1 + c5*r**2) + c6*(1 - abs(z))*vz\"\n  },\n  {\n    \"ax\": \"c0",
+            "latency_s": 94.58
+          }
+        },
+        "r2_executed_by": [
+          "gemma4",
+          "qwen4"
+        ],
+        "realized_both_labs_r1_r2": true,
+        "n_fitted_candidates": 19,
+        "pool_blowup_penalized_count": 5,
+        "winner": {
+          "ax": "c0*vy - c1*vx - c2*x*exp(-c3*r)",
+          "ay": "-c0*vx - c1*vy - c2*y*exp(-c3*r)",
+          "az": "-c1*vz - c4*z*exp(-c3*r)",
+          "params": {
+            "c0": 0.91098,
+            "c1": 0.33644,
+            "c2": 3.643,
+            "c3": 0.64604,
+            "c4": 1.82595
+          },
+          "in_box_rmse": 0.24216,
+          "asym_mdl": -278.852,
+          "blowup_penalized": 0,
+          "source": "qwen4_r1+inbox_mdl_consolidated",
+          "consolidation_actions": [
+            "zero_c5"
+          ]
+        },
+        "ood_joint_vector_r2": 0.86959,
+        "ood_static_only_r2": 0.65547,
+        "passed_ood": false,
+        "canonical_check": {
+          "exact_parsimonious_canonical": false,
+          "superset_rational_recovery": false,
+          "n_params": 5,
+          "n_true_params": 6,
+          "bad_or_noninteger_exponent": false,
+          "vel_jacobian_support_match": true,
+          "no_nuisance_params": true
+        }
+      }
+    ]
+  }
+}

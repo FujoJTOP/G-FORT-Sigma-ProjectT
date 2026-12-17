@@ -1,0 +1,75 @@
+{
+  "theorem": "Multi-Timescale Bounded-Resource Open-World AGI Grand Completion Theorem (MT-BR-AGI / Theorem VIII)",
+  "hardware_envelope": {
+    "vram_phys_GiB": 12.0,
+    "vram_cap_GiB": 11.0,
+    "vram_bw_GBs": 432.0,
+    "ram_phys_GiB": 31.19,
+    "ram_bw_GBs": 65.0,
+    "pcie4_bw_GBs": 24.0,
+    "nvme_bw_GBs": 5.0
+  },
+  "flat_paging_impossibility": {
+    "tau_phys_s": 0.02,
+    "max_flat_pcie4_payload_GB": 0.48,
+    "measured_tau_swap_s": 14.37,
+    "measured_tau_hi_s": 8.6,
+    "measured_tau_flat_s": 22.97,
+    "eta_rt_flat": 0.000871,
+    "xi_suppression_factor": 1148.5
+  },
+  "hierarchical_decoupling_restoration": {
+    "S0_reflex_tick_s": 0.002,
+    "S0_vision_tick_s": 0.02,
+    "S0_vram_GiB": 0.15,
+    "S0_safe_tube_horizon_s": 0.6,
+    "S1_tactical_158bit_4B_vram_GiB": 1.936,
+    "S1_158bit_ideal_tok_s": 546.8,
+    "S1_158bit_practical_tok_s": 273.4,
+    "S1_tactical_latency_s": 0.1756,
+    "S2_remaining_vram_slot_GiB": 8.914,
+    "S2_async_raw_swap_s": 3.954,
+    "S2_predictive_stall_eff_s": 0.0,
+    "eta_rt_hier": 1.0,
+    "symbolic_xi_recovery_gain": "t2/tphys",
+    "numerical_xi_recovery_gain_x": 1148.5,
+    "skill_amortization_formula": "t_comp/(T_bud - t0)",
+    "skill_amortization_breakeven_episodes": 2
+  },
+  "three_tier_memory_capacity": {
+    "vram_weights_avail_GB": 9.66,
+    "ram_weights_avail_GB": 19.33,
+    "cap_4bit_B": {
+      "vram_hot_B": 19.33,
+      "ram_warm_B": 38.65,
+      "total_warm_no_nvme_B": 57.98
+    },
+    "cap_158bit_B": {
+      "vram_hot_B": 48.93,
+      "ram_warm_B": 97.86,
+      "total_warm_no_nvme_B": 146.79
+    },
+    "ternary_amplification_ratio": 2.5316
+  },
+  "split_moe_roofline": {
+    "current_q4_16L_gpu_ms": 3.96,
+    "current_q4_24L_cpu_ms": 30.36,
+    "current_q4_pred_tok_s": 32.94,
+    "current_q4_measured_AB_tok_s": 45.48,
+    "ternary_hot95_gpu_ms": 3.3,
+    "ternary_hot95_cpu_ms": 0.89,
+    "ternary_hot95_pred_tok_s": 302.96,
+    "roofline_speedup_x": 9.2
+  },
+  "dual_engine_exclusivity": {
+    "godot4_plus_26B_35B_coexist_GiB": 10.0,
+    "godot4_plus_26B_35B_under_11GiB": true,
+    "godot4_plus_E4B_coexist_GiB": 5.45,
+    "ue5_plus_35B_coexist_GiB": 14.85,
+    "ue5_plus_35B_simultaneous_impossible": true,
+    "ue5_time_sliced_peak_GiB": 9.35,
+    "ue5_time_sliced_strictly_under_11GiB": true,
+    "ue5_plus_E4B_coexist_GiB": 10.3,
+    "ue5_plus_E4B_under_11GiB": true
+  }
+}

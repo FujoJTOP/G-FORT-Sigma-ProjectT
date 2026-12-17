@@ -5,7 +5,7 @@ G-FORT-Sigma v3 (2026) Unified Heterogeneous Multi-Chart Orchestrator (<= 11.0 G
 ==================================================================================================
 Single-chart paging orchestrator over `llama-server.exe b13346` (CUDA 12.4) uniting 6 brand-new
 2025-2026 open-weight specialist charts from 4 independent research labs (Alibaba, Google DeepMind,
-Princeton, Microsoft) totaling ~108B real pretrained parameters strictly under `<= 11.0 GiB` physical
+Princeton, Microsoft) totaling 110.4B real pretrained parameters strictly under `<= 11.0 GiB` physical
 GPU VRAM (live `nvidia-smi` enforced on every chart pin and every generation call!):
 
   1. `qwen4_35b_a3b`     : Alibaba Qwen4-35B-A3B       (~57B total / 3.8B active + 20.5B PLE + Vision, <= 9.4 GiB)
@@ -163,6 +163,7 @@ class AtlasV3Orchestrator:
         lossless_turbo: bool = True,
         low_ram_mode: bool = True,
         ram_warn_gib: float = 25.5,
+        milestone_tag: str = "",
     ):
         self.port = port
         self.vram_limit_gib = vram_limit_gib
@@ -171,6 +172,7 @@ class AtlasV3Orchestrator:
         self.lossless_turbo = lossless_turbo
         self.low_ram_mode = low_ram_mode
         self.ram_warn_gib = ram_warn_gib
+        self.milestone_tag = str(milestone_tag).strip()
         self.active_chart: Optional[str] = None
         self.active_vision: bool = False
         self.proc: Optional[subprocess.Popen] = None
@@ -180,6 +182,7 @@ class AtlasV3Orchestrator:
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         self.global_peak_vram_gib: float = 0.0
         self.global_peak_ram_gib: float = 0.0
+        self.ram_warn_events: int = 0
         self.ram_total_gib: float = query_system_ram_gib()[1]
         self.cuda_oom_recoveries: int = 0
         self.http_recoveries: int = 0
@@ -196,6 +199,13 @@ class AtlasV3Orchestrator:
             self.global_peak_ram_gib = ram_used
         if ram_tot > 0:
             self.ram_total_gib = ram_tot
+        if self.ram_warn_gib > 0.0 and ram_used >= self.ram_warn_gib:
+            self.ram_warn_events += 1
+            if self.ram_warn_events <= 5:
+                print(
+                    f"  [AtlasV3-RAM-Warn #{self.ram_warn_events}] System RAM {ram_used:.2f}/{ram_tot:.2f} GiB >= warn {self.ram_warn_gib:.1f} GiB",
+                    flush=True,
+                )
         return used
 
     def evict(self):
@@ -276,7 +286,8 @@ class AtlasV3Orchestrator:
                 cmd.extend(["--image-min-tokens", str(spec["image_min_tokens"])])
 
         self._pin_counter += 1
-        log_path = ROOT / "tier3_live" / "results" / f"atlas_v3_{chart_name}_{'vis' if want_vis else 'txt'}_pin{self._pin_counter}.log"
+        tag_prefix = f"{self.milestone_tag}_" if self.milestone_tag else ""
+        log_path = ROOT / "tier3_live" / "results" / f"atlas_v3_{tag_prefix}{chart_name}_{'vis' if want_vis else 'txt'}_pin{self._pin_counter}.log"
         log_f = open(log_path, "w", encoding="utf-8", errors="replace")
         log_f.write(f"# CMD: {json.dumps(cmd, ensure_ascii=False)}\n")
         log_f.flush()
@@ -492,8 +503,11 @@ class AtlasV3Orchestrator:
             "cuda_oom_recoveries": self.cuda_oom_recoveries,
             "http_recoveries": self.http_recoveries,
             "low_ram_no_mmap_enabled": self.low_ram_mode,
+            "ram_warn_gib": self.ram_warn_gib,
+            "ram_warn_events": self.ram_warn_events,
             "global_peak_system_ram_GiB": self.global_peak_ram_gib,
             "system_ram_total_GiB": self.ram_total_gib,
+            "milestone_tag": self.milestone_tag,
             "per_chart_perf": per_chart,
             "swap_log": self.swap_log,
         }
