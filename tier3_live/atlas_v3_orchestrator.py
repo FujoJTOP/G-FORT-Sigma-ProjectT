@@ -78,7 +78,7 @@ ATLAS_V3_SPECS: Dict[str, Dict[str, Any]] = {
         "active_B": 3.8,
         "model": Q4_CACHE / "UD-IQ4_XS" / "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
         "mmproj": Q4_CACHE / "mmproj-F16.gguf",
-        "overrides": ["per_layer_token_embd=CPU", r"blk\.(1[3-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
+        "overrides": ["per_layer_token_embd=CPU", r"blk\.(1[5-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
         # Verified zero-CUDA-OOM text-only GPU offload: 16 MoE layers in GDDR6 (~9.2-9.4 GiB < 11.0 GiB; closes Audit #27 P1-1!)
         "text_only_overrides": ["per_layer_token_embd=CPU", r"blk\.(1[6-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
         "ctx_size": 8192,
@@ -229,7 +229,7 @@ class AtlasV3Orchestrator:
                 self._log_f = None
             self.active_chart = None
             self.active_vision = False
-            time.sleep(1.0)
+            time.sleep(2.0)
             v_post = query_nvidia_smi_vram_gib()
             r_post, r_tot = query_system_ram_gib()
             print(f"  [AtlasV3-Evict] {old} stopped | nvidia-smi VRAM={v_post:.2f} GiB | RAM={r_post:.2f}/{r_tot:.2f} GiB", flush=True)
@@ -262,8 +262,8 @@ class AtlasV3Orchestrator:
             "-np", "1",
         ]
         if self.low_ram_mode:
-            # Eliminates Windows duplicate mmap file cache + caps prompt-cache RAM (8192 -> 512 MiB; ~8-10 GiB RAM saved, 0% decode loss!)
-            cmd.extend(["--load-mode", "none", "--cache-ram", "512"])
+            # Eliminates Windows duplicate mmap file cache + caps prompt-cache RAM (8192 -> 256 MiB; 0% decode loss!)
+            cmd.extend(["--load-mode", "none", "--cache-ram", "256"])
         eff_overrides = (
             spec.get("text_only_overrides", spec["overrides"])
             if (self.lossless_turbo and not want_vis)

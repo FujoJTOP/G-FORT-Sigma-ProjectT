@@ -6,7 +6,7 @@ Zero-Torch Shared Lean 4.36.0 & 3D Symbolic Physics Utilities (Closes Audit #28 
 100% pure standard-library + numpy/scipy/sympy + `SessionSafetyMonitor` helpers.
 Zero imports from legacy `torch`-importing scripts (`assert 'torch' not in sys.modules`).
 Includes our domain-general Strictly In-Box Parameter-Tying + Zero-Pruning MDL Consolidator
-(`_consolidate_3d_vector_symbolic_inbox_ac3`) that collapses redundant untied parameters
+(`consolidate_3d_vector_symbolic_inbox_mdl`) that collapses redundant untied parameters
 (`c_j -> ±c_i` or `c_i -> 0`) strictly via in-box BIC/MDL improvement (ZERO OOD leakage!).
 """
 
@@ -112,6 +112,8 @@ def parse_sublemma_json(raw: str) -> List[Dict[str, str]]:
             if isinstance(it, dict) and isinstance(it.get("name"), str) and isinstance(it.get("signature"), str):
                 nm = it["name"].strip()
                 sg = it["signature"].strip()
+                if ":=" in sg:
+                    sg = sg.split(":=", 1)[0].strip()
                 if nm and sg.startswith("theorem "):
                     out.append({"name": nm, "signature": sg})
     return out
@@ -517,7 +519,7 @@ def consolidate_3d_vector_symbolic_inbox_mdl(
 ) -> Optional[Dict[str, Any]]:
     """
     Domain-General Strictly In-Box Parameter-Tying & Zero-Pruning MDL Consolidation (ZERO OOD leakage!):
-      Greedily reduces parameter count ONLY when in-box `asym_mdl` improves by > 0.5 nats:
+      Greedily reduces parameter count ONLY when in-box `asym_mdl` improves by > 0.1 nats:
         (a) Zero-pruning: if `|p_i| <= 0.20`, test substituting `c_i -> 0`;
         (b) Equal / opposite symmetry tying: if `|p_i - p_j| / max(|p_i|, |p_j|, 1e-6) <= 0.12`
             (or `|p_i + p_j| / ... <= 0.12`), test substituting `c_j -> c_i` (or `c_j -> -c_i`)!
