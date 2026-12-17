@@ -248,6 +248,7 @@ class AtlasV3Orchestrator:
             self.global_peak_llama_rss_gib = llama_rss
             self.peak_llama_rss_context = {
                 "pin_idx": self._pin_counter,
+                "call_idx": self._total_calls_counter,
                 "chart": self.active_chart,
                 "vision": self.active_vision,
                 "llama_rss_gib": llama_rss,
