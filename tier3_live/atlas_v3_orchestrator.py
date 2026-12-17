@@ -42,6 +42,45 @@ class _MEMORYSTATUSEX(ctypes.Structure):
     ]
 
 
+class _PROCESS_MEMORY_COUNTERS(ctypes.Structure):
+    _fields_ = [
+        ("cb", ctypes.c_ulong),
+        ("PageFaultCount", ctypes.c_ulong),
+        ("PeakWorkingSetSize", ctypes.c_size_t),
+        ("WorkingSetSize", ctypes.c_size_t),
+        ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+        ("QuotaPagedPoolUsage", ctypes.c_size_t),
+        ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+        ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+        ("PagefileUsage", ctypes.c_size_t),
+        ("PeakPagefileUsage", ctypes.c_size_t),
+    ]
+
+
+def query_process_memory_gib(pid: Optional[int]) -> Tuple[float, float]:
+    """Returns `(working_set_rss_GiB, private_commit_GiB)` for a specific PID via Win32 psapi (zero torch/psutil!)."""
+    if not pid:
+        return 0.0, 0.0
+    PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+    PROCESS_VM_READ = 0x0010
+    h = ctypes.windll.kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_VM_READ, False, int(pid))
+    if not h:
+        return 0.0, 0.0
+    try:
+        pmc = _PROCESS_MEMORY_COUNTERS()
+        pmc.cb = ctypes.sizeof(_PROCESS_MEMORY_COUNTERS)
+        ok = ctypes.windll.psapi.GetProcessMemoryInfo(h, ctypes.byref(pmc), pmc.cb)
+        if not ok:
+            return 0.0, 0.0
+        rss = pmc.WorkingSetSize / (1024.0 ** 3)
+        priv = pmc.PagefileUsage / (1024.0 ** 3)
+        return round(rss, 3), round(priv, 3)
+    except Exception:
+        return 0.0, 0.0
+    finally:
+        ctypes.windll.kernel32.CloseHandle(h)
+
+
 def query_system_ram_gib() -> Tuple[float, float]:
     """Returns `(used_ram_GiB, total_ram_GiB)` via Windows GlobalMemoryStatusEx (<0.1ms, zero torch/psutil!)."""
     try:
@@ -78,8 +117,9 @@ ATLAS_V3_SPECS: Dict[str, Dict[str, Any]] = {
         "active_B": 3.8,
         "model": Q4_CACHE / "UD-IQ4_XS" / "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
         "mmproj": Q4_CACHE / "mmproj-F16.gguf",
-        "overrides": ["per_layer_token_embd=CPU", r"blk\.(1[4-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
-        # Verified zero-CUDA-OOM text-only GPU offload: 17 MoE layers in GDDR6 (~9.65 GiB < 11.0 GiB; pulls 1 more expert layer out of RAM!)
+        # Verified 0-OOM vision offload (AD audited at 10.126 GiB): 15 MoE layers in GDDR6 pulls 1 layer off host RAM!
+        "overrides": ["per_layer_token_embd=CPU", r"blk\.(1[5-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
+        # Verified zero-CUDA-OOM text-only GPU offload: 17 MoE layers in GDDR6 (~9.56 GiB < 11.0 GiB)
         "text_only_overrides": ["per_layer_token_embd=CPU", r"blk\.(1[7-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
         "ctx_size": 6144,
         "image_min_tokens": 1024,
@@ -182,7 +222,13 @@ class AtlasV3Orchestrator:
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         self.global_peak_vram_gib: float = 0.0
         self.global_peak_ram_gib: float = 0.0
+        self.global_peak_llama_rss_gib: float = 0.0
+        self.global_peak_llama_private_gib: float = 0.0
+        self.idle_ram_before_pin1_gib: float = query_system_ram_gib()[0]
         self.peak_ram_context: Dict[str, Any] = {}
+        self.peak_llama_rss_context: Dict[str, Any] = {}
+        self.peak_llama_private_context: Dict[str, Any] = {}
+        self._total_calls_counter: int = 0
         self.ram_warn_events: int = 0
         self.ram_total_gib: float = query_system_ram_gib()[1]
         self.cuda_oom_recoveries: int = 0
@@ -196,13 +242,42 @@ class AtlasV3Orchestrator:
             self.global_peak_vram_gib = used
         assert used < self.vram_limit_gib, f"HARD VRAM CAP BREACH: {used:.4f} >= {self.vram_limit_gib:.2f} GiB!"
         ram_used, ram_tot = query_system_ram_gib()
+        pid = self.proc.pid if (self.proc is not None and self.proc.poll() is None) else None
+        llama_rss, llama_priv = query_process_memory_gib(pid)
+        if llama_rss > self.global_peak_llama_rss_gib:
+            self.global_peak_llama_rss_gib = llama_rss
+            self.peak_llama_rss_context = {
+                "pin_idx": self._pin_counter,
+                "chart": self.active_chart,
+                "vision": self.active_vision,
+                "llama_rss_gib": llama_rss,
+                "llama_private_gib": llama_priv,
+                "host_ram_gib": ram_used,
+                "vram_gib": used,
+            }
+        if llama_priv > self.global_peak_llama_private_gib:
+            self.global_peak_llama_private_gib = llama_priv
+            self.peak_llama_private_context = {
+                "pin_idx": self._pin_counter,
+                "call_idx": self._total_calls_counter,
+                "chart": self.active_chart,
+                "vision": self.active_vision,
+                "llama_private_gib": llama_priv,
+                "llama_rss_gib": llama_rss,
+                "host_ram_gib": ram_used,
+                "vram_gib": used,
+            }
         if ram_used > self.global_peak_ram_gib:
             self.global_peak_ram_gib = ram_used
             self.peak_ram_context = {
                 "pin_idx": self._pin_counter,
+                "call_idx": self._total_calls_counter,
                 "chart": self.active_chart,
                 "vision": self.active_vision,
                 "ram_gib": ram_used,
+                "llama_rss_gib": llama_rss,
+                "llama_private_gib": llama_priv,
+                "ram_delta_over_idle_gib": round(ram_used - self.idle_ram_before_pin1_gib, 3),
                 "vram_gib": used,
             }
         if ram_tot > 0:
@@ -255,7 +330,7 @@ class AtlasV3Orchestrator:
         model_path: Path = spec["model"]
         assert model_path.exists(), f"Chart {chart_name} GGUF not found: {model_path}"
 
-        eff_ctx = min(int(spec["ctx_size"]), 4096) if (self.low_ram_mode and want_vis) else int(spec["ctx_size"])
+        eff_ctx = min(int(spec["ctx_size"]), 3072) if (self.low_ram_mode and want_vis) else int(spec["ctx_size"])
         cmd = [
             str(LLAMA_SERVER_EXE),
             "-m", str(model_path),
@@ -266,13 +341,13 @@ class AtlasV3Orchestrator:
             "-t", str(self.n_threads),
             "-tb", str(self.n_threads),
             "-fa", "on",
-            "-ub", "512" if self.low_ram_mode else "1024",
-            "-b", "1024" if self.low_ram_mode else "2048",
+            "-ub", "256" if self.low_ram_mode else "1024",
+            "-b", "512" if self.low_ram_mode else "2048",
             "-np", "1",
         ]
         if self.low_ram_mode:
-            # Eliminates Windows duplicate mmap file cache + caps prompt-cache RAM to 128 MiB (0% decode loss!)
-            cmd.extend(["--load-mode", "none", "--cache-ram", "128"])
+            # Eliminates Windows duplicate mmap file cache + caps prompt-cache RAM to 64 MiB (0% decode loss!)
+            cmd.extend(["--load-mode", "none", "--cache-ram", "64"])
         eff_overrides = (
             spec.get("text_only_overrides", spec["overrides"])
             if (self.lossless_turbo and not want_vis)
@@ -327,10 +402,12 @@ class AtlasV3Orchestrator:
             raise TimeoutError(f"{chart_name} failed to start within {timeout_s}s")
 
         load_s = round(time.perf_counter() - t0, 2)
-        v_after = self._check_vram()
-        r_after, r_tot = query_system_ram_gib()
+        # Set active chart/vision BEFORE _check_vram() so peak_ram_context / peak_llama_rss_context record exact pin metadata!
         self.active_chart = chart_name
         self.active_vision = want_vis
+        v_after = self._check_vram()
+        r_after, r_tot = query_system_ram_gib()
+        llama_rss, llama_priv = query_process_memory_gib(self.proc.pid if self.proc is not None else None)
         rec = {
             "chart": chart_name,
             "family": spec["family"],
@@ -342,11 +419,14 @@ class AtlasV3Orchestrator:
             "global_peak_vram_GiB": self.global_peak_vram_gib,
             "ram_after_GiB": r_after,
             "global_peak_ram_GiB": self.global_peak_ram_gib,
+            "llama_rss_GiB": llama_rss,
+            "llama_private_GiB": llama_priv,
         }
         self.swap_log.append(rec)
         print(
             f"  [AtlasV3-Ready] {chart_name} loaded in {load_s:.2f}s | nvidia-smi VRAM: {v_before:.2f} -> {v_after:.2f} GiB "
-            f"(Peak={self.global_peak_vram_gib:.2f} < {self.vram_limit_gib:.1f}) | RAM={r_after:.2f}/{r_tot:.2f} GiB (Peak={self.global_peak_ram_gib:.2f})",
+            f"(Peak={self.global_peak_vram_gib:.2f} < {self.vram_limit_gib:.1f}) | RAM={r_after:.2f}/{r_tot:.2f} GiB "
+            f"(llama_rss={llama_rss:.2f} GiB, priv={llama_priv:.2f} GiB, Peak={self.global_peak_ram_gib:.2f})",
             flush=True,
         )
         return rec
@@ -385,6 +465,7 @@ class AtlasV3Orchestrator:
                 else:
                     raise
         dt = time.perf_counter() - t0
+        self._total_calls_counter += 1
         self._check_vram()
 
         msg = raw["choices"][0]["message"]
@@ -514,8 +595,14 @@ class AtlasV3Orchestrator:
             "low_ram_no_mmap_enabled": self.low_ram_mode,
             "ram_warn_gib": self.ram_warn_gib,
             "ram_warn_events": self.ram_warn_events,
+            "idle_ram_before_pin1_GiB": self.idle_ram_before_pin1_gib,
             "global_peak_system_ram_GiB": self.global_peak_ram_gib,
+            "peak_ram_delta_over_idle_GiB": round(self.global_peak_ram_gib - self.idle_ram_before_pin1_gib, 3),
+            "global_peak_llama_rss_GiB": self.global_peak_llama_rss_gib,
+            "global_peak_llama_private_GiB": self.global_peak_llama_private_gib,
             "peak_ram_context": self.peak_ram_context,
+            "peak_llama_rss_context": self.peak_llama_rss_context,
+            "peak_llama_private_context": self.peak_llama_private_context,
             "system_ram_total_GiB": self.ram_total_gib,
             "milestone_tag": self.milestone_tag,
             "per_chart_perf": per_chart,

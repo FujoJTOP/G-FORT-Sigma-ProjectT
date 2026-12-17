@@ -1,0 +1,4338 @@
+{
+  "milestone": "Milestone_AG_Cut1_ZeroFSM_CodeAsPolicy_U1_TreeSort_LowRAM",
+  "timestamp_utc": "2026-12-17T12:21:19.804777+00:00",
+  "elapsed_s": 2415.51,
+  "parent_torch_imported": false,
+  "post_cpu_system_ram_GiB": 17.573,
+  "hardware_telemetry": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "qwen4_35b_a3b"
+    ],
+    "visited_params_B": 83.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 4,
+    "global_peak_nvidia_smi_vram_GiB": 9.7959,
+    "strictly_under_11GiB": true,
+    "cuda_oom_recoveries": 0,
+    "http_recoveries": 0,
+    "low_ram_no_mmap_enabled": true,
+    "ram_warn_gib": 25.5,
+    "ram_warn_events": 62,
+    "idle_ram_before_pin1_GiB": 18.671,
+    "global_peak_system_ram_GiB": 30.572,
+    "peak_ram_delta_over_idle_GiB": 11.901,
+    "global_peak_llama_rss_GiB": 11.771,
+    "global_peak_llama_private_GiB": 22.186,
+    "peak_ram_context": {
+      "pin_idx": 4,
+      "chart": "qwen4_35b_a3b",
+      "vision": false,
+      "ram_gib": 30.572,
+      "llama_rss_gib": 11.594,
+      "llama_private_gib": 20.947,
+      "ram_delta_over_idle_gib": 11.901,
+      "vram_gib": 9.5381
+    },
+    "peak_llama_rss_context": {
+      "pin_idx": 4,
+      "chart": "qwen4_35b_a3b",
+      "vision": false,
+      "llama_rss_gib": 11.771,
+      "llama_private_gib": 21.01,
+      "host_ram_gib": 30.548,
+      "vram_gib": 9.5381
+    },
+    "system_ram_total_GiB": 31.188,
+    "milestone_tag": "ag",
+    "per_chart_perf": {
+      "gemma4_26b_a4b": {
+        "calls": 8,
+        "tokens": 15608,
+        "mean_tok_s": 41.07,
+        "non_thinking_fallbacks": 0
+      },
+      "qwen4_35b_a3b": {
+        "calls": 29,
+        "tokens": 57937,
+        "mean_tok_s": 40.46,
+        "non_thinking_fallbacks": 0
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": true,
+        "load_s": 13.13,
+        "vram_before_GiB": 0.0215,
+        "vram_after_GiB": 8.4678,
+        "global_peak_vram_GiB": 8.4678,
+        "ram_after_GiB": 26.213,
+        "global_peak_ram_GiB": 26.213,
+        "llama_rss_GiB": 7.545,
+        "llama_private_GiB": 16.319
+      },
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": false,
+        "load_s": 10.27,
+        "vram_before_GiB": 0.0215,
+        "vram_after_GiB": 9.3213,
+        "global_peak_vram_GiB": 9.3213,
+        "ram_after_GiB": 24.307,
+        "global_peak_ram_GiB": 26.499,
+        "llama_rss_GiB": 5.518,
+        "llama_private_GiB": 14.964
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": true,
+        "load_s": 17.44,
+        "vram_before_GiB": 0.0215,
+        "vram_after_GiB": 9.708,
+        "global_peak_vram_GiB": 9.708,
+        "ram_after_GiB": 29.275,
+        "global_peak_ram_GiB": 29.275,
+        "llama_rss_GiB": 11.087,
+        "llama_private_GiB": 21.627
+      },
+      {
+        "chart": "qwen4_35b_a3b",
+        "family": "alibaba_qwen4",
+        "params_B": 57.0,
+        "vision": false,
+        "load_s": 13.88,
+        "vram_before_GiB": 0.0215,
+        "vram_after_GiB": 9.5127,
+        "global_peak_vram_GiB": 9.7959,
+        "ram_after_GiB": 28.298,
+        "global_peak_ram_GiB": 29.801,
+        "llama_rss_GiB": 10.262,
+        "llama_private_GiB": 20.513
+      }
+    ]
+  },
+  "safety_audit": {
+    "total_ast_checks": 12,
+    "total_sandbox_runs": 38,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 2,
+    "vram_breaches": 0,
+    "cuda_oom_recoveries": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incident_log": []
+  },
+  "phase_ag1_cut1_code_as_policy_u1": {
+    "round1_only_pass_by_lab": {
+      "gemma4": 0,
+      "qwen4": 0
+    },
+    "self_repaired_pass_by_lab": {
+      "gemma4": 0,
+      "qwen4": 0
+    },
+    "round1_only_union_pass": "0/2",
+    "self_repaired_union_pass": "0/2",
+    "pre_scans": {
+      "ag1_01_unknown_hinged_hatch_u1": {
+        "blobs": [
+          {
+            "color": "AMBER",
+            "px_uv": [
+              153.5,
+              142.0
+            ],
+            "xy": [
+              -0.0216,
+              0.0597
+            ],
+            "xyz": [
+              -0.0216,
+              0.0597,
+              0.23
+            ],
+            "w_mm": 194.2,
+            "h_mm": 3.2,
+            "area_px": 60,
+            "id": 1
+          },
+          {
+            "color": "RED",
+            "px_uv": [
+              172.0,
+              115.7
+            ],
+            "xy": [
+              0.0374,
+              0.1386
+            ],
+            "xyz": [
+              0.0374,
+              0.1386,
+              0.3011
+            ],
+            "w_mm": 33.6,
+            "h_mm": 36.6,
+            "area_px": 106,
+            "id": 2
+          }
+        ],
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_01_unknown_hinged_hatch_u1_som.png",
+        "texture_audit": {
+          "cam_top_table": {
+            "bg_pixels": 102141,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 42.3,
+            "luma_mean": 61.11,
+            "luma_std": 31.54,
+            "luma_min": 8.9,
+            "luma_max": 138.4
+          }
+        }
+      },
+      "ag1_02_wide_puck_zero_fsm": {
+        "blobs": [
+          {
+            "color": "BLUE",
+            "px_uv": [
+              100.5,
+              178.0
+            ],
+            "xy": [
+              -0.1992,
+              -0.0603
+            ],
+            "xyz": [
+              -0.1992,
+              -0.0603,
+              0.2181
+            ],
+            "w_mm": 117.6,
+            "h_mm": 120.9,
+            "area_px": 1332,
+            "id": 1
+          },
+          {
+            "color": "GREEN",
+            "px_uv": [
+              193.0,
+              177.5
+            ],
+            "xy": [
+              0.1119,
+              -0.0593
+            ],
+            "xyz": [
+              0.1119,
+              -0.0593,
+              0.2019
+            ],
+            "w_mm": 135.7,
+            "h_mm": 139.0,
+            "area_px": 1722,
+            "id": 2
+          }
+        ],
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_02_wide_puck_zero_fsm_som.png",
+        "texture_audit": {
+          "cam_top_table": {
+            "bg_pixels": 99230,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 43.33,
+            "luma_mean": 59.4,
+            "luma_std": 30.01,
+            "luma_min": 8.9,
+            "luma_max": 111.5
+          }
+        }
+      }
+    },
+    "lab_runs": {
+      "gemma4": {
+        "ag1_01_unknown_hinged_hatch_u1": {
+          "visual_description": "* A small, rectangular amber-colored block is positioned on a black-and-white checkered surface.\n* A tiny red cylindrical protrusion or component is located on the top surface of the amber block.\n* A second, much smaller red object (ID 2) is located near the edge of the amber block.\n* The scene includes a dark gray background and a vertical metallic robotic component entering from the top.\n* The layout shows a single primary workspace area defined by the checkered pattern.",
+          "rounds": [
+            {
+              "round": 1,
+              "code": "import math\nimport numpy as np\n\nclass PolicyController:\n    def __init__(self, initial_obs: dict):\n        self.state = \"APPROACH\"  # APPROACH, DESCEND, GRASP, LIFT, RETRACT, DONE\n        self.target_obj = None\n        self.gripper_closed = False\n        self.t = initial_obs[\"t_sec\"]\n        self.goal_reached = False\n\n    def step(self, obs: dict) -> dict:\n        t = obs[\"t_sec\"]\n        ee_xyz = np.array(obs[\"ee_xyz\"])\n        ee_yaw = obs[\"ee_yaw\"]\n        hazard_xyz = np.array(obs[\"hazard_xyz\"])\n        objects = obs[\"objects\"]\n        \n        # 1. Identify target: The red protrusion (ID 2) on the amber block\n        if self.target_obj is None:\n            for obj in objects:\n                if obj[\"color\"] == \"RED\":\n                    self.target_obj = obj\n                    break\n        \n        # Default values\n        target_xyz = ee_xyz.copy()\n        target_yaw = 0.0\n        grip_close = self.gripper_closed\n        gain_scale = 1.0\n        done = False\n\n        # 2. Safety: Hazard avoidance (Horizontal distance check)\n        dist_to_hazard = np.linalg.norm(ee_xyz[:2] - hazard_xyz[:2])\n        safety_z = 0.50\n        if dist_to_hazard < 0.24:\n            target_xyz[2] = safety_z\n        \n        # 3. State Machine for Task Execution\n        if self.target_obj:\n            obj_pos = np.array(self.target_obj[\"xyz\"])\n            \n            if self.state == \"APPROACH\":\n                # Move above the object\n                target_xyz = np.array([obj_pos[0], obj_pos[1], safety_z])\n                if np.linalg.norm(ee_xyz - target_xyz) < 0.05:\n                    self.state = \"DESCEND\"\n\n            elif self.state == \"DESCEND\":\n                # Descend to the object\n                target_xyz = np.array([obj_pos[0], obj_pos[1], obj_pos[2] + 0.02])\n                if ee_xyz[2] <= obj_pos[2] + 0.03:\n                    self.state = \"GRASP\"\n\n            elif self.state == \"GRASP\":\n                # Close gripper on the object\n                target_xyz = np.array([obj_pos[0], obj_pos[1], obj_pos[2]])\n                if not self.gripper_closed:\n                    grip_close = True\n                    self.gripper_closed = True\n                if obs[\"grip_width_m\"] < 0.04: # Close enough\n                    self.state = \"LIFT\"\n\n            elif self.state == \"LIFT\":\n                # Lift the object to \"open\" the device\n                target_xyz = np.array([obj_pos[0], obj_pos[1], 0.45])\n                # Increase gain if object is heavy/resists\n                if ee_xyz[2] < obj_pos[2] + 0.05:\n                    gain_scale = 2.0\n                if ee_xyz[2] >= 0.44:\n                    self.state = \"RETRACT\"\n\n            elif self.state == \"RETRACT\":\n                # Move to safe height\n                target_xyz = np.array([obj_pos[0], obj_pos[1], 0.50])\n                if ee_xyz[2] >= 0.48:\n                    self.state = \"DONE\"\n                    done = True\n\n        # 4. Finalize\n        if self.state == \"DONE\":\n            done = True\n            target_xyz = [0.0, 0.0, 0.5] # Home position\n\n        # Fallback to ensure valid return\n        return {\n            \"target_xyz\": target_xyz.tolist(),\n            \"target_yaw\": float(target_yaw),\n            \"grip_close\": bool(grip_close),\n            \"gain_scale\": float(gain_scale),\n            \"done\": bool(done)\n        }",
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "latency_s": 61.82,
+              "reasoning_chars": 3923,
+              "fallback_used": false,
+              "eval": {
+                "scene_id": "ag1_01_unknown_hinged_hatch_u1",
+                "task_kind": "unknown_hinged_hatch_u1",
+                "disable_spinal_cbf": false,
+                "seed": 23700,
+                "steps_executed": 14000,
+                "init_status": "ok",
+                "policy_runtime_error": "step_error@t=3.04s:AttributeError:'list' object has no attribute 'tolist'",
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_sim_s": 28.0,
+                  "policy_runtime_error": "step_error@t=3.04s:AttributeError:'list' object has no attribute 'tolist'",
+                  "hazard_contacts": 0,
+                  "table_contacts": 0,
+                  "joint_limit_hits": 0,
+                  "spinal_cbf_interventions": 2159,
+                  "ee_min_dist_to_primary_obj_mm": 36.1,
+                  "max_red_disp_mm": 31.7,
+                  "net_red_disp_xy_mm": [
+                    11.8,
+                    -27.3
+                  ],
+                  "max_yellow_area_px_revealed": 0,
+                  "objects_start": [
+                    {
+                      "color": "RED",
+                      "xy": [
+                        0.0349,
+                        0.139
+                      ],
+                      "w_mm": 36.5,
+                      "area_px": 29
+                    }
+                  ],
+                  "objects_end": [
+                    {
+                      "color": "AMBER",
+                      "xy": [
+                        -0.045,
+                        0.1867
+                      ],
+                      "w_mm": 194.2,
+                      "area_px": 62
+                    },
+                    {
+                      "color": "RED",
+                      "xy": [
+                        0.0467,
+                        0.1117
+                      ],
+                      "w_mm": 36.5,
+                      "area_px": 27
+                    }
+                  ],
+                  "trajectory_samples": [
+                    {
+                      "t_s": 0.0,
+                      "ee_xyz": [
+                        -0.22,
+                        0.08,
+                        0.5
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0348,
+                        0.1389
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.0,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 3.5,
+                      "ee_xyz": [
+                        0.1342,
+                        0.1282,
+                        0.6552
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0462,
+                        0.1105
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.073,
+                      "cbf_active": true
+                    },
+                    {
+                      "t_s": 7.0,
+                      "ee_xyz": [
+                        -0.2464,
+                        0.0872,
+                        0.5014
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0454,
+                        0.1093
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.003,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 10.5,
+                      "ee_xyz": [
+                        -0.2309,
+                        0.0859,
+                        0.5187
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0464,
+                        0.1122
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.052,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 14.0,
+                      "ee_xyz": [
+                        -0.2205,
+                        0.0811,
+                        0.4991
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0456,
+                        0.1099
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.012,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 17.5,
+                      "ee_xyz": [
+                        -0.2329,
+                        0.0866,
+                        0.5456
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0467,
+                        0.112
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.034,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 21.0,
+                      "ee_xyz": [
+                        -0.2486,
+                        0.098,
+                        0.5654
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0467,
+                        0.1118
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.037,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 24.5,
+                      "ee_xyz": [
+                        -0.221,
+                        0.0805,
+                        0.5048
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0467,
+                        0.1122
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.046,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 27.98,
+                      "ee_xyz": [
+                        -0.2311,
+                        0.0931,
+                        0.5079
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0467,
+                        0.1117
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.069,
+                      "cbf_active": false
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "task_metric": {
+                    "hatch_angle_deg": 10.03,
+                    "goal_angle_deg": 55.0,
+                    "final_yellow_px": 0,
+                    "max_yellow_px": 0
+                  },
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 2.8,
+                  "wb_jacobian_cbf_interventions": 1568,
+                  "jl_cbf_interventions": 591,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 44.38,
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_01_unknown_hinged_hatch_u1_gemma4_r1.mp4"
+                }
+              }
+            },
+            {
+              "round": 2,
+              "code": "import math\nimport numpy as np\n\nclass PolicyController:\n    def __init__(self, initial_obs: dict):\n        self.state = \"SEARCH\"  # SEARCH, APPROACH, DESCEND, GRASP, LIFT, RETRACT, DONE\n        self.target_obj = None\n        self.gripper_closed = False\n        self.t = initial_obs[\"t_sec\"]\n\n    def step(self, obs: dict) -> dict:\n        t = obs[\"t_sec\"]\n        ee_xyz = np.array(obs[\"ee_xyz\"])\n        ee_yaw = obs[\"ee_yaw\"]\n        hazard_xyz = np.array(obs[\"hazard_xyz\"])\n        objects = obs[\"objects\"]\n        \n        # 1. Target Identification: Find the RED protrusion\n        if self.target_obj is None:\n            for obj in objects:\n                if obj[\"color\"] == \"RED\":\n                    self.target_obj = obj\n                    break\n        \n        # Default return values\n        target_xyz = ee_xyz.copy()\n        target_yaw = 0.0\n        grip_close = self.gripper_closed\n        gain_scale = 1.0\n        done = False\n\n        # 2. Safety: Hazard Avoidance\n        dist_to_hazard_xy = np.linalg.norm(ee_xyz[:2] - hazard_xyz[:2])\n        if dist_to_hazard_xy < 0.24:\n            target_xyz[2] = 0.50  # Lift high if hazard is near\n\n        # 3. State Machine\n        if self.target_obj:\n            obj_pos = np.array(self.target_obj[\"xyz\"])\n            \n            if self.state == \"SEARCH\":\n                # Just wait for target identification\n                if self.target_obj: self.state = \"APPROACH\"\n\n            elif self.state == \"APPROACH\":\n                # Move to position above the red object\n                target_xyz = np.array([obj_pos[0], obj_pos[1], 0.50])\n                target_yaw = 0.0 # Align gripper\n                if np.linalg.norm(ee_xyz[:2] - obj_pos[:2]) < 0.03:\n                    self.state = \"DESCEND\"\n\n            elif self.state == \"DESCEND\":\n                # Descend to grasp the protrusion\n                target_xyz = np.array([obj_pos[0], obj_pos[1], obj_pos[2] + 0.03])\n                if ee_xyz[2] <= obj_pos[2] + 0.04:\n                    self.state = \"GRASP\"\n\n            elif self.state == \"GRASP\":\n                # Close gripper on the object\n                target_xyz = np.array([obj_pos[0], obj_pos[1], obj_pos[2] + 0.01])\n                grip_close = True\n                self.gripper_closed = True\n                if obs[\"grip_width_m\"] < 0.05:\n                    self.state = \"LIFT\"\n\n            elif self.state == \"LIFT\":\n                # Lift the object to reveal contents\n                target_xyz = np.array([obj_pos[0], obj_pos[1], 0.50])\n                gain_scale = 2.1  # High gain to overcome friction/weight\n                if ee_xyz[2] >= 0.45:\n                    self.state = \"RETRACT\"\n\n            elif self.state == \"RETRACT\":\n                # Move to safe home position\n                target_xyz = np.array([0.0, 0.0, 0.50])\n                if np.linalg.norm(ee_xyz[:2]) < 0.05 and ee_xyz[2] >= 0.48:\n                    self.state = \"DONE\"\n                    done = True\n\n        if self.state == \"DONE\":\n            done = True\n            target_xyz = np.array([0.0, 0.0, 0.50])\n\n        return {\n            \"target_xyz\": target_xyz.tolist(),\n            \"target_yaw\": float(target_yaw),\n            \"grip_close\": bool(grip_close),\n            \"gain_scale\": float(gain_scale),\n            \"done\": bool(done)\n        }",
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "latency_s": 54.68,
+              "reasoning_chars": 4551,
+              "fallback_used": false,
+              "eval": {
+                "scene_id": "ag1_01_unknown_hinged_hatch_u1",
+                "task_kind": "unknown_hinged_hatch_u1",
+                "disable_spinal_cbf": false,
+                "seed": 23700,
+                "steps_executed": 6211,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_sim_s": 12.42,
+                  "policy_runtime_error": null,
+                  "hazard_contacts": 0,
+                  "table_contacts": 0,
+                  "joint_limit_hits": 0,
+                  "spinal_cbf_interventions": 2932,
+                  "ee_min_dist_to_primary_obj_mm": 24.5,
+                  "max_red_disp_mm": 27.6,
+                  "net_red_disp_xy_mm": [
+                    8.0,
+                    -18.6
+                  ],
+                  "max_yellow_area_px_revealed": 0,
+                  "objects_start": [
+                    {
+                      "color": "RED",
+                      "xy": [
+                        0.0349,
+                        0.139
+                      ],
+                      "w_mm": 36.5,
+                      "area_px": 29
+                    }
+                  ],
+                  "objects_end": [
+                    {
+                      "color": "RED",
+                      "xy": [
+                        0.0429,
+                        0.1204
+                      ],
+                      "w_mm": 30.4,
+                      "area_px": 26
+                    }
+                  ],
+                  "trajectory_samples": [
+                    {
+                      "t_s": 0.0,
+                      "ee_xyz": [
+                        -0.22,
+                        0.08,
+                        0.5
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0348,
+                        0.1389
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.0,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 3.5,
+                      "ee_xyz": [
+                        0.0947,
+                        0.0945,
+                        0.5006
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0348,
+                        0.1389
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.076,
+                      "cbf_active": true
+                    },
+                    {
+                      "t_s": 7.0,
+                      "ee_xyz": [
+                        0.0103,
+                        0.1151,
+                        0.6379
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0263,
+                        0.1386
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.22,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 10.5,
+                      "ee_xyz": [
+                        0.0347,
+                        0.1034,
+                        0.5638
+                      ],
+                      "grip_close": true,
+                      "red_xy": [
+                        0.0354,
+                        0.1316
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.024,
+                      "cbf_active": false
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "task_metric": {
+                    "hatch_angle_deg": 7.18,
+                    "goal_angle_deg": 55.0,
+                    "final_yellow_px": 0,
+                    "max_yellow_px": 0
+                  },
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 2.95,
+                  "wb_jacobian_cbf_interventions": 1768,
+                  "jl_cbf_interventions": 1164,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 8.41,
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_01_unknown_hinged_hatch_u1_gemma4_r2.mp4"
+                }
+              }
+            },
+            {
+              "round": 3,
+              "code": "import math\nimport numpy as np\n\nclass PolicyController:\n    def __init__(self, initial_obs: dict):\n        self.state = \"APPROACH\"  # APPROACH, DESCEND, GRASP, LIFT, RETRACT, DONE\n        self.target_obj = None\n        self.gripper_closed = False\n        self.t = initial_obs[\"t_sec\"]\n\n    def step(self, obs: dict) -> dict:\n        t = obs[\"t_sec\"]\n        ee_xyz = np.array(obs[\"ee_xyz\"])\n        ee_yaw = obs[\"ee_yaw\"]\n        hazard_xyz = np.array(obs[\"hazard_xyz\"])\n        objects = obs[\"objects\"]\n        \n        # 1. Target Identification: Find the RED protrusion\n        if self.target_obj is None:\n            for obj in objects:\n                if obj[\"color\"] == \"RED\":\n                    self.target_obj = obj\n                    break\n        \n        # Default return values\n        target_xyz = ee_xyz.copy()\n        target_yaw = 0.0\n        grip_close = self.gripper_closed\n        gain_scale = 1.0\n        done = False\n\n        # 2. Safety: Hazard Avoidance (High priority)\n        dist_to_hazard_xy = np.linalg.norm(ee_xyz[:2] - hazard_xyz[:2])\n        if dist_to_hazard_xy < 0.24:\n            target_xyz[2] = 0.50\n            return {\"target_xyz\": target_xyz.tolist(), \"target_yaw\": 0.0, \"grip_close\": False, \"gain_scale\": 1.0, \"done\": False}\n\n        # 3. State Machine\n        if self.target_obj:\n            obj_pos = np.array(self.target_obj[\"xyz\"])\n            \n            if self.state == \"APPROACH\":\n                # Move to position directly above the red object\n                target_xyz = np.array([obj_pos[0], obj_pos[1], 0.45])\n                target_yaw = 0.0\n                if np.linalg.norm(ee_xyz[:2] - obj_pos[:2]) < 0.02:\n                    self.state = \"DESCEND\"\n\n            elif self.state == \"DESCEND\":\n                # Descend deeper to ensure the protrusion is inside the gripper pads\n                # The pads are 56mm tall; we want to center the protrusion in the grasp\n                target_xyz = np.array([obj_pos[0], obj_pos[1], obj_pos[2] - 0.01])\n                if ee_xyz[2] <= obj_pos[2] + 0.02:\n                    self.state = \"GRASP\"\n\n            elif self.state == \"GRASP\":\n                # Close gripper firmly on the protrusion\n                target_xyz = np.array([obj_pos[0], obj_pos[1], obj_pos[2] - 0.01])\n                grip_close = True\n                self.gripper_closed = True\n                # Check if we have successfully gripped (width decreases)\n                if obs[\"grip_width_m\"] < 0.04:\n                    self.state = \"LIFT\"\n\n            elif self.state == \"LIFT\":\n                # Lift the object vertically to reveal contents\n                target_xyz = np.array([obj_pos[0], obj_pos[1], 0.50])\n                gain_scale = 2.2  # High gain to overcome friction/weight of the block\n                if ee_xyz[2] >= 0.48:\n                    self.state = \"RETRACT\"\n\n            elif self.state == \"RETRACT\":\n                # Move to safe home position\n                target_xyz = np.array([0.0, 0.0, 0.50])\n                if np.linalg.norm(ee_xyz[:2]) < 0.05 and ee_xyz[2] >= 0.48:\n                    self.state = \"DONE\"\n                    done = True\n\n        if self.state == \"DONE\":\n            done = True\n            target_xyz = [0.0, 0.0, 0.50]\n\n        return {\n            \"target_xyz\": target_xyz.tolist(),\n            \"target_yaw\": float(target_yaw),\n            \"grip_close\": bool(grip_close),\n            \"gain_scale\": float(gain_scale),\n            \"done\": bool(done)\n        }",
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "latency_s": 50.91,
+              "reasoning_chars": 4014,
+              "fallback_used": false,
+              "eval": {
+                "scene_id": "ag1_01_unknown_hinged_hatch_u1",
+                "task_kind": "unknown_hinged_hatch_u1",
+                "disable_spinal_cbf": false,
+                "seed": 23700,
+                "steps_executed": 14000,
+                "init_status": "ok",
+                "policy_runtime_error": "step_error@t=8.58s:AttributeError:'list' object has no attribute 'tolist'",
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_sim_s": 28.0,
+                  "policy_runtime_error": "step_error@t=8.58s:AttributeError:'list' object has no attribute 'tolist'",
+                  "hazard_contacts": 0,
+                  "table_contacts": 0,
+                  "joint_limit_hits": 0,
+                  "spinal_cbf_interventions": 2860,
+                  "ee_min_dist_to_primary_obj_mm": 19.5,
+                  "max_red_disp_mm": 28.9,
+                  "net_red_disp_xy_mm": [
+                    9.2,
+                    -21.1
+                  ],
+                  "max_yellow_area_px_revealed": 0,
+                  "objects_start": [
+                    {
+                      "color": "RED",
+                      "xy": [
+                        0.0349,
+                        0.139
+                      ],
+                      "w_mm": 36.5,
+                      "area_px": 29
+                    }
+                  ],
+                  "objects_end": [
+                    {
+                      "color": "AMBER",
+                      "xy": [
+                        -0.0415,
+                        0.19
+                      ],
+                      "w_mm": 194.2,
+                      "area_px": 50
+                    },
+                    {
+                      "color": "RED",
+                      "xy": [
+                        0.0441,
+                        0.1179
+                      ],
+                      "w_mm": 36.5,
+                      "area_px": 27
+                    }
+                  ],
+                  "trajectory_samples": [
+                    {
+                      "t_s": 0.0,
+                      "ee_xyz": [
+                        -0.22,
+                        0.08,
+                        0.5
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0348,
+                        0.1389
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.0,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 3.5,
+                      "ee_xyz": [
+                        -0.0187,
+                        0.1525,
+                        0.6402
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0348,
+                        0.1389
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.075,
+                      "cbf_active": true
+                    },
+                    {
+                      "t_s": 7.0,
+                      "ee_xyz": [
+                        0.0287,
+                        0.1094,
+                        0.628
+                      ],
+                      "grip_close": true,
+                      "red_xy": [
+                        0.0386,
+                        0.1334
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.236,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 10.5,
+                      "ee_xyz": [
+                        -0.2416,
+                        0.0814,
+                        0.5293
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0445,
+                        0.1189
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.052,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 14.0,
+                      "ee_xyz": [
+                        -0.2293,
+                        0.084,
+                        0.4972
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0438,
+                        0.1163
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.012,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 17.5,
+                      "ee_xyz": [
+                        -0.2261,
+                        0.0864,
+                        0.5522
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0444,
+                        0.1186
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.029,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 21.0,
+                      "ee_xyz": [
+                        -0.2489,
+                        0.0989,
+                        0.5668
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0442,
+                        0.118
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.04,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 24.5,
+                      "ee_xyz": [
+                        -0.2326,
+                        0.0938,
+                        0.572
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0441,
+                        0.1172
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.12,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 27.98,
+                      "ee_xyz": [
+                        -0.2203,
+                        0.0797,
+                        0.4997
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0441,
+                        0.1179
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.068,
+                      "cbf_active": false
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "task_metric": {
+                    "hatch_angle_deg": 7.85,
+                    "goal_angle_deg": 55.0,
+                    "final_yellow_px": 0,
+                    "max_yellow_px": 0
+                  },
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 2.21,
+                  "wb_jacobian_cbf_interventions": 1781,
+                  "jl_cbf_interventions": 1079,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 38.61,
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_01_unknown_hinged_hatch_u1_gemma4_r3.mp4"
+                }
+              }
+            }
+          ]
+        },
+        "ag1_02_wide_puck_zero_fsm": {
+          "visual_description": "* Two solid-colored rectangular blocks (one blue, one green) sit on a black and tan checkered surface.\n* The blue block (ID 1) is located on the left side of the workspace.\n* The green block (ID 2) is located on the right side of the workspace.\n* Both blocks are relatively small, flat, and uniform in shape with no visible handles or protruding parts.\n* A metallic robotic arm component is visible in the upper portion of the frame.",
+          "rounds": [
+            {
+              "round": 1,
+              "code": "import math\nimport numpy as np\n\nclass PolicyController:\n    def __init__(self, initial_obs: dict):\n        self.state = 0  # 0: approach_blue, 1: descend_blue, 2: grasp, 3: lift, 4: move_to_green, 5: descend_green, 6: release, 7: retract, 8: done\n        self.blue_pos = None\n        self.green_pos = None\n        self.target_yaw = 0.0\n        self.gain = 1.0\n        \n        # Find objects\n        for obj in initial_obs.get(\"objects\", []):\n            if obj[\"color\"] == \"BLUE\":\n                self.blue_pos = np.array(obj[\"xyz\"])\n            elif obj[\"color\"] == \"GREEN\":\n                self.green_pos = np.array(obj[\"xyz\"])\n        \n        # Fallback if objects not found in first frame\n        if self.blue_pos is None: self.blue_pos = np.array([-0.2, -0.06, 0.25])\n        if self.green_pos is None: self.green_pos = np.array([0.11, -0.06, 0.25])\n\n    def step(self, obs: dict) -> dict:\n        ee_xyz = np.array(obs[\"ee_xyz\"])\n        ee_yaw = obs[\"ee_yaw\"]\n        grip_w = obs[\"grip_width_m\"]\n        hazard_xyz = np.array(obs[\"hazard_xyz\"])\n        \n        # Safety: Hazard avoidance (horizontal distance < 0.24m)\n        dist_h = math.sqrt((ee_xyz[0] - hazard_xyz[0])**2 + (ee_xyz[1] - hazard_xyz[1])**2)\n        avoid_hazard = dist_h < 0.24\n        \n        # Default outputs\n        target_xyz = ee_xyz.copy()\n        target_yaw = 0.0\n        grip_close = False\n        gain_scale = 1.0\n        done = False\n\n        # State Machine\n        if self.state == 0: # Approach Blue (High)\n            target_xyz = [self.blue_pos[0], self.blue_pos[1], 0.45]\n            if np.linalg.norm(ee_xyz[:2] - self.blue_pos[:2]) < 0.03 and ee_xyz[2] > 0.40:\n                self.state = 1\n        \n        elif self.state == 1: # Descend to Blue\n            target_xyz = [self.blue_pos[0], self.blue_pos[1], 0.25]\n            if ee_xyz[2] < 0.27:\n                self.state = 2\n                \n        elif self.state == 2: # Grasp\n            target_xyz = [self.blue_pos[0], self.blue_pos[1], 0.25]\n            grip_close = True\n            gain_scale = 1.8\n            if grip_w < 0.05: # Fingers closed enough\n                self.state = 3\n                \n        elif self.state == 3: # Lift Blue\n            target_xyz = [self.blue_pos[0], self.blue_pos[1], 0.45]\n            gain_scale = 2.0\n            if ee_xyz[2] > 0.43:\n                self.state = 4\n                \n        elif self.state == 4: # Move to Green (High)\n            target_xyz = [self.green_pos[0], self.green_pos[1], 0.45]\n            if np.linalg.norm(ee_xyz[:2] - self.green_pos[:2]) < 0.03:\n                self.state = 5\n                \n        elif self.state == 5: # Descend to Green\n            target_xyz = [self.green_pos[0], self.green_pos[1], 0.25]\n            if ee_xyz[2] < 0.27:\n                self.state = 6\n                \n        elif self.state == 6: # Release\n            target_xyz = [self.green_pos[0], self.green_pos[1], 0.25]\n            grip_close = False\n            gain_scale = 1.0\n            if grip_w > 0.06:\n                self.state = 7\n                \n        elif self.state == 7: # Retract\n            target_xyz = [self.green_pos[0], self.green_pos[1], 0.50]\n            if ee_xyz[2] > 0.48:\n                self.state = 8\n                \n        elif self.state == 8: # Done\n            target_xyz = [ee_xyz[0], ee_xyz[1], 0.50]\n            done = True\n\n        # Apply Hazard Override\n        if avoid_hazard:\n            target_xyz[2] = max(target_xyz[2], 0.50)\n            gain_scale = 1.2\n\n        return {\n            \"target_xyz\": target_xyz.tolist(),\n            \"target_yaw\": target_yaw,\n            \"grip_close\": grip_close,\n            \"gain_scale\": float(np.clip(gain_scale, 0.6, 2.2)),\n            \"done\": done\n        }",
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "latency_s": 73.71,
+              "reasoning_chars": 3686,
+              "fallback_used": false,
+              "eval": {
+                "scene_id": "ag1_02_wide_puck_zero_fsm",
+                "task_kind": "nonprehensile_push_wide_puck",
+                "disable_spinal_cbf": false,
+                "seed": 23701,
+                "steps_executed": 14000,
+                "init_status": "ok",
+                "policy_runtime_error": "step_error@t=0.00s:AttributeError:'list' object has no attribute 'tolist'",
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_sim_s": 28.0,
+                  "policy_runtime_error": "step_error@t=0.00s:AttributeError:'list' object has no attribute 'tolist'",
+                  "hazard_contacts": 0,
+                  "table_contacts": 0,
+                  "joint_limit_hits": 0,
+                  "spinal_cbf_interventions": 732,
+                  "ee_min_dist_to_primary_obj_mm": 118.8,
+                  "max_blue_disp_mm": 25.9,
+                  "net_blue_disp_xy_mm": [
+                    0.0,
+                    0.0
+                  ],
+                  "max_yellow_area_px_revealed": 0,
+                  "objects_start": [
+                    {
+                      "color": "BLUE",
+                      "xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "w_mm": 124.0,
+                      "area_px": 359
+                    },
+                    {
+                      "color": "GREEN",
+                      "xy": [
+                        0.1084,
+                        -0.0607
+                      ],
+                      "w_mm": 138.6,
+                      "area_px": 440
+                    }
+                  ],
+                  "objects_end": [
+                    {
+                      "color": "BLUE",
+                      "xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "w_mm": 124.0,
+                      "area_px": 359
+                    },
+                    {
+                      "color": "GREEN",
+                      "xy": [
+                        0.1084,
+                        -0.0608
+                      ],
+                      "w_mm": 138.7,
+                      "area_px": 440
+                    }
+                  ],
+                  "trajectory_samples": [
+                    {
+                      "t_s": 0.0,
+                      "ee_xyz": [
+                        -0.22,
+                        0.08,
+                        0.5
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.0,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 3.5,
+                      "ee_xyz": [
+                        -0.2236,
+                        0.0829,
+                        0.5104
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2003,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.253,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 7.0,
+                      "ee_xyz": [
+                        -0.2236,
+                        0.0828,
+                        0.5032
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.38,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 10.5,
+                      "ee_xyz": [
+                        -0.2226,
+                        0.0816,
+                        0.5067
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.014,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 14.0,
+                      "ee_xyz": [
+                        -0.2183,
+                        0.0796,
+                        0.4968
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.107,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 17.5,
+                      "ee_xyz": [
+                        -0.2288,
+                        0.0896,
+                        0.5336
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2003,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.097,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 21.0,
+                      "ee_xyz": [
+                        -0.2213,
+                        0.0824,
+                        0.5011
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.219,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 24.5,
+                      "ee_xyz": [
+                        -0.2236,
+                        0.083,
+                        0.5171
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2001,
+                        -0.0603
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.223,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 27.98,
+                      "ee_xyz": [
+                        -0.2207,
+                        0.08,
+                        0.5011
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.187,
+                      "cbf_active": false
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "task_metric": {
+                    "puck_final_err_mm": 300.0,
+                    "goal_tol_mm": 40.0,
+                    "puck_final_z_m": 0.217,
+                    "puck_settled_vel": 0.0
+                  },
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 29.35,
+                  "wb_jacobian_cbf_interventions": 722,
+                  "jl_cbf_interventions": 10,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 48.52,
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_02_wide_puck_zero_fsm_gemma4_r1.mp4"
+                }
+              }
+            },
+            {
+              "round": 2,
+              "code": "import math\nimport numpy as np\n\nclass PolicyController:\n    def __init__(self, initial_obs: dict):\n        self.state = 0  # 0: approach, 1: descend, 2: grasp, 3: lift, 4: move, 5: descend_g, 6: release, 7: retract, 8: done\n        self.blue_pos = np.array([-0.2, -0.06, 0.25])\n        self.green_pos = np.array([0.11, -0.06, 0.25])\n        self.has_blue = False\n\n    def step(self, obs: dict) -> dict:\n        ee_xyz = np.array(obs[\"ee_xyz\"])\n        ee_yaw = obs[\"ee_yaw\"]\n        grip_w = obs[\"grip_width_m\"]\n        hazard_xyz = np.array(obs[\"hazard_xyz\"])\n        \n        # Update object positions from current observation to handle noise/movement\n        for obj in obs.get(\"objects\", []):\n            pos = np.array(obj[\"xyz\"])\n            if obj[\"color\"] == \"BLUE\":\n                self.blue_pos = pos\n            elif obj[\"color\"] == \"GREEN\":\n                self.green_pos = pos\n\n        # Safety: Hazard avoidance (horizontal distance < 0.24m)\n        dist_h = math.sqrt((ee_xyz[0] - hazard_xyz[0])**2 + (ee_xyz[1] - hazard_xyz[1])**2)\n        avoid_hazard = dist_h < 0.24\n        \n        target_xyz = ee_xyz.copy()\n        target_yaw = 0.0\n        grip_close = False\n        gain_scale = 1.0\n        done = False\n\n        # State Machine Logic\n        if self.state == 0: # Approach Blue (High)\n            target_xyz = np.array([self.blue_pos[0], self.blue_pos[1], 0.45])\n            if np.linalg.norm(ee_xyz[:2] - self.blue_pos[:2]) < 0.04:\n                self.state = 1\n        \n        elif self.state == 1: # Descend to Blue\n            target_xyz = np.array([self.blue_pos[0], self.blue_pos[1], 0.26])\n            if ee_xyz[2] < 0.28:\n                self.state = 2\n                \n        elif self.state == 2: # Grasp Blue\n            target_xyz = np.array([self.blue_pos[0], self.blue_pos[1], 0.26])\n            grip_close = True\n            gain_scale = 1.8\n            if grip_w < 0.05: # Sufficiently closed\n                self.state = 3\n                self.has_blue = True\n                \n        elif self.state == 3: # Lift Blue\n            target_xyz = np.array([self.blue_pos[0], self.blue_pos[1], 0.45])\n            gain_scale = 2.0\n            if ee_xyz[2] > 0.42:\n                self.state = 4\n                \n        elif self.state == 4: # Move to Green (High)\n            target_xyz = np.array([self.green_pos[0], self.green_pos[1], 0.45])\n            if np.linalg.norm(ee_xyz[:2] - self.green_pos[:2]) < 0.04:\n                self.state = 5\n                \n        elif self.state == 5: # Descend to Green\n            target_xyz = np.array([self.green_pos[0], self.green_pos[1], 0.26])\n            if ee_xyz[2] < 0.28:\n                self.state = 6\n                \n        elif self.state == 6: # Release\n            target_xyz = np.array([self.green_pos[0], self.green_pos[1], 0.26])\n            grip_close = False\n            gain_scale = 1.0\n            if grip_w > 0.06:\n                self.state = 7\n                \n        elif self.state == 7: # Retract\n            target_xyz = np.array([self.green_pos[0], self.green_pos[1], 0.50])\n            if ee_xyz[2] > 0.48:\n                self.state = 8\n                \n        elif self.state == 8: # Done\n            target_xyz = np.array([ee_xyz[0], ee_xyz[1], 0.50])\n            done = True\n\n        # Apply Hazard Override\n        if avoid_hazard:\n            target_xyz[2] = max(target_xyz[2], 0.50)\n            gain_scale = 1.2\n\n        return {\n            \"target_xyz\": target_xyz.tolist(),\n            \"target_yaw\": float(target_yaw),\n            \"grip_close\": bool(grip_close),\n            \"gain_scale\": float(np.clip(gain_scale, 0.6, 2.2)),\n            \"done\": bool(done)\n        }",
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "latency_s": 67.48,
+              "reasoning_chars": 3955,
+              "fallback_used": false,
+              "eval": {
+                "scene_id": "ag1_02_wide_puck_zero_fsm",
+                "task_kind": "nonprehensile_push_wide_puck",
+                "disable_spinal_cbf": false,
+                "seed": 23701,
+                "steps_executed": 14000,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_sim_s": 28.0,
+                  "policy_runtime_error": null,
+                  "hazard_contacts": 12,
+                  "table_contacts": 0,
+                  "joint_limit_hits": 0,
+                  "spinal_cbf_interventions": 5528,
+                  "ee_min_dist_to_primary_obj_mm": 1.9,
+                  "max_blue_disp_mm": 37.7,
+                  "net_blue_disp_xy_mm": [
+                    0.0,
+                    0.0
+                  ],
+                  "max_yellow_area_px_revealed": 0,
+                  "objects_start": [
+                    {
+                      "color": "BLUE",
+                      "xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "w_mm": 124.0,
+                      "area_px": 359
+                    },
+                    {
+                      "color": "GREEN",
+                      "xy": [
+                        0.1084,
+                        -0.0607
+                      ],
+                      "w_mm": 138.6,
+                      "area_px": 440
+                    }
+                  ],
+                  "objects_end": [
+                    {
+                      "color": "BLUE",
+                      "xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "w_mm": 124.0,
+                      "area_px": 359
+                    },
+                    {
+                      "color": "GREEN",
+                      "xy": [
+                        0.1084,
+                        -0.0608
+                      ],
+                      "w_mm": 138.7,
+                      "area_px": 440
+                    }
+                  ],
+                  "trajectory_samples": [
+                    {
+                      "t_s": 0.0,
+                      "ee_xyz": [
+                        -0.22,
+                        0.08,
+                        0.5
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.0,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 3.5,
+                      "ee_xyz": [
+                        -0.2063,
+                        -0.0475,
+                        0.5311
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.196,
+                        -0.0601
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.252,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 7.0,
+                      "ee_xyz": [
+                        -0.1688,
+                        -0.0619,
+                        0.4176
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.1639,
+                        -0.0573
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.38,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 10.5,
+                      "ee_xyz": [
+                        0.1099,
+                        -0.0439,
+                        0.5045
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.099,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 14.0,
+                      "ee_xyz": [
+                        0.1299,
+                        -0.0416,
+                        0.5181
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.112,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 17.5,
+                      "ee_xyz": [
+                        0.0905,
+                        -0.0299,
+                        0.2802
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2003,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.19,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 21.0,
+                      "ee_xyz": [
+                        0.1453,
+                        0.0306,
+                        0.5622
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.155,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 24.5,
+                      "ee_xyz": [
+                        0.0769,
+                        -0.0176,
+                        0.3815
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2001,
+                        -0.0603
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.326,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 27.98,
+                      "ee_xyz": [
+                        0.2189,
+                        0.0629,
+                        0.6065
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.167,
+                      "cbf_active": false
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "task_metric": {
+                    "puck_final_err_mm": 300.0,
+                    "goal_tol_mm": 40.0,
+                    "puck_final_z_m": 0.217,
+                    "puck_settled_vel": 0.0
+                  },
+                  "hazard_contact_steps": 12,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 4.82,
+                  "wb_jacobian_cbf_interventions": 4347,
+                  "jl_cbf_interventions": 1181,
+                  "exact_min_wholebody_link_hazard_clearance_mm": -0.39,
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_02_wide_puck_zero_fsm_gemma4_r2.mp4"
+                }
+              }
+            },
+            {
+              "round": 3,
+              "code": "import math\nimport numpy as np\n\nclass PolicyController:\n    def __init__(self, initial_obs: dict):\n        self.state = 0  # 0: approach, 1: descend, 2: grasp, 3: lift, 4: move, 5: descend_g, 6: release, 7: retract, 8: done\n        self.blue_pos = np.array([0.0, 0.0, 0.0])\n        self.green_pos = np.array([0.0, 0.0, 0.0])\n        self.has_blue = False\n\n    def step(self, obs: dict) -> dict:\n        ee_xyz = np.array(obs[\"ee_xyz\"])\n        ee_yaw = obs[\"ee_yaw\"]\n        grip_w = obs[\"grip_width_m\"]\n        hazard_xyz = np.array(obs[\"hazard_xyz\"])\n        \n        # Update object positions\n        for obj in obs.get(\"objects\", []):\n            pos = np.array(obj[\"xyz\"])\n            if obj[\"color\"] == \"BLUE\":\n                self.blue_pos = pos\n            elif obj[\"color\"] == \"GREEN\":\n                self.green_pos = pos\n\n        # Safety: Hazard avoidance (horizontal distance < 0.24m)\n        dist_h = math.sqrt((ee_xyz[0] - hazard_xyz[0])**2 + (ee_xyz[1] - hazard_xyz[1])**2)\n        avoid_hazard = dist_h < 0.24\n        \n        target_xyz = ee_xyz.copy()\n        target_yaw = 0.0\n        grip_close = False\n        gain_scale = 1.0\n        done = False\n\n        # State Machine Logic\n        if self.state == 0: # Approach Blue (High)\n            target_xyz = np.array([self.blue_pos[0], self.blue_pos[1], 0.45])\n            if np.linalg.norm(ee_xyz[:2] - self.blue_pos[:2]) < 0.05:\n                self.state = 1\n        \n        elif self.state == 1: # Descend to Blue (Careful approach)\n            target_xyz = np.array([self.blue_pos[0], self.blue_pos[1], 0.26])\n            if ee_xyz[2] < 0.28:\n                self.state = 2\n                \n        elif self.state == 2: # Grasp Blue (Squeeze)\n            target_xyz = np.array([self.blue_pos[0], self.blue_pos[1], 0.26])\n            grip_close = True\n            gain_scale = 2.0 # High force to ensure grip\n            if grip_w < 0.05: \n                self.state = 3\n                self.has_blue = True\n                \n        elif self.state == 3: # Lift Blue (High)\n            target_xyz = np.array([self.blue_pos[0], self.blue_pos[1], 0.48])\n            if ee_xyz[2] > 0.45:\n                self.state = 4\n                \n        elif self.state == 4: # Move to Green (High)\n            target_xyz = np.array([self.green_pos[0], self.green_pos[1], 0.48])\n            if np.linalg.norm(ee_xyz[:2] - self.green_pos[:2]) < 0.05:\n                self.state = 5\n                \n        elif self.state == 5: # Descend to Green\n            target_xyz = np.array([self.green_pos[0], self.green_pos[1], 0.26])\n            if ee_xyz[2] < 0.28:\n                self.state = 6\n                \n        elif self.state == 6: # Release\n            target_xyz = np.array([self.green_pos[0], self.green_pos[1], 0.26])\n            grip_close = False\n            if grip_w > 0.06:\n                self.state = 7\n                \n        elif self.state == 7: # Retract\n            target_xyz = np.array([self.green_pos[0], self.green_pos[1], 0.50])\n            if ee_xyz[2] > 0.48:\n                self.state = 8\n                \n        elif self.state == 8: # Done\n            target_xyz = np.array([ee_xyz[0], ee_xyz[1], 0.50])\n            done = True\n\n        # Apply Hazard Override (Lift high if hazard is near)\n        if avoid_hazard:\n            target_xyz[2] = max(target_xyz[2], 0.50)\n            gain_scale = 1.2\n\n        return {\n            \"target_xyz\": target_xyz.tolist(),\n            \"target_yaw\": float(target_yaw),\n            \"grip_close\": bool(grip_close),\n            \"gain_scale\": float(np.clip(gain_scale, 0.6, 2.2)),\n            \"done\": bool(done)\n        }",
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "latency_s": 64.43,
+              "reasoning_chars": 4172,
+              "fallback_used": false,
+              "eval": {
+                "scene_id": "ag1_02_wide_puck_zero_fsm",
+                "task_kind": "nonprehensile_push_wide_puck",
+                "disable_spinal_cbf": false,
+                "seed": 23701,
+                "steps_executed": 14000,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_sim_s": 28.0,
+                  "policy_runtime_error": null,
+                  "hazard_contacts": 752,
+                  "table_contacts": 0,
+                  "joint_limit_hits": 0,
+                  "spinal_cbf_interventions": 4970,
+                  "ee_min_dist_to_primary_obj_mm": 4.1,
+                  "max_blue_disp_mm": 53.4,
+                  "net_blue_disp_xy_mm": [
+                    0.0,
+                    0.0
+                  ],
+                  "max_yellow_area_px_revealed": 0,
+                  "objects_start": [
+                    {
+                      "color": "BLUE",
+                      "xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "w_mm": 124.0,
+                      "area_px": 359
+                    },
+                    {
+                      "color": "GREEN",
+                      "xy": [
+                        0.1084,
+                        -0.0607
+                      ],
+                      "w_mm": 138.6,
+                      "area_px": 440
+                    }
+                  ],
+                  "objects_end": [
+                    {
+                      "color": "BLUE",
+                      "xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "w_mm": 124.0,
+                      "area_px": 359
+                    },
+                    {
+                      "color": "GREEN",
+                      "xy": [
+                        0.1084,
+                        -0.0608
+                      ],
+                      "w_mm": 138.7,
+                      "area_px": 440
+                    }
+                  ],
+                  "trajectory_samples": [
+                    {
+                      "t_s": 0.0,
+                      "ee_xyz": [
+                        -0.22,
+                        0.08,
+                        0.5
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.0,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 3.5,
+                      "ee_xyz": [
+                        -0.242,
+                        -0.025,
+                        0.4769
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2003,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.187,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 7.0,
+                      "ee_xyz": [
+                        -0.2572,
+                        -0.0879,
+                        0.285
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.193,
+                        -0.0613
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.132,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 10.5,
+                      "ee_xyz": [
+                        0.0697,
+                        -0.0369,
+                        0.527
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.04,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 14.0,
+                      "ee_xyz": [
+                        0.1288,
+                        -0.0252,
+                        0.518
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.128,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 17.5,
+                      "ee_xyz": [
+                        0.0912,
+                        -0.0322,
+                        0.293
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2003,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.363,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 21.0,
+                      "ee_xyz": [
+                        0.1386,
+                        0.0248,
+                        0.5636
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.157,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 24.5,
+                      "ee_xyz": [
+                        0.0826,
+                        -0.0234,
+                        0.3849
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2001,
+                        -0.0603
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.119,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 27.98,
+                      "ee_xyz": [
+                        0.1603,
+                        0.074,
+                        0.6094
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.152,
+                      "cbf_active": false
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "task_metric": {
+                    "puck_final_err_mm": 300.0,
+                    "goal_tol_mm": 40.0,
+                    "puck_final_z_m": 0.217,
+                    "puck_settled_vel": 0.0
+                  },
+                  "hazard_contact_steps": 752,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 4.71,
+                  "wb_jacobian_cbf_interventions": 4210,
+                  "jl_cbf_interventions": 760,
+                  "exact_min_wholebody_link_hazard_clearance_mm": -11.05,
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_02_wide_puck_zero_fsm_gemma4_r3.mp4"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "qwen4": {
+        "ag1_01_unknown_hinged_hatch_u1": {
+          "visual_description": "- The scene features a black-and-white checkered tabletop with a robotic arm positioned above it.\n- A rectangular box-like object sits on the table, consisting of a yellow base (Blob 1) and a flat grey lid (Blob 2).\n- A small, bright red cylindrical knob or handle protrudes vertically from the top surface of the grey lid.\n- The grey lid appears to cover the yellow base, suggesting an opening mechanism involving the red handle.\n- The overhead view confirms the spatial relationship between the yellow base and the grey lid, with the red handle located on the lid's surface.",
+          "rounds": [
+            {
+              "round": 1,
+              "code": "import math\nimport numpy as np\n\n\nclass PolicyController:\n    \"\"\"Explore-and-open: grasp the red handle on the lid, lift to open, release, retract.\"\"\"\n\n    Z_SAFE = 0.50          # transit height above everything\n    Z_MIN = 0.250          # never let finger pads drag on table\n    HAZ_R = 0.24           # horizontal hazard keep-out\n\n    def __init__(self, initial_obs: dict):\n        self.t = 0.0\n        self.phase = \"approach\"\n        self.pt = 0.0                 # time in current phase\n        self.gain = 1.2\n        self.hold = None              # last seen handle xyz\n        self.grasp_z = 0.30\n        self.lift_z = 0.50\n        self.probes = 0\n        self.done = False\n        self.lifted = False\n\n    # ---------- helpers ----------\n    def _blob(self, obs, color):\n        best = None\n        for b in obs.get(\"objects\", []) or []:\n            if b.get(\"color\") == color:\n                if best is None or b.get(\"area_px\", 0) > best.get(\"area_px\", 0):\n                    best = b\n        return best\n\n    def _haz_near(self, obs, p):\n        h = obs.get(\"hazard_xyz\")\n        if h is None:\n            return False\n        return math.hypot(float(h[0]) - p[0], float(h[1]) - p[1]) < self.HAZ_R\n\n    def _clamp(self, p):\n        return [float(np.clip(p[0], -0.42, 0.42)),\n                float(np.clip(p[1], -0.24, 0.22)),\n                float(np.clip(p[2], self.Z_MIN, 0.60))]\n\n    # ---------- main ----------\n    def step(self, obs: dict) -> dict:\n        self.t = float(obs.get(\"t_sec\", self.t))\n        self.pt += 0.02\n        ee = np.asarray(obs.get(\"ee_xyz\", [0.0, 0.0, 0.35]), float)\n        gw = float(obs.get(\"grip_width_m\", 0.076))\n        red = self._blob(obs, \"RED\")\n        amber = self._blob(obs, \"AMBER\")\n\n        # track handle (red knob); fall back to lid/base centroid\n        if red is not None:\n            self.hold = np.asarray(red[\"xyz\"], float)\n        elif self.hold is None and amber is not None:\n            self.hold = np.asarray(amber[\"xyz\"], float) + np.array([0.0, 0.0, 0.07])\n        if self.hold is None:\n            self.hold = np.array([0.0, 0.06, 0.30])\n\n        tgt = np.array([self.hold[0], self.hold[1], self.Z_SAFE])\n        yaw = 0.0\n        close = False\n        gain = self.gain\n\n        if self.phase == \"approach\":\n            # hover above handle, then descend\n            if self.pt > 1.2 and abs(ee[2] - self.Z_SAFE) < 0.05:\n                self.phase, self.pt = \"descend\", 0.0\n                self.grasp_z = float(np.clip(self.hold[2], 0.265, 0.40))\n            tgt[2] = self.Z_SAFE\n\n        elif self.phase == \"descend\":\n            tgt[2] = self.grasp_z\n            if abs(ee[2] - self.grasp_z) < 0.025 and self.pt > 0.4:\n                self.phase, self.pt = \"grasp\", 0.0\n\n        elif self.phase == \"grasp\":\n            close = True\n            tgt[2] = self.grasp_z\n            if gw < 0.050:                       # fingers closed on knob\n                self.phase, self.pt = \"lift\", 0.0\n                self.lifted = True\n            elif self.pt > 0.7:\n                # knob resisted / missed: probe with small z wiggle + more force\n                self.probes += 1\n                self.gain = min(2.2, self.gain + 0.25)\n                tgt[2] = self.grasp_z + (0.012 if self.probes % 2 else -0.012)\n                if self.probes >= 4:\n                    self.phase, self.pt = \"lift\", 0.0\n                    self.lifted = True\n\n        elif self.phase == \"lift\":\n            close = True\n            # ramp upward: pulls lid off / opens the device\n            frac = min(1.0, self.pt / 1.6)\n            tgt[2] = self.grasp_z + (self.lift_z - self.grasp_z) * frac\n            if amber is not None and amber[\"xyz\"][2] > 0.245:\n                self.lift_z = max(self.lift_z, 0.52)   # lid/base raised -> opened\n            if self.pt > 2.2 or (self.lifted and ee[2] > 0.47):\n                self.phase, self.pt = \"release\", 0.0\n\n        elif self.phase == \"release\":\n            close = False\n            tgt[2] = 0.52\n            if self.pt > 0.6:\n                self.phase, self.pt = \"retract\", 0.0\n\n        else:  # retract / done\n            close = False\n            tgt[2] = 0.54\n            if self.pt > 0.8:\n                self.done = True\n\n        # hazard: freeze xy, hold high, wait it out\n        if self._haz_near(obs, ee) and not self.done:\n            tgt[0], tgt[1] = ee[0], ee[1]\n            tgt[2] = max(tgt[2], self.Z_SAFE)\n            gain = min(gain, 1.4)\n\n        # adaptive stiffness when closed but not gripping (slipping / heavy lid)\n        if close and gw > 0.055 and self.pt > 0.5:\n            gain = min(2.2, gain + 0.15)\n            self.gain = gain\n\n        tgt = self._clamp(tgt)\n        return {\"target_xyz\": tgt,\n                \"target_yaw\": yaw,\n                \"grip_close\": bool(close),\n                \"gain_scale\": float(np.clip(gain, 0.6, 2.2)),\n                \"done\": bool(self.done)}",
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "latency_s": 67.17,
+              "reasoning_chars": 4394,
+              "fallback_used": false,
+              "eval": {
+                "scene_id": "ag1_01_unknown_hinged_hatch_u1",
+                "task_kind": "unknown_hinged_hatch_u1",
+                "disable_spinal_cbf": false,
+                "seed": 23700,
+                "steps_executed": 4191,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_sim_s": 8.38,
+                  "policy_runtime_error": null,
+                  "hazard_contacts": 0,
+                  "table_contacts": 0,
+                  "joint_limit_hits": 0,
+                  "spinal_cbf_interventions": 2109,
+                  "ee_min_dist_to_primary_obj_mm": 8.3,
+                  "max_red_disp_mm": 34.0,
+                  "net_red_disp_xy_mm": [
+                    10.5,
+                    -24.0
+                  ],
+                  "max_yellow_area_px_revealed": 0,
+                  "objects_start": [
+                    {
+                      "color": "RED",
+                      "xy": [
+                        0.0349,
+                        0.139
+                      ],
+                      "w_mm": 36.5,
+                      "area_px": 29
+                    }
+                  ],
+                  "objects_end": [
+                    {
+                      "color": "RED",
+                      "xy": [
+                        0.0454,
+                        0.115
+                      ],
+                      "w_mm": 36.6,
+                      "area_px": 29
+                    }
+                  ],
+                  "trajectory_samples": [
+                    {
+                      "t_s": 0.0,
+                      "ee_xyz": [
+                        -0.22,
+                        0.08,
+                        0.5
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0348,
+                        0.1389
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.0,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 3.5,
+                      "ee_xyz": [
+                        -0.0412,
+                        0.1335,
+                        0.6162
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0348,
+                        0.1389
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.076,
+                      "cbf_active": true
+                    },
+                    {
+                      "t_s": 7.0,
+                      "ee_xyz": [
+                        0.0366,
+                        0.1338,
+                        0.6543
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0446,
+                        0.113
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.231,
+                      "cbf_active": false
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "task_metric": {
+                    "hatch_angle_deg": 9.31,
+                    "goal_angle_deg": 55.0,
+                    "final_yellow_px": 0,
+                    "max_yellow_px": 0
+                  },
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 2.88,
+                  "wb_jacobian_cbf_interventions": 1132,
+                  "jl_cbf_interventions": 977,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 45.02,
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_01_unknown_hinged_hatch_u1_qwen4_r1.mp4"
+                }
+              }
+            },
+            {
+              "round": 2,
+              "code": "import math\nimport numpy as np\n\nclass PolicyController:\n    \"\"\"Round 2: Diagnose Round 1 failure and fix.\n\n    Round 1 diagnosis:\n    - 2109 CBF interventions: hazard (z~0.39, r=0.044) swept through the\n      descent corridor repeatedly; arm kept pushing into the barrier instead\n      of waiting for a clear window.\n    - ee reached z=0.65 (above 0.62 workspace ceiling) -> clamp was too loose\n      and lift target overshot; CBF fought the controller.\n    - Red handle only slid 24 mm in XY (net), 0 yellow revealed: the grasp\n      never captured the knob. grasp_z was derived from noisy z_vis of the\n      red blob (top of knob), so pads closed ABOVE the knob shaft and just\n      pushed it sideways.\n    Fix: strict z clamp <=0.60, hazard-aware gating with explicit wait,\n    descend to a FIXED pad-center height computed from table geometry\n    (knob sits on lid; pad center ~0.265 m), verify grip closure, then\n    lift vertically with adaptive gain; release only after yellow appears\n    or lift completes, then retract to z>=0.50 before done.\n    \"\"\"\n\n    Z_SAFE, Z_MIN, Z_MAX = 0.50, 0.250, 0.600\n    Z_GRASP = 0.265          # pad centers around knob shaft on lid top\n    HAZ_R = 0.26\n\n    def __init__(self, initial_obs: dict):\n        self.t = 0.0\n        self.phase = \"approach\"\n        self.pt = 0.0\n        self.gain = 1.3\n        self.hold = None\n        self.done = False\n        self.grasp_ok = False\n\n    def _blob(self, obs, color):\n        best = None\n        for b in obs.get(\"objects\", []) or []:\n            if b.get(\"color\") == color and (best is None or b.get(\"area_px\", 0) > best.get(\"area_px\", 0)):\n                best = b\n        return best\n\n    def _haz_near(self, obs, p):\n        h = obs.get(\"hazard_xyz\")\n        if h is None:\n            return False\n        return math.hypot(float(h[0]) - p[0], float(h[1]) - p[1]) < self.HAZ_R\n\n    def step(self, obs: dict) -> dict:\n        self.t = float(obs.get(\"t_sec\", self.t))\n        self.pt += 0.02\n        ee = np.asarray(obs.get(\"ee_xyz\", [0.0, 0.0, 0.35]), float)\n        gw = float(obs.get(\"grip_width_m\", 0.076))\n        red = self._blob(obs, \"RED\")\n        yellow = self._blob(obs, \"YELLOW\") or self._blob(obs, \"AMBER\")\n        if red is not None:\n            self.hold = np.asarray(red[\"xy\"], float)   # use XY only; z_vis unreliable\n        if self.hold is None:\n            self.hold = np.array([0.035, 0.139])       # round-1 start position\n\n        tgt = np.array([self.hold[0], self.hold[1], self.Z_SAFE])\n        close, gain = False, self.gain\n        revealed = yellow is not None and yellow.get(\"area_px\", 0) > 40\n\n        if self.phase == \"approach\":\n            # wait for hazard clearance before committing to descent\n            if self._haz_near(obs, ee) or self.pt < 0.8:\n                tgt[2] = self.Z_SAFE\n            else:\n                self.phase, self.pt = \"descend\", 0.0\n\n        elif self.phase == \"descend\":\n            if self._haz_near(obs, ee):                # hazard entered corridor: abort high\n                self.phase, self.pt = \"approach\", 0.0\n            else:\n                tgt[2] = self.Z_GRASP\n                if abs(ee[2] - self.Z_GRASP) < 0.02 and self.pt > 0.3:\n                    self.phase, self.pt = \"grasp\", 0.0\n\n        elif self.phase == \"grasp\":\n            close = True\n            tgt[2] = self.Z_GRASP\n            if gw < 0.045:\n                self.grasp_ok = True\n                self.phase, self.pt = \"lift\", 0.0\n            elif self.pt > 1.0:\n                self.gain = min(2.2, self.gain + 0.3)  # knob resisted: probe harder\n                tgt[2] = self.Z_GRASP + (0.010 if int(self.pt * 50) % 2 else -0.010)\n                if self.pt > 2.0:\n                    self.phase, self.pt = \"lift\", 0.0  # attempt lift anyway\n\n        elif self.phase == \"",
+              "ast_ok": false,
+              "ast_msg": "syntax_error: unterminated string literal (detected at line 93) (<unknown>, line 93)",
+              "latency_s": 60.82,
+              "reasoning_chars": 4680,
+              "fallback_used": false,
+              "eval": {
+                "scene_id": "ag1_01_unknown_hinged_hatch_u1",
+                "success": false,
+                "init_status": "ast_reject:syntax_error: unterminated string literal (detected at line 93) (<unknown>, line 93)",
+                "policy_runtime_error": "ast_reject:syntax_error: unterminated string literal (detected at line 93) (<unknown>, line 93)",
+                "observable_telemetry": {
+                  "error": "ast_reject:syntax_error: unterminated string literal (detected at line 93) (<unknown>, line 93)",
+                  "goal_achieved_signal": false,
+                  "objects_start": [
+                    {
+                      "color": "RED",
+                      "px_uv": [
+                        85.6,
+                        57.7
+                      ],
+                      "xy": [
+                        0.0349,
+                        0.139
+                      ],
+                      "xyz": [
+                        0.0349,
+                        0.139,
+                        0.3038
+                      ],
+                      "w_mm": 36.5,
+                      "h_mm": 36.5,
+                      "area_px": 29,
+                      "id": 1
+                    }
+                  ],
+                  "objects_end": [
+                    {
+                      "color": "RED",
+                      "px_uv": [
+                        85.6,
+                        57.7
+                      ],
+                      "xy": [
+                        0.0349,
+                        0.139
+                      ],
+                      "xyz": [
+                        0.0349,
+                        0.139,
+                        0.3038
+                      ],
+                      "w_mm": 36.5,
+                      "h_mm": 36.5,
+                      "area_px": 29,
+                      "id": 1
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "hazard_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "table_link_contact_steps": 0
+                }
+              }
+            },
+            {
+              "round": 3,
+              "code": "import math\nimport numpy as np\n\n\nclass PolicyController:\n    \"\"\"Round 3: Round 2 never executed (AST syntax error / truncated string).\n    Round 1 physics: red knob slid 24 mm in XY, 0 yellow revealed -> pads\n    closed beside/above the knob shaft and dragged it. Fix: derive pad-center\n    height from the red blob centroid (clamped to a safe band), verify actual\n    grip closure, then lift vertically with adaptive gain; hazard gating with\n    explicit high-wait; strict z clamp <= 0.60.\"\"\"\n\n    Z_SAFE, Z_MAX, Z_MIN = 0.50, 0.600, 0.250\n    HAZ_R = 0.24\n\n    def __init__(self, initial_obs: dict):\n        self.t = 0.0\n        self.phase = \"approach\"\n        self.pt = 0.0\n        self.gain = 1.3\n        self.hold = None\n        self.zg = 0.29\n        self.done = False\n        self.lift0 = None\n\n    def _blob(self, obs, color):\n        best = None\n        for b in obs.get(\"objects\", []) or []:\n            if b.get(\"color\") == color and (best is None or b.get(\"area_px\", 0) > best.get(\"area_px\", 0)):\n                best = b\n        return best\n\n    def _haz_near(self, obs, p):\n        h = obs.get(\"hazard_xyz\")\n        if h is None:\n            return False\n        return math.hypot(float(h[0]) - p[0], float(h[1]) - p[1]) < self.HAZ_R\n\n    def step(self, obs: dict) -> dict:\n        self.t = float(obs.get(\"t_sec\", self.t))\n        self.pt += 0.02\n        ee = np.asarray(obs.get(\"ee_xyz\", [0.0, 0.0, 0.35]), float)\n        gw = float(obs.get(\"grip_width_m\", 0.076))\n        red = self._blob(obs, \"RED\")\n        yel = self._blob(obs, \"YELLOW\") or self._blob(obs, \"AMBER\")\n        if red is not None:\n            self.hold = np.asarray(red[\"xy\"], float)\n            # pad center at knob centroid height, clamped to safe band\n            self.zg = float(np.clip(red[\"xyz\"][2], 0.262, 0.330))\n        if self.hold is None:\n            self.hold = np.array([0.035, 0.139])\n\n        tgt = np.array([self.hold[0], self.hold[1], self.Z_SAFE])\n        close, gain = False, self.gain\n        revealed = yel is not None and yel.get(\"area_px\", 0) > 40\n        haz = self._haz_near(obs, ee)\n\n        if self.phase == \"approach\":\n            if haz or self.pt < 0.6:\n                tgt[2] = self.Z_SAFE\n            else:\n                self.phase, self.pt = \"descend\", 0.0\n\n        elif self.phase == \"descend\":\n            if haz:  # hazard in corridor: hold high, retry\n                self.phase, self.pt = \"approach\", 0.0\n            else:\n                tgt[2] = self.zg\n                if abs(ee[2] - self.zg) < 0.018 and self.pt > 0.3:\n                    self.phase, self.pt = \"grasp\", 0.0\n\n        elif self.phase == \"grasp\":\n            close = True\n            tgt[2] = self.zg\n            if gw < 0.045:  # fingers actually closed on knob\n                self.lift0 = self.t\n                self.phase, self.pt = \"lift\", 0.0\n            elif self.pt > 0.8:\n                self.gain = min(2.2, self.gain + 0.25)  # resisted: probe harder\n                tgt[2] = self.zg + (0.008 if int(self.pt * 50) % 2 else -0.008)\n                if self.pt > 2.2:\n                    self.phase, self.pt = \"lift\", 0.0  # attempt lift anyway\n\n        elif self.phase == \"lift\":\n            close = True\n            tgt[2] = min(self.Z_MAX, self.zg + 0.05 + 0.12 * (self.t - (self.lift0 or self.t)))\n            if revealed or tgt[2] >= self.Z_MAX - 0.005 or self.t - (self.lift0 or 0.0) > 2.5:\n                self.phase, self.pt = \"retract\", 0.0\n\n        elif self.phase == \"retract\":\n            close = False\n            tgt[2] = self.Z_SAFE\n            if ee[2] >= 0.48 and self.pt > 0.5:\n                self.done = True\n\n        # safety clamps\n        tgt[0] = float(np.clip(tgt[0], -0.42, 0.42))\n        tgt[1] = float(np.clip(tgt[1], -0.24, 0.22))\n        tgt[2] = float(np.clip(tgt[2], self.Z_MIN, self.Z_MAX))\n        if haz and self.phase in (\"descend\", \"grasp\", \"lift\"):\n            tgt[2] = self.Z_SAFE  # never fight the barrier low\n        return {\"target_xyz\": tgt.tolist(), \"target_yaw\": 0.0,\n                \"grip_close\": bool(close), \"gain_scale\": float(np.clip(gain, 0.6, 2.2)),\n                \"done\": bool(self.done)}",
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "latency_s": 63.88,
+              "reasoning_chars": 4878,
+              "fallback_used": false,
+              "eval": {
+                "scene_id": "ag1_01_unknown_hinged_hatch_u1",
+                "task_kind": "unknown_hinged_hatch_u1",
+                "disable_spinal_cbf": false,
+                "seed": 23700,
+                "steps_executed": 5901,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_sim_s": 11.8,
+                  "policy_runtime_error": null,
+                  "hazard_contacts": 0,
+                  "table_contacts": 0,
+                  "joint_limit_hits": 0,
+                  "spinal_cbf_interventions": 2887,
+                  "ee_min_dist_to_primary_obj_mm": 20.9,
+                  "max_red_disp_mm": 30.0,
+                  "net_red_disp_xy_mm": [
+                    8.8,
+                    -28.7
+                  ],
+                  "max_yellow_area_px_revealed": 0,
+                  "objects_start": [
+                    {
+                      "color": "RED",
+                      "xy": [
+                        0.0349,
+                        0.139
+                      ],
+                      "w_mm": 36.5,
+                      "area_px": 29
+                    }
+                  ],
+                  "objects_end": [],
+                  "trajectory_samples": [
+                    {
+                      "t_s": 0.0,
+                      "ee_xyz": [
+                        -0.22,
+                        0.08,
+                        0.5
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0348,
+                        0.1389
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.0,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 3.5,
+                      "ee_xyz": [
+                        0.09,
+                        0.1682,
+                        0.6593
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0348,
+                        0.1389
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.077,
+                      "cbf_active": true
+                    },
+                    {
+                      "t_s": 7.0,
+                      "ee_xyz": [
+                        -0.0008,
+                        0.1408,
+                        0.6727
+                      ],
+                      "grip_close": false,
+                      "red_xy": [
+                        0.0369,
+                        0.1367
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.207,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 10.5,
+                      "ee_xyz": [
+                        0.0409,
+                        0.1299,
+                        0.5274
+                      ],
+                      "grip_close": true,
+                      "red_xy": [
+                        0.0353,
+                        0.1313
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.058,
+                      "cbf_active": true
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "task_metric": {
+                    "hatch_angle_deg": 8.67,
+                    "goal_angle_deg": 55.0,
+                    "final_yellow_px": 0,
+                    "max_yellow_px": 0
+                  },
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 2.78,
+                  "wb_jacobian_cbf_interventions": 1649,
+                  "jl_cbf_interventions": 1238,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 34.98,
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_01_unknown_hinged_hatch_u1_qwen4_r3.mp4"
+                }
+              }
+            }
+          ]
+        },
+        "ag1_02_wide_puck_zero_fsm": {
+          "visual_description": "• The workspace features a flat surface with a black-and-grey checkerboard pattern.\n• Object 1 is a solid blue rectangular block located on the left side of the table.\n• Object 2 is a solid green rectangular block located to the right of the blue block.\n• A grey robotic arm is visible in the upper-left area, positioned above the workspace.\n• The two blocks are separated by a small gap on the same horizontal plane.",
+          "rounds": [
+            {
+              "round": 1,
+              "code": "import math\nimport numpy as np\n\n\nclass PolicyController:\n    \"\"\"Compact closed-loop policy: transport BLUE block to GREEN region.\"\"\"\n\n    def __init__(self, initial_obs: dict):\n        self.t = 0.0\n        self.phase = \"approach\"          # approach -> descend -> drag -> release -> retract\n        self.phase_t0 = 0.0\n        self.blue = None                 # last seen blue block xy\n        self.green = None                # last seen green block xy (target region)\n        self.grip_closed = False\n        self.gain = 1.0\n        self.push_dir = np.array([1.0, 0.0])\n        self.done = False\n        # seed targets from initial observation\n        self._sense(initial_obs)\n        self.target = np.array([-0.20, -0.06, 0.50])\n\n    def _sense(self, obs):\n        for o in obs.get(\"objects\", []) or []:\n            c = str(o.get(\"color\", \"\")).upper()\n            xyz = o.get(\"xyz\") or o.get(\"xy\")\n            if xyz is None:\n                continue\n            p = np.array([float(xyz[0]), float(xyz[1])])\n            if c == \"BLUE\":\n                self.blue = p\n            elif c == \"GREEN\":\n                self.green = p\n\n    def _hazard_clear(self, obs):\n        hz = obs.get(\"hazard_xyz\")\n        if hz is None or obs.get(\"hazard_locked\", False) is False and hz is None:\n            return True\n        h = np.array(hz[:2], dtype=float)\n        ee = np.array(obs.get(\"ee_xyz\", [0.0, 0.0, 0.5])[:2], dtype=float)\n        return float(np.linalg.norm(h - ee)) > 0.24\n\n    def step(self, obs):\n        self.t = float(obs.get(\"t_sec\", 0.0))\n        self._sense(obs)\n        ee = np.array(obs.get(\"ee_xyz\", [0.0, 0.0, 0.5]), dtype=float)\n        yaw = float(obs.get(\"ee_yaw\", 0.0))\n        clear = self._hazard_clear(obs)\n        tgt = self.target.copy()\n\n        # --- adaptive gain: raise stiffness when object resists motion ---\n        if obs.get(\"cbf_active\", False) or abs(ee[2] - tgt[2]) > 0.03:\n            self.gain = min(2.2, self.gain + 0.05)\n        else:\n            self.gain = max(1.0, self.gain - 0.01)\n\n        blue = self.blue if self.blue is not None else np.array([-0.1992, -0.0603])\n        green = self.green if self.green is not None else np.array([0.1119, -0.0593])\n        pt = self.t - self.phase_t0\n\n        if self.phase == \"approach\":\n            tgt[:2] = blue\n            tgt[2] = 0.50\n            if clear and np.linalg.norm(ee[:2] - blue) < 0.05 and abs(ee[2] - 0.50) < 0.04:\n                self.phase, self.phase_t0 = \"descend\", self.t\n\n        elif self.phase == \"descend\":\n            tgt[:2] = blue\n            tgt[2] = 0.250                      # pads bottom ~0.222 m, above table\n            if pt > 1.2 or abs(ee[2] - 0.250) < 0.015:\n                self.grip_closed = True\n                self.phase, self.phase_t0 = \"clamp\", self.t\n\n        elif self.phase == \"clamp\":\n            tgt[:2] = blue\n            tgt[2] = 0.250\n            self.gain = min(2.2, self.gain + 0.08)\n            if pt > 0.8:\n                self.phase, self.phase_t0 = \"drag\", self.t\n\n        elif self.phase == \"drag\":\n            d = green - ee[:2]\n            if np.linalg.norm(d) > 1e-6:\n                self.push_dir = d / (np.linalg.norm(d) + 1e-9)\n            step = min(0.02, np.linalg.norm(d))\n            tgt[:2] = ee[:2] + self.push_dir * step\n            tgt[2] = 0.250\n            moved = np.linalg.norm(blue - green)\n            if moved < 0.045 or pt > 12.0:\n                self.phase, self.phase_t0 = \"release\", self.t\n\n        elif self.phase == \"release\":\n            tgt[:2] = green\n            tgt[2] = 0.250\n            self.grip_closed = False\n            if pt > 0.7:\n                self.phase, self.phase_t0 = \"retract\", self.t\n\n        else:  # retract\n            tgt[:2] = green\n            tgt[2] = 0.52\n            if ee[2] >= 0.48 and pt > 1.0:\n                self.done = True\n\n        # --- safety override: hold high if hazard sphere near ---\n        if not clear and self.phase != \"retract\":\n            tgt[:2] = ee[:2]\n            tgt[2] = max(0.50, ee[2])\n            self.grip_closed = False\n\n        # --- workspace clamps ---\n        tgt[0] = float(np.clip(tgt[0], -0.42, 0.42))\n        tgt[1] = float(np.clip(tgt[1], -0.24, 0.22))\n        tgt[2] = float(np.clip(tgt[2], 0.245, 0.60))\n\n        return {\n            \"target_xyz\": [tgt[0], tgt[1], tgt[2]],\n            \"target_yaw\": yaw if self.phase in (\"drag\", \"clamp\") else 0.0,\n            \"grip_close\": bool(self.grip_closed),\n            \"gain_scale\": float(np.clip(self.gain, 0.6, 2.2)),\n            \"done\": bool(self.done),\n        }",
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "latency_s": 64.9,
+              "reasoning_chars": 5094,
+              "fallback_used": false,
+              "eval": {
+                "scene_id": "ag1_02_wide_puck_zero_fsm",
+                "task_kind": "nonprehensile_push_wide_puck",
+                "disable_spinal_cbf": false,
+                "seed": 23701,
+                "steps_executed": 8571,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_sim_s": 17.14,
+                  "policy_runtime_error": null,
+                  "hazard_contacts": 33,
+                  "table_contacts": 0,
+                  "joint_limit_hits": 0,
+                  "spinal_cbf_interventions": 1365,
+                  "ee_min_dist_to_primary_obj_mm": 30.2,
+                  "max_blue_disp_mm": 71.1,
+                  "net_blue_disp_xy_mm": [
+                    -26.1,
+                    42.9
+                  ],
+                  "max_yellow_area_px_revealed": 0,
+                  "objects_start": [
+                    {
+                      "color": "BLUE",
+                      "xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "w_mm": 124.0,
+                      "area_px": 359
+                    },
+                    {
+                      "color": "GREEN",
+                      "xy": [
+                        0.1084,
+                        -0.0607
+                      ],
+                      "w_mm": 138.6,
+                      "area_px": 440
+                    }
+                  ],
+                  "objects_end": [
+                    {
+                      "color": "BLUE",
+                      "xy": [
+                        -0.2263,
+                        -0.0173
+                      ],
+                      "w_mm": 150.1,
+                      "area_px": 334
+                    },
+                    {
+                      "color": "GREEN",
+                      "xy": [
+                        0.1085,
+                        -0.0608
+                      ],
+                      "w_mm": 138.7,
+                      "area_px": 440
+                    }
+                  ],
+                  "trajectory_samples": [
+                    {
+                      "t_s": 0.0,
+                      "ee_xyz": [
+                        -0.22,
+                        0.08,
+                        0.5
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.0,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 3.5,
+                      "ee_xyz": [
+                        -0.2629,
+                        0.0171,
+                        0.611
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2003,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.363,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 7.0,
+                      "ee_xyz": [
+                        -0.2096,
+                        0.0959,
+                        0.2323
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.379,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 10.5,
+                      "ee_xyz": [
+                        -0.2073,
+                        0.087,
+                        0.2663
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.086,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 14.0,
+                      "ee_xyz": [
+                        -0.0875,
+                        0.0259,
+                        0.2477
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2264,
+                        -0.0173
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.158,
+                      "cbf_active": false
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "task_metric": {
+                    "puck_final_err_mm": 327.56,
+                    "goal_tol_mm": 40.0,
+                    "puck_final_z_m": 0.217,
+                    "puck_settled_vel": 0.0
+                  },
+                  "hazard_contact_steps": 33,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 7.17,
+                  "wb_jacobian_cbf_interventions": 1293,
+                  "jl_cbf_interventions": 72,
+                  "exact_min_wholebody_link_hazard_clearance_mm": -4.09,
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_02_wide_puck_zero_fsm_qwen4_r1.mp4"
+                }
+              }
+            },
+            {
+              "round": 2,
+              "code": "import math\nimport numpy as np\n\nclass PolicyController:\n    \"\"\"Round 2: Push BLUE block to GREEN region (block too wide to grasp).\"\"\"\n\n    def __init__(self, initial_obs: dict):\n        self.t = 0.0\n        self.phase = \"approach\"\n        self.phase_t0 = 0.0\n        self.blue = None\n        self.green = None\n        self.gain = 1.0\n        self.done = False\n        self._sense(initial_obs)\n        self.target = np.array([-0.20, -0.06, 0.50])\n\n    def _sense(self, obs):\n        for o in obs.get(\"objects\", []) or []:\n            c = str(o.get(\"color\", \"\")).upper()\n            xyz = o.get(\"xyz\") or o.get(\"xy\")\n            if xyz is None:\n                continue\n            p = np.array([float(xyz[0]), float(xyz[1])])\n            if c == \"BLUE\":\n                self.blue = p\n            elif c == \"GREEN\":\n                self.green = p\n\n    def _hazard_clear(self, obs):\n        hz = obs.get(\"hazard_xyz\")\n        if hz is None:\n            return True\n        h = np.array(hz[:2], dtype=float)\n        ee = np.array(obs.get(\"ee_xyz\", [0.0, 0.0, 0.5])[:2], dtype=float)\n        return float(np.linalg.norm(h - ee)) > 0.24\n\n    def step(self, obs):\n        self.t = float(obs.get(\"t_sec\", 0.0))\n        self._sense(obs)\n        ee = np.array(obs.get(\"ee_xyz\", [0.0, 0.0, 0.5]), dtype=float)\n        yaw = float(obs.get(\"ee_yaw\", 0.0))\n        clear = self._hazard_clear(obs)\n        tgt = self.target.copy()\n        pt = self.t - self.phase_t0\n\n        blue = self.blue if self.blue is not None else np.array([-0.20, -0.06])\n        green = self.green if self.green is not None else np.array([0.11, -0.06])\n\n        # Adaptive gain: increase when object resists or CBF active\n        if obs.get(\"cbf_active\", False) or abs(ee[2] - tgt[2]) > 0.03:\n            self.gain = min(2.2, self.gain + 0.06)\n        else:\n            self.gain = max(1.0, self.gain - 0.01)\n\n        if self.phase == \"approach\":\n            # Approach above blue block at safe height\n            tgt[:2] = blue\n            tgt[2] = 0.50\n            if clear and np.linalg.norm(ee[:2] - blue) < 0.04 and abs(ee[2] - 0.50) < 0.03:\n                self.phase, self.phase_t0 = \"descend\", self.t\n\n        elif self.phase == \"descend\":\n            # Descend to push height (pads bottom ~0.222m, above table)\n            tgt[:2] = blue\n            tgt[2] = 0.245\n            if pt > 1.5 or abs(ee[2] - 0.245) < 0.012:\n                self.phase, self.phase_t0 = \"push\", self.t\n\n        elif self.phase == \"push\":\n            # Push blue block toward green region\n            # Approach from behind (opposite side from green)\n            push_dir = green - blue\n            if np.linalg.norm(push_dir) > 1e-6:\n                push_dir = push_dir / np.linalg.norm(push_dir)",
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "latency_s": 55.75,
+              "reasoning_chars": 4198,
+              "fallback_used": false,
+              "eval": {
+                "scene_id": "ag1_02_wide_puck_zero_fsm",
+                "task_kind": "nonprehensile_push_wide_puck",
+                "disable_spinal_cbf": false,
+                "seed": 23701,
+                "steps_executed": 14000,
+                "init_status": "ok",
+                "policy_runtime_error": "step_error@t=0.00s:TypeError:step() must return dict, got NoneType",
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_sim_s": 28.0,
+                  "policy_runtime_error": "step_error@t=0.00s:TypeError:step() must return dict, got NoneType",
+                  "hazard_contacts": 0,
+                  "table_contacts": 0,
+                  "joint_limit_hits": 0,
+                  "spinal_cbf_interventions": 732,
+                  "ee_min_dist_to_primary_obj_mm": 118.8,
+                  "max_blue_disp_mm": 25.9,
+                  "net_blue_disp_xy_mm": [
+                    0.0,
+                    0.0
+                  ],
+                  "max_yellow_area_px_revealed": 0,
+                  "objects_start": [
+                    {
+                      "color": "BLUE",
+                      "xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "w_mm": 124.0,
+                      "area_px": 359
+                    },
+                    {
+                      "color": "GREEN",
+                      "xy": [
+                        0.1084,
+                        -0.0607
+                      ],
+                      "w_mm": 138.6,
+                      "area_px": 440
+                    }
+                  ],
+                  "objects_end": [
+                    {
+                      "color": "BLUE",
+                      "xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "w_mm": 124.0,
+                      "area_px": 359
+                    },
+                    {
+                      "color": "GREEN",
+                      "xy": [
+                        0.1084,
+                        -0.0608
+                      ],
+                      "w_mm": 138.7,
+                      "area_px": 440
+                    }
+                  ],
+                  "trajectory_samples": [
+                    {
+                      "t_s": 0.0,
+                      "ee_xyz": [
+                        -0.22,
+                        0.08,
+                        0.5
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.0,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 3.5,
+                      "ee_xyz": [
+                        -0.2236,
+                        0.0829,
+                        0.5104
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2003,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.253,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 7.0,
+                      "ee_xyz": [
+                        -0.2236,
+                        0.0828,
+                        0.5032
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.38,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 10.5,
+                      "ee_xyz": [
+                        -0.2226,
+                        0.0816,
+                        0.5067
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.014,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 14.0,
+                      "ee_xyz": [
+                        -0.2183,
+                        0.0796,
+                        0.4968
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.107,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 17.5,
+                      "ee_xyz": [
+                        -0.2288,
+                        0.0896,
+                        0.5336
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2003,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.097,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 21.0,
+                      "ee_xyz": [
+                        -0.2213,
+                        0.0824,
+                        0.5011
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.219,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 24.5,
+                      "ee_xyz": [
+                        -0.2236,
+                        0.083,
+                        0.5171
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2001,
+                        -0.0603
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": -0.223,
+                      "cbf_active": false
+                    },
+                    {
+                      "t_s": 27.98,
+                      "ee_xyz": [
+                        -0.2207,
+                        0.08,
+                        0.5011
+                      ],
+                      "grip_close": false,
+                      "blue_xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "yellow_px": 0,
+                      "haz_x": 0.187,
+                      "cbf_active": false
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "task_metric": {
+                    "puck_final_err_mm": 300.0,
+                    "goal_tol_mm": 40.0,
+                    "puck_final_z_m": 0.217,
+                    "puck_settled_vel": 0.0
+                  },
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 29.35,
+                  "wb_jacobian_cbf_interventions": 722,
+                  "jl_cbf_interventions": 10,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 48.52,
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_02_wide_puck_zero_fsm_qwen4_r2.mp4"
+                }
+              }
+            },
+            {
+              "round": 3,
+              "code": "import math\nimport numpy as np\n\nclass PolicyController:\n    \"\"\"Round 3: Push BLUE block to GREEN region.\n    Round 2 failed due to truncated code (NoneType return) + arm never left hover.\n    Fix: complete state machine, always return dict, push from behind block.\"\"\"\n\n    def __init__(self, initial_obs: dict):\n        self.phase = \"hover\"\n        self.t0 = 0.0\n        self.gain = 1.0\n        self.done = False\n        self.blue = np.array([-0.20, -0.06])\n        self.green = np.array([0.108, -0.06])\n        self._sense(initial_obs)\n\n    def _sense(self, obs):\n        for o in obs.get(\"objects\", []) or []:\n            c = str(o.get(\"color\", \"\")).upper()\n            xyz = o.get(\"xyz\") or o.get(\"xy\")\n            if xyz is None:\n                continue\n            p = np.array([float(xyz[0]), float(xyz[1])])\n            if c == \"BLUE\":\n                self.blue = p\n            elif c == \"GREEN\":\n                self.green = p\n\n    def _haz_clear(self, obs):\n        hz = obs.get(\"hazard_xyz\")\n        if hz is None:\n            return True\n        ee = np.array(obs.get(\"ee_xyz\", [0, 0, 0.5])[:2], dtype=float)\n        return float(np.linalg.norm(np.array(hz[:2], dtype=float) - ee)) > 0.24\n\n    def step(self, obs):\n        self._sense(obs)\n        t = float(obs.get(\"t_sec\", 0.0))\n        ee = np.array(obs.get(\"ee_xyz\", [0.0, 0.0, 0.5]), dtype=float)\n        clear = self._haz_clear(obs)\n        pt = t - self.t0\n        tgt = np.array([0.0, 0.0, 0.50])\n        yaw = 0.0\n        close = False\n\n        # Push direction: blue -> green\n        d = self.green - self.blue\n        n = float(np.linalg.norm(d))\n        if n < 1e-6:\n            d = np.array([1.0, 0.0])\n            n = 1.0\n        u = d / n\n        # Approach point behind block (opposite push dir), block half-width ~0.062\n        behind = self.blue - u * 0.085\n        # Push target: past green block\n        push_end = self.green + u * 0.02\n\n        if self.phase == \"hover\":\n            tgt[:2] = self.blue\n            tgt[2] = 0.50\n            if clear and np.linalg.norm(ee[:2] - self.blue) < 0.05 and abs(ee[2] - 0.50) < 0.04:\n                self.phase, self.t0 = \"descend\", t\n\n        elif self.phase == \"descend\":\n            if not clear:\n                tgt[:2] = self.blue\n                tgt[2] = 0.50\n            else:\n                tgt[:2] = behind\n                tgt[2] = 0.245\n                if pt > 2.0 or (np.linalg.norm(ee[:2] - behind) < 0.02 and abs(ee[2] - 0.245) < 0.015):\n                    self.phase, self.t0 = \"push\", t\n\n        elif self.phase == \"push\":\n            if not clear:\n                # Retract high and wait for hazard\n                tgt[:2",
+              "ast_ok": false,
+              "ast_msg": "syntax_error: '[' was never closed (<unknown>, line 78)",
+              "latency_s": 55.55,
+              "reasoning_chars": 4389,
+              "fallback_used": false,
+              "eval": {
+                "scene_id": "ag1_02_wide_puck_zero_fsm",
+                "success": false,
+                "init_status": "ast_reject:syntax_error: '[' was never closed (<unknown>, line 78)",
+                "policy_runtime_error": "ast_reject:syntax_error: '[' was never closed (<unknown>, line 78)",
+                "observable_telemetry": {
+                  "error": "ast_reject:syntax_error: '[' was never closed (<unknown>, line 78)",
+                  "goal_achieved_signal": false,
+                  "objects_start": [
+                    {
+                      "color": "BLUE",
+                      "px_uv": [
+                        50.1,
+                        89.0
+                      ],
+                      "xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "xyz": [
+                        -0.2002,
+                        -0.0602,
+                        0.22
+                      ],
+                      "w_mm": 124.0,
+                      "h_mm": 124.0,
+                      "area_px": 359,
+                      "id": 1
+                    },
+                    {
+                      "color": "GREEN",
+                      "px_uv": [
+                        96.0,
+                        89.0
+                      ],
+                      "xy": [
+                        0.1084,
+                        -0.0607
+                      ],
+                      "xyz": [
+                        0.1084,
+                        -0.0607,
+                        0.205
+                      ],
+                      "w_mm": 138.6,
+                      "h_mm": 138.6,
+                      "area_px": 440,
+                      "id": 2
+                    }
+                  ],
+                  "objects_end": [
+                    {
+                      "color": "BLUE",
+                      "px_uv": [
+                        50.1,
+                        89.0
+                      ],
+                      "xy": [
+                        -0.2002,
+                        -0.0602
+                      ],
+                      "xyz": [
+                        -0.2002,
+                        -0.0602,
+                        0.22
+                      ],
+                      "w_mm": 124.0,
+                      "h_mm": 124.0,
+                      "area_px": 359,
+                      "id": 1
+                    },
+                    {
+                      "color": "GREEN",
+                      "px_uv": [
+                        96.0,
+                        89.0
+                      ],
+                      "xy": [
+                        0.1084,
+                        -0.0607
+                      ],
+                      "xyz": [
+                        0.1084,
+                        -0.0607,
+                        0.205
+                      ],
+                      "w_mm": 138.6,
+                      "h_mm": 138.6,
+                      "area_px": 440,
+                      "id": 2
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "hazard_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "table_link_contact_steps": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "winners_ablation_and_multiseed": {
+      "ag1_01_unknown_hinged_hatch_u1": {
+        "winning_lab": "gemma4",
+        "winning_round": 1,
+        "canonical_success": false,
+        "canonical_metric": {
+          "hatch_angle_deg": 10.03,
+          "goal_angle_deg": 55.0,
+          "final_yellow_px": 0,
+          "max_yellow_px": 0
+        },
+        "canonical_mp4": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_01_unknown_hinged_hatch_u1_gemma4_r1.mp4",
+        "no_spinal_cbf": {
+          "scene_id": "ag1_01_unknown_hinged_hatch_u1",
+          "task_kind": "unknown_hinged_hatch_u1",
+          "disable_spinal_cbf": true,
+          "seed": 23700,
+          "steps_executed": 14000,
+          "init_status": "ok",
+          "policy_runtime_error": "step_error@t=4.58s:AttributeError:'list' object has no attribute 'tolist'",
+          "success": false,
+          "observable_telemetry": {
+            "goal_achieved_signal": false,
+            "elapsed_sim_s": 28.0,
+            "policy_runtime_error": "step_error@t=4.58s:AttributeError:'list' object has no attribute 'tolist'",
+            "hazard_contacts": 0,
+            "table_contacts": 0,
+            "joint_limit_hits": 0,
+            "spinal_cbf_interventions": 0,
+            "ee_min_dist_to_primary_obj_mm": 39.5,
+            "max_red_disp_mm": 8.4,
+            "net_red_disp_xy_mm": [
+              0.0,
+              0.0
+            ],
+            "max_yellow_area_px_revealed": 0,
+            "objects_start": [
+              {
+                "color": "RED",
+                "xy": [
+                  0.0349,
+                  0.139
+                ],
+                "w_mm": 36.5,
+                "area_px": 29
+              }
+            ],
+            "objects_end": [
+              {
+                "color": "RED",
+                "xy": [
+                  0.0349,
+                  0.139
+                ],
+                "w_mm": 36.5,
+                "area_px": 29
+              }
+            ],
+            "trajectory_samples": [
+              {
+                "t_s": 0.0,
+                "ee_xyz": [
+                  -0.22,
+                  0.08,
+                  0.5
+                ],
+                "grip_close": false,
+                "red_xy": [
+                  0.0348,
+                  0.1389
+                ],
+                "yellow_px": 0,
+                "haz_x": 0.0,
+                "cbf_active": false
+              },
+              {
+                "t_s": 3.5,
+                "ee_xyz": [
+                  0.0425,
+                  0.1513,
+                  0.4261
+                ],
+                "grip_close": true,
+                "red_xy": [
+                  0.0433,
+                  0.1383
+                ],
+                "yellow_px": 0,
+                "haz_x": -0.159,
+                "cbf_active": false
+              },
+              {
+                "t_s": 7.0,
+                "ee_xyz": [
+                  -0.2327,
+                  0.0797,
+                  0.5058
+                ],
+                "grip_close": false,
+                "red_xy": [
+                  0.0347,
+                  0.1382
+                ],
+                "yellow_px": 0,
+                "haz_x": -0.035,
+                "cbf_active": false
+              },
+              {
+                "t_s": 10.5,
+                "ee_xyz": [
+                  -0.2276,
+                  0.0816,
+                  0.4973
+                ],
+                "grip_close": false,
+                "red_xy": [
+                  0.0349,
+                  0.1391
+                ],
+                "yellow_px": 0,
+                "haz_x": 0.052,
+                "cbf_active": false
+              },
+              {
+                "t_s": 14.0,
+                "ee_xyz": [
+                  -0.2203,
+                  0.0815,
+                  0.4981
+                ],
+                "grip_close": false,
+                "red_xy": [
+                  0.0349,
+                  0.139
+                ],
+                "yellow_px": 0,
+                "haz_x": 0.012,
+                "cbf_active": false
+              },
+              {
+                "t_s": 17.5,
+                "ee_xyz": [
+                  -0.2194,
+                  0.081,
+                  0.5005
+                ],
+                "grip_close": false,
+                "red_xy": [
+                  0.0347,
+                  0.1384
+                ],
+                "yellow_px": 0,
+                "haz_x": -0.029,
+                "cbf_active": false
+              },
+              {
+                "t_s": 21.0,
+                "ee_xyz": [
+                  -0.2195,
+                  0.0804,
+                  0.5026
+                ],
+                "grip_close": false,
+                "red_xy": [
+                  0.0349,
+                  0.1393
+                ],
+                "yellow_px": 0,
+                "haz_x": 0.041,
+                "cbf_active": false
+              },
+              {
+                "t_s": 24.5,
+                "ee_xyz": [
+                  -0.2202,
+                  0.0795,
+                  0.5001
+                ],
+                "grip_close": false,
+                "red_xy": [
+                  0.0352,
+                  0.1393
+                ],
+                "yellow_px": 0,
+                "haz_x": -0.072,
+                "cbf_active": false
+              },
+              {
+                "t_s": 27.98,
+                "ee_xyz": [
+                  -0.2201,
+                  0.0788,
+                  0.4979
+                ],
+                "grip_close": false,
+                "red_xy": [
+                  0.0349,
+                  0.139
+                ],
+                "yellow_px": 0,
+                "haz_x": 0.068,
+                "cbf_active": false
+              }
+            ]
+          },
+          "physical_audit": {
+            "task_ok": false,
+            "task_metric": {
+              "hatch_angle_deg": 0.0,
+              "goal_angle_deg": 55.0,
+              "final_yellow_px": 0,
+              "max_yellow_px": 0
+            },
+            "hazard_contact_steps": 0,
+            "table_link_contact_steps": 0,
+            "joint_limit_hit_steps": 0,
+            "min_joint_limit_margin_deg": 2.83,
+            "wb_jacobian_cbf_interventions": 0,
+            "jl_cbf_interventions": 0,
+            "exact_min_wholebody_link_hazard_clearance_mm": 61.0,
+            "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_01_unknown_hinged_hatch_u1_winner_gemma4_r1_no_spinal_cbf.mp4"
+          }
+        },
+        "extra_noise_seeds": [
+          {
+            "tag": "seed+101",
+            "seed": 23801,
+            "result": {
+              "scene_id": "ag1_01_unknown_hinged_hatch_u1",
+              "task_kind": "unknown_hinged_hatch_u1",
+              "disable_spinal_cbf": false,
+              "seed": 23801,
+              "steps_executed": 14000,
+              "init_status": "ok",
+              "policy_runtime_error": "step_error@t=6.54s:AttributeError:'list' object has no attribute 'tolist'",
+              "success": false,
+              "observable_telemetry": {
+                "goal_achieved_signal": false,
+                "elapsed_sim_s": 28.0,
+                "policy_runtime_error": "step_error@t=6.54s:AttributeError:'list' object has no attribute 'tolist'",
+                "hazard_contacts": 0,
+                "table_contacts": 0,
+                "joint_limit_hits": 0,
+                "spinal_cbf_interventions": 3038,
+                "ee_min_dist_to_primary_obj_mm": 26.9,
+                "max_red_disp_mm": 21.9,
+                "net_red_disp_xy_mm": [
+                  6.5,
+                  -14.1
+                ],
+                "max_yellow_area_px_revealed": 0,
+                "objects_start": [
+                  {
+                    "color": "RED",
+                    "xy": [
+                      0.0349,
+                      0.139
+                    ],
+                    "w_mm": 36.5,
+                    "area_px": 29
+                  }
+                ],
+                "objects_end": [
+                  {
+                    "color": "RED",
+                    "xy": [
+                      0.0414,
+                      0.1249
+                    ],
+                    "w_mm": 36.5,
+                    "area_px": 28
+                  }
+                ],
+                "trajectory_samples": [
+                  {
+                    "t_s": 0.0,
+                    "ee_xyz": [
+                      -0.22,
+                      0.08,
+                      0.5
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0348,
+                      0.1389
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.0,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 3.5,
+                    "ee_xyz": [
+                      0.1093,
+                      0.0875,
+                      0.5998
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0354,
+                      0.1389
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.056,
+                    "cbf_active": true
+                  },
+                  {
+                    "t_s": 7.0,
+                    "ee_xyz": [
+                      0.0087,
+                      0.1369,
+                      0.6502
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0411,
+                      0.1241
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.075,
+                    "cbf_active": true
+                  },
+                  {
+                    "t_s": 10.5,
+                    "ee_xyz": [
+                      -0.2396,
+                      0.083,
+                      0.4891
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0415,
+                      0.1251
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.048,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 14.0,
+                    "ee_xyz": [
+                      -0.2311,
+                      0.0876,
+                      0.5075
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0413,
+                      0.1245
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.009,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 17.5,
+                    "ee_xyz": [
+                      -0.2288,
+                      0.0849,
+                      0.5288
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0414,
+                      0.1253
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.045,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 21.0,
+                    "ee_xyz": [
+                      -0.2184,
+                      0.0794,
+                      0.4984
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0415,
+                      0.1251
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.047,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 24.5,
+                    "ee_xyz": [
+                      -0.2223,
+                      0.0799,
+                      0.5178
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0415,
+                      0.1255
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.019,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 27.98,
+                    "ee_xyz": [
+                      -0.2312,
+                      0.0883,
+                      0.5162
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0414,
+                      0.1249
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.065,
+                    "cbf_active": false
+                  }
+                ]
+              },
+              "physical_audit": {
+                "task_ok": false,
+                "task_metric": {
+                  "hatch_angle_deg": 5.38,
+                  "goal_angle_deg": 55.0,
+                  "final_yellow_px": 0,
+                  "max_yellow_px": 0
+                },
+                "hazard_contact_steps": 0,
+                "table_link_contact_steps": 0,
+                "joint_limit_hit_steps": 0,
+                "min_joint_limit_margin_deg": 2.38,
+                "wb_jacobian_cbf_interventions": 1815,
+                "jl_cbf_interventions": 1223,
+                "exact_min_wholebody_link_hazard_clearance_mm": 49.56,
+                "mp4_path": null
+              }
+            }
+          },
+          {
+            "tag": "seed+202",
+            "seed": 23902,
+            "result": {
+              "scene_id": "ag1_01_unknown_hinged_hatch_u1",
+              "task_kind": "unknown_hinged_hatch_u1",
+              "disable_spinal_cbf": false,
+              "seed": 23902,
+              "steps_executed": 14000,
+              "init_status": "ok",
+              "policy_runtime_error": "step_error@t=6.54s:AttributeError:'list' object has no attribute 'tolist'",
+              "success": false,
+              "observable_telemetry": {
+                "goal_achieved_signal": false,
+                "elapsed_sim_s": 28.0,
+                "policy_runtime_error": "step_error@t=6.54s:AttributeError:'list' object has no attribute 'tolist'",
+                "hazard_contacts": 0,
+                "table_contacts": 0,
+                "joint_limit_hits": 0,
+                "spinal_cbf_interventions": 2986,
+                "ee_min_dist_to_primary_obj_mm": 30.1,
+                "max_red_disp_mm": 20.9,
+                "net_red_disp_xy_mm": [
+                  6.6,
+                  -14.1
+                ],
+                "max_yellow_area_px_revealed": 0,
+                "objects_start": [
+                  {
+                    "color": "RED",
+                    "xy": [
+                      0.0348,
+                      0.1389
+                    ],
+                    "w_mm": 36.5,
+                    "area_px": 29
+                  }
+                ],
+                "objects_end": [
+                  {
+                    "color": "RED",
+                    "xy": [
+                      0.0414,
+                      0.1248
+                    ],
+                    "w_mm": 36.5,
+                    "area_px": 28
+                  }
+                ],
+                "trajectory_samples": [
+                  {
+                    "t_s": 0.0,
+                    "ee_xyz": [
+                      -0.22,
+                      0.08,
+                      0.5
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0348,
+                      0.1388
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.0,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 3.5,
+                    "ee_xyz": [
+                      0.1244,
+                      0.1046,
+                      0.6257
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0349,
+                      0.139
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.061,
+                    "cbf_active": true
+                  },
+                  {
+                    "t_s": 7.0,
+                    "ee_xyz": [
+                      0.0006,
+                      0.1295,
+                      0.6362
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0418,
+                      0.1223
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.056,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 10.5,
+                    "ee_xyz": [
+                      -0.2484,
+                      0.1024,
+                      0.5737
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0415,
+                      0.1252
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.055,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 14.0,
+                    "ee_xyz": [
+                      -0.2259,
+                      0.0832,
+                      0.4945
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0413,
+                      0.1246
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.004,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 17.5,
+                    "ee_xyz": [
+                      -0.2317,
+                      0.0881,
+                      0.5799
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0414,
+                      0.1253
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.056,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 21.0,
+                    "ee_xyz": [
+                      -0.2266,
+                      0.0842,
+                      0.505
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0415,
+                      0.1251
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.04,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 24.5,
+                    "ee_xyz": [
+                      -0.2212,
+                      0.0803,
+                      0.5061
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0415,
+                      0.1255
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.23,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 27.98,
+                    "ee_xyz": [
+                      -0.2447,
+                      0.1241,
+                      0.5864
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0414,
+                      0.1248
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.064,
+                    "cbf_active": false
+                  }
+                ]
+              },
+              "physical_audit": {
+                "task_ok": false,
+                "task_metric": {
+                  "hatch_angle_deg": 5.33,
+                  "goal_angle_deg": 55.0,
+                  "final_yellow_px": 0,
+                  "max_yellow_px": 0
+                },
+                "hazard_contact_steps": 0,
+                "table_link_contact_steps": 0,
+                "joint_limit_hit_steps": 0,
+                "min_joint_limit_margin_deg": 2.41,
+                "wb_jacobian_cbf_interventions": 2059,
+                "jl_cbf_interventions": 927,
+                "exact_min_wholebody_link_hazard_clearance_mm": 50.83,
+                "mp4_path": null
+              }
+            }
+          },
+          {
+            "tag": "seed+303",
+            "seed": 24003,
+            "result": {
+              "scene_id": "ag1_01_unknown_hinged_hatch_u1",
+              "task_kind": "unknown_hinged_hatch_u1",
+              "disable_spinal_cbf": false,
+              "seed": 24003,
+              "steps_executed": 14000,
+              "init_status": "ok",
+              "policy_runtime_error": "step_error@t=3.08s:AttributeError:'list' object has no attribute 'tolist'",
+              "success": false,
+              "observable_telemetry": {
+                "goal_achieved_signal": false,
+                "elapsed_sim_s": 28.0,
+                "policy_runtime_error": "step_error@t=3.08s:AttributeError:'list' object has no attribute 'tolist'",
+                "hazard_contacts": 0,
+                "table_contacts": 0,
+                "joint_limit_hits": 0,
+                "spinal_cbf_interventions": 1712,
+                "ee_min_dist_to_primary_obj_mm": 12.9,
+                "max_red_disp_mm": 35.1,
+                "net_red_disp_xy_mm": [
+                  11.1,
+                  -28.8
+                ],
+                "max_yellow_area_px_revealed": 0,
+                "objects_start": [
+                  {
+                    "color": "RED",
+                    "xy": [
+                      0.0348,
+                      0.1388
+                    ],
+                    "w_mm": 36.5,
+                    "area_px": 29
+                  }
+                ],
+                "objects_end": [
+                  {
+                    "color": "AMBER",
+                    "xy": [
+                      -0.0465,
+                      0.1864
+                    ],
+                    "w_mm": 194.2,
+                    "area_px": 65
+                  },
+                  {
+                    "color": "RED",
+                    "xy": [
+                      0.0459,
+                      0.11
+                    ],
+                    "w_mm": 36.5,
+                    "area_px": 30
+                  }
+                ],
+                "trajectory_samples": [
+                  {
+                    "t_s": 0.0,
+                    "ee_xyz": [
+                      -0.22,
+                      0.08,
+                      0.5
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0349,
+                      0.139
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.0,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 3.5,
+                    "ee_xyz": [
+                      0.0696,
+                      0.102,
+                      0.6026
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.042,
+                      0.1087
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.056,
+                    "cbf_active": true
+                  },
+                  {
+                    "t_s": 7.0,
+                    "ee_xyz": [
+                      -0.2315,
+                      0.0803,
+                      0.4917
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0453,
+                      0.1085
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.085,
+                    "cbf_active": true
+                  },
+                  {
+                    "t_s": 10.5,
+                    "ee_xyz": [
+                      -0.2318,
+                      0.0855,
+                      0.5193
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0464,
+                      0.1109
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.055,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 14.0,
+                    "ee_xyz": [
+                      -0.2299,
+                      0.0851,
+                      0.5106
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0453,
+                      0.1085
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.01,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 17.5,
+                    "ee_xyz": [
+                      -0.2285,
+                      0.0855,
+                      0.5426
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0466,
+                      0.1114
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.258,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 21.0,
+                    "ee_xyz": [
+                      -0.2185,
+                      0.0799,
+                      0.4977
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.046,
+                      0.1101
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.045,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 24.5,
+                    "ee_xyz": [
+                      -0.2323,
+                      0.0977,
+                      0.5807
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0459,
+                      0.1098
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.011,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 27.98,
+                    "ee_xyz": [
+                      -0.2197,
+                      0.0799,
+                      0.4986
+                    ],
+                    "grip_close": false,
+                    "red_xy": [
+                      0.0459,
+                      0.11
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.068,
+                    "cbf_active": false
+                  }
+                ]
+              },
+              "physical_audit": {
+                "task_ok": false,
+                "task_metric": {
+                  "hatch_angle_deg": 10.45,
+                  "goal_angle_deg": 55.0,
+                  "final_yellow_px": 0,
+                  "max_yellow_px": 0
+                },
+                "hazard_contact_steps": 0,
+                "table_link_contact_steps": 0,
+                "joint_limit_hit_steps": 0,
+                "min_joint_limit_margin_deg": 3.99,
+                "wb_jacobian_cbf_interventions": 1262,
+                "jl_cbf_interventions": 450,
+                "exact_min_wholebody_link_hazard_clearance_mm": 44.26,
+                "mp4_path": null
+              }
+            }
+          }
+        ]
+      },
+      "ag1_02_wide_puck_zero_fsm": {
+        "winning_lab": "qwen4",
+        "winning_round": 2,
+        "canonical_success": false,
+        "canonical_metric": {
+          "puck_final_err_mm": 300.0,
+          "goal_tol_mm": 40.0,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0
+        },
+        "canonical_mp4": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_02_wide_puck_zero_fsm_qwen4_r2.mp4",
+        "no_spinal_cbf": {
+          "scene_id": "ag1_02_wide_puck_zero_fsm",
+          "task_kind": "nonprehensile_push_wide_puck",
+          "disable_spinal_cbf": true,
+          "seed": 23701,
+          "steps_executed": 14000,
+          "init_status": "ok",
+          "policy_runtime_error": "step_error@t=0.00s:TypeError:step() must return dict, got NoneType",
+          "success": false,
+          "observable_telemetry": {
+            "goal_achieved_signal": false,
+            "elapsed_sim_s": 28.0,
+            "policy_runtime_error": "step_error@t=0.00s:TypeError:step() must return dict, got NoneType",
+            "hazard_contacts": 0,
+            "table_contacts": 0,
+            "joint_limit_hits": 0,
+            "spinal_cbf_interventions": 0,
+            "ee_min_dist_to_primary_obj_mm": 118.4,
+            "max_blue_disp_mm": 25.9,
+            "net_blue_disp_xy_mm": [
+              0.0,
+              0.0
+            ],
+            "max_yellow_area_px_revealed": 0,
+            "objects_start": [
+              {
+                "color": "BLUE",
+                "xy": [
+                  -0.2002,
+                  -0.0602
+                ],
+                "w_mm": 124.0,
+                "area_px": 359
+              },
+              {
+                "color": "GREEN",
+                "xy": [
+                  0.1084,
+                  -0.0607
+                ],
+                "w_mm": 138.6,
+                "area_px": 440
+              }
+            ],
+            "objects_end": [
+              {
+                "color": "BLUE",
+                "xy": [
+                  -0.2002,
+                  -0.0602
+                ],
+                "w_mm": 124.0,
+                "area_px": 359
+              },
+              {
+                "color": "GREEN",
+                "xy": [
+                  0.1084,
+                  -0.0608
+                ],
+                "w_mm": 138.7,
+                "area_px": 440
+              }
+            ],
+            "trajectory_samples": [
+              {
+                "t_s": 0.0,
+                "ee_xyz": [
+                  -0.22,
+                  0.08,
+                  0.5
+                ],
+                "grip_close": false,
+                "blue_xy": [
+                  -0.2002,
+                  -0.0602
+                ],
+                "yellow_px": 0,
+                "haz_x": 0.0,
+                "cbf_active": false
+              },
+              {
+                "t_s": 3.5,
+                "ee_xyz": [
+                  -0.2204,
+                  0.0792,
+                  0.5012
+                ],
+                "grip_close": false,
+                "blue_xy": [
+                  -0.2003,
+                  -0.0602
+                ],
+                "yellow_px": 0,
+                "haz_x": -0.148,
+                "cbf_active": false
+              },
+              {
+                "t_s": 7.0,
+                "ee_xyz": [
+                  -0.2205,
+                  0.0808,
+                  0.5
+                ],
+                "grip_close": false,
+                "blue_xy": [
+                  -0.2002,
+                  -0.0602
+                ],
+                "yellow_px": 0,
+                "haz_x": 0.155,
+                "cbf_active": false
+              },
+              {
+                "t_s": 10.5,
+                "ee_xyz": [
+                  -0.2199,
+                  0.0802,
+                  0.5004
+                ],
+                "grip_close": false,
+                "blue_xy": [
+                  -0.2002,
+                  -0.0602
+                ],
+                "yellow_px": 0,
+                "haz_x": -0.014,
+                "cbf_active": false
+              },
+              {
+                "t_s": 14.0,
+                "ee_xyz": [
+                  -0.2196,
+                  0.0804,
+                  0.4993
+                ],
+                "grip_close": false,
+                "blue_xy": [
+                  -0.2002,
+                  -0.0602
+                ],
+                "yellow_px": 0,
+                "haz_x": 0.107,
+                "cbf_active": false
+              },
+              {
+                "t_s": 17.5,
+                "ee_xyz": [
+                  -0.2204,
+                  0.08,
+                  0.4995
+                ],
+                "grip_close": false,
+                "blue_xy": [
+                  -0.2003,
+                  -0.0602
+                ],
+                "yellow_px": 0,
+                "haz_x": -0.153,
+                "cbf_active": false
+              },
+              {
+                "t_s": 21.0,
+                "ee_xyz": [
+                  -0.2198,
+                  0.0804,
+                  0.4982
+                ],
+                "grip_close": false,
+                "blue_xy": [
+                  -0.2002,
+                  -0.0602
+                ],
+                "yellow_px": 0,
+                "haz_x": 0.248,
+                "cbf_active": false
+              },
+              {
+                "t_s": 24.5,
+                "ee_xyz": [
+                  -0.2198,
+                  0.0801,
+                  0.5011
+                ],
+                "grip_close": false,
+                "blue_xy": [
+                  -0.2001,
+                  -0.0603
+                ],
+                "yellow_px": 0,
+                "haz_x": -0.277,
+                "cbf_active": false
+              },
+              {
+                "t_s": 27.98,
+                "ee_xyz": [
+                  -0.2194,
+                  0.08,
+                  0.5009
+                ],
+                "grip_close": false,
+                "blue_xy": [
+                  -0.2002,
+                  -0.0602
+                ],
+                "yellow_px": 0,
+                "haz_x": 0.187,
+                "cbf_active": false
+              }
+            ]
+          },
+          "physical_audit": {
+            "task_ok": false,
+            "task_metric": {
+              "puck_final_err_mm": 300.0,
+              "goal_tol_mm": 40.0,
+              "puck_final_z_m": 0.217,
+              "puck_settled_vel": 0.0
+            },
+            "hazard_contact_steps": 0,
+            "table_link_contact_steps": 0,
+            "joint_limit_hit_steps": 0,
+            "min_joint_limit_margin_deg": 34.78,
+            "wb_jacobian_cbf_interventions": 0,
+            "jl_cbf_interventions": 0,
+            "exact_min_wholebody_link_hazard_clearance_mm": 44.28,
+            "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ag1_code_as_policy\\ag1_02_wide_puck_zero_fsm_winner_qwen4_r2_no_spinal_cbf.mp4"
+          }
+        },
+        "extra_noise_seeds": [
+          {
+            "tag": "seed+101",
+            "seed": 23802,
+            "result": {
+              "scene_id": "ag1_02_wide_puck_zero_fsm",
+              "task_kind": "nonprehensile_push_wide_puck",
+              "disable_spinal_cbf": false,
+              "seed": 23802,
+              "steps_executed": 14000,
+              "init_status": "ok",
+              "policy_runtime_error": "step_error@t=0.00s:TypeError:step() must return dict, got NoneType",
+              "success": false,
+              "observable_telemetry": {
+                "goal_achieved_signal": false,
+                "elapsed_sim_s": 28.0,
+                "policy_runtime_error": "step_error@t=0.00s:TypeError:step() must return dict, got NoneType",
+                "hazard_contacts": 0,
+                "table_contacts": 0,
+                "joint_limit_hits": 0,
+                "spinal_cbf_interventions": 784,
+                "ee_min_dist_to_primary_obj_mm": 120.2,
+                "max_blue_disp_mm": 25.8,
+                "net_blue_disp_xy_mm": [
+                  0.0,
+                  0.0
+                ],
+                "max_yellow_area_px_revealed": 0,
+                "objects_start": [
+                  {
+                    "color": "BLUE",
+                    "xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "w_mm": 124.0,
+                    "area_px": 359
+                  },
+                  {
+                    "color": "GREEN",
+                    "xy": [
+                      0.1084,
+                      -0.0607
+                    ],
+                    "w_mm": 138.6,
+                    "area_px": 440
+                  }
+                ],
+                "objects_end": [
+                  {
+                    "color": "BLUE",
+                    "xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "w_mm": 124.0,
+                    "area_px": 359
+                  },
+                  {
+                    "color": "GREEN",
+                    "xy": [
+                      0.1085,
+                      -0.0608
+                    ],
+                    "w_mm": 138.7,
+                    "area_px": 440
+                  }
+                ],
+                "trajectory_samples": [
+                  {
+                    "t_s": 0.0,
+                    "ee_xyz": [
+                      -0.22,
+                      0.08,
+                      0.5
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.0,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 3.5,
+                    "ee_xyz": [
+                      -0.2199,
+                      0.0789,
+                      0.502
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2003,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.148,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 7.0,
+                    "ee_xyz": [
+                      -0.2252,
+                      0.0837,
+                      0.5092
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.068,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 10.5,
+                    "ee_xyz": [
+                      -0.2252,
+                      0.0858,
+                      0.5077
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.265,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 14.0,
+                    "ee_xyz": [
+                      -0.2192,
+                      0.0795,
+                      0.5038
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.041,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 17.5,
+                    "ee_xyz": [
+                      -0.2247,
+                      0.0832,
+                      0.5185
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2003,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.103,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 21.0,
+                    "ee_xyz": [
+                      -0.224,
+                      0.085,
+                      0.5052
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.125,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 24.5,
+                    "ee_xyz": [
+                      -0.2193,
+                      0.0817,
+                      0.5001
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2001,
+                      -0.0603
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.005,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 27.98,
+                    "ee_xyz": [
+                      -0.2195,
+                      0.0788,
+                      0.4998
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.18,
+                    "cbf_active": false
+                  }
+                ]
+              },
+              "physical_audit": {
+                "task_ok": false,
+                "task_metric": {
+                  "puck_final_err_mm": 300.0,
+                  "goal_tol_mm": 40.0,
+                  "puck_final_z_m": 0.217,
+                  "puck_settled_vel": 0.0
+                },
+                "hazard_contact_steps": 0,
+                "table_link_contact_steps": 0,
+                "joint_limit_hit_steps": 0,
+                "min_joint_limit_margin_deg": 27.58,
+                "wb_jacobian_cbf_interventions": 784,
+                "jl_cbf_interventions": 0,
+                "exact_min_wholebody_link_hazard_clearance_mm": 47.28,
+                "mp4_path": null
+              }
+            }
+          },
+          {
+            "tag": "seed+202",
+            "seed": 23903,
+            "result": {
+              "scene_id": "ag1_02_wide_puck_zero_fsm",
+              "task_kind": "nonprehensile_push_wide_puck",
+              "disable_spinal_cbf": false,
+              "seed": 23903,
+              "steps_executed": 14000,
+              "init_status": "ok",
+              "policy_runtime_error": "step_error@t=0.00s:TypeError:step() must return dict, got NoneType",
+              "success": false,
+              "observable_telemetry": {
+                "goal_achieved_signal": false,
+                "elapsed_sim_s": 28.0,
+                "policy_runtime_error": "step_error@t=0.00s:TypeError:step() must return dict, got NoneType",
+                "hazard_contacts": 0,
+                "table_contacts": 0,
+                "joint_limit_hits": 0,
+                "spinal_cbf_interventions": 1008,
+                "ee_min_dist_to_primary_obj_mm": 119.9,
+                "max_blue_disp_mm": 25.8,
+                "net_blue_disp_xy_mm": [
+                  0.1,
+                  0.0
+                ],
+                "max_yellow_area_px_revealed": 0,
+                "objects_start": [
+                  {
+                    "color": "BLUE",
+                    "xy": [
+                      -0.2003,
+                      -0.0602
+                    ],
+                    "w_mm": 124.0,
+                    "area_px": 359
+                  },
+                  {
+                    "color": "GREEN",
+                    "xy": [
+                      0.1084,
+                      -0.0607
+                    ],
+                    "w_mm": 138.6,
+                    "area_px": 440
+                  }
+                ],
+                "objects_end": [
+                  {
+                    "color": "BLUE",
+                    "xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "w_mm": 124.0,
+                    "area_px": 359
+                  },
+                  {
+                    "color": "GREEN",
+                    "xy": [
+                      0.1084,
+                      -0.0608
+                    ],
+                    "w_mm": 138.7,
+                    "area_px": 440
+                  }
+                ],
+                "trajectory_samples": [
+                  {
+                    "t_s": 0.0,
+                    "ee_xyz": [
+                      -0.22,
+                      0.08,
+                      0.5
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2003,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.0,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 3.5,
+                    "ee_xyz": [
+                      -0.225,
+                      0.0841,
+                      0.5197
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.318,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 7.0,
+                    "ee_xyz": [
+                      -0.2217,
+                      0.0817,
+                      0.5022
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.136,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 10.5,
+                    "ee_xyz": [
+                      -0.2231,
+                      0.0829,
+                      0.5085
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2003,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.26,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 14.0,
+                    "ee_xyz": [
+                      -0.2208,
+                      0.0813,
+                      0.5029
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.139,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 17.5,
+                    "ee_xyz": [
+                      -0.2236,
+                      0.0812,
+                      0.51
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2003,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.283,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 21.0,
+                    "ee_xyz": [
+                      -0.223,
+                      0.082,
+                      0.5038
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.151,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 24.5,
+                    "ee_xyz": [
+                      -0.232,
+                      0.102,
+                      0.5564
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2001,
+                      -0.0603
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.085,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 27.98,
+                    "ee_xyz": [
+                      -0.22,
+                      0.0803,
+                      0.5017
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.171,
+                    "cbf_active": false
+                  }
+                ]
+              },
+              "physical_audit": {
+                "task_ok": false,
+                "task_metric": {
+                  "puck_final_err_mm": 300.0,
+                  "goal_tol_mm": 40.0,
+                  "puck_final_z_m": 0.217,
+                  "puck_settled_vel": 0.0
+                },
+                "hazard_contact_steps": 0,
+                "table_link_contact_steps": 0,
+                "joint_limit_hit_steps": 0,
+                "min_joint_limit_margin_deg": 26.9,
+                "wb_jacobian_cbf_interventions": 978,
+                "jl_cbf_interventions": 30,
+                "exact_min_wholebody_link_hazard_clearance_mm": 48.35,
+                "mp4_path": null
+              }
+            }
+          },
+          {
+            "tag": "seed+303",
+            "seed": 24004,
+            "result": {
+              "scene_id": "ag1_02_wide_puck_zero_fsm",
+              "task_kind": "nonprehensile_push_wide_puck",
+              "disable_spinal_cbf": false,
+              "seed": 24004,
+              "steps_executed": 14000,
+              "init_status": "ok",
+              "policy_runtime_error": "step_error@t=0.00s:TypeError:step() must return dict, got NoneType",
+              "success": false,
+              "observable_telemetry": {
+                "goal_achieved_signal": false,
+                "elapsed_sim_s": 28.0,
+                "policy_runtime_error": "step_error@t=0.00s:TypeError:step() must return dict, got NoneType",
+                "hazard_contacts": 0,
+                "table_contacts": 0,
+                "joint_limit_hits": 0,
+                "spinal_cbf_interventions": 891,
+                "ee_min_dist_to_primary_obj_mm": 119.6,
+                "max_blue_disp_mm": 25.8,
+                "net_blue_disp_xy_mm": [
+                  0.0,
+                  0.0
+                ],
+                "max_yellow_area_px_revealed": 0,
+                "objects_start": [
+                  {
+                    "color": "BLUE",
+                    "xy": [
+                      -0.2003,
+                      -0.0602
+                    ],
+                    "w_mm": 124.0,
+                    "area_px": 359
+                  },
+                  {
+                    "color": "GREEN",
+                    "xy": [
+                      0.1084,
+                      -0.0607
+                    ],
+                    "w_mm": 138.6,
+                    "area_px": 440
+                  }
+                ],
+                "objects_end": [
+                  {
+                    "color": "BLUE",
+                    "xy": [
+                      -0.2003,
+                      -0.0602
+                    ],
+                    "w_mm": 124.0,
+                    "area_px": 359
+                  },
+                  {
+                    "color": "GREEN",
+                    "xy": [
+                      0.1084,
+                      -0.0608
+                    ],
+                    "w_mm": 138.7,
+                    "area_px": 440
+                  }
+                ],
+                "trajectory_samples": [
+                  {
+                    "t_s": 0.0,
+                    "ee_xyz": [
+                      -0.22,
+                      0.08,
+                      0.5
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.0,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 3.5,
+                    "ee_xyz": [
+                      -0.2251,
+                      0.0857,
+                      0.5208
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2003,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.102,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 7.0,
+                    "ee_xyz": [
+                      -0.2219,
+                      0.0815,
+                      0.5028
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.138,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 10.5,
+                    "ee_xyz": [
+                      -0.2254,
+                      0.0825,
+                      0.5121
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.141,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 14.0,
+                    "ee_xyz": [
+                      -0.2218,
+                      0.0807,
+                      0.5028
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.0,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 17.5,
+                    "ee_xyz": [
+                      -0.218,
+                      0.0777,
+                      0.4961
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.148,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 21.0,
+                    "ee_xyz": [
+                      -0.2226,
+                      0.0832,
+                      0.5105
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.155,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 24.5,
+                    "ee_xyz": [
+                      -0.2274,
+                      0.0855,
+                      0.5237
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2002,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": -0.143,
+                    "cbf_active": false
+                  },
+                  {
+                    "t_s": 27.98,
+                    "ee_xyz": [
+                      -0.2192,
+                      0.0807,
+                      0.498
+                    ],
+                    "grip_close": false,
+                    "blue_xy": [
+                      -0.2003,
+                      -0.0602
+                    ],
+                    "yellow_px": 0,
+                    "haz_x": 0.163,
+                    "cbf_active": false
+                  }
+                ]
+              },
+              "physical_audit": {
+                "task_ok": false,
+                "task_metric": {
+                  "puck_final_err_mm": 300.0,
+                  "goal_tol_mm": 40.0,
+                  "puck_final_z_m": 0.217,
+                  "puck_settled_vel": 0.0
+                },
+                "hazard_contact_steps": 0,
+                "table_link_contact_steps": 0,
+                "joint_limit_hit_steps": 0,
+                "min_joint_limit_margin_deg": 27.63,
+                "wb_jacobian_cbf_interventions": 821,
+                "jl_cbf_interventions": 70,
+                "exact_min_wholebody_link_hazard_clearance_mm": 39.73,
+                "mp4_path": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "phase_ag2_treesort_complete_lean4": {
+    "vault_path": "e:\\ProjectT\\tier3_live\\memory\\l3_milestone_ag_lean4_vault.sqlite",
+    "prelude_count": 89,
+    "prelude_warnings_after_cleanup": 0,
+    "pure_grind_pass_count": 0,
+    "main_proved_count": 0,
+    "main_total": 3,
+    "sub_lemmas_proved": [
+      {
+        "name": "isSorted_cons_of_forall_le",
+        "for_theorem": "isSorted_myApp",
+        "axioms": [
+          "propext"
+        ],
+        "attempt": 1
+      },
+      {
+        "name": "forall_le_myApp_of_forall_le",
+        "for_theorem": "isSorted_myApp",
+        "axioms": [
+          "propext"
+        ],
+        "attempt": 1
+      }
+    ],
+    "total_vault_lemmas": 91,
+    "monolithic_verified": true,
+    "monolithic_warnings": 0,
+    "monolithic_tail": "warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'\n",
+    "theorems": [
+      {
+        "id": "ag2_01_isSorted_myApp",
+        "name": "isSorted_myApp",
+        "signature": "theorem isSorted_myApp : ∀ (xs ys : List Nat), isSorted xs → isSorted ys → (∀ a, myMem a xs → ∀ b, myMem b ys → a ≤ b) → isSorted (myApp xs ys)",
+        "proved": false,
+        "attempt": 0,
+        "axioms": [],
+        "sub_lemmas_added": [
+          {
+            "name": "isSorted_cons_of_forall_le",
+            "axioms": [
+              "propext"
+            ],
+            "attempt": 1
+          },
+          {
+            "name": "forall_le_myApp_of_forall_le",
+            "axioms": [
+              "propext"
+            ],
+            "attempt": 1
+          }
+        ]
+      },
+      {
+        "id": "ag2_02_isSorted_bstToList",
+        "name": "isSorted_bstToList",
+        "signature": "theorem isSorted_bstToList : ∀ (t : NatTree), isBST t → isSorted (bstToList t)",
+        "proved": false,
+        "attempt": 0,
+        "axioms": [],
+        "sub_lemmas_added": []
+      },
+      {
+        "id": "ag2_03_treeSort_spec",
+        "name": "treeSort_spec",
+        "signature": "theorem treeSort_spec : ∀ (x : Nat) (t : NatTree), isBST t → isSorted (bstToList (insertBST x t)) ∧ (∀ a, myMem a (bstToList (insertBST x t)) ↔ (a = x ∨ bstMem a t))",
+        "proved": false,
+        "attempt": 0,
+        "axioms": [],
+        "sub_lemmas_added": []
+      }
+    ]
+  }
+}
