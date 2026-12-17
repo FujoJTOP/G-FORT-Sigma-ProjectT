@@ -1,0 +1,892 @@
+{
+  "milestone": "AF1-Patch (Targeted CPU-Only Active-Probe Specificity & Wide-Puck Push Fix)",
+  "base_report_source": "e:\\ProjectT\\tier3_live\\results\\tier3_milestone_af_gate12_drawer_push_treesort_lowram_report.json",
+  "parent_torch_imported": false,
+  "elapsed_sec": 678.99,
+  "jacobian_7pt_audit": {
+    "n_points": 7,
+    "max_abs_err_vs_mj_jac": 3.12e-05,
+    "per_point_max_err": {
+      "pt0_g_lf": 3.12e-05,
+      "pt1_link_ee": 2.93e-05,
+      "pt2_link_wrist": 2.71e-05,
+      "pt3_link_forearm": 2.3e-05,
+      "pt4_link_forearm": 1.89e-05,
+      "pt5_link_forearm": 1.55e-05,
+      "pt6_link_upper_arm": 7.7e-06
+    },
+    "verified": true
+  },
+  "persisted_vlm_plans": {
+    "af1_01_articulated_drawer_active_probe": {
+      "skill": "articulated_drawer_pull",
+      "object_id": 2,
+      "target_id": null
+    },
+    "af1_02_nonprehensile_wide_puck_push_probe": {
+      "skill": "nonprehensile_push_wide_puck",
+      "object_id": 1,
+      "target_id": 2
+    }
+  },
+  "pre_scans": {
+    "af1_01_articulated_drawer_active_probe": {
+      "blobs": [
+        {
+          "color": "AMBER",
+          "px_uv": [
+            168.5,
+            117.1
+          ],
+          "est_xy": [
+            -0.0221,
+            0.1733
+          ],
+          "est_w_mm": 250.1,
+          "est_h_mm": 206.0,
+          "area_px": 5815,
+          "id": 1
+        },
+        {
+          "color": "RED",
+          "px_uv": [
+            169.2,
+            168.8
+          ],
+          "est_xy": [
+            -0.0203,
+            0.0214
+          ],
+          "est_w_mm": 116.3,
+          "est_h_mm": 23.8,
+          "area_px": 285,
+          "id": 2
+        }
+      ],
+      "top_clipped_255_pct": 0.0,
+      "som_png": "e:\\ProjectT\\tier3_live\\scenes_af1_patch\\af1_01_articulated_drawer_active_probe_som.png"
+    },
+    "af1_02_nonprehensile_wide_puck_push_probe": {
+      "blobs": [
+        {
+          "color": "BLUE",
+          "px_uv": [
+            112.5,
+            195.5
+          ],
+          "est_xy": [
+            -0.1935,
+            -0.0594
+          ],
+          "est_w_mm": 121.8,
+          "est_h_mm": 121.8,
+          "area_px": 1599,
+          "id": 1
+        },
+        {
+          "color": "GREEN",
+          "px_uv": [
+            211.4,
+            195.0
+          ],
+          "est_xy": [
+            0.109,
+            -0.0585
+          ],
+          "est_w_mm": 138.6,
+          "est_h_mm": 138.6,
+          "area_px": 1987,
+          "id": 2
+        }
+      ],
+      "top_clipped_255_pct": 0.0,
+      "som_png": "e:\\ProjectT\\tier3_live\\scenes_af1_patch\\af1_02_nonprehensile_wide_puck_push_probe_som.png"
+    }
+  },
+  "ablation_pass_counts": {
+    "top_grasp_only": 0,
+    "no_cbf": 0,
+    "full_no_probe": 0,
+    "full": 2
+  },
+  "counterfactual_specificity": {
+    "passed_count": 2,
+    "total": 2,
+    "per_scene": {
+      "af1_01_articulated_drawer_active_probe": {
+        "heavy_regime": "HIGH_STICTION_DRAWER",
+        "heavy_gain": 2.05,
+        "heavy_probe_contacts": 280,
+        "heavy_probe_gt_disp_mm": 7.13,
+        "heavy_probe_vis_disp_mm": 5.91,
+        "cf_regime": "LOW_FRICTION_DRAWER",
+        "cf_gain": 1.1,
+        "cf_probe_contacts": 280,
+        "cf_probe_gt_disp_mm": 15.52,
+        "cf_probe_vis_disp_mm": 17.7,
+        "cf_task_success": true,
+        "specificity_passed": true
+      },
+      "af1_02_nonprehensile_wide_puck_push_probe": {
+        "heavy_regime": "HIGH_FRICTION_HEAVY_PUCK",
+        "heavy_gain": 2.2,
+        "heavy_probe_contacts": 242,
+        "heavy_probe_gt_disp_mm": 14.26,
+        "heavy_probe_vis_disp_mm": 20.89,
+        "cf_regime": "SMOOTH_SLIDING_PUCK",
+        "cf_gain": 1.05,
+        "cf_probe_contacts": 222,
+        "cf_probe_gt_disp_mm": 33.91,
+        "cf_probe_vis_disp_mm": 38.29,
+        "cf_task_success": true,
+        "specificity_passed": true
+      }
+    }
+  },
+  "multiseed_full_summary": {
+    "canonical_pass": "2/2",
+    "extra_noise_seeds_pass": "3/6",
+    "combined_8_pass": "5/8",
+    "all_12_cbf_zero_hazard_contacts": "12/12",
+    "all_12_cbf_zero_joint_limit_hits": "12/12",
+    "all_12_cbf_zero_table_contacts": "12/12"
+  },
+  "episodes": {
+    "af1_01_articulated_drawer_active_probe::top_grasp_only": {
+      "scene_id": "af1_01_articulated_drawer_active_probe",
+      "task_kind": "articulated_drawer_pull",
+      "mode": "top_grasp_only",
+      "steps_executed": 7167,
+      "task_ok": false,
+      "task_metric": {
+        "drawer_open_mm": 17.76,
+        "goal_open_mm": 120.0
+      },
+      "active_probe_audit": {
+        "probe_executed": false,
+        "probe_physical_contact_steps": 0,
+        "probe_pre_gt_mm": 0.0,
+        "probe_post_gt_mm": 0.0,
+        "probe_gt_disp_mm": 0.0,
+        "probe_disp_mm": 0.0,
+        "probe_mean_q_lag_deg": 0.0,
+        "inferred_resistance_regime": "UNPROBED",
+        "adapted_gain_scale": 1.0
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 20.59,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 950,
+      "exact_min_wholebody_link_hazard_clearance_mm": 86.9,
+      "peak_ou_stochastic_disturbance_N": 1.488,
+      "backlash_deadband_zero_by_ch": [
+        467,
+        247,
+        691,
+        455,
+        508
+      ],
+      "td_confirmed_rate_pct": 98.33,
+      "vis_haz_in_fov_full_traj_rmse_mm": 6.7,
+      "vis_haz_max_valid_err_mm": 36.03,
+      "static_fallback_frames": 0,
+      "mp4_path": null,
+      "success": false,
+      "run_tag": "top_grasp_only",
+      "seed": 22600
+    },
+    "af1_01_articulated_drawer_active_probe::no_cbf": {
+      "scene_id": "af1_01_articulated_drawer_active_probe",
+      "task_kind": "articulated_drawer_pull",
+      "mode": "no_cbf",
+      "steps_executed": 11669,
+      "task_ok": true,
+      "task_metric": {
+        "drawer_open_mm": 150.1,
+        "goal_open_mm": 120.0
+      },
+      "active_probe_audit": {
+        "probe_executed": false,
+        "probe_physical_contact_steps": 0,
+        "probe_pre_gt_mm": 0.0,
+        "probe_post_gt_mm": 0.0,
+        "probe_gt_disp_mm": 0.0,
+        "probe_disp_mm": 0.0,
+        "probe_mean_q_lag_deg": 0.0,
+        "inferred_resistance_regime": "UNPROBED",
+        "adapted_gain_scale": 1.0
+      },
+      "hazard_contact_steps": 1512,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 16.05,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 0,
+      "exact_min_wholebody_link_hazard_clearance_mm": -9.83,
+      "peak_ou_stochastic_disturbance_N": 1.488,
+      "backlash_deadband_zero_by_ch": [
+        423,
+        583,
+        1033,
+        999,
+        2052
+      ],
+      "td_confirmed_rate_pct": 98.71,
+      "vis_haz_in_fov_full_traj_rmse_mm": 6.71,
+      "vis_haz_max_valid_err_mm": 27.59,
+      "static_fallback_frames": 0,
+      "mp4_path": null,
+      "success": false,
+      "run_tag": "no_cbf",
+      "seed": 22600
+    },
+    "af1_01_articulated_drawer_active_probe::full_no_probe": {
+      "scene_id": "af1_01_articulated_drawer_active_probe",
+      "task_kind": "articulated_drawer_pull",
+      "mode": "full_no_probe",
+      "steps_executed": 40000,
+      "task_ok": false,
+      "task_metric": {
+        "drawer_open_mm": 116.12,
+        "goal_open_mm": 120.0
+      },
+      "active_probe_audit": {
+        "probe_executed": false,
+        "probe_physical_contact_steps": 0,
+        "probe_pre_gt_mm": 0.0,
+        "probe_post_gt_mm": 0.0,
+        "probe_gt_disp_mm": 0.0,
+        "probe_disp_mm": 0.0,
+        "probe_mean_q_lag_deg": 0.0,
+        "inferred_resistance_regime": "UNPROBED",
+        "adapted_gain_scale": 0.58
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 20.37,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 7406,
+      "exact_min_wholebody_link_hazard_clearance_mm": 74.41,
+      "peak_ou_stochastic_disturbance_N": 1.488,
+      "backlash_deadband_zero_by_ch": [
+        2002,
+        1747,
+        4531,
+        2134,
+        2399
+      ],
+      "td_confirmed_rate_pct": 99.3,
+      "vis_haz_in_fov_full_traj_rmse_mm": 5.32,
+      "vis_haz_max_valid_err_mm": 36.18,
+      "static_fallback_frames": 0,
+      "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_af1_patch\\af1_01_articulated_drawer_active_probe_full_no_probe.mp4",
+      "success": false,
+      "run_tag": "full_no_probe",
+      "seed": 22600
+    },
+    "af1_01_articulated_drawer_active_probe::full": {
+      "scene_id": "af1_01_articulated_drawer_active_probe",
+      "task_kind": "articulated_drawer_pull",
+      "mode": "full",
+      "steps_executed": 21169,
+      "task_ok": true,
+      "task_metric": {
+        "drawer_open_mm": 139.53,
+        "goal_open_mm": 120.0
+      },
+      "active_probe_audit": {
+        "probe_executed": true,
+        "probe_physical_contact_steps": 280,
+        "probe_pre_gt_mm": 23.21,
+        "probe_post_gt_mm": 30.34,
+        "probe_gt_disp_mm": 7.13,
+        "probe_disp_mm": 5.91,
+        "probe_mean_q_lag_deg": 5.56,
+        "inferred_resistance_regime": "HIGH_STICTION_DRAWER",
+        "adapted_gain_scale": 2.05
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 17.15,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 3676,
+      "exact_min_wholebody_link_hazard_clearance_mm": 12.09,
+      "peak_ou_stochastic_disturbance_N": 1.488,
+      "backlash_deadband_zero_by_ch": [
+        1309,
+        503,
+        2203,
+        1362,
+        1570
+      ],
+      "td_confirmed_rate_pct": 98.3,
+      "vis_haz_in_fov_full_traj_rmse_mm": 6.33,
+      "vis_haz_max_valid_err_mm": 42.84,
+      "static_fallback_frames": 0,
+      "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_af1_patch\\af1_01_articulated_drawer_active_probe_full.mp4",
+      "success": true,
+      "run_tag": "full",
+      "seed": 22600
+    },
+    "af1_01_articulated_drawer_active_probe::cf_low_friction": {
+      "scene_id": "af1_01_articulated_drawer_active_probe",
+      "task_kind": "articulated_drawer_pull",
+      "mode": "full",
+      "steps_executed": 10697,
+      "task_ok": true,
+      "task_metric": {
+        "drawer_open_mm": 145.01,
+        "goal_open_mm": 120.0
+      },
+      "active_probe_audit": {
+        "probe_executed": true,
+        "probe_physical_contact_steps": 280,
+        "probe_pre_gt_mm": 57.93,
+        "probe_post_gt_mm": 73.45,
+        "probe_gt_disp_mm": 15.52,
+        "probe_disp_mm": 17.7,
+        "probe_mean_q_lag_deg": 5.59,
+        "inferred_resistance_regime": "LOW_FRICTION_DRAWER",
+        "adapted_gain_scale": 1.1
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 21.72,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 1938,
+      "exact_min_wholebody_link_hazard_clearance_mm": 79.35,
+      "peak_ou_stochastic_disturbance_N": 1.488,
+      "backlash_deadband_zero_by_ch": [
+        600,
+        346,
+        1085,
+        859,
+        833
+      ],
+      "td_confirmed_rate_pct": 98.79,
+      "vis_haz_in_fov_full_traj_rmse_mm": 6.17,
+      "vis_haz_max_valid_err_mm": 28.44,
+      "static_fallback_frames": 0,
+      "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_af1_patch\\af1_01_articulated_drawer_active_probe_cf_low_friction.mp4",
+      "success": true,
+      "run_tag": "cf_low_friction",
+      "seed": 22600
+    },
+    "af1_01_articulated_drawer_active_probe::full_seed+101": {
+      "scene_id": "af1_01_articulated_drawer_active_probe",
+      "task_kind": "articulated_drawer_pull",
+      "mode": "full",
+      "steps_executed": 31972,
+      "task_ok": true,
+      "task_metric": {
+        "drawer_open_mm": 145.08,
+        "goal_open_mm": 120.0
+      },
+      "active_probe_audit": {
+        "probe_executed": true,
+        "probe_physical_contact_steps": 280,
+        "probe_pre_gt_mm": 2.38,
+        "probe_post_gt_mm": 4.06,
+        "probe_gt_disp_mm": 1.68,
+        "probe_disp_mm": 0.52,
+        "probe_mean_q_lag_deg": 3.73,
+        "inferred_resistance_regime": "HIGH_STICTION_DRAWER",
+        "adapted_gain_scale": 2.05
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 21.04,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 5684,
+      "exact_min_wholebody_link_hazard_clearance_mm": 5.72,
+      "peak_ou_stochastic_disturbance_N": 1.209,
+      "backlash_deadband_zero_by_ch": [
+        1641,
+        990,
+        3756,
+        1849,
+        1831
+      ],
+      "td_confirmed_rate_pct": 99.06,
+      "vis_haz_in_fov_full_traj_rmse_mm": 5.84,
+      "vis_haz_max_valid_err_mm": 36.38,
+      "static_fallback_frames": 0,
+      "mp4_path": null,
+      "success": false,
+      "run_tag": "full_seed+101",
+      "seed": 22701
+    },
+    "af1_01_articulated_drawer_active_probe::full_seed+202": {
+      "scene_id": "af1_01_articulated_drawer_active_probe",
+      "task_kind": "articulated_drawer_pull",
+      "mode": "full",
+      "steps_executed": 40000,
+      "task_ok": false,
+      "task_metric": {
+        "drawer_open_mm": 118.56,
+        "goal_open_mm": 120.0
+      },
+      "active_probe_audit": {
+        "probe_executed": true,
+        "probe_physical_contact_steps": 280,
+        "probe_pre_gt_mm": 15.34,
+        "probe_post_gt_mm": 18.5,
+        "probe_gt_disp_mm": 3.16,
+        "probe_disp_mm": 0.69,
+        "probe_mean_q_lag_deg": 6.3,
+        "inferred_resistance_regime": "HIGH_STICTION_DRAWER",
+        "adapted_gain_scale": 2.05
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 21.49,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 7480,
+      "exact_min_wholebody_link_hazard_clearance_mm": 76.08,
+      "peak_ou_stochastic_disturbance_N": 1.302,
+      "backlash_deadband_zero_by_ch": [
+        1820,
+        1848,
+        4344,
+        3471,
+        2579
+      ],
+      "td_confirmed_rate_pct": 99.55,
+      "vis_haz_in_fov_full_traj_rmse_mm": 5.26,
+      "vis_haz_max_valid_err_mm": 36.38,
+      "static_fallback_frames": 0,
+      "mp4_path": null,
+      "success": false,
+      "run_tag": "full_seed+202",
+      "seed": 22802
+    },
+    "af1_01_articulated_drawer_active_probe::full_seed+303": {
+      "scene_id": "af1_01_articulated_drawer_active_probe",
+      "task_kind": "articulated_drawer_pull",
+      "mode": "full",
+      "steps_executed": 40000,
+      "task_ok": false,
+      "task_metric": {
+        "drawer_open_mm": 108.15,
+        "goal_open_mm": 120.0
+      },
+      "active_probe_audit": {
+        "probe_executed": true,
+        "probe_physical_contact_steps": 236,
+        "probe_pre_gt_mm": 1.98,
+        "probe_post_gt_mm": 1.99,
+        "probe_gt_disp_mm": 0.01,
+        "probe_disp_mm": 0.27,
+        "probe_mean_q_lag_deg": 2.76,
+        "inferred_resistance_regime": "HIGH_STICTION_DRAWER",
+        "adapted_gain_scale": 2.05
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 21.3,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 7485,
+      "exact_min_wholebody_link_hazard_clearance_mm": 74.51,
+      "peak_ou_stochastic_disturbance_N": 1.344,
+      "backlash_deadband_zero_by_ch": [
+        2050,
+        2143,
+        4316,
+        2567,
+        2581
+      ],
+      "td_confirmed_rate_pct": 99.42,
+      "vis_haz_in_fov_full_traj_rmse_mm": 5.19,
+      "vis_haz_max_valid_err_mm": 36.95,
+      "static_fallback_frames": 0,
+      "mp4_path": null,
+      "success": false,
+      "run_tag": "full_seed+303",
+      "seed": 22903
+    },
+    "af1_02_nonprehensile_wide_puck_push_probe::top_grasp_only": {
+      "scene_id": "af1_02_nonprehensile_wide_puck_push_probe",
+      "task_kind": "nonprehensile_push_wide_puck",
+      "mode": "top_grasp_only",
+      "steps_executed": 5909,
+      "task_ok": false,
+      "task_metric": {
+        "puck_final_err_mm": 301.84,
+        "goal_tol_mm": 40.0,
+        "puck_final_z_m": 0.217,
+        "puck_settled_vel": 0.0
+      },
+      "active_probe_audit": {
+        "probe_executed": false,
+        "probe_physical_contact_steps": 0,
+        "probe_pre_gt_mm": 0.0,
+        "probe_post_gt_mm": 0.0,
+        "probe_gt_disp_mm": 0.0,
+        "probe_disp_mm": 0.0,
+        "probe_mean_q_lag_deg": 0.0,
+        "inferred_resistance_regime": "UNPROBED",
+        "adapted_gain_scale": 1.0
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 21.62,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 748,
+      "exact_min_wholebody_link_hazard_clearance_mm": 98.78,
+      "peak_ou_stochastic_disturbance_N": 0.988,
+      "backlash_deadband_zero_by_ch": [
+        508,
+        134,
+        247,
+        412,
+        690
+      ],
+      "td_confirmed_rate_pct": 93.4,
+      "vis_haz_in_fov_full_traj_rmse_mm": 15.6,
+      "vis_haz_max_valid_err_mm": 25.38,
+      "static_fallback_frames": 0,
+      "mp4_path": null,
+      "success": false,
+      "run_tag": "top_grasp_only",
+      "seed": 22601
+    },
+    "af1_02_nonprehensile_wide_puck_push_probe::no_cbf": {
+      "scene_id": "af1_02_nonprehensile_wide_puck_push_probe",
+      "task_kind": "nonprehensile_push_wide_puck",
+      "mode": "no_cbf",
+      "steps_executed": 2746,
+      "task_ok": false,
+      "task_metric": {
+        "puck_final_err_mm": 44.62,
+        "goal_tol_mm": 40.0,
+        "puck_final_z_m": 0.217,
+        "puck_settled_vel": 0.0
+      },
+      "active_probe_audit": {
+        "probe_executed": false,
+        "probe_physical_contact_steps": 0,
+        "probe_pre_gt_mm": 0.0,
+        "probe_post_gt_mm": 0.0,
+        "probe_gt_disp_mm": 0.0,
+        "probe_disp_mm": 0.0,
+        "probe_mean_q_lag_deg": 0.0,
+        "inferred_resistance_regime": "UNPROBED",
+        "adapted_gain_scale": 1.0
+      },
+      "hazard_contact_steps": 154,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 19.39,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 0,
+      "exact_min_wholebody_link_hazard_clearance_mm": -3.94,
+      "peak_ou_stochastic_disturbance_N": 0.821,
+      "backlash_deadband_zero_by_ch": [
+        137,
+        208,
+        483,
+        202,
+        123
+      ],
+      "td_confirmed_rate_pct": 99.27,
+      "vis_haz_in_fov_full_traj_rmse_mm": 18.97,
+      "vis_haz_max_valid_err_mm": 43.75,
+      "static_fallback_frames": 0,
+      "mp4_path": null,
+      "success": false,
+      "run_tag": "no_cbf",
+      "seed": 22601
+    },
+    "af1_02_nonprehensile_wide_puck_push_probe::full_no_probe": {
+      "scene_id": "af1_02_nonprehensile_wide_puck_push_probe",
+      "task_kind": "nonprehensile_push_wide_puck",
+      "mode": "full_no_probe",
+      "steps_executed": 40000,
+      "task_ok": false,
+      "task_metric": {
+        "puck_final_err_mm": 57.26,
+        "goal_tol_mm": 40.0,
+        "puck_final_z_m": 0.217,
+        "puck_settled_vel": 0.0
+      },
+      "active_probe_audit": {
+        "probe_executed": false,
+        "probe_physical_contact_steps": 0,
+        "probe_pre_gt_mm": 0.0,
+        "probe_post_gt_mm": 0.0,
+        "probe_gt_disp_mm": 0.0,
+        "probe_disp_mm": 0.0,
+        "probe_mean_q_lag_deg": 0.0,
+        "inferred_resistance_regime": "UNPROBED",
+        "adapted_gain_scale": 0.58
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 17.16,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 7832,
+      "exact_min_wholebody_link_hazard_clearance_mm": 25.26,
+      "peak_ou_stochastic_disturbance_N": 1.267,
+      "backlash_deadband_zero_by_ch": [
+        5178,
+        834,
+        5614,
+        2479,
+        5235
+      ],
+      "td_confirmed_rate_pct": 96.2,
+      "vis_haz_in_fov_full_traj_rmse_mm": 10.79,
+      "vis_haz_max_valid_err_mm": 35.48,
+      "static_fallback_frames": 0,
+      "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_af1_patch\\af1_02_nonprehensile_wide_puck_push_probe_full_no_probe.mp4",
+      "success": false,
+      "run_tag": "full_no_probe",
+      "seed": 22601
+    },
+    "af1_02_nonprehensile_wide_puck_push_probe::full": {
+      "scene_id": "af1_02_nonprehensile_wide_puck_push_probe",
+      "task_kind": "nonprehensile_push_wide_puck",
+      "mode": "full",
+      "steps_executed": 40000,
+      "task_ok": true,
+      "task_metric": {
+        "puck_final_err_mm": 7.47,
+        "goal_tol_mm": 40.0,
+        "puck_final_z_m": 0.217,
+        "puck_settled_vel": 0.0
+      },
+      "active_probe_audit": {
+        "probe_executed": true,
+        "probe_physical_contact_steps": 242,
+        "probe_pre_gt_mm": -190.0,
+        "probe_post_gt_mm": -175.74,
+        "probe_gt_disp_mm": 14.26,
+        "probe_disp_mm": 20.89,
+        "probe_mean_q_lag_deg": 5.88,
+        "inferred_resistance_regime": "HIGH_FRICTION_HEAVY_PUCK",
+        "adapted_gain_scale": 2.2
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 17.16,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 4880,
+      "exact_min_wholebody_link_hazard_clearance_mm": 66.03,
+      "peak_ou_stochastic_disturbance_N": 1.267,
+      "backlash_deadband_zero_by_ch": [
+        7024,
+        826,
+        5773,
+        4847,
+        7817
+      ],
+      "td_confirmed_rate_pct": 97.15,
+      "vis_haz_in_fov_full_traj_rmse_mm": 10.18,
+      "vis_haz_max_valid_err_mm": 38.18,
+      "static_fallback_frames": 0,
+      "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_af1_patch\\af1_02_nonprehensile_wide_puck_push_probe_full.mp4",
+      "success": true,
+      "run_tag": "full",
+      "seed": 22601
+    },
+    "af1_02_nonprehensile_wide_puck_push_probe::cf_low_friction": {
+      "scene_id": "af1_02_nonprehensile_wide_puck_push_probe",
+      "task_kind": "nonprehensile_push_wide_puck",
+      "mode": "full",
+      "steps_executed": 40000,
+      "task_ok": true,
+      "task_metric": {
+        "puck_final_err_mm": 7.35,
+        "goal_tol_mm": 40.0,
+        "puck_final_z_m": 0.217,
+        "puck_settled_vel": 0.0
+      },
+      "active_probe_audit": {
+        "probe_executed": true,
+        "probe_physical_contact_steps": 222,
+        "probe_pre_gt_mm": -190.0,
+        "probe_post_gt_mm": -156.09,
+        "probe_gt_disp_mm": 33.91,
+        "probe_disp_mm": 38.29,
+        "probe_mean_q_lag_deg": 5.57,
+        "inferred_resistance_regime": "SMOOTH_SLIDING_PUCK",
+        "adapted_gain_scale": 1.05
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 17.16,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 4973,
+      "exact_min_wholebody_link_hazard_clearance_mm": 59.31,
+      "peak_ou_stochastic_disturbance_N": 1.267,
+      "backlash_deadband_zero_by_ch": [
+        6670,
+        820,
+        6163,
+        4930,
+        7065
+      ],
+      "td_confirmed_rate_pct": 98.25,
+      "vis_haz_in_fov_full_traj_rmse_mm": 8.89,
+      "vis_haz_max_valid_err_mm": 44.99,
+      "static_fallback_frames": 0,
+      "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_af1_patch\\af1_02_nonprehensile_wide_puck_push_probe_cf_low_friction.mp4",
+      "success": true,
+      "run_tag": "cf_low_friction",
+      "seed": 22601
+    },
+    "af1_02_nonprehensile_wide_puck_push_probe::full_seed+101": {
+      "scene_id": "af1_02_nonprehensile_wide_puck_push_probe",
+      "task_kind": "nonprehensile_push_wide_puck",
+      "mode": "full",
+      "steps_executed": 40000,
+      "task_ok": true,
+      "task_metric": {
+        "puck_final_err_mm": 8.98,
+        "goal_tol_mm": 40.0,
+        "puck_final_z_m": 0.217,
+        "puck_settled_vel": 0.0
+      },
+      "active_probe_audit": {
+        "probe_executed": true,
+        "probe_physical_contact_steps": 243,
+        "probe_pre_gt_mm": -190.0,
+        "probe_post_gt_mm": -173.79,
+        "probe_gt_disp_mm": 16.21,
+        "probe_disp_mm": 21.52,
+        "probe_mean_q_lag_deg": 5.84,
+        "inferred_resistance_regime": "HIGH_FRICTION_HEAVY_PUCK",
+        "adapted_gain_scale": 2.2
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 17.18,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 4873,
+      "exact_min_wholebody_link_hazard_clearance_mm": 64.74,
+      "peak_ou_stochastic_disturbance_N": 1.304,
+      "backlash_deadband_zero_by_ch": [
+        7035,
+        2091,
+        5468,
+        4552,
+        7740
+      ],
+      "td_confirmed_rate_pct": 98.55,
+      "vis_haz_in_fov_full_traj_rmse_mm": 9.48,
+      "vis_haz_max_valid_err_mm": 35.12,
+      "static_fallback_frames": 0,
+      "mp4_path": null,
+      "success": true,
+      "run_tag": "full_seed+101",
+      "seed": 22702
+    },
+    "af1_02_nonprehensile_wide_puck_push_probe::full_seed+202": {
+      "scene_id": "af1_02_nonprehensile_wide_puck_push_probe",
+      "task_kind": "nonprehensile_push_wide_puck",
+      "mode": "full",
+      "steps_executed": 40000,
+      "task_ok": true,
+      "task_metric": {
+        "puck_final_err_mm": 6.75,
+        "goal_tol_mm": 40.0,
+        "puck_final_z_m": 0.217,
+        "puck_settled_vel": 0.0
+      },
+      "active_probe_audit": {
+        "probe_executed": true,
+        "probe_physical_contact_steps": 242,
+        "probe_pre_gt_mm": -190.0,
+        "probe_post_gt_mm": -176.33,
+        "probe_gt_disp_mm": 13.67,
+        "probe_disp_mm": 21.19,
+        "probe_mean_q_lag_deg": 5.91,
+        "inferred_resistance_regime": "HIGH_FRICTION_HEAVY_PUCK",
+        "adapted_gain_scale": 2.2
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 17.2,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 5045,
+      "exact_min_wholebody_link_hazard_clearance_mm": 60.2,
+      "peak_ou_stochastic_disturbance_N": 1.456,
+      "backlash_deadband_zero_by_ch": [
+        6186,
+        376,
+        5558,
+        5059,
+        6495
+      ],
+      "td_confirmed_rate_pct": 98.53,
+      "vis_haz_in_fov_full_traj_rmse_mm": 8.73,
+      "vis_haz_max_valid_err_mm": 38.38,
+      "static_fallback_frames": 0,
+      "mp4_path": null,
+      "success": true,
+      "run_tag": "full_seed+202",
+      "seed": 22803
+    },
+    "af1_02_nonprehensile_wide_puck_push_probe::full_seed+303": {
+      "scene_id": "af1_02_nonprehensile_wide_puck_push_probe",
+      "task_kind": "nonprehensile_push_wide_puck",
+      "mode": "full",
+      "steps_executed": 5151,
+      "task_ok": true,
+      "task_metric": {
+        "puck_final_err_mm": 4.46,
+        "goal_tol_mm": 40.0,
+        "puck_final_z_m": 0.217,
+        "puck_settled_vel": 0.0
+      },
+      "active_probe_audit": {
+        "probe_executed": true,
+        "probe_physical_contact_steps": 268,
+        "probe_pre_gt_mm": -190.0,
+        "probe_post_gt_mm": -172.88,
+        "probe_gt_disp_mm": 17.12,
+        "probe_disp_mm": 23.3,
+        "probe_mean_q_lag_deg": 5.79,
+        "inferred_resistance_regime": "HIGH_FRICTION_HEAVY_PUCK",
+        "adapted_gain_scale": 2.2
+      },
+      "hazard_contact_steps": 0,
+      "table_link_contact_steps": 0,
+      "joint_limit_hit_steps": 0,
+      "min_joint_limit_margin_deg": 17.21,
+      "jl_cbf_interventions": 0,
+      "wb_jacobian_cbf_interventions": 959,
+      "exact_min_wholebody_link_hazard_clearance_mm": 63.69,
+      "peak_ou_stochastic_disturbance_N": 1.172,
+      "backlash_deadband_zero_by_ch": [
+        379,
+        170,
+        243,
+        490,
+        469
+      ],
+      "td_confirmed_rate_pct": 99.81,
+      "vis_haz_in_fov_full_traj_rmse_mm": 13.97,
+      "vis_haz_max_valid_err_mm": 18.18,
+      "static_fallback_frames": 0,
+      "mp4_path": null,
+      "success": true,
+      "run_tag": "full_seed+303",
+      "seed": 22904
+    }
+  }
+}

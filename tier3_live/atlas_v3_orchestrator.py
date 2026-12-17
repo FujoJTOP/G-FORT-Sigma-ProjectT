@@ -79,9 +79,9 @@ ATLAS_V3_SPECS: Dict[str, Dict[str, Any]] = {
         "model": Q4_CACHE / "UD-IQ4_XS" / "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
         "mmproj": Q4_CACHE / "mmproj-F16.gguf",
         "overrides": ["per_layer_token_embd=CPU", r"blk\.(1[4-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
-        # Verified zero-CUDA-OOM text-only GPU offload: 16 MoE layers in GDDR6 (~9.2-9.4 GiB < 11.0 GiB; closes Audit #27 P1-1!)
-        "text_only_overrides": ["per_layer_token_embd=CPU", r"blk\.(1[6-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
-        "ctx_size": 8192,
+        # Verified zero-CUDA-OOM text-only GPU offload: 17 MoE layers in GDDR6 (~9.65 GiB < 11.0 GiB; pulls 1 more expert layer out of RAM!)
+        "text_only_overrides": ["per_layer_token_embd=CPU", r"blk\.(1[7-9]|[23][0-9])\.ffn_.*_exps\.=CPU"],
+        "ctx_size": 6144,
         "image_min_tokens": 1024,
         "supports_thinking": True,
         "spec_ngram_cache": False,  # Hybrid DeltaNet-SSM slows under speculative rollback
@@ -182,6 +182,7 @@ class AtlasV3Orchestrator:
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         self.global_peak_vram_gib: float = 0.0
         self.global_peak_ram_gib: float = 0.0
+        self.peak_ram_context: Dict[str, Any] = {}
         self.ram_warn_events: int = 0
         self.ram_total_gib: float = query_system_ram_gib()[1]
         self.cuda_oom_recoveries: int = 0
@@ -197,6 +198,13 @@ class AtlasV3Orchestrator:
         ram_used, ram_tot = query_system_ram_gib()
         if ram_used > self.global_peak_ram_gib:
             self.global_peak_ram_gib = ram_used
+            self.peak_ram_context = {
+                "pin_idx": self._pin_counter,
+                "chart": self.active_chart,
+                "vision": self.active_vision,
+                "ram_gib": ram_used,
+                "vram_gib": used,
+            }
         if ram_tot > 0:
             self.ram_total_gib = ram_tot
         if self.ram_warn_gib > 0.0 and ram_used >= self.ram_warn_gib:
@@ -258,13 +266,13 @@ class AtlasV3Orchestrator:
             "-t", str(self.n_threads),
             "-tb", str(self.n_threads),
             "-fa", "on",
-            "-ub", "1024",
-            "-b", "2048",
+            "-ub", "512" if self.low_ram_mode else "1024",
+            "-b", "1024" if self.low_ram_mode else "2048",
             "-np", "1",
         ]
         if self.low_ram_mode:
-            # Eliminates Windows duplicate mmap file cache + caps prompt-cache RAM (128 MiB vis / 256 MiB txt; 0% decode loss!)
-            cmd.extend(["--load-mode", "none", "--cache-ram", "128" if want_vis else "256"])
+            # Eliminates Windows duplicate mmap file cache + caps prompt-cache RAM to 128 MiB (0% decode loss!)
+            cmd.extend(["--load-mode", "none", "--cache-ram", "128"])
         eff_overrides = (
             spec.get("text_only_overrides", spec["overrides"])
             if (self.lossless_turbo and not want_vis)
@@ -507,6 +515,7 @@ class AtlasV3Orchestrator:
             "ram_warn_gib": self.ram_warn_gib,
             "ram_warn_events": self.ram_warn_events,
             "global_peak_system_ram_GiB": self.global_peak_ram_gib,
+            "peak_ram_context": self.peak_ram_context,
             "system_ram_total_GiB": self.ram_total_gib,
             "milestone_tag": self.milestone_tag,
             "per_chart_perf": per_chart,

@@ -176,6 +176,8 @@ def _normalize_lean_sig(s: str) -> str:
         .replace("<=", "≤")
         .replace(">=", "≥")
         .replace("->", "→")
+        .replace("forall ", "∀ ")
+        .replace("~", "¬")
     )
     return " ".join(rep.split())
 
@@ -671,7 +673,8 @@ def check_strict_parsimonious_canonical_3d(
     exact_parsim = bool(env_ok and (not bad_exponent) and vel_jacobian_ok and parsimonious and no_nuisance and high_ood)
     return {
         "exact_parsimonious_canonical": exact_parsim,
-        "superset_rational_recovery": bool(env_ok and (not bad_exponent) and vel_jacobian_ok and high_ood),
+        "superset_family_recovery": bool(env_ok and (not bad_exponent) and vel_jacobian_ok and high_ood),
+        "superset_rational_recovery": bool(envelope_kind == "rational" and env_ok and (not bad_exponent) and vel_jacobian_ok and high_ood),
         "n_params": n_params,
         "n_true_params": n_true_params,
         "bad_or_noninteger_exponent": bad_exponent,
