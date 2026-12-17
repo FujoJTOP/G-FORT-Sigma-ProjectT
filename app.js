@@ -15,8 +15,8 @@
   let pagingTimer = null;
   let leanFilter = "all";
   let activeVerTab = "self";
-  let activeNewsVideoId = "y1_specular";
-  let openRoadmapPhases = new Set(["phase-3", "phase-final"]);
+  let activeNewsVideoId = "af1_drawer";
+  let openRoadmapPhases = new Set(["phase-4", "phase-final"]);
   let openAcc = new Set([0]);
 
   const url = (route) => `${BASE}${route}`;
@@ -541,7 +541,7 @@
             ${crumbHtml([{ label: t("newsCrumb") }])}
             <div class="news-hero-stage reveal is-visible">
               <video class="news-hero-video" autoplay loop muted playsinline preload="auto">
-                <source src="${url("assets/news/y1_01_full.mp4")}" type="video/mp4" />
+                <source src="${url("assets/news/af1_01_drawer_full.mp4")}" type="video/mp4" />
               </video>
               <div class="news-hero-scrim"></div>
               <div class="news-hero-content">
@@ -834,9 +834,9 @@
                     <tr>
                       <td class="cell-strong mono"><a href="${REPO_BLOB}/${m.path}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-prussian);">${m.file} ↗</a></td>
                       <td class="mono">${lang === "zh" ? m.suiteZh : m.suiteEn}</td>
-                      <td class="mono tabular cell-strong">${lang === "zh" ? m.countZh : m.countEn}</td>
+                      <td class="mono tabular cell-strong" style="white-space:nowrap;">${lang === "zh" ? m.countZh : m.countEn}</td>
                       <td>${lang === "zh" ? m.scopeZh : m.scopeEn}</td>
-                      <td><span class="tag-chip sage" style="margin:0;">0 sorryAx</span></td>
+                      <td style="white-space:nowrap;"><span class="tag-chip sage" style="margin:0;">0 sorryAx</span></td>
                     </tr>
                   `).join("")}
                 </tbody>

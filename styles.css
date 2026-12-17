@@ -2134,6 +2134,8 @@ code, pre, .mono {
   border-radius: var(--r-pill);
   background: var(--ink-primary);
   color: var(--bg-paper);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .news-kpi-grid {
