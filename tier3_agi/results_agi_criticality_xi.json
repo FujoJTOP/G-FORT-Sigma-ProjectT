@@ -3,7 +3,8 @@
   "sympy_verified_identities": {
     "symmetric_pillar_elasticity": "d(ln Xi)/d(ln mu_k) = 1/4 for all k in {OOD, FORM, EMB, TOM}",
     "hallucination_exponential_decay": "(d Xi / d eps_FP) / Xi = -L_dag",
-    "critical_fp_ceiling": "eps_FP_max = ln(G4 * (S_ver / H_env) * eta_rt) / L_dag"
+    "critical_fp_ceiling": "eps_FP_max = ln(G4 * (S_ver / H_env) * eta_rt) / L_dag",
+    "log_potential_gradients": "dPhi/dmu_k = 1/(4*mu_k), dPhi/d(-eps_FP) = L_dag, dPhi/dS_ver = 1/S_ver, dPhi/deta_rt = 1/eta_rt"
   },
   "empirical_anchors": {
     "Static_Cloud_Frontier_LLM_Disembodied": {
@@ -69,5 +70,27 @@
       "regime": "Regime IV (Super-Critical Scientific AGI / ASI)",
       "eps_fp_critical_ceiling": 0.12349
     }
+  },
+  "ignition_geodesic_navigator_milestone_z": {
+    "Phi_current_log_xi": -4.6482,
+    "Phi_target_ignition": 0.0,
+    "marginal_leverages_dPhi_dtheta": {
+      "S_ver_autonomous_yield": 16.667,
+      "eta_rt_hardware_bandwidth": 2.0,
+      "mu_EMB_embodied_control": 1.667,
+      "mu_FORM_formal_lean4": 0.758,
+      "mu_OOD_causal_physics": 0.714,
+      "mu_TOM_theory_of_mind": 0.417,
+      "neg_eps_FP_anti_hallucination_L5": 5.0
+    },
+    "priority_ranking_unit_cost": [
+      "S_ver_autonomous_yield (16.667)",
+      "neg_eps_FP_guard_if_nonzero (5.000; currently 0.00% saturated)",
+      "eta_rt_hardware_bandwidth (2.000)",
+      "mu_EMB_embodied_control (1.667)",
+      "mu_FORM_formal_lean4 (0.758)",
+      "mu_OOD_causal_physics (0.714)",
+      "mu_TOM_theory_of_mind (0.417)"
+    ]
   }
 }

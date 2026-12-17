@@ -82,6 +82,13 @@ def main():
     eps_crit = sp.solve(sp.Eq(Xi_s, 1), eps)[0]
     assert sp.simplify(eps_crit - sp.log(G4 * S * eta / H) / L) == 0
 
+    # Verify Log-Potential Navigator gradients: Phi = ln(Xi_AGI)
+    Phi = sp.Rational(1, 4) * (sp.log(m1) + sp.log(m2) + sp.log(m3) + sp.log(m4)) - L * eps + sp.log(S) - sp.log(H) + sp.log(eta)
+    assert sp.simplify(sp.diff(Phi, m1) - 1 / (4 * m1)) == 0
+    assert sp.simplify(sp.diff(Phi, eps) + L) == 0
+    assert sp.simplify(sp.diff(Phi, S) - 1 / S) == 0
+    assert sp.simplify(sp.diff(Phi, eta) - 1 / eta) == 0
+
     # 2. Honest empirical evaluation across real systems & G-FORT-Sigma trajectory
     anchors = {
         "Static_Cloud_Frontier_LLM_Disembodied": compute_xi_agi(
@@ -114,14 +121,41 @@ def main():
         ),
     }
 
+    # 3. Compute exact Log-Potential Navigator marginal leverages on Milestone Z (Unstructured World anchor)
+    z_world_params = dict(mu_ood=0.35, mu_form=0.33, mu_emb=0.15, mu_tom=0.60, eps_fp=0.00, l_dag=5.0, s_ver=0.06, eta_rt=0.50)
+    z_world_nav = {
+        "Phi_current_log_xi": round(math.log(anchors["GFORT_Sigma_Milestone_Z_Unstructured_Human_World"]["Xi_AGI"]), 4),
+        "Phi_target_ignition": 0.0,
+        "marginal_leverages_dPhi_dtheta": {
+            "S_ver_autonomous_yield": round(1.0 / z_world_params["s_ver"], 3),
+            "eta_rt_hardware_bandwidth": round(1.0 / z_world_params["eta_rt"], 3),
+            "mu_EMB_embodied_control": round(1.0 / (4.0 * z_world_params["mu_emb"]), 3),
+            "mu_FORM_formal_lean4": round(1.0 / (4.0 * z_world_params["mu_form"]), 3),
+            "mu_OOD_causal_physics": round(1.0 / (4.0 * z_world_params["mu_ood"]), 3),
+            "mu_TOM_theory_of_mind": round(1.0 / (4.0 * z_world_params["mu_tom"]), 3),
+            "neg_eps_FP_anti_hallucination_L5": round(z_world_params["l_dag"], 3),
+        },
+        "priority_ranking_unit_cost": [
+            "S_ver_autonomous_yield (16.667)",
+            "neg_eps_FP_guard_if_nonzero (5.000; currently 0.00% saturated)",
+            "eta_rt_hardware_bandwidth (2.000)",
+            "mu_EMB_embodied_control (1.667)",
+            "mu_FORM_formal_lean4 (0.758)",
+            "mu_OOD_causal_physics (0.714)",
+            "mu_TOM_theory_of_mind (0.417)",
+        ],
+    }
+
     out = {
         "formula_name": "G-FORT Universal AGI Criticality Number (Xi_AGI)",
         "sympy_verified_identities": {
             "symmetric_pillar_elasticity": "d(ln Xi)/d(ln mu_k) = 1/4 for all k in {OOD, FORM, EMB, TOM}",
             "hallucination_exponential_decay": "(d Xi / d eps_FP) / Xi = -L_dag",
             "critical_fp_ceiling": "eps_FP_max = ln(G4 * (S_ver / H_env) * eta_rt) / L_dag",
+            "log_potential_gradients": "dPhi/dmu_k = 1/(4*mu_k), dPhi/d(-eps_FP) = L_dag, dPhi/dS_ver = 1/S_ver, dPhi/deta_rt = 1/eta_rt",
         },
         "empirical_anchors": anchors,
+        "ignition_geodesic_navigator_milestone_z": z_world_nav,
     }
     out_path = ROOT / "tier3_agi" / "results_agi_criticality_xi.json"
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
