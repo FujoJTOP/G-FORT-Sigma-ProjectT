@@ -366,5 +366,58 @@
         "fits_2500_cu_budget": false
       }
     ]
+  },
+  "theorem11_sparse_upcycling_nvfp4_subday_bb_bc": {
+    "nvfp4_sustained_tflops": 1050.0,
+    "bb_speedup_vs_166h_scratch": 13.46,
+    "total_cu_ar_to_bc_entire_roadmap": 821.16,
+    "remaining_cu_reserve_out_of_2500": 1678.84,
+    "entire_ar_to_bc_fits_inside_2500_cu": true,
+    "rows": [
+      {
+        "task": "BB-UPCYCLE (50B raw -> 10B gated): 35B-A1.2B HSTM-MoE",
+        "vram_gib": 47.96,
+        "fits_95gib_blackwell": true,
+        "g4_fp8_hours": 23.21,
+        "g4_fp8_cu": 206.61,
+        "g4_nvfp4_hours": 12.38,
+        "g4_nvfp4_cu": 110.19,
+        "sub_1_day_fp8": true,
+        "sub_1_day_nvfp4": true
+      },
+      {
+        "task": "BB-UPCYCLE-DEEP (100B raw -> 20B gated): 35B-A1.2B HSTM-MoE",
+        "vram_gib": 47.96,
+        "fits_95gib_blackwell": true,
+        "g4_fp8_hours": 46.43,
+        "g4_fp8_cu": 413.21,
+        "g4_nvfp4_hours": 24.76,
+        "g4_nvfp4_cu": 220.38,
+        "sub_1_day_fp8": false,
+        "sub_1_day_nvfp4": false
+      },
+      {
+        "task": "BC-UPCYCLE (50B raw -> 10B gated): 70B-A2.0B HSTM-MoE",
+        "vram_gib": 88.42,
+        "fits_95gib_blackwell": true,
+        "g4_fp8_hours": 38.69,
+        "g4_fp8_cu": 344.35,
+        "g4_nvfp4_hours": 20.63,
+        "g4_nvfp4_cu": 183.65,
+        "sub_1_day_fp8": false,
+        "sub_1_day_nvfp4": true
+      },
+      {
+        "task": "BC-UPCYCLE-DEEP (75B raw -> 15B gated): 70B-A2.0B HSTM-MoE",
+        "vram_gib": 88.42,
+        "fits_95gib_blackwell": true,
+        "g4_fp8_hours": 58.04,
+        "g4_fp8_cu": 516.52,
+        "g4_nvfp4_hours": 30.95,
+        "g4_nvfp4_cu": 275.48,
+        "sub_1_day_fp8": false,
+        "sub_1_day_nvfp4": false
+      }
+    ]
   }
 }
