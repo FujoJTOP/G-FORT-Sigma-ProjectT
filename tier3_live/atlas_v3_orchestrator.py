@@ -134,9 +134,9 @@ ATLAS_V3_SPECS: Dict[str, Dict[str, Any]] = {
         "mmproj": V3_CACHE / "gemma4_26b_a4b" / "mmproj-F16.gguf",
         # Keep top MoE layers in GPU & offload upper routed experts so physical VRAM stays strictly < 10.0 GiB!
         "overrides": [r"blk\.(1[2-9]|2[0-9])\.ffn_.*_exps\.=CPU"],
-        # Verified 100% lossless text-only GPU offload: 22/30 MoE layers in GDDR6 (~10.7 GiB < 11.0 GiB VRAM,
-        # 4.2-5.1 GiB llama_rss; full 8192 ctx eliminates KV truncation on CCGT primitive_trace + full L3 skills)
-        "text_only_overrides": [r"blk\.(2[2-9])\.ffn_.*_exps\.=CPU"],
+        # Verified 0-OOM text-only GPU offload: 21/30 MoE layers in GDDR6 (~10.25 GiB < 11.0 GiB VRAM,
+        # ~0.75 GiB headroom prevents transient CUDA OOM on 2K+ prompt bursts at full 8192 ctx)
+        "text_only_overrides": [r"blk\.(2[1-9])\.ffn_.*_exps\.=CPU"],
         "ctx_size": 8192,
         "low_ram_text_ctx_size": 8192,
         "image_min_tokens": None,

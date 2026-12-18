@@ -39,6 +39,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tier3_live.embodied_3d_slippery_u2_and_async_tom import validate_ah_policy_ast
+from tier3_live.embodied_3d_smooth_qpcbf_selfopt_an import validate_an_spinal_ast
 
 
 def sha256_text(text: str) -> str:
@@ -50,13 +51,17 @@ def evaluate_physical_admission_gate(
     eval_results: List[Dict[str, Any]],
     min_clean_runs: int = 1,
     counterfactual_check: Optional[Dict[str, Any]] = None,
+    domain: str = "",
 ) -> Tuple[bool, str]:
     """
-    Zero-FP AEI-G-FORT physical admission gate for embodied policies.
+    Zero-FP AEI-G-FORT physical admission gate for embodied policies and low-level spinal controllers.
     Returns `(accepted, reason)`. Any collision, joint-limit hit, runtime error,
     AST violation, or failed counterfactual immediately rejects the candidate!
     """
-    ok_ast, ast_msg = validate_ah_policy_ast(code)
+    if domain == "low_level_spinal_cbf_selfopt":
+        ok_ast, ast_msg = validate_an_spinal_ast(code)
+    else:
+        ok_ast, ast_msg = validate_ah_policy_ast(code)
     if not ok_ast:
         return False, f"reject_ast:{ast_msg}"
 
@@ -155,7 +160,8 @@ class EmbodiedL3SkillVault:
         code_clean = code.strip()
         h = sha256_text(code_clean)
         accepted, reason = evaluate_physical_admission_gate(
-            code_clean, eval_results, min_clean_runs=min_clean_runs, counterfactual_check=counterfactual_check
+            code_clean, eval_results, min_clean_runs=min_clean_runs,
+            counterfactual_check=counterfactual_check, domain=domain,
         )
         now = time.time()
         with self._connect() as conn:

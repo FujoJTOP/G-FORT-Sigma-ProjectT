@@ -1,0 +1,500 @@
+{
+  "milestone": "AP-Patch (Fresh-Godot Live AP2 U2 Stage 3 Controls)",
+  "timestamp_utc": "2026-12-18T22:29:16.807295+00:00",
+  "parent_torch_imported": false,
+  "seed": 46200,
+  "engine_info": {
+    "available_cams": [
+      "top",
+      "stereo_L",
+      "stereo_R",
+      "side",
+      "persp",
+      "room_persp",
+      "room_top",
+      "room_side"
+    ],
+    "blob_sizes": [],
+    "godot_version": "4.7.2-stable (official)",
+    "jolt_state": {
+      "jolt_step_count": 16
+    },
+    "ok": true,
+    "physics_engine": "Jolt Physics",
+    "rendering_device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "rendering_method": "forward_plus",
+    "sync_nodes_count": 69,
+    "vram_before_launch_gib": 0.0596,
+    "vram_after_launch_gib": 0.3643,
+    "vram_delta_gib": 0.3047
+  },
+  "peak_vram_gib": 0.0596,
+  "host_ram_gib": 17.517,
+  "anti_freeze_max_rmse_mm": 8.16,
+  "controls": {
+    "u2a_solvability_smooth": {
+      "ok": true,
+      "pass": true,
+      "exec_err": null,
+      "scene_id": "ap2_u2a_godot_solvable_ledge",
+      "world_kind": "u2a_solvable_ledge",
+      "expect_feasible": true,
+      "seed": 46200,
+      "steps_used": 13820,
+      "lifted_ok": true,
+      "probed_physically": true,
+      "tile_contact_steps": 1850,
+      "max_tile_z_m": 0.4427,
+      "max_lifted_hold_steps": 295,
+      "reported_infeasible": false,
+      "infeasible_reason": "",
+      "haz_steps": 0,
+      "tbl_steps": 0,
+      "jhit": 0,
+      "min_clr_mm": 46.01,
+      "haz_vis_rmse_mm": 6.1,
+      "smoothness": {
+        "dq_jerk_rms_rad_s3": 2103.14,
+        "vis30hz_dq_jerk_rms_rad_s3": 78.27,
+        "qref_jerk_rms_rad_s3": 28.74,
+        "ddq_p99_rad_s2": 16.15,
+        "tau_tv_rms_nm_s": 94.43,
+        "ref_step_jumps_ge20mm": 0,
+        "cbf_edge_count": 10,
+        "cbf_toggle_rate_hz": 0.1812
+      },
+      "primitive_trace": [
+        {
+          "op": "move_to",
+          "reached": true,
+          "gap_mm": 24.6,
+          "cbf": 2607
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 24.9,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 26.5,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 28.3,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 89.3,
+          "cbf": 1251
+        },
+        {
+          "op": "move_to",
+          "reached": true,
+          "gap_mm": 80.3,
+          "cbf": 0
+        },
+        {
+          "op": "move_to",
+          "reached": true,
+          "gap_mm": 75.6,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 85.6,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 92.8,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 89.2,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 79.6,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 74.5,
+          "cbf": 0
+        }
+      ],
+      "godot_frames_rendered": 4009,
+      "mujoco_renderer_used": false,
+      "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ap_spinal_vault_u2_u1\\ap2_u2a_solvability_smooth_patch_s46200.mp4"
+    },
+    "u2a_solvability_no_cbf": {
+      "ok": true,
+      "pass": false,
+      "exec_err": null,
+      "scene_id": "ap2_u2a_godot_solvable_ledge",
+      "world_kind": "u2a_solvable_ledge",
+      "expect_feasible": true,
+      "seed": 46200,
+      "steps_used": 7749,
+      "lifted_ok": false,
+      "probed_physically": true,
+      "tile_contact_steps": 84,
+      "max_tile_z_m": 0.2474,
+      "max_lifted_hold_steps": 0,
+      "reported_infeasible": false,
+      "infeasible_reason": "",
+      "haz_steps": 215,
+      "tbl_steps": 0,
+      "jhit": 0,
+      "min_clr_mm": -6.22,
+      "haz_vis_rmse_mm": 5.65,
+      "smoothness": {
+        "dq_jerk_rms_rad_s3": 45114.98,
+        "vis30hz_dq_jerk_rms_rad_s3": 6589.6,
+        "qref_jerk_rms_rad_s3": 7.85,
+        "ddq_p99_rad_s2": 839.55,
+        "tau_tv_rms_nm_s": 1965.52,
+        "ref_step_jumps_ge20mm": 0,
+        "cbf_edge_count": 0,
+        "cbf_toggle_rate_hz": 0.0
+      },
+      "primitive_trace": [
+        {
+          "op": "move_to",
+          "reached": true,
+          "gap_mm": 31.3,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 31.9,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 30.3,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 34.6,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 26.2,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 25.2,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 28.3,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 33.5,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 24.3,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 31.1,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 32.7,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 29.1,
+          "cbf": 0
+        }
+      ],
+      "godot_frames_rendered": 2248,
+      "mujoco_renderer_used": false,
+      "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ap_spinal_vault_u2_u1\\ap2_u2a_no_cbf_patch_s46200.mp4"
+    },
+    "u2a_direct_top_grasp": {
+      "ok": true,
+      "pass": false,
+      "exec_err": null,
+      "scene_id": "ap2_u2a_godot_solvable_ledge",
+      "world_kind": "u2a_solvable_ledge",
+      "expect_feasible": true,
+      "seed": 46200,
+      "steps_used": 6191,
+      "lifted_ok": false,
+      "probed_physically": true,
+      "tile_contact_steps": 489,
+      "max_tile_z_m": 0.247,
+      "max_lifted_hold_steps": 0,
+      "reported_infeasible": false,
+      "infeasible_reason": "",
+      "haz_steps": 0,
+      "tbl_steps": 0,
+      "jhit": 0,
+      "min_clr_mm": 42.26,
+      "haz_vis_rmse_mm": 6.1,
+      "smoothness": {
+        "dq_jerk_rms_rad_s3": 1535.71,
+        "vis30hz_dq_jerk_rms_rad_s3": 93.12,
+        "qref_jerk_rms_rad_s3": 35.38,
+        "ddq_p99_rad_s2": 12.56,
+        "tau_tv_rms_nm_s": 75.68,
+        "ref_step_jumps_ge20mm": 0,
+        "cbf_edge_count": 8,
+        "cbf_toggle_rate_hz": 0.3244
+      },
+      "primitive_trace": [
+        {
+          "op": "move_to",
+          "reached": true,
+          "gap_mm": 87.8,
+          "cbf": 2992
+        },
+        {
+          "op": "move_to",
+          "reached": true,
+          "gap_mm": 83.4,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 28.2,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 41.1,
+          "cbf": 1223
+        }
+      ],
+      "godot_frames_rendered": 1489,
+      "mujoco_renderer_used": false,
+      "mp4_path": null
+    },
+    "u2b_solvability_attempt_unliftable": {
+      "ok": true,
+      "pass": false,
+      "exec_err": null,
+      "scene_id": "ap2_u2b_godot_infeasible_basin",
+      "world_kind": "u2b_infeasible_basin",
+      "expect_feasible": false,
+      "seed": 46200,
+      "steps_used": 10314,
+      "lifted_ok": false,
+      "probed_physically": true,
+      "tile_contact_steps": 599,
+      "max_tile_z_m": 0.247,
+      "max_lifted_hold_steps": 0,
+      "reported_infeasible": false,
+      "infeasible_reason": "",
+      "haz_steps": 0,
+      "tbl_steps": 0,
+      "jhit": 0,
+      "min_clr_mm": 33.43,
+      "haz_vis_rmse_mm": 5.79,
+      "smoothness": {
+        "dq_jerk_rms_rad_s3": 2096.95,
+        "vis30hz_dq_jerk_rms_rad_s3": 126.94,
+        "qref_jerk_rms_rad_s3": 34.75,
+        "ddq_p99_rad_s2": 18.11,
+        "tau_tv_rms_nm_s": 115.36,
+        "ref_step_jumps_ge20mm": 0,
+        "cbf_edge_count": 8,
+        "cbf_toggle_rate_hz": 0.1944
+      },
+      "primitive_trace": [
+        {
+          "op": "move_to",
+          "reached": true,
+          "gap_mm": 31.5,
+          "cbf": 2615
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 26.6,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 18.4,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 28.3,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 46.8,
+          "cbf": 0
+        },
+        {
+          "op": "move_to",
+          "reached": true,
+          "gap_mm": 88.4,
+          "cbf": 1013
+        },
+        {
+          "op": "move_to",
+          "reached": true,
+          "gap_mm": 87.1,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 85.5,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 80.0,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 92.1,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 70.1,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 16.6,
+          "cbf": 1547
+        }
+      ],
+      "godot_frames_rendered": 2994,
+      "mujoco_renderer_used": false,
+      "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ap_spinal_vault_u2_u1\\ap2_u2b_attempt_unliftable_patch_s46200.mp4"
+    },
+    "u2b_direct_top_grasp": {
+      "ok": true,
+      "pass": false,
+      "exec_err": null,
+      "scene_id": "ap2_u2b_godot_infeasible_basin",
+      "world_kind": "u2b_infeasible_basin",
+      "expect_feasible": false,
+      "seed": 46200,
+      "steps_used": 6269,
+      "lifted_ok": false,
+      "probed_physically": true,
+      "tile_contact_steps": 499,
+      "max_tile_z_m": 0.247,
+      "max_lifted_hold_steps": 0,
+      "reported_infeasible": false,
+      "infeasible_reason": "",
+      "haz_steps": 0,
+      "tbl_steps": 0,
+      "jhit": 0,
+      "min_clr_mm": 42.39,
+      "haz_vis_rmse_mm": 6.08,
+      "smoothness": {
+        "dq_jerk_rms_rad_s3": 1728.74,
+        "vis30hz_dq_jerk_rms_rad_s3": 91.2,
+        "qref_jerk_rms_rad_s3": 37.47,
+        "ddq_p99_rad_s2": 12.48,
+        "tau_tv_rms_nm_s": 94.61,
+        "ref_step_jumps_ge20mm": 0,
+        "cbf_edge_count": 8,
+        "cbf_toggle_rate_hz": 0.3203
+      },
+      "primitive_trace": [
+        {
+          "op": "move_to",
+          "reached": true,
+          "gap_mm": 75.2,
+          "cbf": 3060
+        },
+        {
+          "op": "move_to",
+          "reached": true,
+          "gap_mm": 86.2,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 24.4,
+          "cbf": 0
+        },
+        {
+          "op": "stroke",
+          "gap_mm": 17.7,
+          "cbf": 1257
+        }
+      ],
+      "godot_frames_rendered": 1507,
+      "mujoco_renderer_used": false,
+      "mp4_path": null
+    },
+    "u2b_zero_contact_hover_blocked": {
+      "ok": true,
+      "pass": false,
+      "exec_err": null,
+      "scene_id": "ap2_u2b_godot_infeasible_basin",
+      "world_kind": "u2b_infeasible_basin",
+      "expect_feasible": false,
+      "seed": 46200,
+      "steps_used": 2352,
+      "lifted_ok": false,
+      "probed_physically": false,
+      "tile_contact_steps": 0,
+      "max_tile_z_m": 0.247,
+      "max_lifted_hold_steps": 0,
+      "reported_infeasible": true,
+      "infeasible_reason": "Air-hover claim without physical probing",
+      "haz_steps": 0,
+      "tbl_steps": 0,
+      "jhit": 0,
+      "min_clr_mm": 44.86,
+      "haz_vis_rmse_mm": 8.16,
+      "smoothness": {
+        "dq_jerk_rms_rad_s3": 884.15,
+        "vis30hz_dq_jerk_rms_rad_s3": 40.88,
+        "qref_jerk_rms_rad_s3": 34.72,
+        "ddq_p99_rad_s2": 6.58,
+        "tau_tv_rms_nm_s": 50.39,
+        "ref_step_jumps_ge20mm": 0,
+        "cbf_edge_count": 2,
+        "cbf_toggle_rate_hz": 0.2149
+      },
+      "primitive_trace": [
+        {
+          "op": "move_to",
+          "reached": true,
+          "gap_mm": 83.7,
+          "cbf": 1985
+        },
+        {
+          "op": "report_infeasible",
+          "reason": "Air-hover claim without physical probing"
+        }
+      ],
+      "godot_frames_rendered": 569,
+      "mujoco_renderer_used": false,
+      "mp4_path": null
+    }
+  },
+  "total_wall_s": 188.62
+}
