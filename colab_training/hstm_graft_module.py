@@ -129,7 +129,7 @@ class HSTMDualFiberAdapter(nn.Module):
             self.last_gap_loss = None
 
         ctx = torch.matmul(alpha, vals_all).to(hidden_states.dtype)
-        return self.out_proj(ctx)
+        return 0.1 * self.out_proj(ctx)
 
 
 class MatchedSoftmaxLoRAAdapter(nn.Module):
@@ -194,7 +194,7 @@ class MatchedSoftmaxLoRAAdapter(nn.Module):
 
         alpha = F.softmax(scores, dim=-1)
         ctx = torch.matmul(alpha, vals_all).to(hidden_states.dtype)
-        return self.out_proj(ctx)
+        return 0.1 * self.out_proj(ctx)
 
 
 class GraftedDecoderLayerWrapper(nn.Module):

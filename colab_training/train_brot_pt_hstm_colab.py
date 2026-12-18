@@ -256,13 +256,13 @@ def run_ar_graft_ab(
     model_id: str,
     out_dir: Path,
     *,
-    steps_per_task: int = 120,
+    steps_per_task: int = 140,
     batch_size: int = 8,
     seq_len: int = 256,
     d_m: int = 64,
     layer_stride: int = 2,
-    rho_info: float = 0.50,
-    lr: float = 8e-4,
+    rho_info: float = 0.60,
+    lr: float = 2.5e-4,
     load_in_4bit: bool = False,
     fresh: bool = False,
     seed: int = 48100,
@@ -373,6 +373,11 @@ def run_ar_graft_ab(
             model.train()
             t_samples = train_tasks[tid]
             for st in range(start_step if tid == start_task else 0, steps_per_task):
+                # Cosine LR schedule per task (identical for both HSTM and Softmax+LoRA)
+                prog = float(st) / float(max(1, steps_per_task - 1))
+                cur_lr = lr * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * prog)))
+                for pg in opt.param_groups:
+                    pg["lr"] = cur_lr
                 batch_items = [t_samples[(st * batch_size + bi) % len(t_samples)] for bi in range(batch_size)]
                 ids, lbl, att = _collate(batch_items)
                 opt.zero_grad(set_to_none=True)
@@ -389,8 +394,8 @@ def run_ar_graft_ab(
                 torch.nn.utils.clip_grad_norm_(trainable_params, 1.0)
                 opt.step()
 
-                if (st + 1) % 30 == 0 or (st + 1) == steps_per_task:
-                    print(f"[{mode:12s} | Task {tid} | Step {st+1:4d}/{steps_per_task}] loss={ce.item():.4f}", flush=True)
+                if (st + 1) % 35 == 0 or (st + 1) == steps_per_task:
+                    print(f"[{mode:12s} | Task {tid} | Step {st+1:4d}/{steps_per_task}] loss={ce.item():.4f} lr={cur_lr:.2e}", flush=True)
                     torch.save(
                         {
                             "task_id": tid,
@@ -401,7 +406,7 @@ def run_ar_graft_ab(
                         ckpt_path,
                     )
 
-            # Held-out continual evaluation across all seen tasks 0..tid (unseen 5th query template!)
+            # Held-out continual evaluation across all seen tasks 0..tid (unseen 5th query template, use_cache=False so adapters see full prompt!)
             model.eval()
             task_scores: Dict[str, float] = {}
             with torch.no_grad():
@@ -409,7 +414,7 @@ def run_ar_graft_ab(
                     correct = 0
                     for ev_it in eval_tasks[ev_tid]:
                         p_ids = tokenizer(ev_it["prompt"], return_tensors="pt").input_ids.to(device)
-                        gen = model.generate(p_ids, max_new_tokens=8, do_sample=False, use_cache=True, pad_token_id=pad_id)
+                        gen = model.generate(p_ids, max_new_tokens=8, do_sample=False, use_cache=False, pad_token_id=pad_id)
                         pred = tokenizer.decode(gen[0, p_ids.shape[1] :], skip_special_tokens=True)
                         if ev_it["gold"] in pred:
                             correct += 1
