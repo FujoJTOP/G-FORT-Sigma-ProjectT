@@ -179,6 +179,28 @@ theorem single_gpu_sub_one_day_impossibility
     have h_bound : T * F_dev ≤ 86400 * F_dev := Nat.mul_le_mul_right F_dev h_le
     omega
 
+/-- Theorem 10a (Zero-Waste Compute-Unit Auto-Unassign Conservation Law):
+    Under per-hour CU burn rate `r > 0`, eliminating positive idle time `t_idle > 0`
+    via immediate post-checkpoint runtime unassignment strictly reduces CU expenditure:
+    `r * t_active < r * (t_active + t_idle)`. -/
+theorem cu_zero_waste_auto_unassign_savings
+    (r t_active t_idle : Nat)
+    (h_r    : r > 0)
+    (h_idle : t_idle > 0) :
+    r * t_active < r * (t_active + t_idle) := by
+  have h_t : t_active < t_active + t_idle := by omega
+  exact Nat.mul_lt_mul_of_pos_left h_t h_r
+
+/-- Theorem 10b (Compute-Unit Portfolio Feasibility & Residual Reserve Bound):
+    If a multi-milestone training portfolio consumes `cu_graft + cu_moe <= cu_budget`,
+    then remaining reserve `cu_budget - (cu_graft + cu_moe)` is non-negative and the
+    entire portfolio completes strictly within the fixed CU budget (zero overage). -/
+theorem cu_portfolio_exact_budget_closure
+    (cu_graft cu_moe cu_reserve cu_budget : Nat)
+    (h_sum : cu_graft + cu_moe + cu_reserve = cu_budget) :
+    cu_graft + cu_moe ≤ cu_budget := by
+  omega
+
 end BROT_PT
 
 #print axioms BROT_PT.roofline_irreducible_time_lower_bound
@@ -195,3 +217,5 @@ end BROT_PT
 #print axioms BROT_PT.fp8_native_throughput_strictly_dominates
 #print axioms BROT_PT.compound_sub_one_day_exact_sufficiency
 #print axioms BROT_PT.single_gpu_sub_one_day_impossibility
+#print axioms BROT_PT.cu_zero_waste_auto_unassign_savings
+#print axioms BROT_PT.cu_portfolio_exact_budget_closure

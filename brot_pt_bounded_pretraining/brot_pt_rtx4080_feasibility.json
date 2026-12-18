@@ -274,5 +274,97 @@
     "t_xfer_bf16_ms": 16.67,
     "colab_ultra_10b_a0p6b_native_sub_1_day_unlocked": true,
     "exact_cluster_70b_a2b_sub_1_day_trigger_milestone": "BB-BC (16x H100 vs 7,160x H100 dense)"
+  },
+  "theorem10_g4_blackwell_2500_cu_ledger": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition (94.97 GiB VRAM, 280 TFLOPS BF16 / 560 TFLOPS FP8)",
+    "burn_rate_cu_per_hour": 8.9,
+    "user_cu_budget": 2500.0,
+    "total_g4_gpu_hours": 280.9,
+    "total_g4_gpu_days": 11.7,
+    "portfolio_ar_to_bb_total_cu": 1918.82,
+    "remaining_safety_reserve_cu": 581.18,
+    "entire_ar_to_bb_fits_inside_2500_cu": true,
+    "milestones": [
+      {
+        "task": "AR: Qwen2.5-1.5B+HSTM Graft (200M info tok)",
+        "vram_gib": 4.5,
+        "fits_95gib_blackwell": true,
+        "g4_hours": 0.6,
+        "g4_cu_cost": 5.35,
+        "pct_of_2500_cu": 0.21,
+        "sub_1_day_on_g4": true,
+        "fits_2500_cu_budget": true
+      },
+      {
+        "task": "AS: Qwen3.5-4B+HSTM Graft (200M info tok)",
+        "vram_gib": 10.5,
+        "fits_95gib_blackwell": true,
+        "g4_hours": 1.61,
+        "g4_cu_cost": 14.3,
+        "pct_of_2500_cu": 0.57,
+        "sub_1_day_on_g4": true,
+        "fits_2500_cu_budget": true
+      },
+      {
+        "task": "AT: Qwen3.5-9B+HSTM Graft (200M info tok)",
+        "vram_gib": 22.0,
+        "fits_95gib_blackwell": true,
+        "g4_hours": 3.62,
+        "g4_cu_cost": 32.21,
+        "pct_of_2500_cu": 1.29,
+        "sub_1_day_on_g4": true,
+        "fits_2500_cu_budget": true
+      },
+      {
+        "task": "AU: Qwen3.5-26B+HSTM Graft (200M info tok)",
+        "vram_gib": 32.0,
+        "fits_95gib_blackwell": true,
+        "g4_hours": 5.21,
+        "g4_cu_cost": 46.34,
+        "pct_of_2500_cu": 1.85,
+        "sub_1_day_on_g4": true,
+        "fits_2500_cu_budget": true
+      },
+      {
+        "task": "AV-AZ: Native 10B-A0.6B HSTM-MoE (200B eq -> 40B gated, FP8)",
+        "vram_gib": 18.95,
+        "fits_95gib_blackwell": true,
+        "g4_hours": 23.81,
+        "g4_cu_cost": 211.9,
+        "pct_of_2500_cu": 8.48,
+        "sub_1_day_on_g4": true,
+        "fits_2500_cu_budget": true
+      },
+      {
+        "task": "BA: Frontier 70B+HSTM Graft (200M info tok, 4-bit+FP8)",
+        "vram_gib": 41.58,
+        "fits_95gib_blackwell": true,
+        "g4_hours": 14.09,
+        "g4_cu_cost": 125.39,
+        "pct_of_2500_cu": 5.02,
+        "sub_1_day_on_g4": true,
+        "fits_2500_cu_budget": true
+      },
+      {
+        "task": "BB: Native 35B-A1.2B HSTM-MoE (700B eq -> 140B gated, FP8)",
+        "vram_gib": 47.96,
+        "fits_95gib_blackwell": true,
+        "g4_hours": 166.67,
+        "g4_cu_cost": 1483.33,
+        "pct_of_2500_cu": 59.33,
+        "sub_1_day_on_g4": false,
+        "fits_2500_cu_budget": true
+      },
+      {
+        "task": "BC-OVER-BUDGET: Native 70B-A2.0B HSTM-MoE (1.4T eq, FP8)",
+        "vram_gib": 88.42,
+        "fits_95gib_blackwell": true,
+        "g4_hours": 555.56,
+        "g4_cu_cost": 4944.44,
+        "pct_of_2500_cu": 197.78,
+        "sub_1_day_on_g4": false,
+        "fits_2500_cu_budget": false
+      }
+    ]
   }
 }

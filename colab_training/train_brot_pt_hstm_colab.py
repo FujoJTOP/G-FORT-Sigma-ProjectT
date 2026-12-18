@@ -194,36 +194,61 @@ def _build_synthetic_recall_and_continual_batches(
     seq_len: int,
     task_id: int,
     seed: int,
-) -> List[Dict[str, torch.Tensor]]:
+    *,
+    is_eval: bool = False,
+) -> List[Dict[str, Any]]:
     """
-    Deterministic zero-leakage structured key-value & reasoning corpus for Milestone AR A/B:
-      - Task 0: Symbolic physics & memory slot binding (`SLOT_XX = VALUE_YY` buried in distractors -> query `SLOT_XX`)
-      - Task 1: Sequential continual task (robotic safety & coordinate binding)
-      - Task 2: Sequential continual task (Lean/math invariant tag binding)
+    Deterministic zero-truncation, zero-leakage continual knowledge-binding benchmark (Milestone AR):
+      - 3 disjoint scientific domains (`PHYS`, `ROBO`, `MATH`), each defining 16 novel unseen
+        key->value facts (`KEY -> 4-digit code`) never present in pretraining.
+      - Training uses 4 distinct phrasing templates; held-out evaluation uses a 5th unseen query
+        template (zero prompt leakage, zero truncation enforced by strict assertions!).
+      - Sequential training (Task 0 -> Task 1 -> Task 2 with ZERO replay) directly tests whether
+        sparse unit-sphere HSTM memory fibers resist catastrophic forgetting vs matched Softmax+LoRA!
     """
     import random
     rng = random.Random(seed + 1009 * task_id)
-    prefixes = ["PHYS", "ROBO", "MATH"]
-    pfx = prefixes[task_id % len(prefixes)]
-    items: List[Dict[str, torch.Tensor]] = []
-    for i in range(n_samples):
-        k_id = rng.randint(100, 999)
-        v_id = rng.randint(1000, 9999)
-        # Bury ground-truth binding inside distractors
-        distractors = [
-            f"log_{j}: noise_{rng.randint(10, 99)}_{rng.randint(100, 999)};"
-            for j in range(max(8, seq_len // 14))
-        ]
-        pos = rng.randint(0, max(1, len(distractors) // 4))
-        distractors.insert(pos, f"KEY_{pfx}_{k_id} => VAL_{v_id};")
-        prompt = " ".join(distractors) + f" QUERY KEY_{pfx}_{k_id} =>"
-        full = prompt + f" VAL_{v_id}"
-        enc = tokenizer(full, truncation=True, max_length=seq_len, return_tensors="pt")
-        p_enc = tokenizer(prompt, truncation=True, max_length=seq_len - 4, return_tensors="pt")
-        ids = enc["input_ids"][0]
-        labels = ids.clone()
-        labels[: min(p_enc["input_ids"].shape[1], ids.shape[0] - 1)] = -100
-        items.append({"input_ids": ids, "labels": labels, "prompt": prompt, "gold": f"VAL_{v_id}"})
+    domains = [
+        ("PHYS", "physical_constant", ["K_ALPHA", "K_BETA", "K_GAMMA", "K_DELTA", "K_EPS", "K_ZETA", "K_ETA", "K_THETA", "K_IOTA", "K_KAPPA", "K_LAMBDA", "K_MU", "K_NU", "K_XI", "K_RHO", "K_SIGMA"]),
+        ("ROBO", "kinematic_param", ["J_BASE", "J_SHLD", "J_ELBW", "J_WRST", "J_ROLL", "J_GRIP", "C_STIFF", "C_DAMP", "C_FRIC", "C_PLAY", "C_MASS", "C_INRT", "S_GAIN", "S_BIAS", "S_CLIP", "S_SAFE"]),
+        ("MATH", "theorem_code", ["T_HOL", "T_SYMP", "T_CAY", "T_GAP", "T_PACK", "T_ISO", "T_MOE", "T_FP8", "T_ROOF", "T_RHO", "T_SUB", "T_CCGT", "T_GRI", "T_EFBL", "T_PICAT", "T_AEI"]),
+    ]
+    pfx, kind, keys = domains[task_id % len(domains)]
+    facts = [(k, f"{rng.randint(1000, 9999)}") for k in keys]
+
+    train_templates = [
+        lambda k: f"ProjectT {pfx} Registry ({kind}): {k} =>",
+        lambda k: f"Verified {pfx} entry for {kind} {k} equals",
+        lambda k: f"[{pfx} Spec] Query {k} ->",
+        lambda k: f"In ProjectT {pfx} table, the value of {k} is",
+    ]
+    eval_template = lambda k: f"Recall ProjectT {pfx} {kind} {k} =>"
+
+    items: List[Dict[str, Any]] = []
+    if is_eval:
+        for k, v in facts:
+            prompt = eval_template(k)
+            full = f"{prompt} {v}."
+            p_ids = tokenizer(prompt, add_special_tokens=True, return_tensors="pt")["input_ids"][0]
+            f_ids = tokenizer(full, add_special_tokens=True, return_tensors="pt")["input_ids"][0]
+            assert f_ids.shape[0] <= seq_len, f"Eval sequence exceeded seq_len={seq_len}: {f_ids.shape[0]}"
+            labels = f_ids.clone()
+            labels[: p_ids.shape[0]] = -100
+            assert int((labels != -100).sum().item()) >= 2, "Eval target tokens truncated!"
+            items.append({"input_ids": f_ids, "labels": labels, "prompt": prompt, "gold": v})
+    else:
+        for idx in range(n_samples):
+            k, v = facts[idx % len(facts)]
+            tmpl = train_templates[(idx // len(facts)) % len(train_templates)]
+            prompt = tmpl(k)
+            full = f"{prompt} {v}."
+            p_ids = tokenizer(prompt, add_special_tokens=True, return_tensors="pt")["input_ids"][0]
+            f_ids = tokenizer(full, add_special_tokens=True, return_tensors="pt")["input_ids"][0]
+            assert f_ids.shape[0] <= seq_len, f"Train sequence exceeded seq_len={seq_len}: {f_ids.shape[0]}"
+            labels = f_ids.clone()
+            labels[: p_ids.shape[0]] = -100
+            assert int((labels != -100).sum().item()) >= 2, "Train target tokens truncated!"
+            items.append({"input_ids": f_ids, "labels": labels, "prompt": prompt, "gold": v})
     return items
 
 
@@ -232,21 +257,24 @@ def run_ar_graft_ab(
     out_dir: Path,
     *,
     steps_per_task: int = 120,
-    seq_len: int = 512,
+    batch_size: int = 8,
+    seq_len: int = 256,
     d_m: int = 64,
     layer_stride: int = 2,
-    rho_info: float = 0.35,
-    lr: float = 2e-4,
+    rho_info: float = 0.50,
+    lr: float = 8e-4,
     load_in_4bit: bool = False,
+    fresh: bool = False,
     seed: int = 48100,
 ) -> Dict[str, Any]:
     """
-    Milestone AR Full Colab A100/H100 Controlled A/B:
-    Real pretrained HF CausalLM (`Qwen/Qwen2.5-1.5B` -> `7B/9B`) comparing:
+    Milestone AR Full Colab Blackwell/A100/H100 Controlled A/B:
+    Real pretrained HF CausalLM (`Qwen/Qwen2.5-1.5B` -> `7B/14B`) comparing:
       - `hstm` (Dual-Fiber HSTM Surgical Graft, BROT-PT Thm 5 + HSTM Thms 1-8)
       - `softmax_lora` (Matched-parameter Softmax+RMSNorm+LoRA baseline)
     with Google Drive crash-proof checkpoints, step-0 zero-degradation check,
-    RHO active token gating (Thm 4), and sequential 3-task continual learning evaluation!
+    base prose NLL preservation check, RHO active token gating (Thm 4), and
+    zero-replay sequential 3-task continual learning evaluation!
     """
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -259,16 +287,33 @@ def run_ar_graft_ab(
     tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
+    pad_id = int(tokenizer.pad_token_id)
 
-    # Shared deterministic held-out evaluation splits across ALL tasks (zero leakage!)
+    # Identical deterministic facts across train (4 templates) & held-out eval (unseen 5th template!)
     eval_tasks = {
-        tid: _build_synthetic_recall_and_continual_batches(tokenizer, n_samples=24, seq_len=seq_len, task_id=tid, seed=seed + 90000)
+        tid: _build_synthetic_recall_and_continual_batches(tokenizer, n_samples=16, seq_len=seq_len, task_id=tid, seed=seed + 1000, is_eval=True)
         for tid in range(3)
     }
     train_tasks = {
-        tid: _build_synthetic_recall_and_continual_batches(tokenizer, n_samples=max(steps_per_task, 64), seq_len=seq_len, task_id=tid, seed=seed + 1000)
+        tid: _build_synthetic_recall_and_continual_batches(tokenizer, n_samples=64, seq_len=seq_len, task_id=tid, seed=seed + 1000, is_eval=False)
         for tid in range(3)
     }
+    base_prose_probe = tokenizer(
+        "Newton's second law states that force equals mass times acceleration, while conservation of momentum governs isolated physical systems.",
+        return_tensors="pt",
+    )["input_ids"]
+
+    def _collate(batch_items: List[Dict[str, Any]]) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        max_l = max(it["input_ids"].shape[0] for it in batch_items)
+        b_ids = torch.full((len(batch_items), max_l), pad_id, dtype=torch.long)
+        b_lbl = torch.full((len(batch_items), max_l), -100, dtype=torch.long)
+        b_att = torch.zeros((len(batch_items), max_l), dtype=torch.long)
+        for bi, it in enumerate(batch_items):
+            l_i = it["input_ids"].shape[0]
+            b_ids[bi, :l_i] = it["input_ids"]
+            b_lbl[bi, :l_i] = it["labels"]
+            b_att[bi, :l_i] = 1
+        return b_ids.to(device), b_lbl.to(device), b_att.to(device)
 
     results_by_mode: Dict[str, Any] = {}
     for mode in ("hstm", "softmax_lora"):
@@ -295,13 +340,14 @@ def run_ar_graft_ab(
         if hasattr(model, "gradient_checkpointing_enable"):
             model.gradient_checkpointing_enable()
 
-        # Verify step-0 exact zero-degradation before vs immediately after grafting!
-        probe_ids = eval_tasks[0][0]["input_ids"].unsqueeze(0).to(device)
+        # Verify step-0 exact zero-degradation + base prose NLL before grafting!
+        probe_ids = base_prose_probe.to(device)
         model.eval()
         with torch.no_grad():
             logits_base = model(probe_ids).logits.float()
+            base_nll_before = float(F.cross_entropy(logits_base[:, :-1].reshape(-1, logits_base.shape[-1]), probe_ids[:, 1:].reshape(-1)).item())
 
-        meta = graft_hf_causal_lm(model, mode=mode, d_m=d_m, n_slots=16, layer_stride=layer_stride)
+        meta = graft_hf_causal_lm(model, mode=mode, d_m=d_m, n_slots=48, layer_stride=layer_stride)
         with torch.no_grad():
             logits_graft0 = model(probe_ids).logits.float()
         step0_max_diff = float((logits_base - logits_graft0).abs().max().item())
@@ -309,8 +355,9 @@ def run_ar_graft_ab(
         trainable_params = [p for p in model.parameters() if p.requires_grad]
         opt = torch.optim.AdamW(trainable_params, lr=lr, weight_decay=0.01)
 
-        # Resume from checkpoint if present (crash-proof Colab Google Drive support!)
         ckpt_path = out_dir / f"ckpt_{mode}_latest.pt"
+        if fresh and ckpt_path.exists():
+            ckpt_path.unlink()
         start_task, start_step = 0, 0
         if ckpt_path.exists():
             ck = torch.load(ckpt_path, map_location="cpu")
@@ -326,19 +373,15 @@ def run_ar_graft_ab(
             model.train()
             t_samples = train_tasks[tid]
             for st in range(start_step if tid == start_task else 0, steps_per_task):
-                item = t_samples[st % len(t_samples)]
-                ids = item["input_ids"].unsqueeze(0).to(device)
-                lbl = item["labels"].unsqueeze(0).to(device)
+                batch_items = [t_samples[(st * batch_size + bi) % len(t_samples)] for bi in range(batch_size)]
+                ids, lbl, att = _collate(batch_items)
                 opt.zero_grad(set_to_none=True)
                 with torch.amp.autocast(device_type=device.type, dtype=torch_dtype, enabled=(device.type == "cuda")):
-                    out = model(ids)
+                    out = model(input_ids=ids, attention_mask=att, use_cache=False)
                     shift_logits = out.logits[:, :-1, :].contiguous()
                     shift_labels = lbl[:, 1:].contiguous()
                     valid = shift_labels != -100
-                    if valid.any():
-                        ce, _ = rho_info_gated_ce_loss(shift_logits[valid], shift_labels[valid], rho=max(rho_info, 0.5))
-                    else:
-                        ce = F.cross_entropy(shift_logits.reshape(-1, shift_logits.shape[-1]), shift_labels.reshape(-1))
+                    ce, _ = rho_info_gated_ce_loss(shift_logits[valid].float(), shift_labels[valid], rho=max(rho_info, 0.5))
                     gap_terms = [ad.last_gap_loss for ad in meta["adapters"] if getattr(ad, "last_gap_loss", None) is not None]
                     gap_loss = torch.stack(gap_terms).mean() if gap_terms else torch.tensor(0.0, device=device)
                     loss = ce + 0.05 * gap_loss
@@ -358,7 +401,7 @@ def run_ar_graft_ab(
                         ckpt_path,
                     )
 
-            # Held-out continual evaluation across all seen tasks 0..tid
+            # Held-out continual evaluation across all seen tasks 0..tid (unseen 5th query template!)
             model.eval()
             task_scores: Dict[str, float] = {}
             with torch.no_grad():
@@ -366,7 +409,7 @@ def run_ar_graft_ab(
                     correct = 0
                     for ev_it in eval_tasks[ev_tid]:
                         p_ids = tokenizer(ev_it["prompt"], return_tensors="pt").input_ids.to(device)
-                        gen = model.generate(p_ids, max_new_tokens=10, do_sample=False, pad_token_id=tokenizer.eos_token_id)
+                        gen = model.generate(p_ids, max_new_tokens=8, do_sample=False, use_cache=True, pad_token_id=pad_id)
                         pred = tokenizer.decode(gen[0, p_ids.shape[1] :], skip_special_tokens=True)
                         if ev_it["gold"] in pred:
                             correct += 1
@@ -374,7 +417,12 @@ def run_ar_graft_ab(
             continual_matrix.append({"after_task": tid, "eval_scores": task_scores})
             print(f"[{mode:12s} | EVAL AFTER TASK {tid}] {task_scores}", flush=True)
 
-        # Save final clean grafted adapter weights (lightweight ~15-80 MB for easy download back to e:\ProjectT!)
+        # Measure post-training base prose NLL preservation!
+        model.eval()
+        with torch.no_grad():
+            logits_after = model(probe_ids).logits.float()
+            base_nll_after = float(F.cross_entropy(logits_after[:, :-1].reshape(-1, logits_after.shape[-1]), probe_ids[:, 1:].reshape(-1)).item())
+
         final_w_path = out_dir / f"milestone_ar_{mode}_adapters.pt"
         torch.save(
             {
@@ -388,11 +436,16 @@ def run_ar_graft_ab(
             final_w_path,
         )
         peak_vram = round(torch.cuda.max_memory_allocated() / (1024.0 ** 3), 3) if device.type == "cuda" else 0.0
+        final_scores = continual_matrix[-1]["eval_scores"] if continual_matrix else {}
+        mean_final_acc = round(sum(final_scores.values()) / max(1, len(final_scores)), 2)
         results_by_mode[mode] = {
             "total_params": meta["total_params"],
             "trainable_params": meta["trainable_params"],
             "trainable_pct": meta["trainable_pct"],
             "step0_zero_degradation_max_logit_diff": step0_max_diff,
+            "base_prose_nll_before": round(base_nll_before, 4),
+            "base_prose_nll_after": round(base_nll_after, 4),
+            "mean_final_3task_acc_pct": mean_final_acc,
             "peak_cuda_allocated_gib": peak_vram,
             "wall_s": round(time.perf_counter() - t_m0, 2),
             "continual_eval_matrix": continual_matrix,
@@ -404,12 +457,13 @@ def run_ar_graft_ab(
             torch.cuda.empty_cache()
 
     rep = {
-        "milestone": "Milestone_AR_BROT_PT_Thm5_Real_OpenWeights_HSTM_Graft_AB",
+        "milestone": "Milestone_AR_BROT_PT_Thm5_Real_OpenWeights_HSTM_Graft_AB_v2",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "hardware": hw,
         "model_id": model_id,
         "seed": seed,
         "steps_per_task": steps_per_task,
+        "batch_size": batch_size,
         "seq_len": seq_len,
         "rho_info": rho_info,
         "results": results_by_mode,
@@ -417,6 +471,7 @@ def run_ar_graft_ab(
     rep_path = out_dir / "milestone_ar_colab_ab_report.json"
     rep_path.write_text(json.dumps(rep, indent=2), encoding="utf-8")
     print(f"MILESTONE AR REPORT SAVED -> {rep_path}", flush=True)
+    print(json.dumps(rep, indent=2), flush=True)
     return rep
 
 
@@ -546,28 +601,41 @@ def main() -> None:
     ap.add_argument("--model-id", default="Qwen/Qwen2.5-1.5B")
     ap.add_argument("--out-dir", default=str(THIS_DIR / "outputs"))
     ap.add_argument("--steps-per-task", type=int, default=120)
-    ap.add_argument("--seq-len", type=int, default=512)
+    ap.add_argument("--batch-size", type=int, default=8)
+    ap.add_argument("--seq-len", type=int, default=256)
     ap.add_argument("--d-m", type=int, default=64)
     ap.add_argument("--layer-stride", type=int, default=2)
-    ap.add_argument("--rho-info", type=float, default=0.35)
-    ap.add_argument("--lr", type=float, default=2e-4)
+    ap.add_argument("--rho-info", type=float, default=0.50)
+    ap.add_argument("--lr", type=float, default=8e-4)
     ap.add_argument("--load-in-4bit", action="store_true")
+    ap.add_argument("--fresh", action="store_true")
+    ap.add_argument("--auto-disconnect-colab", action="store_true", help="Call google.colab.runtime.unassign() immediately on exit to save CU!")
     ap.add_argument("--seed", type=int, default=48100)
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
-    if args.mode == "smoke_local":
-        run_smoke_local(out_dir, seed=args.seed)
-    elif args.mode == "ar_graft_ab":
-        run_ar_graft_ab(
-            args.model_id, out_dir,
-            steps_per_task=args.steps_per_task, seq_len=args.seq_len,
-            d_m=args.d_m, layer_stride=args.layer_stride,
-            rho_info=args.rho_info, lr=args.lr,
-            load_in_4bit=args.load_in_4bit, seed=args.seed,
-        )
-    else:
-        run_native_hstm_moe_v2(out_dir, seed=args.seed)
+    try:
+        if args.mode == "smoke_local":
+            run_smoke_local(out_dir, seed=args.seed)
+        elif args.mode == "ar_graft_ab":
+            run_ar_graft_ab(
+                args.model_id, out_dir,
+                steps_per_task=args.steps_per_task, batch_size=args.batch_size,
+                seq_len=args.seq_len, d_m=args.d_m, layer_stride=args.layer_stride,
+                rho_info=args.rho_info, lr=args.lr,
+                load_in_4bit=args.load_in_4bit, fresh=args.fresh, seed=args.seed,
+            )
+        else:
+            run_native_hstm_moe_v2(out_dir, seed=args.seed)
+    finally:
+        if args.auto_disconnect_colab:
+            try:
+                from google.colab import runtime as colab_rt
+                print("[BROT-PT v3 Thm 10a] Checkpoints saved! Auto-unassigning Colab runtime to burn 0.00 idle CU!", flush=True)
+                time.sleep(2.0)
+                colab_rt.unassign()
+            except Exception as exc:
+                print(f"[Auto-disconnect skipped (non-Colab env)]: {exc}", flush=True)
 
 
 if __name__ == "__main__":

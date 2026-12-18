@@ -29,8 +29,12 @@ OUT_JSON = Path(r"e:\ProjectT\brot_pt_bounded_pretraining\brot_pt_rtx4080_feasib
 
 F_RTX4080_BF16 = 35.0e12         # 35 TFLOPS sustained BF16 on RTX 4080 Laptop
 F_A100_BF16 = 220.0e12           # 220 TFLOPS sustained BF16 on Colab A100 80GB
+F_G4_BLACKWELL_BF16 = 280.0e12   # 280 TFLOPS conservative sustained BF16 on Colab G4 RTX PRO 6000 Blackwell (94.97 GiB)
+F_G4_BLACKWELL_FP8 = 560.0e12    # 560 TFLOPS conservative sustained FP8 on Colab G4 RTX PRO 6000 Blackwell (94.97 GiB)
 F_H100_BF16 = 500.0e12           # 500 TFLOPS sustained BF16 on Colab H100 80GB
 F_H100_FP8 = 950.0e12            # 950 TFLOPS sustained FP8 on Colab H100 80GB (Thm 8)
+G4_CU_PER_HOUR = 8.9             # Official Colab G4 Compute Unit burn rate (8.9 CU/h)
+USER_CU_BUDGET = 2500.0          # User's exact available Colab CU balance (2500 CU = 280.90 G4 GPU-hours!)
 BW_PCIE4_BPS = 24.0e9            # 24 GB/s sustained PCIe 4.0 H2D/D2H
 CHINCHILLA_RATIO = 20.0          # D = 20 * N tokens
 
@@ -180,9 +184,48 @@ def main() -> None:
             "exact_cluster_70b_a2b_sub_1_day_trigger_milestone": "BB-BC (16x H100 vs 7,160x H100 dense)",
         },
     }
+    # Exact 2,500 CU Colab G4 Blackwell (94.97 GiB, 8.9 CU/h = 280.90 h) Portfolio Ledger (Theorem 10)
+    g4_total_h = USER_CU_BUDGET / G4_CU_PER_HOUR
+    def _g4_row(label: str, flops: float, use_fp8: bool = True, vram_gib: float = 0.0) -> dict:
+        f_dev = F_G4_BLACKWELL_FP8 if use_fp8 else F_G4_BLACKWELL_BF16
+        hrs = (flops / f_dev) / 3600.0
+        cu = hrs * G4_CU_PER_HOUR
+        return {
+            "task": label,
+            "vram_gib": vram_gib,
+            "fits_95gib_blackwell": bool(vram_gib <= 92.0),
+            "g4_hours": round(hrs, 2),
+            "g4_cu_cost": round(cu, 2),
+            "pct_of_2500_cu": round(100.0 * cu / USER_CU_BUDGET, 2),
+            "sub_1_day_on_g4": bool(hrs <= 24.0),
+            "fits_2500_cu_budget": bool(cu <= USER_CU_BUDGET),
+        }
+
+    g4_ledger = [
+        _g4_row("AR: Qwen2.5-1.5B+HSTM Graft (200M info tok)", (2.0 * 1.5e9 + 4.0 * 1.3 * 5.89e6) * 2.0e8, use_fp8=False, vram_gib=4.5),
+        _g4_row("AS: Qwen3.5-4B+HSTM Graft (200M info tok)", (2.0 * 4.0e9 + 4.0 * 1.3 * 18.99e6) * 2.0e8, use_fp8=False, vram_gib=10.5),
+        _g4_row("AT: Qwen3.5-9B+HSTM Graft (200M info tok)", (2.0 * 9.0e9 + 4.0 * 1.3 * 45.85e6) * 2.0e8, use_fp8=False, vram_gib=22.0),
+        _g4_row("AU: Qwen3.5-26B+HSTM Graft (200M info tok)", (2.0 * 26.0e9 + 4.0 * 1.3 * 93.42e6) * 2.0e8, use_fp8=True, vram_gib=32.0),
+        _g4_row("AV-AZ: Native 10B-A0.6B HSTM-MoE (200B eq -> 40B gated, FP8)", 4.80e19, use_fp8=True, vram_gib=18.95),
+        _g4_row("BA: Frontier 70B+HSTM Graft (200M info tok, 4-bit+FP8)", (2.0 * 70.0e9 + 4.0 * 1.3 * 386.6e6) * 2.0e8, use_fp8=True, vram_gib=41.58),
+        _g4_row("BB: Native 35B-A1.2B HSTM-MoE (700B eq -> 140B gated, FP8)", 3.36e20, use_fp8=True, vram_gib=47.96),
+        _g4_row("BC-OVER-BUDGET: Native 70B-A2.0B HSTM-MoE (1.4T eq, FP8)", 1.12e21, use_fp8=True, vram_gib=88.42),
+    ]
+    portfolio_cu_sum = round(sum(r["g4_cu_cost"] for r in g4_ledger[:7]), 2)
+    report["theorem10_g4_blackwell_2500_cu_ledger"] = {
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition (94.97 GiB VRAM, 280 TFLOPS BF16 / 560 TFLOPS FP8)",
+        "burn_rate_cu_per_hour": G4_CU_PER_HOUR,
+        "user_cu_budget": USER_CU_BUDGET,
+        "total_g4_gpu_hours": round(g4_total_h, 2),
+        "total_g4_gpu_days": round(g4_total_h / 24.0, 2),
+        "portfolio_ar_to_bb_total_cu": portfolio_cu_sum,
+        "remaining_safety_reserve_cu": round(USER_CU_BUDGET - portfolio_cu_sum, 2),
+        "entire_ar_to_bb_fits_inside_2500_cu": bool(portfolio_cu_sum <= USER_CU_BUDGET),
+        "milestones": g4_ledger,
+    }
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(json.dumps(report, indent=2))
+    print(json.dumps(report["theorem10_g4_blackwell_2500_cu_ledger"], indent=2))
 
 
 if __name__ == "__main__":
