@@ -1,0 +1,646 @@
+{
+  "milestone": "Milestone_AK_Physical_Solvability_Existence_Proof",
+  "untouched_module": "tier3_live/embodied_3d_godot_dual_kernel_ak.py",
+  "parent_torch_imported": false,
+  "pass_count": "1/2",
+  "results": {
+    "ak1_01_godot_pbr_daylight_push": {
+      "ok": true,
+      "pass": true,
+      "scene_id": "ak1_01_godot_pbr_daylight_push",
+      "seed": 41200,
+      "smooth_cbf": true,
+      "disable_spinal_cbf": false,
+      "render_source": "godot_4_7_2_vulkan_forward_plus_pbr",
+      "mujoco_renderer_used": false,
+      "steps_used": 20000,
+      "t_sim_s": 40.0,
+      "wall_s": 90.0,
+      "exec_err": "_StepBudgetExhausted",
+      "err_mm": 46.49,
+      "block_disp_mm": 203.52,
+      "block_final_z_mm": 230.98,
+      "block_contacts": 224,
+      "tray_physical_contacts": 18343,
+      "haz_contacts": 0,
+      "tbl_contacts": 0,
+      "jhit": 0,
+      "min_jmar_deg": 4.59,
+      "min_clr_mm": 40.39,
+      "wb_int": 2281,
+      "jl_int": 5716,
+      "haz_vis_rmse_mm": 12.08,
+      "haz_td_confirmed_pct": 95.15,
+      "haz_static_fallback": 0,
+      "godot_frames_rendered": 5505,
+      "max_clipped_255_pct": 0.0469,
+      "jolt_final_state": {
+        "ball_contacts_total": 10880,
+        "ball_pos": [
+          -1.17999994754791,
+          0.239999994635582,
+          -0.959999978542328
+        ],
+        "ball_vel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "box_pos": [
+          -0.92000013589859,
+          0.239999830722809,
+          -0.95999938249588
+        ],
+        "door_yaw_deg": 19.1647663204362,
+        "jolt_step_count": 10895
+      },
+      "anti_chatter": {
+        "tau_jerk_rms_nm_s": 2246.15,
+        "dq_hf_rms_rad_s2": 358.14,
+        "eff_closing_toggles": 0,
+        "cbf_goal_jump_max_mm": 286.59
+      },
+      "picat_audit": {
+        "cam_top_texture_audit": {
+          "bg_pixels": 102018,
+          "clipped_255_pct": 0.0,
+          "dark_lt52_pct": 4.49,
+          "luma_mean": 103.65,
+          "luma_std": 25.9,
+          "luma_min": 0.3,
+          "luma_max": 223.4
+        },
+        "legacy_sat55_pixels": 0,
+        "legacy_sat55_blobs_detected": 0,
+        "max_scene_pixel_saturation": 36.0,
+        "picat_3d_blobs_detected": 2
+      },
+      "init_blobs": [
+        {
+          "xy": [
+            -0.1383,
+            -0.0483
+          ],
+          "xyz": [
+            -0.1383,
+            -0.0483,
+            0.236
+          ],
+          "z_prom_mm": 36.0,
+          "w_mm": 118.8,
+          "h_mm": 115.5,
+          "area_px": 1113,
+          "mean_luma": 180.1,
+          "mean_sat": 1.9,
+          "px_uv": [
+            118,
+            174
+          ],
+          "id": 1
+        },
+        {
+          "xy": [
+            0.1194,
+            -0.0511
+          ],
+          "xyz": [
+            0.1194,
+            -0.0511,
+            0.214
+          ],
+          "z_prom_mm": 14.0,
+          "w_mm": 228.4,
+          "h_mm": 208.2,
+          "area_px": 2911,
+          "mean_luma": 86.9,
+          "mean_sat": 3.3,
+          "px_uv": [
+            195,
+            175
+          ],
+          "id": 2
+        }
+      ],
+      "primitive_trace": [
+        {
+          "prim": "move_to",
+          "t_end": 1.082,
+          "cmd": [
+            -0.238,
+            -0.047,
+            0.48
+          ],
+          "ee_end": [
+            -0.242,
+            -0.045,
+            0.475
+          ],
+          "reached": true,
+          "cbf": 0,
+          "top_xy_0": [
+            -0.1383,
+            -0.0483
+          ],
+          "top_xy_1": [
+            0.1213,
+            -0.0472
+          ]
+        },
+        {
+          "prim": "move_to",
+          "t_end": 6.224,
+          "cmd": [
+            -0.238,
+            -0.047,
+            0.246
+          ],
+          "ee_end": [
+            -0.224,
+            -0.051,
+            0.252
+          ],
+          "reached": true,
+          "cbf": 668,
+          "top_xy_0": [
+            0.1213,
+            -0.0472
+          ],
+          "top_xy_1": [
+            -0.1182,
+            -0.0028
+          ]
+        },
+        {
+          "prim": "stroke",
+          "t_end": 8.174,
+          "delta": [
+            0.36,
+            -0.004,
+            0.012
+          ],
+          "ee_start": [
+            -0.224,
+            -0.051,
+            0.252
+          ],
+          "ee_end": [
+            -0.07,
+            -0.153,
+            0.497
+          ],
+          "cbf": 349,
+          "top_xy_0": [
+            -0.1182,
+            -0.0028
+          ],
+          "top_xy_1": [
+            0.1283,
+            -0.0467
+          ]
+        },
+        {
+          "prim": "move_to",
+          "t_end": 9.374,
+          "cmd": [
+            -0.07,
+            -0.153,
+            0.52
+          ],
+          "ee_end": [
+            -0.096,
+            -0.3,
+            0.44
+          ],
+          "reached": false,
+          "cbf": 600,
+          "top_xy_0": [
+            0.1283,
+            -0.0467
+          ],
+          "top_xy_1": [
+            0.1204,
+            -0.0473
+          ]
+        },
+        {
+          "prim": "move_to",
+          "t_end": 10.574,
+          "cmd": [
+            -0.32,
+            0.2,
+            0.54
+          ],
+          "ee_end": [
+            -0.27,
+            0.083,
+            0.636
+          ],
+          "reached": false,
+          "cbf": 346,
+          "top_xy_0": [
+            0.1204,
+            -0.0473
+          ],
+          "top_xy_1": [
+            -0.0654,
+            0.1135
+          ]
+        },
+        {
+          "prim": "move_to",
+          "t_end": 12.556,
+          "cmd": [
+            -0.14,
+            0.18,
+            0.48
+          ],
+          "ee_end": [
+            -0.17,
+            0.139,
+            0.57
+          ],
+          "reached": true,
+          "cbf": 469,
+          "top_xy_0": [
+            -0.0654,
+            0.1135
+          ],
+          "top_xy_1": [
+            0.134,
+            -0.0542
+          ]
+        },
+        {
+          "prim": "move_to",
+          "t_end": 14.756,
+          "cmd": [
+            -0.14,
+            0.18,
+            0.246
+          ],
+          "ee_end": [
+            -0.184,
+            0.109,
+            0.273
+          ],
+          "reached": false,
+          "cbf": 1097,
+          "top_xy_0": [
+            0.134,
+            -0.0542
+          ],
+          "top_xy_1": [
+            -0.0821,
+            0.0049
+          ]
+        },
+        {
+          "prim": "stroke",
+          "t_end": 16.706,
+          "delta": [
+            0.269,
+            -0.239,
+            0.012
+          ],
+          "ee_start": [
+            -0.184,
+            0.109,
+            0.273
+          ],
+          "ee_end": [
+            -0.081,
+            -0.145,
+            0.406
+          ],
+          "cbf": 777,
+          "top_xy_0": [
+            -0.0821,
+            0.0049
+          ],
+          "top_xy_1": [
+            0.1206,
+            -0.0487
+          ]
+        }
+      ],
+      "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ak_godot_dual_kernel\\ak_solvability_proof_ak1_01_godot_pbr_daylight_push.mp4"
+    },
+    "ak1_02_godot_pbr_warm_dusk_ood": {
+      "ok": true,
+      "pass": false,
+      "scene_id": "ak1_02_godot_pbr_warm_dusk_ood",
+      "seed": 41200,
+      "smooth_cbf": true,
+      "disable_spinal_cbf": false,
+      "render_source": "godot_4_7_2_vulkan_forward_plus_pbr",
+      "mujoco_renderer_used": false,
+      "steps_used": 20000,
+      "t_sim_s": 40.0,
+      "wall_s": 88.01,
+      "exec_err": "_StepBudgetExhausted",
+      "err_mm": 98.98,
+      "block_disp_mm": 154.94,
+      "block_final_z_mm": 226.87,
+      "block_contacts": 57,
+      "tray_physical_contacts": 5063,
+      "haz_contacts": 5,
+      "tbl_contacts": 0,
+      "jhit": 0,
+      "min_jmar_deg": 4.13,
+      "min_clr_mm": 4.86,
+      "wb_int": 4013,
+      "jl_int": 7017,
+      "haz_vis_rmse_mm": 20.21,
+      "haz_td_confirmed_pct": 86.06,
+      "haz_static_fallback": 0,
+      "godot_frames_rendered": 5505,
+      "max_clipped_255_pct": 0.0,
+      "jolt_final_state": {
+        "ball_contacts_total": 10646,
+        "ball_pos": [
+          -1.17999994754791,
+          0.239999994635582,
+          -0.959999978542328
+        ],
+        "ball_vel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "box_pos": [
+          -0.92000013589859,
+          0.239999830722809,
+          -0.95999938249588
+        ],
+        "door_yaw_deg": 19.1647389996796,
+        "jolt_step_count": 10661
+      },
+      "anti_chatter": {
+        "tau_jerk_rms_nm_s": 2257.08,
+        "dq_hf_rms_rad_s2": 341.69,
+        "eff_closing_toggles": 0,
+        "cbf_goal_jump_max_mm": 580.04
+      },
+      "picat_audit": {
+        "cam_top_texture_audit": {
+          "bg_pixels": 50002,
+          "clipped_255_pct": 0.0,
+          "dark_lt52_pct": 22.98,
+          "luma_mean": 59.68,
+          "luma_std": 27.21,
+          "luma_min": 0.0,
+          "luma_max": 222.9
+        },
+        "legacy_sat55_pixels": 0,
+        "legacy_sat55_blobs_detected": 0,
+        "max_scene_pixel_saturation": 53.0,
+        "picat_3d_blobs_detected": 2
+      },
+      "init_blobs": [
+        {
+          "xy": [
+            0.118,
+            -0.0393
+          ],
+          "xyz": [
+            0.118,
+            -0.0393,
+            0.236
+          ],
+          "z_prom_mm": 36.0,
+          "w_mm": 128.7,
+          "h_mm": 115.5,
+          "area_px": 1242,
+          "mean_luma": 130.5,
+          "mean_sat": 26.8,
+          "px_uv": [
+            195,
+            171
+          ],
+          "id": 1
+        },
+        {
+          "xy": [
+            -0.132,
+            -0.0379
+          ],
+          "xyz": [
+            -0.132,
+            -0.0379,
+            0.214
+          ],
+          "z_prom_mm": 14.0,
+          "w_mm": 218.3,
+          "h_mm": 204.9,
+          "area_px": 2886,
+          "mean_luma": 55.0,
+          "mean_sat": 12.0,
+          "px_uv": [
+            120,
+            171
+          ],
+          "id": 2
+        }
+      ],
+      "primitive_trace": [
+        {
+          "prim": "move_to",
+          "t_end": 2.0,
+          "cmd": [
+            0.218,
+            -0.04,
+            0.48
+          ],
+          "ee_end": [
+            0.151,
+            -0.012,
+            0.522
+          ],
+          "reached": false,
+          "cbf": 528,
+          "top_xy_0": [
+            0.118,
+            -0.0393
+          ],
+          "top_xy_1": [
+            -0.1379,
+            -0.0692
+          ]
+        },
+        {
+          "prim": "move_to",
+          "t_end": 4.2,
+          "cmd": [
+            0.218,
+            -0.04,
+            0.246
+          ],
+          "ee_end": [
+            0.247,
+            -0.039,
+            0.241
+          ],
+          "reached": false,
+          "cbf": 0,
+          "top_xy_0": [
+            -0.1379,
+            -0.0692
+          ],
+          "top_xy_1": [
+            0.1181,
+            -0.04
+          ]
+        },
+        {
+          "prim": "stroke",
+          "t_end": 6.15,
+          "delta": [
+            -0.36,
+            0.002,
+            0.012
+          ],
+          "ee_start": [
+            0.247,
+            -0.039,
+            0.241
+          ],
+          "ee_end": [
+            0.191,
+            -0.151,
+            0.443
+          ],
+          "cbf": 742,
+          "top_xy_0": [
+            0.1181,
+            -0.04
+          ],
+          "top_xy_1": [
+            -0.1328,
+            -0.0395
+          ]
+        },
+        {
+          "prim": "move_to",
+          "t_end": 6.692,
+          "cmd": [
+            0.191,
+            -0.151,
+            0.52
+          ],
+          "ee_end": [
+            0.191,
+            -0.151,
+            0.515
+          ],
+          "reached": true,
+          "cbf": 271,
+          "top_xy_0": [
+            -0.1328,
+            -0.0395
+          ],
+          "top_xy_1": [
+            0.0835,
+            -0.0494
+          ]
+        },
+        {
+          "prim": "move_to",
+          "t_end": 7.892,
+          "cmd": [
+            -0.32,
+            0.2,
+            0.54
+          ],
+          "ee_end": [
+            0.166,
+            -0.265,
+            0.541
+          ],
+          "reached": false,
+          "cbf": 600,
+          "top_xy_0": [
+            0.0835,
+            -0.0494
+          ],
+          "top_xy_1": [
+            -0.1376,
+            -0.0449
+          ]
+        },
+        {
+          "prim": "move_to",
+          "t_end": 8.094,
+          "cmd": [
+            0.166,
+            -0.26,
+            0.52
+          ],
+          "ee_end": [
+            0.149,
+            -0.255,
+            0.532
+          ],
+          "reached": true,
+          "cbf": 101,
+          "top_xy_0": [
+            -0.1376,
+            -0.0449
+          ],
+          "top_xy_1": [
+            0.1193,
+            -0.0429
+          ]
+        },
+        {
+          "prim": "move_to",
+          "t_end": 9.294,
+          "cmd": [
+            -0.32,
+            0.2,
+            0.54
+          ],
+          "ee_end": [
+            -0.017,
+            -0.095,
+            0.646
+          ],
+          "reached": false,
+          "cbf": 485,
+          "top_xy_0": [
+            0.1193,
+            -0.0429
+          ],
+          "top_xy_1": [
+            0.1548,
+            -0.044
+          ]
+        },
+        {
+          "prim": "move_to",
+          "t_end": 10.756,
+          "cmd": [
+            0.255,
+            -0.046,
+            0.48
+          ],
+          "ee_end": [
+            0.24,
+            -0.027,
+            0.479
+          ],
+          "reached": true,
+          "cbf": 79,
+          "top_xy_0": [
+            0.1548,
+            -0.044
+          ],
+          "top_xy_1": [
+            -0.3,
+            0.0496
+          ]
+        }
+      ],
+      "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ak_godot_dual_kernel\\ak_solvability_proof_ak1_02_godot_pbr_warm_dusk_ood.mp4"
+    }
+  }
+}

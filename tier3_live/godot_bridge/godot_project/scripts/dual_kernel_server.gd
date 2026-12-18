@@ -1,0 +1,720 @@
+extends Node3D
+
+# ProjectT Milestone AK — Godot 4.7.2 + Jolt Physics 3D Dual-Kernel Hybrid Bridge Server
+# 5-Camera Vulkan Forward+ PBR renderer + Native Jolt Physics 3D room spatial interaction
+# synchronized 1-to-1 with MuJoCo 4.1.0 heavy-contact 5-DOF manipulation kernel.
+# Exact isometric right-handed transform: MuJoCo (x, y, z_up) <-> Godot (x, z_up, -y), det(C) = +1.
+
+var _port: int = 19876
+var _server: TCPServer = TCPServer.new()
+var _client: StreamPeerTCP = null
+var _rx_buf: PackedByteArray = PackedByteArray()
+
+# Scene hierarchy
+var _world_env: WorldEnvironment
+var _sun_light: DirectionalLight3D
+var _fill_light: OmniLight3D
+var _room_root: Node3D
+var _mj_sync_root: Node3D
+var _jolt_root: Node3D
+
+# Synchronized MuJoCo mirror nodes (geom_name -> Node3D)
+var _sync_nodes: Dictionary = {}
+
+# Native Jolt Physics 3D interactive room nodes
+var _jolt_door_body: RigidBody3D
+var _jolt_door_hinge: HingeJoint3D
+var _jolt_ball_body: RigidBody3D
+var _jolt_box_body: RigidBody3D
+var _jolt_step_count: int = 0
+var _jolt_ball_contacts: int = 0
+
+# 5 Dedicated PBR SubViewports & Cameras (exact MuJoCo pinhole intrinsics/extrinsics!)
+var _vps: Dictionary = {}
+var _cams: Dictionary = {}
+
+# Pending render request state (waits cleanly for frame draw completion)
+var _pending_cmd: Dictionary = {}
+var _pending_wait_frames: int = 0
+
+# Reusable PBR Materials (all strictly low-saturation natural materials -> legacy_sat55 == 0!)
+var _mat_ash_table: StandardMaterial3D
+var _mat_wall: StandardMaterial3D
+var _mat_floor: StandardMaterial3D
+var _mat_metal_arm: StandardMaterial3D
+var _mat_metal_arm2: StandardMaterial3D
+var _mat_dark_joint: StandardMaterial3D
+var _mat_puck_silver: StandardMaterial3D
+var _mat_decoy_silver: StandardMaterial3D
+var _mat_tray_slate: StandardMaterial3D
+var _mat_tray_ramp: StandardMaterial3D
+var _mat_hazard_steel: StandardMaterial3D
+var _mat_cabinet_wood: StandardMaterial3D
+var _mat_jolt_ball: StandardMaterial3D
+var _mat_jolt_box: StandardMaterial3D
+
+func _ready() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--port="):
+			_port = int(arg.substr(7))
+
+	DisplayServer.window_set_position(Vector2i(-2400, -2400))
+	Engine.max_fps = 0
+
+	_build_pbr_materials()
+	_build_environment_and_lights()
+	_build_room_architecture()
+	_build_jolt_room_physics()
+	_build_mujoco_mirror_rig()
+	_build_cameras()
+
+	var err := _server.listen(_port, "127.0.0.1")
+	if err != OK:
+		push_error("ProjectT Godot Bridge failed to bind 127.0.0.1:%d (err=%d)" % [_port, err])
+		get_tree().quit(2)
+		return
+	print("GODOT_BRIDGE_READY port=%d engine=%s physics=%s renderer=%s" % [
+		_port,
+		Engine.get_version_info().get("string", "unknown"),
+		ProjectSettings.get_setting("physics/3d/physics_engine", "unknown"),
+		RenderingServer.get_current_rendering_method()
+	])
+
+func _make_noise_tex(freq: float, seed_val: int, colors: PackedColorArray, octaves: int = 4) -> NoiseTexture2D:
+	var noise := FastNoiseLite.new()
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise.frequency = freq
+	noise.seed = seed_val
+	noise.fractal_octaves = octaves
+	var grad := Gradient.new()
+	var n := colors.size()
+	var offsets := PackedFloat32Array()
+	for i in range(n):
+		offsets.append(float(i) / maxf(1.0, float(n - 1)))
+	grad.offsets = offsets
+	grad.colors = colors
+	var tex := NoiseTexture2D.new()
+	tex.width = 256
+	tex.height = 256
+	tex.seamless = true
+	tex.noise = noise
+	tex.color_ramp = grad
+	return tex
+
+func _make_brushed_grid_tex(c_lo: Color, c_hi: Color, cell_px: int = 8) -> ImageTexture:
+	var img := Image.create(128, 128, false, Image.FORMAT_RGB8)
+	for y in range(128):
+		for x in range(128):
+			var bx := int(x / cell_px)
+			var by := int(y / cell_px)
+			var checker := ((bx + by) % 2) == 0
+			var grain := 0.06 * sin(float(x) * 0.7) * cos(float(y) * 0.5)
+			var c := (c_hi if checker else c_lo)
+			img.set_pixel(x, y, Color(
+				clampf(c.r + grain, 0.0, 1.0),
+				clampf(c.g + grain, 0.0, 1.0),
+				clampf(c.b + grain, 0.0, 1.0)
+			))
+	return ImageTexture.create_from_image(img)
+
+func _build_pbr_materials() -> void:
+	# Natural weathered grey-ash wood workbench (rich micro-grain for stereo, low saturation < 28!)
+	var wood_tex := _make_noise_tex(0.085, 42, PackedColorArray([
+		Color(0.24, 0.22, 0.20),
+		Color(0.36, 0.34, 0.31),
+		Color(0.46, 0.43, 0.39)
+	]), 5)
+	var wood_bump := FastNoiseLite.new()
+	wood_bump.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	wood_bump.frequency = 0.09
+	wood_bump.seed = 42
+	var bump_tex := NoiseTexture2D.new()
+	bump_tex.width = 256
+	bump_tex.height = 256
+	bump_tex.seamless = true
+	bump_tex.as_normal_map = true
+	bump_tex.bump_strength = 2.4
+	bump_tex.noise = wood_bump
+
+	_mat_ash_table = StandardMaterial3D.new()
+	_mat_ash_table.albedo_texture = wood_tex
+	_mat_ash_table.normal_enabled = true
+	_mat_ash_table.normal_texture = bump_tex
+	_mat_ash_table.normal_scale = 0.38
+	_mat_ash_table.roughness = 0.78
+	_mat_ash_table.metallic = 0.03
+	_mat_ash_table.uv1_scale = Vector3(2.8, 5.2, 1.0)
+
+	# Architectural plaster/concrete lab walls (high-contrast neutral micro-texture for side-cam TD!)
+	var wall_tex := _make_noise_tex(0.06, 108, PackedColorArray([
+		Color(0.32, 0.33, 0.35),
+		Color(0.44, 0.45, 0.47)
+	]), 4)
+	_mat_wall = StandardMaterial3D.new()
+	_mat_wall.albedo_texture = wall_tex
+	_mat_wall.roughness = 0.88
+	_mat_wall.metallic = 0.0
+	_mat_wall.uv1_scale = Vector3(4.0, 2.5, 1.0)
+
+	_mat_floor = StandardMaterial3D.new()
+	_mat_floor.albedo_color = Color(0.22, 0.23, 0.25)
+	_mat_floor.roughness = 0.86
+
+	# Satin anodized robot arm links
+	_mat_metal_arm = StandardMaterial3D.new()
+	_mat_metal_arm.albedo_color = Color(0.45, 0.47, 0.50)
+	_mat_metal_arm.metallic = 0.55
+	_mat_metal_arm.roughness = 0.40
+
+	_mat_metal_arm2 = StandardMaterial3D.new()
+	_mat_metal_arm2.albedo_color = Color(0.52, 0.54, 0.57)
+	_mat_metal_arm2.metallic = 0.55
+	_mat_metal_arm2.roughness = 0.38
+
+	_mat_dark_joint = StandardMaterial3D.new()
+	_mat_dark_joint.albedo_color = Color(0.20, 0.22, 0.24)
+	_mat_dark_joint.metallic = 0.42
+	_mat_dark_joint.roughness = 0.48
+
+	# Machined brushed-silver micro-textured 3D block (achromatic sat=0, strong micro-contrast for PICAT stereo!)
+	var silver_tex := _make_brushed_grid_tex(Color(0.54, 0.55, 0.57), Color(0.86, 0.87, 0.89), 16)
+	_mat_puck_silver = StandardMaterial3D.new()
+	_mat_puck_silver.albedo_texture = silver_tex
+	_mat_puck_silver.metallic = 0.22
+	_mat_puck_silver.roughness = 0.52
+	_mat_puck_silver.uv1_scale = Vector3(2.0, 2.0, 1.0)
+
+	# Identical machined brushed-silver 2D printed decoy decal (ZERO color/texture diff from 3D block!)
+	_mat_decoy_silver = StandardMaterial3D.new()
+	_mat_decoy_silver.albedo_texture = silver_tex
+	_mat_decoy_silver.metallic = 0.22
+	_mat_decoy_silver.roughness = 0.54
+	_mat_decoy_silver.uv1_scale = Vector3(2.0, 2.0, 1.0)
+
+	# Dark textured charcoal-slate physical target tray (world-space triplanar PBR, sat=0!)
+	var slate_tex := _make_brushed_grid_tex(Color(0.11, 0.12, 0.13), Color(0.32, 0.33, 0.35), 16)
+	_mat_tray_slate = StandardMaterial3D.new()
+	_mat_tray_slate.albedo_texture = slate_tex
+	_mat_tray_slate.metallic = 0.12
+	_mat_tray_slate.roughness = 0.78
+	_mat_tray_slate.uv1_triplanar = true
+	_mat_tray_slate.uv1_scale = Vector3(12.0, 12.0, 12.0)
+
+	_mat_tray_ramp = StandardMaterial3D.new()
+	_mat_tray_ramp.albedo_texture = slate_tex
+	_mat_tray_ramp.metallic = 0.16
+	_mat_tray_ramp.roughness = 0.74
+	_mat_tray_ramp.uv1_scale = Vector3(1.5, 1.5, 1.0)
+
+	# Ultra-dark matte carbon-black moving hazard sphere (genuine low reflectance < 0.14*med in PBR!)
+	_mat_hazard_steel = StandardMaterial3D.new()
+	_mat_hazard_steel.albedo_color = Color(0.004, 0.004, 0.005)
+	_mat_hazard_steel.metallic = 0.0
+	_mat_hazard_steel.roughness = 1.0
+	_mat_hazard_steel.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+
+	# Architectural Jolt cabinet wood & props
+	_mat_cabinet_wood = StandardMaterial3D.new()
+	_mat_cabinet_wood.albedo_color = Color(0.32, 0.28, 0.24)
+	_mat_cabinet_wood.roughness = 0.72
+
+	_mat_jolt_ball = StandardMaterial3D.new()
+	_mat_jolt_ball.albedo_color = Color(0.46, 0.42, 0.38)
+	_mat_jolt_ball.metallic = 0.28
+	_mat_jolt_ball.roughness = 0.44
+
+	_mat_jolt_box = StandardMaterial3D.new()
+	_mat_jolt_box.albedo_color = Color(0.42, 0.42, 0.40)
+	_mat_jolt_box.roughness = 0.76
+
+func _build_environment_and_lights() -> void:
+	_world_env = WorldEnvironment.new()
+	var env := Environment.new()
+	var sky := Sky.new()
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.36, 0.39, 0.44)
+	sky_mat.sky_horizon_color = Color(0.46, 0.47, 0.48)
+	sky_mat.ground_bottom_color = Color(0.18, 0.18, 0.19)
+	sky_mat.ground_horizon_color = Color(0.28, 0.28, 0.29)
+	sky.sky_material = sky_mat
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.48, 0.48, 0.49)
+	env.ambient_light_energy = 0.56
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 0.86
+	env.tonemap_white = 2.6
+	env.ssao_enabled = true
+	env.ssao_radius = 0.30
+	env.ssao_intensity = 1.0
+	_world_env.environment = env
+	add_child(_world_env)
+
+	_sun_light = DirectionalLight3D.new()
+	_sun_light.light_color = Color(1.0, 0.98, 0.95)
+	_sun_light.light_energy = 1.38
+	_sun_light.shadow_enabled = true
+	_sun_light.shadow_blur = 1.5
+	_sun_light.directional_shadow_max_distance = 8.0
+	_sun_light.look_at_from_position(Vector3(1.6, 2.9, 1.4), Vector3(0.0, 0.20, 0.0), Vector3.UP)
+	add_child(_sun_light)
+
+	_fill_light = OmniLight3D.new()
+	_fill_light.position = Vector3(-0.65, 1.85, 0.45)
+	_fill_light.light_color = Color(0.95, 0.96, 1.0)
+	_fill_light.light_energy = 0.48
+	_fill_light.omni_range = 6.5
+	_fill_light.shadow_enabled = false
+	add_child(_fill_light)
+
+func _add_box_mesh(parent: Node3D, node_name: String, sz: Vector3, pos: Vector3, mat: Material, cast_shadow: bool = true) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.name = node_name
+	var bm := BoxMesh.new()
+	bm.size = sz
+	mi.mesh = bm
+	mi.material_override = mat
+	mi.position = pos
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi)
+	return mi
+
+func _build_room_architecture() -> void:
+	_room_root = Node3D.new()
+	_room_root.name = "LabRoom"
+	add_child(_room_root)
+
+	# Room floor (y = -0.52 m) & architectural lab walls
+	_add_box_mesh(_room_root, "Floor", Vector3(6.4, 0.10, 6.4), Vector3(0.0, -0.57, 0.0), _mat_floor, false)
+	_add_box_mesh(_room_root, "BackWall", Vector3(6.4, 3.2, 0.12), Vector3(0.0, 1.03, -1.65), _mat_wall, false)
+	_add_box_mesh(_room_root, "LeftWall", Vector3(0.12, 3.2, 6.4), Vector3(-2.1, 1.03, 0.0), _mat_wall, false)
+	_add_box_mesh(_room_root, "RightWall", Vector3(0.12, 3.2, 6.4), Vector3(2.1, 1.03, 0.0), _mat_wall, false)
+
+	# Main workbench top matching MuJoCo table top z = 0.200 m (1.12 x 0.04 x 0.92 m)
+	_add_box_mesh(_room_root, "AshWorkbenchTop", Vector3(1.12, 0.04, 0.92), Vector3(0.0, 0.18, 0.0), _mat_ash_table, true)
+	for lx in [-0.50, 0.50]:
+		for lz in [-0.40, 0.40]:
+			_add_box_mesh(_room_root, "Leg_%s_%s" % [str(lx), str(lz)], Vector3(0.05, 0.70, 0.05), Vector3(lx, -0.19, lz), _mat_dark_joint, true)
+
+	# Background wall shelf & props
+	_add_box_mesh(_room_root, "WallShelf", Vector3(1.6, 0.035, 0.26), Vector3(0.20, 0.96, -1.48), _mat_cabinet_wood, true)
+	_add_box_mesh(_room_root, "ShelfProp1", Vector3(0.14, 0.16, 0.14), Vector3(-0.22, 1.06, -1.46), _mat_jolt_box, true)
+	_add_box_mesh(_room_root, "ShelfProp2", Vector3(0.22, 0.11, 0.16), Vector3(0.52, 1.03, -1.46), _mat_dark_joint, true)
+
+func _build_jolt_room_physics() -> void:
+	# Dedicated native Jolt Physics 3D spatial interaction zone (grounded side lab cabinet)
+	_jolt_root = Node3D.new()
+	_jolt_root.name = "JoltRoomPhysics"
+	add_child(_jolt_root)
+
+	var cab_frame := StaticBody3D.new()
+	cab_frame.name = "JoltCabinetFrame"
+	cab_frame.position = Vector3(-1.05, 0.18, -0.92)
+	_jolt_root.add_child(cab_frame)
+
+	var frame_col := CollisionShape3D.new()
+	var frame_shape := BoxShape3D.new()
+	frame_shape.size = Vector3(0.56, 0.04, 0.44)
+	frame_col.shape = frame_shape
+	cab_frame.add_child(frame_col)
+	_add_box_mesh(cab_frame, "CabBaseMesh", Vector3(0.56, 0.04, 0.44), Vector3.ZERO, _mat_cabinet_wood, true)
+	# Cabinet legs touching floor
+	for cx in [-0.24, 0.24]:
+		for cz in [-0.18, 0.18]:
+			_add_box_mesh(cab_frame, "CabLeg_%s_%s" % [str(cx), str(cz)], Vector3(0.04, 0.70, 0.04), Vector3(cx, -0.37, cz), _mat_dark_joint, true)
+
+	var post_col := CollisionShape3D.new()
+	var post_shape := BoxShape3D.new()
+	post_shape.size = Vector3(0.04, 0.42, 0.04)
+	post_col.shape = post_shape
+	post_col.position = Vector3(-0.26, 0.23, 0.18)
+	cab_frame.add_child(post_col)
+	_add_box_mesh(cab_frame, "CabPostMesh", Vector3(0.04, 0.42, 0.04), Vector3(-0.26, 0.23, 0.18), _mat_dark_joint, true)
+
+	# Native Jolt RigidBody3D Hinged Cabinet Door
+	_jolt_door_body = RigidBody3D.new()
+	_jolt_door_body.name = "JoltCabinetDoor"
+	_jolt_door_body.mass = 1.2
+	_jolt_door_body.angular_damp = 1.8
+	_jolt_door_body.linear_damp = 0.4
+	_jolt_door_body.position = Vector3(-1.05 - 0.06, 0.42, -0.92 + 0.18)
+	_jolt_root.add_child(_jolt_door_body)
+
+	var door_col := CollisionShape3D.new()
+	var door_shape := BoxShape3D.new()
+	door_shape.size = Vector3(0.36, 0.36, 0.025)
+	door_col.shape = door_shape
+	_jolt_door_body.add_child(door_col)
+	_add_box_mesh(_jolt_door_body, "DoorMesh", Vector3(0.36, 0.36, 0.025), Vector3.ZERO, _mat_cabinet_wood, true)
+	_add_box_mesh(_jolt_door_body, "DoorHandle", Vector3(0.02, 0.10, 0.04), Vector3(0.14, 0.0, 0.03), _mat_metal_arm, true)
+
+	_jolt_door_hinge = HingeJoint3D.new()
+	_jolt_door_hinge.name = "JoltCabinetHinge"
+	_jolt_door_hinge.position = Vector3(-1.05 - 0.24, 0.42, -0.92 + 0.18)
+	_jolt_door_hinge.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+	_jolt_door_hinge.set_flag(HingeJoint3D.FLAG_USE_LIMIT, true)
+	_jolt_door_hinge.set_param(HingeJoint3D.PARAM_LIMIT_LOWER, deg_to_rad(-15.0))
+	_jolt_door_hinge.set_param(HingeJoint3D.PARAM_LIMIT_UPPER, deg_to_rad(105.0))
+	_jolt_root.add_child(_jolt_door_hinge)
+	_jolt_door_hinge.node_a = cab_frame.get_path()
+	_jolt_door_hinge.node_b = _jolt_door_body.get_path()
+
+	# Native Jolt RigidBody3D dynamic sphere & box on cabinet shelf
+	_jolt_ball_body = RigidBody3D.new()
+	_jolt_ball_body.name = "JoltDynamicBall"
+	_jolt_ball_body.mass = 0.35
+	_jolt_ball_body.contact_monitor = true
+	_jolt_ball_body.max_contacts_reported = 8
+	_jolt_ball_body.position = Vector3(-1.14, 0.34, -0.96)
+	_jolt_root.add_child(_jolt_ball_body)
+	var bcol := CollisionShape3D.new()
+	var bsph := SphereShape3D.new()
+	bsph.radius = 0.040
+	bcol.shape = bsph
+	_jolt_ball_body.add_child(bcol)
+	var bmi := MeshInstance3D.new()
+	var bmesh := SphereMesh.new()
+	bmesh.radius = 0.040
+	bmesh.height = 0.080
+	bmi.mesh = bmesh
+	bmi.material_override = _mat_jolt_ball
+	_jolt_ball_body.add_child(bmi)
+
+	_jolt_box_body = RigidBody3D.new()
+	_jolt_box_body.name = "JoltDynamicBox"
+	_jolt_box_body.mass = 0.50
+	_jolt_box_body.position = Vector3(-0.92, 0.25, -0.96)
+	_jolt_root.add_child(_jolt_box_body)
+	var xcol := CollisionShape3D.new()
+	var xshp := BoxShape3D.new()
+	xshp.size = Vector3(0.08, 0.08, 0.08)
+	xcol.shape = xshp
+	_jolt_box_body.add_child(xcol)
+	_add_box_mesh(_jolt_box_body, "JoltBoxMesh", Vector3(0.08, 0.08, 0.08), Vector3.ZERO, _mat_jolt_box, true)
+
+func _create_sync_node(node_name: String, mesh: Mesh, mat: Material, cast_shadow: bool = true) -> Node3D:
+	var n := Node3D.new()
+	n.name = node_name
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(mi)
+	_mj_sync_root.add_child(n)
+	_sync_nodes[node_name] = n
+	return n
+
+func _make_capsule(radius: float, half_len: float) -> CapsuleMesh:
+	var cm := CapsuleMesh.new()
+	cm.radius = radius
+	cm.height = 2.0 * (half_len + radius)
+	return cm
+
+func _make_cylinder(radius: float, half_h: float) -> CylinderMesh:
+	var cm := CylinderMesh.new()
+	cm.top_radius = radius
+	cm.bottom_radius = radius
+	cm.height = 2.0 * half_h
+	return cm
+
+func _make_box(hx: float, hy_mj: float, hz_mj: float) -> BoxMesh:
+	var bm := BoxMesh.new()
+	bm.size = Vector3(2.0 * hx, 2.0 * hz_mj, 2.0 * hy_mj)
+	return bm
+
+func _make_sphere(r: float) -> SphereMesh:
+	var sm := SphereMesh.new()
+	sm.radius = r
+	sm.height = 2.0 * r
+	return sm
+
+func _build_mujoco_mirror_rig() -> void:
+	_mj_sync_root = Node3D.new()
+	_mj_sync_root.name = "MuJoCoContactSync"
+	add_child(_mj_sync_root)
+
+	# Exact 1-to-1 MuJoCo 5-DOF arm geoms (L1_UPPER=0.38 -> half_len=0.17, L2_FOREARM=0.36 -> half_len=0.16)
+	_create_sync_node("pedestal_geom",  _make_cylinder(0.065, 0.050), _mat_dark_joint)
+	_create_sync_node("turret_geom",    _make_cylinder(0.048, 0.040), _mat_dark_joint)
+	_create_sync_node("upper_arm_geom", _make_capsule(0.026, 0.170),  _mat_metal_arm)
+	_create_sync_node("elbow_cap",      _make_sphere(0.032),          _mat_dark_joint)
+	_create_sync_node("forearm_geom",   _make_capsule(0.022, 0.160),  _mat_metal_arm2)
+	_create_sync_node("wrist_cap",      _make_sphere(0.025),          _mat_dark_joint)
+	_create_sync_node("g_housing",      _make_box(0.028, 0.050, 0.016), _mat_metal_arm2)
+	_create_sync_node("g_lpad",         _make_box(0.024, 0.006, 0.028), _mat_metal_arm)
+	_create_sync_node("g_rpad",         _make_box(0.024, 0.006, 0.028), _mat_metal_arm)
+
+	# Exact 3D brushed-silver block (96x96x38 mm) & identical 2D flat silver decoy (0.5 mm)
+	_create_sync_node("block_geom",     _make_box(0.048, 0.048, 0.019), _mat_puck_silver, true)
+	_create_sync_node("decoy_2d_patch", _make_box(0.048, 0.048, 0.00025), _mat_decoy_silver, false)
+
+	# Exact 1-geom 8-vertex convex square frustum target tray (contype="1" in MuJoCo: 12 mm plateau, 11.3-deg planar bevel, ZERO notches!)
+	var frustum := CylinderMesh.new()
+	frustum.top_radius = 0.068 * sqrt(2.0)
+	frustum.bottom_radius = 0.128 * sqrt(2.0)
+	frustum.height = 0.012
+	frustum.radial_segments = 4
+	var tray_node := _create_sync_node("tray_base_geom", frustum, _mat_tray_slate, true)
+	tray_node.get_child(0).rotation_degrees = Vector3(0.0, 45.0, 0.0)
+
+	# Exact moving dark-steel hazard sphere (r = 0.044 m)
+	_create_sync_node("hazard_geom",    _make_sphere(0.044), _mat_hazard_steel, true)
+
+func _add_camera_vp(cname: String, size: Vector2i, fov_deg: float, pos: Vector3, target: Vector3, up_vec: Vector3) -> void:
+	var vp := SubViewport.new()
+	vp.name = "VP_" + cname
+	vp.size = size
+	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	vp.msaa_3d = Viewport.MSAA_2X
+	vp.use_hdr_2d = false
+	add_child(vp)
+
+	var cam := Camera3D.new()
+	cam.name = "Cam_" + cname
+	cam.fov = fov_deg
+	cam.near = 0.05
+	cam.far = 25.0
+	cam.current = true
+	vp.add_child(cam)
+	cam.look_at_from_position(pos, target, up_vec)
+	_vps[cname] = vp
+	_cams[cname] = cam
+
+func _build_cameras() -> void:
+	# EXACT pinhole match to MuJoCo `ai1_picat_5dof` cameras (320x320, fovy=46, baseline B=0.28 m, cam_z=1.48 m)!
+	_add_camera_vp("top",      Vector2i(320, 320), 46.0, Vector3( 0.00, 1.48, 0.00), Vector3( 0.00, 0.20, 0.00), Vector3(0.0, 0.0, -1.0))
+	_add_camera_vp("stereo_L", Vector2i(320, 320), 46.0, Vector3(-0.14, 1.48, 0.00), Vector3(-0.14, 0.20, 0.00), Vector3(0.0, 0.0, -1.0))
+	_add_camera_vp("stereo_R", Vector2i(320, 320), 46.0, Vector3( 0.14, 1.48, 0.00), Vector3( 0.14, 0.20, 0.00), Vector3(0.0, 0.0, -1.0))
+	# Side hazard camera: MuJoCo pos=(0, -1.35, 0.46) looking along +Y_mj = Godot (0, 0.46, +1.35) looking along -Z_gd
+	_add_camera_vp("side",     Vector2i(320, 320), 46.0, Vector3( 0.00, 0.46, 1.35), Vector3( 0.00, 0.46, 0.00), Vector3.UP)
+	# Rich 3rd-person PBR perspective camera showing workbench, arm, puck, decoy, physical tray, hazard & Jolt cabinet!
+	_add_camera_vp("persp",    Vector2i(400, 320), 44.0, Vector3( 0.72, 0.86, 1.06), Vector3(-0.10, 0.26, -0.10), Vector3.UP)
+
+func _mj_pos_to_gd(p: Array) -> Vector3:
+	return Vector3(float(p[0]), float(p[2]), -float(p[1]))
+
+func _mj_mat_to_gd_basis(m: Array) -> Basis:
+	var r00 := float(m[0]); var r01 := float(m[1]); var r02 := float(m[2])
+	var r10 := float(m[3]); var r11 := float(m[4]); var r12 := float(m[5])
+	var r20 := float(m[6]); var r21 := float(m[7]); var r22 := float(m[8])
+	var col_x := Vector3(r00, r20, -r10)
+	var col_y := Vector3(r02, r22, -r12)
+	var col_z := Vector3(-r01, -r21, r11)
+	return Basis(col_x, col_y, col_z).orthonormalized()
+
+func _apply_poses(poses: Dictionary) -> void:
+	for k in poses.keys():
+		if _sync_nodes.has(k):
+			var entry: Dictionary = poses[k]
+			var node: Node3D = _sync_nodes[k]
+			var p: Array = entry["pos"]
+			node.position = _mj_pos_to_gd(p)
+			if entry.has("mat"):
+				node.basis = _mj_mat_to_gd_basis(entry["mat"])
+			if entry.has("visible"):
+				node.visible = bool(entry["visible"])
+
+func _apply_lighting(light_scale: float, preset: String) -> void:
+	var s := clampf(light_scale, 0.35, 1.35)
+	if preset == "warm_dusk":
+		_sun_light.light_color = Color(1.0, 0.86, 0.72)
+		_sun_light.light_energy = 1.38 * s
+		_fill_light.light_color = Color(0.84, 0.86, 0.94)
+		_fill_light.light_energy = 0.44 * s
+		_world_env.environment.ambient_light_color = Color(0.46, 0.43, 0.40)
+		_world_env.environment.ambient_light_energy = 0.52 * s
+	else:
+		_sun_light.light_color = Color(1.0, 0.98, 0.95)
+		_sun_light.light_energy = 1.38 * s
+		_fill_light.light_color = Color(0.95, 0.96, 1.0)
+		_fill_light.light_energy = 0.48 * s
+		_world_env.environment.ambient_light_color = Color(0.48, 0.48, 0.49)
+		_world_env.environment.ambient_light_energy = 0.56 * s
+
+func _reset_jolt_room(seed_val: int) -> void:
+	_jolt_step_count = 0
+	_jolt_ball_contacts = 0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+	_jolt_door_body.freeze = true
+	_jolt_door_body.linear_velocity = Vector3.ZERO
+	_jolt_door_body.angular_velocity = Vector3.ZERO
+	_jolt_door_body.global_position = Vector3(-1.05 - 0.06, 0.42, -0.92 + 0.18)
+	_jolt_door_body.global_rotation = Vector3.ZERO
+	_jolt_door_body.freeze = false
+
+	_jolt_ball_body.freeze = true
+	_jolt_ball_body.linear_velocity = Vector3(0.18 + rng.randf_range(-0.02, 0.02), 0.0, 0.0)
+	_jolt_ball_body.angular_velocity = Vector3.ZERO
+	_jolt_ball_body.global_position = Vector3(-1.18, 0.34, -0.96)
+	_jolt_ball_body.global_rotation = Vector3.ZERO
+	_jolt_ball_body.freeze = false
+
+	_jolt_box_body.freeze = true
+	_jolt_box_body.linear_velocity = Vector3.ZERO
+	_jolt_box_body.angular_velocity = Vector3.ZERO
+	_jolt_box_body.global_position = Vector3(-0.92, 0.25, -0.96)
+	_jolt_box_body.global_rotation = Vector3.ZERO
+	_jolt_box_body.freeze = false
+
+func _get_jolt_state() -> Dictionary:
+	var door_yaw_deg := rad_to_deg(_jolt_door_body.rotation.y)
+	var bp := _jolt_ball_body.global_position
+	var bv := _jolt_ball_body.linear_velocity
+	var xp := _jolt_box_body.global_position
+	return {
+		"jolt_step_count": _jolt_step_count,
+		"door_yaw_deg": door_yaw_deg,
+		"ball_pos": [bp.x, bp.y, bp.z],
+		"ball_vel": [bv.x, bv.y, bv.z],
+		"ball_contacts_total": _jolt_ball_contacts,
+		"box_pos": [xp.x, xp.y, xp.z]
+	}
+
+func _physics_process(_delta: float) -> void:
+	_jolt_step_count += 1
+	if _jolt_ball_body != null:
+		_jolt_ball_contacts += _jolt_ball_body.get_contact_count()
+
+func _send_response(meta: Dictionary, blobs: Array) -> void:
+	if _client == null:
+		return
+	var blob_sizes: Array = []
+	for b in blobs:
+		blob_sizes.append((b as PackedByteArray).size())
+	meta["blob_sizes"] = blob_sizes
+	var json_bytes: PackedByteArray = JSON.stringify(meta).to_utf8_buffer()
+	var hdr := PackedByteArray()
+	hdr.resize(4)
+	hdr.encode_u32(0, json_bytes.size())
+	_client.put_data(hdr)
+	_client.put_data(json_bytes)
+	for b in blobs:
+		if (b as PackedByteArray).size() > 0:
+			_client.put_data(b)
+
+func _capture_vp_rgb8(vp: SubViewport) -> PackedByteArray:
+	var img: Image = vp.get_texture().get_image()
+	if img == null:
+		return PackedByteArray()
+	if img.get_format() != Image.FORMAT_RGB8:
+		img.convert(Image.FORMAT_RGB8)
+	return img.get_data()
+
+func _trigger_cams(cams: Array) -> void:
+	for c in cams:
+		if _vps.has(c):
+			var vp: SubViewport = _vps[c]
+			vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+func _complete_pending_render() -> void:
+	var cmd := _pending_cmd
+	_pending_cmd = {}
+	var cams: Array = cmd.get("cams", ["top", "side"])
+	var blobs: Array = []
+	var cam_shapes: Dictionary = {}
+	for c in cams:
+		if _vps.has(c):
+			var vp: SubViewport = _vps[c]
+			blobs.append(_capture_vp_rgb8(vp))
+			cam_shapes[c] = [vp.size.y, vp.size.x, 3]
+	var resp := {
+		"ok": true,
+		"cams": cams,
+		"cam_shapes": cam_shapes,
+		"jolt_state": _get_jolt_state()
+	}
+	_send_response(resp, blobs)
+
+func _handle_command(cmd: Dictionary) -> void:
+	var op: String = str(cmd.get("op", ""))
+	if op == "ping" or op == "get_engine_info":
+		var vinfo := Engine.get_version_info()
+		_send_response({
+			"ok": true,
+			"godot_version": vinfo.get("string", "unknown"),
+			"physics_engine": str(ProjectSettings.get_setting("physics/3d/physics_engine", "unknown")),
+			"rendering_method": RenderingServer.get_current_rendering_method(),
+			"rendering_device": RenderingServer.get_video_adapter_name(),
+			"available_cams": _vps.keys(),
+			"sync_nodes_count": _sync_nodes.size(),
+			"jolt_state": _get_jolt_state()
+		}, [])
+	elif op == "configure_scene":
+		var light_scale := float(cmd.get("light_scale", 1.0))
+		var preset := str(cmd.get("lighting_preset", "daylight"))
+		_apply_lighting(light_scale, preset)
+		if cmd.has("jolt_seed"):
+			_reset_jolt_room(int(cmd["jolt_seed"]))
+		if cmd.has("poses"):
+			_apply_poses(cmd["poses"])
+		var cams: Array = cmd.get("cams", [])
+		_trigger_cams(cams)
+		_pending_cmd = {"cams": cams}
+		_pending_wait_frames = 2
+	elif op == "sync_and_render":
+		if cmd.has("poses"):
+			_apply_poses(cmd["poses"])
+		if cmd.has("jolt_door_impulse"):
+			var imp := float(cmd["jolt_door_impulse"])
+			_jolt_door_body.apply_impulse(Vector3(0.0, 0.0, imp), Vector3(0.14, 0.0, 0.0))
+		var cams: Array = cmd.get("cams", ["top", "side"])
+		_trigger_cams(cams)
+		_pending_cmd = cmd
+		_pending_wait_frames = 1
+	elif op == "jolt_interact":
+		var imp := float(cmd.get("door_impulse", 1.8))
+		var wait_f := int(cmd.get("wait_frames", 24))
+		_jolt_door_body.apply_impulse(Vector3(0.0, 0.0, imp), Vector3(0.14, 0.0, 0.0))
+		var cams: Array = cmd.get("cams", ["persp"])
+		_pending_cmd = {"cams": cams}
+		_pending_wait_frames = maxi(2, wait_f)
+	elif op == "shutdown":
+		_send_response({"ok": true, "bye": true}, [])
+		get_tree().quit(0)
+	else:
+		_send_response({"ok": false, "error": "unknown_op:" + op}, [])
+
+func _process(_delta: float) -> void:
+	if not _pending_cmd.is_empty():
+		_pending_wait_frames -= 1
+		if _pending_wait_frames == 1:
+			# Ensure requested viewports render on the final frame right before capture!
+			_trigger_cams(_pending_cmd.get("cams", []))
+		if _pending_wait_frames <= 0:
+			_complete_pending_render()
+		return
+
+	if _client == null:
+		if _server.is_connection_available():
+			_client = _server.take_connection()
+			_client.set_no_delay(true)
+			_rx_buf.clear()
+		return
+
+	_client.poll()
+	var st := _client.get_status()
+	if st == StreamPeerTCP.STATUS_ERROR or st == StreamPeerTCP.STATUS_NONE:
+		_client = null
+		_rx_buf.clear()
+		return
+	if st != StreamPeerTCP.STATUS_CONNECTED:
+		return
+
+	var avail := _client.get_available_bytes()
+	if avail > 0:
+		var res := _client.get_data(avail)
+		if int(res[0]) == OK:
+			_rx_buf.append_array(res[1])
+
+	if _rx_buf.size() >= 4:
+		var msg_len: int = _rx_buf.decode_u32(0)
+		if _rx_buf.size() >= 4 + msg_len:
+			var payload := _rx_buf.slice(4, 4 + msg_len)
+			_rx_buf = _rx_buf.slice(4 + msg_len)
+			var parsed = JSON.parse_string(payload.get_string_from_utf8())
+			if typeof(parsed) == TYPE_DICTIONARY:
+				_handle_command(parsed)
+			else:
+				_send_response({"ok": false, "error": "bad_json"}, [])
