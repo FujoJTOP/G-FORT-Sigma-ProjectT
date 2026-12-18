@@ -1,0 +1,30 @@
+; Engine configuration file — G-FORT-Sigma Milestone AO
+; Pure-RGB Vision-Guided Mobile Bimanual + AI-SelfOpt v2 + Godot 4.7.2 U1 Stage 3 Articulated Appliance
+config_version=5
+
+[application]
+
+config/name="GFORT_AO_PureRGBBimanualU1"
+run/main_scene="res://scenes/main_ao.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=320
+window/size/viewport_height=240
+window/size/mode=0
+window/size/resizable=false
+window/size/borderless=true
+window/vsync/vsync_mode=0
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+common/physics_ticks_per_second=120
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/msaa_3d=2
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/positional_shadow/atlas_size=2048
