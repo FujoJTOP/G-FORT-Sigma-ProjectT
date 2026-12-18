@@ -1,0 +1,33 @@
+{
+  "mode": "smoke_local",
+  "timestamp_utc": "2026-12-18T23:25:03.275645+00:00",
+  "hardware": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "vram_total_gib": 11.99,
+    "bf16_supported": true,
+    "torch_version": "2.14.1+cu126"
+  },
+  "seed": 48100,
+  "wall_s": 3.56,
+  "peak_cuda_allocated_gib": 0.0377,
+  "step0_zero_degradation_hstm_max_diff": 0.0,
+  "step0_zero_degradation_softmax_max_diff": 0.0,
+  "params_hstm_adapter": 67585,
+  "params_softmax_adapter": 67617,
+  "param_ratio_hstm_over_softmax": 0.9995,
+  "rho_active_token_fraction": 0.3516,
+  "smoke_8step_loss_curve": [
+    5.4017,
+    5.3515,
+    5.276,
+    5.1997,
+    5.1391,
+    5.0999,
+    5.0807,
+    5.0657
+  ],
+  "thm6_progressive_growth_isometry_max_abs_diff": 2.384185791015625e-07,
+  "thm6_new_channels_grad_norm_post_growth": 0.16785,
+  "all_invariants_passed": true
+}
