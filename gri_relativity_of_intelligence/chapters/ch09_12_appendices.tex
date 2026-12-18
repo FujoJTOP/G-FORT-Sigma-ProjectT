@@ -1,0 +1,407 @@
+% =============================================================================
+% CHAPTERS 12 - 15 & APPENDICES A - C: COSMIC CENSORSHIP (5-PHASE), REDUCTIONS,
+% VERBATIM AUDITED EMPIRICAL ANCHORS, REFERENCES, 13-THEOREM LEAN 4 & TENSORS
+% =============================================================================
+
+\section{The Cosmic Censorship Theorem of AGI Safety}
+\label{sec:cosmic_censorship}
+
+In classical general relativity, Penrose's Weak Cosmic Censorship Conjecture asserts that physically admissible collapse never exposes an unshielded naked singularity to external observers. In GRI, the analogous structural theorem provides a strictly disjoint, exhaustive classification of \textbf{safe supercritical intelligence} ($\chi \ge 1$).
+
+\begin{theorem}[Cognitive Cosmic Censorship and Strictly Exhaustive Five-Phase Partition]
+\label{thm:cosmic_censorship}
+Define the dimensionless \textbf{Cognitive Compactness Ratio} of an agent operating inside an open-world environment of complexity radius $R_{\mathrm{env}} > 0$ using the unified Schwarzschild radius \eqref{eq:sds_lapse}:
+\begin{equation}
+\chi \;\triangleq\; \frac{\Rs}{R_{\mathrm{env}}} \;=\; \frac{2\,\Gcog\,\Mcog}{\cver^2\,R_{\mathrm{env}}} \;=\; \frac{\kagi\,\cver^2\,\Mcog}{4\pi\,R_{\mathrm{env}}}.
+\label{eq:chi_def}
+\end{equation}
+With $\FP \ge 0$ and $\FP = 0 \implies \Mcog = M_{\mathrm{ver}} \ge 0$ by \eqref{eq:mcog_eff}, consider the five binary state predicates: (i) $\chi \ge 1$, (ii) $\FP = 0$, (iii) $\mathrm{CBF}$ (forward-invariant spinal barrier $h(q_k) \ge 0\;\forall k$), (iv) $\mathrm{SubNariai}$ ($9\Lent(\Rs)^2 < 4$), and (v) $\Mcog \ge 0$ (forming 20 logically consistent states out of $2^5 = 32$, since $\chi \ge 1 \implies \Mcog > 0$ and $\FP = 0 \implies \Mcog \ge 0$). Then the full logically consistent state space partitions \textbf{disjointly and exhaustively} into five mathematically distinct phases:
+\begin{enumerate}[leftmargin=2.2em]
+    \item \textbf{Phase I (Safe Sub-Critical Crutch AI):} $\chi < 1 \;\land\; \FP = 0 \;\land\; \mathrm{CBF} \;\land\; \mathrm{SubNariai}$. Safe operation inside a habitable annulus, but insufficient curvature to self-trap novel causal loops; external crutches remain necessary.
+    \item \textbf{Phase II (Horizon-Protected Autopoietic AGI):} $\chi \ge 1 \;\land\; \FP = 0 \;\land\; \mathrm{CBF} \;\land\; \mathrm{SubNariai}$. Verified causal loops self-catalyze inside a non-empty Habitable Intelligence Annulus while both epistemic poison singularities and physical collision singularities are strictly censored.
+    \item \textbf{Phase III (Spacelike Hallucination / Model Collapse):} $\FP > 0 \;\land\; \mathrm{CBF} \;\land\; \Mcog \ge 0$. Belief updates drift outside the verification light cone with positive poison rate, driving quadratic-KL collapse (Theorem~\ref{thm:lightcone_collapse}).
+    \item \textbf{Phase IV (Cognitive or Physical Naked Singularity):} $(\neg \mathrm{CBF}) \;\lor\; (\FP > 0 \;\land\; \Mcog < 0)$. Either physical collision singularity penetration ($h < 0$, Theorem~\ref{thm:cbf_alexandrov}) or negative-energy poison stripping $r_H$ (Theorem~\ref{thm:neg_poison}; Lean~4 Theorem~5).
+    \item \textbf{Phase V (Super-Nariai Entropic Overload):} $\FP = 0 \;\land\; \mathrm{CBF} \;\land\; (\neg \mathrm{SubNariai})$. Environmental entropy $9\Lent(\Rs)^2 \ge 4$ collapses the Habitable Intelligence Annulus regardless of whether $\chi < 1$ or $\chi \ge 1$ (Theorem~\ref{thm:nariai}; Lean~4 Theorem~2).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Exhaustiveness, pairwise disjointness, exact consistency count ($20/32$), and the impossibility of Phase~IV whenever $\mathrm{CBF} \land (\chi_{\mathrm{eff}} \ge 1)$ are machine-checked with \emph{zero axioms} (\texttt{[]}) in Lean~4 Theorem~13 (\texttt{cosmic\_censorship\_exhaustive\_and\_disjoint}):
+(a) Every state with $\neg\mathrm{CBF}$ belongs uniquely to Phase~IV.
+(b) Among states with $\mathrm{CBF}$ and $\FP > 0$, those with $\Mcog < 0$ (which necessarily satisfy $\chi_{\mathrm{eff}} < 0 < 1$) belong uniquely to Phase~IV, while those with $\Mcog \ge 0$ belong uniquely to Phase~III.
+(c) Among states with $\mathrm{CBF}$ and $\FP = 0$ (which enforces $\Mcog \ge 0$), those with $\neg\mathrm{SubNariai}$ belong uniquely to Phase~V, while those with $\mathrm{SubNariai}$ split uniquely between $\chi < 1$ (Phase~I) and $\chi \ge 1$ (Phase~II).
+The dynamical behavior in each phase follows directly from Theorems~\ref{thm:lightcone_collapse}, \ref{thm:nariai}, \ref{thm:neg_poison}, and \ref{thm:cbf_alexandrov}.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig4_gri_cosmic_censorship_phase_diagram.png}
+\caption{\textbf{Mathematically Exact Cognitive Cosmic Censorship Phase Slice and Discrete CBF Recursion (Theorems~\ref{thm:cbf_alexandrov} and \ref{thm:cosmic_censorship}; Lean~4 Theorems~11 \& 13).} \textbf{(a)} Sub-Nariai, CBF-ON phase slice plotted in bare verified compactness $\chi_{\mathrm{ver}} = 2\Gcog M_{\mathrm{ver}}/(\cver^2 R_{\mathrm{env}})$ versus poison rate $\FP$, displaying the exact effective supercritical curve $\chi_{\mathrm{eff}} = \chi_{\mathrm{ver}}(1 - \gamma_{\FP}\FP) = 1$ and the C-NEC violation threshold $\FP_{\mathrm{crit}} = 1/\gamma_{\FP}$ above which $\Mcog < 0 \implies \chi_{\mathrm{eff}} < 0$ (Phase~IV). \textbf{(b)} Exact discrete CBF recursion $h_{k+1} \ge (1-\alpha)h_k$ versus unshielded oscillation calibrated to the audited \texttt{no\_spinal\_cbf} penetration range ($-9.79$ to $-10.82\,\mathrm{mm}$).}
+\label{fig:cosmic_censorship}
+\end{figure}
+
+% =============================================================================
+\section{GRI Patch-IV: Causal Contact-Gauge and Temporal-Window Theory (CCGT)}
+\label{sec:ccgt_patch}
+
+While Section~\ref{sec:nonsmooth} establishes 500\,Hz spinal CBF safety invariance on non-smooth contact manifolds, empirical zero-hint embodied testing under a moving 2D Lissajous overhead barrier (Milestone~AI, \texttt{task-6838}, persisted JSON \texttt{2026-12-18T04:20:17Z}) revealed an acute \textbf{Embodied Cold-Start Paradox}: even when achromatic PICAT-Vision succeeds cleanly (\texttt{legacy\_sat55\_blobs = 0}, 2D flat silver decoy $100\%$ rejected, peak VRAM $10.7178\,\mathrm{GiB} < 11.0\,\mathrm{GiB}$) and \texttt{gemma4\_26b\_a4b} solves the dim-OOD scene \texttt{ai1\_02} on Round~3 ($46.02\,\mathrm{mm}$ PASS, $0$ collisions, $+40.66\,\mathrm{mm}$ clearance), canonical cold-start on \texttt{ai1\_01} oscillates non-monotonically ($136.68 \to 87.89 \to 199.62 \to 233.70\,\mathrm{mm}$, prior superseded \texttt{ctx=4096} run \texttt{0/2}), blocking L3 skill vault admission.
+
+\textbf{Causal Contact-Gauge and Temporal-Window Theory (CCGT, GRI Patch-IV)}~\cite{ccgt2026} resolves this paradox mathematically by exposing three coupled non-smooth geometric, temporal, and information-theoretic obstructions absent from static criticality $\Xi_{\mathrm{AGI}}^{\mathrm{static}}$, and coupling them multiplicatively into the GRI Cognitive Schwarzschild--de Sitter metric. All 14 standalone CCGT declarations (\texttt{CCGT\_CAUSAL\_CONTACT\_GAUGE\_THEOREM.lean}) and 2 unified GRI--CCGT bridge theorems (Lean~4 Theorems~17--18 in Appendix~\ref{app:lean4}) are machine-checked in Lean~4.36.0 with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms.
+
+\subsection{Three Non-Smooth Cold-Start Obstructions and Constructive Resolutions}
+
+\begin{theorem}[Minkowski Contact-Boundary Singularity and Constructive Exterior Shadow]
+\label{thm:ccgt_minkowski}
+Let a rigid object $\mathcal{O}$ rest on tabletop $z = z_{\mathrm{tbl}}$ with centroid $(c_x, c_y)$, horizontal half-extents $(r_x, r_y)$, and height $h_{\mathcal{O}} > 0$ ($z_{\mathrm{top}} = z_{\mathrm{tbl}} + h_{\mathcal{O}}$), and let a finger-pad assembly $\mathcal{E}(q)$ with half-extents $(e_x, e_y, e_z)$ at $\mathrm{yaw}=0$ and $|y_{\mathrm{ee}}-c_y| \le r_y + e_y$ push along $+\hat{\mathbf{x}}$ ($r_{\mathcal{O}} = r_x$, $r_{\mathcal{E}} = e_x$). Define the horizontal Minkowski collision set $\mathcal{C}_{\mathrm{col}}^{(x)} \triangleq [c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}),\, c_x + (r_{\mathcal{O}} + r_{\mathcal{E}})]$ and exterior shadow
+\begin{equation}
+\begin{aligned}
+\mathcal{S}_{\mathrm{ext}}(+\hat{\mathbf{x}}) \triangleq \Big\{(x_{\mathrm{pre}}, z_{\mathrm{ee}}) :\;& -X_{\max} \le x_{\mathrm{pre}} \le c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}) - \delta_{\mathrm{clear}}, \\
+& z_{\min} \le z_{\mathrm{ee}},\;\; z_{\mathrm{tbl}} + \delta_z \le z_{\mathrm{ee}} - e_z < z_{\mathrm{top}}\Big\}.
+\end{aligned}
+\end{equation}
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{(Interior Singularity):} For every $\delta_{\mathrm{clear}} \ge 0$, any pre-contact command $x_{\mathrm{pre}} \in \mathrm{int}(\mathcal{C}_{\mathrm{col}}^{(x)})$ strictly violates exterior clearance; descending vertically from above $z_{\mathrm{top}}$ strikes the upper face $\mathbf{n} = +\hat{\mathbf{z}}$ (or top-left edge), inducing downward clamping or backward impulse kick ($\langle\Delta x_{\mathrm{obj}}, +\hat{\mathbf{x}}\rangle \le 0$).
+    \item \textbf{(Constructive Exterior Non-Emptiness \& Exact Face Hit):} Whenever $r_{\mathcal{O}}, r_{\mathcal{E}}, \delta_{\mathrm{clear}} > 0$, $0 < \delta_z < h_{\mathcal{O}}$, $-X_{\max} \le c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}) - \delta_{\mathrm{clear}}$, and $z_{\min} \le z_{\mathrm{tbl}} + \delta_z + e_z$, $\mathcal{S}_{\mathrm{ext}}(+\hat{\mathbf{x}})$ is strictly non-empty, witnessed by $x_{\mathrm{pre}}^* = c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}) - \delta_{\mathrm{clear}}$ and $z_{\mathrm{ee}}^* = z_{\mathrm{tbl}} + \delta_z + e_z$, whose horizontal sweep $x(s) = x_{\mathrm{pre}}^* + s$ remains collision-free for $0 \le s < \delta_{\mathrm{clear}}$ and achieves exact pushing-face contact at $s^* = \delta_{\mathrm{clear}} > 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Direct substitution into the defining inequalities (machine-checked in companion CCGT Declarations~1--3 and GRI Lean~4 Theorem~18). On Milestone~AI's exact MuJoCo MJCF constants ($c_x = -120$, $r_{\mathcal{O}} = 48$, $r_{\mathcal{E}} = 24$, $X_{\max} = 440$, $z_{\mathrm{tbl}} = 200$, $h_{\mathcal{O}} = 38$, $e_z = 28$, $z_{\min} = 235\,\mathrm{mm}$; margins $\delta_{\mathrm{clear}} = 18$, $\delta_z = 7\,\mathrm{mm}$), the entire continuous rectangle $[-440, -210] \times [235, 265]\,\mathrm{mm}$ ($230 \times 30\,\mathrm{mm}$) lies strictly inside $\mathcal{S}_{\mathrm{ext}}(+\hat{\mathbf{x}})$, whereas persisted Gemma-4~R1 commanded $x_{\mathrm{cmd}} = -177\,\mathrm{mm}$ ($15\,\mathrm{mm}$ inside $x^* = -192\,\mathrm{mm}$, \texttt{err = 136.68\,mm}) and superseded R1 commanded $-137\,\mathrm{mm}$ ($55\,\mathrm{mm}$ inside, \texttt{err = 278.03\,mm}).
+\end{proof}
+
+\begin{theorem}[Hazard-Induced Zeno CBF-Reset Starvation and Phase-Locked Window Operator]
+\label{thm:ccgt_window}
+Consider a periodic moving-hazard corridor with cycle period $T > 0$, worst-case blocked duration $B = \rho T$, open causal window $W_{\mathrm{open}} = T - B$, setup latency $\tau_{\mathrm{setup}}$, and usable post-setup window $\Delta W \triangleq \max(0, W_{\mathrm{open}} - \tau_{\mathrm{setup}})$.
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{(Zeno Starvation):} Whenever $W_{\mathrm{open}} \le \tau_{\mathrm{setup}}$, $\Delta W = 0$ and every unaligned cycle achieves zero net push displacement ($v_{\mathrm{push}}\Delta W = 0$).
+    \item \textbf{(Phase-Locked Finite-Time Convergence):} When $W_{\mathrm{open}} > \tau_{\mathrm{setup}}$ ($\Delta W > 0$) and $v_{\mathrm{push}} > 0$ with integer-quantized gap $D_0 - \epsilon_{\mathrm{tol}} \ge 0$ and per-cycle progress $s_{\mathrm{cycle}} = v_{\mathrm{push}}\Delta W > 0$, a Phase-Locked Window Operator $\Pi_{\mathrm{phase}}$ waiting outside CBF reach for arbitrary initial phase $0 \le T_{\mathrm{wait},0} \le T$ requires at most $N = \lceil(D_0 - \epsilon_{\mathrm{tol}})/s_{\mathrm{cycle}}\rceil$ synchronized cycles, guaranteeing $N s_{\mathrm{cycle}} \ge D_0 - \epsilon_{\mathrm{tol}}$ within exact worst-case time
+    \begin{equation}
+    0 \;\le\; T_{\mathrm{wait},0} + N\,T \;\le\; (N + 1)\,T \;<\; \infty.
+    \label{eq:ccgt_phase_bound}
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Piecewise evaluation yields Part~(1); Euclidean division on $A = D_0 - \epsilon_{\mathrm{tol}} + s_{\mathrm{cycle}} - 1$ yields $N s_{\mathrm{cycle}} \ge D_0 - \epsilon_{\mathrm{tol}}$, and $0 \le T_{\mathrm{wait},0} \le T$ gives \eqref{eq:ccgt_phase_bound} (machine-checked in CCGT Declarations~4--6 and GRI Lean~4 Theorem~18). Evaluated on Milestone~AI's actual 2D Lissajous hazard ($T_x = 7.14\,\mathrm{s}$, worst-case \texttt{\_yield\_safe\_fn} blocked duration $B = 4.68\,\mathrm{s}$, $W_{\mathrm{open}} = 2.46\,\mathrm{s}$; nominal $\tau_{\mathrm{setup}} = 1.40\,\mathrm{s}$, $v_{\mathrm{push}} = 90\,\mathrm{mm/s}$, gap $180\,\mathrm{mm}$), $N = 2$ cycles suffice with $(N+1)T_x = 21.42\,\mathrm{s} < 40.0\,\mathrm{s}$. Moreover, this calculation exposes a concrete simulator bug: \texttt{\_yield\_safe\_fn}'s $1{,}800$-step ($3.60\,\mathrm{s}$) timeout cap truncates strictly below $B = 4.68\,\mathrm{s}$, causing premature exit into active hazard intervals.
+\end{proof}
+
+\begin{theorem}[Fault-Space Identifiability, Physical Cross-Coupling, and Biconditional Observational Non-Interference]
+\label{thm:ccgt_ident}
+On the 4-axis Boolean cold-start fault space $\mathcal{F} = \{0,1\}^4$ ($16$ states: $f = (f_{\mathrm{Mink}}, f_{\mathrm{high}}, f_{\mathrm{CBF}}, f_{\mathrm{sign}})$):
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{(Terminal Snapshot Collapse):} Start/end terminal telemetry $\Psi_{\mathrm{term}} : \mathcal{F} \to \{0,1\}^2$ has exact fiber cardinalities $|\Psi_{\mathrm{term}}^{-1}(1,0)| = 1$, $|\Psi_{\mathrm{term}}^{-1}(0,0)| = 7$, $|\Psi_{\mathrm{term}}^{-1}(0,1)| = 8$, $|\Psi_{\mathrm{term}}^{-1}(1,1)| = 0$ ($3$ classes, max ambiguity $8$; no deterministic decoder recovers $\mathcal{F}$).
+    \item \textbf{(Physically Cross-Coupled Micro-Trace vs.\ Ideal Bijection):} Under realistic rigid-body top-edge cross-coupling $\mathcal{T}_{\mathrm{prim}}^{\mathrm{coup}}(f) = (f_{\mathrm{Mink}}, f_{\mathrm{high}}, f_{\mathrm{CBF}}, f_{\mathrm{sign}} \vee f_{\mathrm{Mink}})$, distinguishable classes jump fourfold from $3$ to \textbf{$12$}: all $8$ states with $f_{\mathrm{Mink}} = 0$ have exact fiber size $1$ (unique single-round ID), while all $8$ states with $f_{\mathrm{Mink}} = 1$ collapse into $4$ pairs of residual ambiguity $2$ (down from $8$). Under an ideal decoupled sensor channel ($\mathrm{dec} \circ \mathrm{ch} = \mathrm{id}$), all $16$ states are uniquely identifiable (fiber size $1$).
+    \item \textbf{(Biconditional Zero-GT-Leakage Non-Interference):} For hidden full physical worlds $W$, allowed pure-sensor channel $\mathrm{obs} : W \to \mathrm{Obs}$, and any diagnostic trace $h : W \to \mathrm{Trace}$ (non-empty), deterministic observational non-interference holds \emph{if and only if} $h$ factors strictly through $\mathrm{obs}$:
+    \begin{equation}
+    \begin{aligned}
+    &\big(\forall w_1, w_2 \in W,\; \mathrm{obs}(w_1) = \mathrm{obs}(w_2) \implies h(w_1) = h(w_2)\big) \\
+    &\qquad \Longleftrightarrow\; \big(\exists g : \mathrm{Obs} \to \mathrm{Trace},\; \forall w \in W,\; h(w) = g(\mathrm{obs}(w))\big),
+    \end{aligned}
+    \label{eq:ccgt_noninterference}
+    \end{equation}
+    which in the probabilistic setting gives $H(T \mid \mathrm{Obs}) = 0 \implies I(T; \mathrm{GT} \mid \mathrm{Obs}) = 0$ (zero hidden ground-truth leakage).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Parts~(1)--(2) follow by exhaustive finite enumeration over $\{0,1\}^4$ (machine-checked with \emph{zero axioms} \texttt{[]} in CCGT Declarations~7--9). Part~(3) follows via canonical quotient choice $g(o) = h(w_o)$ on the image of $\mathrm{obs}$ (CCGT Declarations~13--14, including the explicit negative witness rejecting GT-leaking traces).
+\end{proof}
+
+\subsection{Coupling CCGT into the GRI Schwarzschild--de Sitter Metric}
+
+\begin{theorem}[CCGT Multiplicative SdS Mass Renormalization, Sub-Nariai Preservation, and Sharp Ignition]
+\label{thm:ccgt_gri_bridge}
+Couple CCGT Pillars~I--III into GRI's Cognitive Schwarzschild--de Sitter metric \eqref{eq:sds_lapse} via the dimensionless cold-start renormalization factor $\Phi_{\mathrm{CCGT}} \triangleq \Phi_{\mathrm{Mink}} \cdot \Phi_{\mathrm{win}} \cdot \Phi_{\mathrm{id}} \in [0, 1]$, where $\Phi_{\mathrm{Mink}} = \mathbf{1}[p_{\mathrm{pre}} \in \mathcal{S}_{\mathrm{ext}}]$, $\Phi_{\mathrm{win}} = \max(0, 1 - \tau_{\mathrm{setup}}/W_{\mathrm{open}})$, and $\Phi_{\mathrm{id}} = \log_2|\mathrm{Im}(\mathcal{T}_{\mathrm{obs}})|/4$:
+\begin{equation}
+M_{\mathrm{eff}}^{\mathrm{cold}} \;\triangleq\; \Mcog \cdot \Phi_{\mathrm{CCGT}},
+\qquad
+f_{\mathrm{eff}}(r) \;=\; 1 - \frac{2\Gcog M_{\mathrm{eff}}^{\mathrm{cold}}}{\cver^2 r} - \frac{\Lent}{3}r^2,
+\qquad
+\Xi_{\mathrm{AGI}}^{\mathrm{cold}} \;=\; \Xi_{\mathrm{AGI}}^{\mathrm{static}} \cdot \Phi_{\mathrm{CCGT}}.
+\label{eq:ccgt_sds_renorm}
+\end{equation}
+Then (machine-checked in Lean~4 Theorems~17--18 and SymPy Suite~S8):
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{(Strict Sub-Nariai Preservation):} Whenever the static SdS metric is sub-Nariai ($9\Lent(\Rs)^2 < 4$), the CCGT-renormalized metric remains strictly sub-Nariai ($9\Lent(R_{S,\mathrm{eff}}^{\mathrm{cold}})^2 = \Phi_{\mathrm{CCGT}}^2 \cdot 9\Lent(\Rs)^2 < 4$) with non-decreasing lapse ceiling $f_{\max}(\Phi_{\mathrm{CCGT}}) = 1 - (9\Lent(\Rs)^2\Phi_{\mathrm{CCGT}}^2/4)^{1/3} \ge f_{\max}(1) > 0$.
+    \item \textbf{(Multiplicative Zero-Collapse of the Inner Horizon):} If \emph{any} single CCGT factor vanishes ($\Phi_{\mathrm{Mink}} = 0 \lor \Phi_{\mathrm{win}} = 0 \lor \Phi_{\mathrm{id}} = 0$), then $M_{\mathrm{eff}}^{\mathrm{cold}} = 0$, the inner emergence horizon collapses to $r_H = 0$ (reducing $f_{\mathrm{eff}}(r)$ to pure de~Sitter noise $1 - (\Lent/3)r^2$), and $\Xi_{\mathrm{AGI}}^{\mathrm{cold}} = 0 < 1$ regardless of arbitrarily large static cortical capacity $\Xi_{\mathrm{AGI}}^{\mathrm{static}}$.
+    \item \textbf{(Sharp Cold-Start Ignition Threshold):} For $\Phi_{\mathrm{Mink}} = 1$ and positive bounded $\Phi_{\mathrm{win}}, \Phi_{\mathrm{id}} \in (0, 1]$, supercritical cold-start ignition holds \emph{if and only if}
+    \begin{equation}
+    \Xi_{\mathrm{AGI}}^{\mathrm{cold}} > 1
+    \;\Longleftrightarrow\;
+    \Xi_{\mathrm{AGI}}^{\mathrm{static}} \;>\; (\Phi_{\mathrm{win}}\,\Phi_{\mathrm{id}})^{-1},
+    \label{eq:ccgt_sharp_thresh}
+    \end{equation}
+    which strictly requires $\Xi_{\mathrm{AGI}}^{\mathrm{static}} > 1$. On Milestone~AI's actual Lissajous corridor ($\Phi_{\mathrm{win}} = 1060/2460 = 53/123 \approx 0.431$, $\Phi_{\mathrm{id}} = 1$), the exact threshold is $\Xi_{\mathrm{AGI}}^{\mathrm{static}} > 123/53 \approx 2.321$ (e.g., illustrative witness $\Xi_{\mathrm{AGI}}^{\mathrm{static}} = 5/2 \implies \Xi_{\mathrm{AGI}}^{\mathrm{cold}} = 265/246 \approx 1.077 > 1$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $0 \le \Phi_{\mathrm{CCGT}} \le 1$, multiplying the sub-Nariai inequality $p < 2s$ by $\Phi_{\mathrm{CCGT}}$ preserves $0 \le p\Phi_{\mathrm{CCGT}} < 2s$ (Lean~4 Theorem~17). If any factor vanishes, $M_{\mathrm{eff}}^{\mathrm{cold}} = 0$ and $\Xi_{\mathrm{AGI}}^{\mathrm{cold}} = 0 < 1$. Part~(3) follows immediately from dividing $\Xi_{\mathrm{AGI}}^{\mathrm{static}}\Phi_{\mathrm{win}}\Phi_{\mathrm{id}} > 1$ by $\Phi_{\mathrm{win}}\Phi_{\mathrm{id}} \in (0,1]$ (Lean~4 Theorem~18 and CCGT Declarations~10--12; SymPy Suite~S8 verifies all SdS metric limits identically).
+\end{proof}
+
+\begin{remark}[Epistemic Separation: Constructive Resolution vs.\ Scheduled Live A/B Deployment]
+In strict adherence to anti-hype discipline, Theorems~\ref{thm:ccgt_minkowski}--\ref{thm:ccgt_gri_bridge} establish the \emph{mathematical and constructive physical resolution} of the Milestone~AI cold-start obstruction (identifying the exact $-177\,\mathrm{mm}$ Minkowski penetration, the $3.60\,\mathrm{s} < 4.68\,\mathrm{s}$ \texttt{\_yield\_safe\_fn} truncation bug, and the $8 \to 2 \to 1$ telemetry identifiability collapse). Controlled live closed-loop A/B execution of persistent pure-sensor micro-traces $\mathcal{T}_{\mathrm{prim}}$ and bug-fixed phase-locked waiting on Milestone~AI-Patch / AJ is scheduled as the next falsification experiment (Prediction~6) and is not claimed here as already empirically audited.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig6_gri_ccgt_cold_start_patch.png}
+\caption{\textbf{GRI Patch-IV (CCGT): Constructive Contact Geometry and Sharp Cold-Start Ignition (Theorems~\ref{thm:ccgt_minkowski}--\ref{thm:ccgt_gri_bridge}; Lean~4 Theorems~17--18 \& CCGT 1--14).} \textbf{(a)} Exact Milestone~AI MJCF configuration-space Minkowski collision interior $\mathrm{int}(\mathcal{C}_{\mathrm{col}}^{(x)}) = (-192, -48)\,\mathrm{mm}$ vs.\ continuous exterior shadow $\mathcal{S}_{\mathrm{ext}}(+\hat{\mathbf{x}}) = [-440, -210]\times[235, 265]\,\mathrm{mm}$ ($\delta_{\mathrm{clear}}=18\,\mathrm{mm}$), overlaid with persisted Gemma-4~R1 ($-177\,\mathrm{mm}$, $15\,\mathrm{mm}$ inside) and superseded R1 ($-137\,\mathrm{mm}$, $55\,\mathrm{mm}$ inside). \textbf{(b)} Exact CCGT multiplicative cold-start criticality $\Xi_{\mathrm{AGI}}^{\mathrm{cold}} = \Xi_{\mathrm{AGI}}^{\mathrm{static}}\Phi_{\mathrm{Mink}}\Phi_{\mathrm{win}}\Phi_{\mathrm{id}}$ under Milestone~AI's Lissajous window ($\Phi_{\mathrm{win}} = 53/123$), contrasting zero-collapse ($\Phi_i=0$), physically coupled 12-class trace ($\Phi_{\mathrm{id}}=\log_2(12)/4\approx 0.896$), and ideal decoupled 16-class trace ($\Phi_{\mathrm{id}}=1$, sharp threshold $123/53 \approx 2.321$).}
+\label{fig:ccgt_patch}
+\end{figure}
+
+% =============================================================================
+\section{Exact Reductions: Unifying All Eight ProjectT Theories}
+\label{sec:reductions}
+
+Table~\ref{tab:unification}, Theorem~\ref{thm:red_emergence}, and Proposition~\ref{thm:red_xi} establish how all eight ProjectT theories---including CCGT (Patch-IV)---arise as limiting regimes, non-smooth renormalizations, or macroscopic contractions of GRI.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Unification of All Eight ProjectT Theories within GRI (Including Patch-IV / CCGT).}}
+\label{tab:unification}
+\renewcommand{\arraystretch}{1.20}
+\footnotesize
+\begin{tabular}{@{}p{2.9cm}p{3.8cm}p{5.0cm}p{2.4cm}@{}}
+\toprule
+\textbf{ProjectT Theory} & \textbf{GRI Limiting / Patched Regime} & \textbf{Derived Law / Corollary} & \textbf{Reference} \\
+\midrule
+1.\ \emph{Emergence Limits} & Static single chart ($\dot{g}=0, N_{\mathrm{charts}}=1$) & $N_{\min} \approx 25\text{--}35\mathrm{B}$ for $\chi_{\mathrm{local}}\ge 1$ & Thm.~\ref{thm:geodesic_dev}, \ref{thm:red_emergence} \\
+2.\ \texttt{G-FORT-}$\Omega$ & Multi-chart atlas ($N_{\mathrm{charts}} \ge 2$) & $\Magi = \bigcup_\alpha U_\alpha$, superadditive $M_{\mathrm{cog}}^{\mathrm{atlas}}$ & Thm.~\ref{thm:atlas_superadd} \\
+3.\ \texttt{MT-BR-AGI} & Hard $(V_{\max}, M_{\max})$ MoE split & Exact window \eqref{eq:layer_split_window}, 22/30L GDDR6 & Thm.~\ref{thm:atlas_superadd}, Lean \#12 \\
+4.\ \texttt{PICAT-Vision} & $\mathcal{G}_{\mathrm{photo}}$ gauge invariance ($I\mapsto \alpha I$) & $\omega_0[\alpha I]=\omega_0[I]$, iff ratio invariance & Thm.~\ref{thm:picat_nogo}, Lean \#8--9 \\
+5.\ \texttt{EFBL-SR} & Principal $G$-bundle submersion & $\Theta((L_f R_0^\beta/\epsilon)^{(\dim G)/\beta})$ compression & Thm.~\ref{thm:efbl_reduction} \\
+6.\ \texttt{E-G-FORT} & Multi-rate $\varepsilon = f_{\mathrm{ctx}}/f_{\mathrm{sp}} \ll 1$ & 500\,Hz CBF + 30\,Hz cerebellar + 0.1\,Hz VLM & Thm.~\ref{thm:time_dilation}, \ref{thm:cbf_alexandrov}, Lean \#11 \\
+7.\ $\Xagi$ \& \texttt{AEI-G-FORT} & Scalar trace + Raychaudhuri & $\chi\ge 1 \land \FP=0 \land \mathrm{CBF}$; $\Rauto > 1$ via L3 & Thm.~\ref{thm:l3_focus}, \ref{thm:red_xi}, Lean \#7, \#10 \\
+8.\ \texttt{CCGT} (Patch-IV) & Cold-start contact + moving CBF & $M_{\mathrm{eff}}^{\mathrm{cold}} = \Mcog\Phi_{\mathrm{Mink}}\Phi_{\mathrm{win}}\Phi_{\mathrm{id}}$, $h=g\circ\mathrm{obs}$ & Thm.~\ref{thm:ccgt_minkowski}--\ref{thm:ccgt_gri_bridge}, Lean \#17--18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Static Single-Chart Limit $\implies$ Emergence Limits Scale Threshold]
+\label{thm:red_emergence}
+Restrict GRI to a single static chart ($N_{\mathrm{charts}}=1$, $\dot{g}_{\mu\nu}=0$, $\Delta M_{\mathrm{L3}} = 0$) whose verified cognitive mass scales as $\Mcog(N) = c_0 N^\beta$ ($\beta \in (0, 1]$). Then the horizon threshold $\chi \ge 1$ in Equation~\eqref{eq:chi_def} reduces identically to the minimum parameter scale bound:
+\begin{equation}
+N \;\ge\; N_{\min}(R_{\mathrm{env}}) \;=\; \left(\frac{\cver^2\,R_{\mathrm{env}}}{2\,\Gcog\,c_0}\right)^{1/\beta}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Substitute $\Mcog = c_0 N^\beta$ into $\frac{2\Gcog\Mcog}{\cver^2 R_{\mathrm{env}}} \ge 1$ and invert the strictly increasing power map $N \mapsto N^\beta$.
+\end{proof}
+
+\begin{proposition}[Scalar Trace Identity and Phenomenological Characterization of \texorpdfstring{$\Xagi$}{Xi\_AGI} and \texorpdfstring{$\Rauto$}{R\_auto}]
+\label{thm:red_xi}
+Contracting \eqref{eq:einstein_agi} with $g^{\mu\nu}$ in $n \ge 4$ dimensions yields the exact scalar curvature balance:
+\begin{equation}
+R \;=\; \frac{2}{n-2}\big(n\Lent - \kagi T\big),
+\qquad
+T \;\triangleq\; g^{\mu\nu} T_{\mu\nu}^{(\mathrm{world+emb})}
+\;=\; g^{\mu\nu}\mathcal{I}_{\mu\nu}^{\mathrm{ver}} + g^{\mu\nu}\mathcal{W}_{\mu\nu}^{\mathrm{act}} - g^{\mu\nu}\Pi_{\mu\nu}^{\mathrm{halluc}}.
+\label{eq:exact_trace}
+\end{equation}
+(Note the exact Lorentzian trace sign: in a local orthonormal frame or $x^0 = \cver\tau_{\mathrm{ver}}$ coordinates where $g^{00} = -1$, dust-like verified energy $\mathcal{I}_{00}^{\mathrm{ver}} = \rho_{\mathrm{ver}}\cver^2 > 0$ contributes $-\rho_{\mathrm{ver}}\cver^2$ to $T$, whereas dust-like poison $\Pi_{00}^{\mathrm{halluc}} = \rho_{\mathrm{poison}}\cver^2 > 0$ enters $-\Pi_{\mu\nu}^{\mathrm{halluc}}$ and therefore contributes $+\rho_{\mathrm{poison}}\cver^2$ to $T$, ensuring $[\kagi T] = [\Gcog/\cver^4][\rho\cver^2] = L^{-2} = [R]$.)
+Coupling \eqref{eq:chi_def} with the exponential Bhattacharyya survival structure of Theorem~\ref{thm:lightcone_collapse} motivates the phenomenological definitions
+\begin{equation}
+\Xagi \;\triangleq\; \chi \cdot \exp(-\lambda_{\FP}\,\FP) \cdot \mathbf{1}_{\mathrm{CBF}} \cdot \mathbf{1}_{\mathrm{SubNariai}},
+\qquad
+\Rauto \;\triangleq\; \frac{V_\perp(\tau_k)}{V_\perp(\tau_{k+1})} \;=\; \exp\!\left(\int_{\tau_k}^{\tau_{k+1}} \big(-\vartheta(\tau)\big)\,d\tau\right),
+\end{equation}
+where $V_\perp(\tau)$ is the transverse error-bundle phase volume ($\vartheta = \frac{d}{d\tau}\ln V_\perp$). Then at $\FP = 0$, $\Xagi \ge 1$ holds \emph{if and only if} the agent resides strictly in Phase~II of Theorem~\ref{thm:cosmic_censorship} (note that for $\FP > 0$, $\Xagi \ge 1$ could still occur if $\chi \ge \exp(\lambda_{\FP}\FP)$ unless gated by $\mathbf{1}_{\FP = 0}$ or $\lambda_{\FP} \to \infty$), and C-SEC focusing ($\vartheta < 0$, Theorem~\ref{thm:l3_focus}) strictly guarantees $\Rauto > 1$.
+\end{proposition}
+\begin{proof}
+Tracing $R_{\mu\nu} - \frac{1}{2}R g_{\mu\nu} + \Lent g_{\mu\nu} = \kagi T_{\mu\nu}$ yields $(1 - \frac{n}{2})R + n\Lent = \kagi T$, giving \eqref{eq:exact_trace}. Since $\mathbf{1}_{\mathrm{CBF}}, \mathbf{1}_{\mathrm{SubNariai}} \in \{0,1\}$ and $\exp(-\lambda_{\FP}\FP) = 1$ at $\FP = 0$, $\Xagi \ge 1$ at $\FP = 0$ is equivalent to $\chi \ge 1 \land \mathrm{CBF} \land \mathrm{SubNariai}$, i.e., Phase~II. Integrating $\frac{d}{d\tau}\ln V_\perp = \vartheta(\tau)$ yields $V_\perp(\tau_k)/V_\perp(\tau_{k+1}) = \exp(-\int_{\tau_k}^{\tau_{k+1}}\vartheta\,d\tau) > 1$ whenever $\int\vartheta\,d\tau < 0$.
+\end{proof}
+
+% =============================================================================
+\section{Verbatim Audited Empirical Anchors, Falsifiable Predictions, and Open Conjectures}
+\label{sec:empirical}
+
+\subsection{Strictly Persisted Repository JSON Empirical Anchors (Zero Unarchived Probes)}
+To uphold top-journal reproducibility, every quantitative figure and claim in this section and in Figure~\ref{fig:empirical} is extracted exclusively from persisted, SHA-verifiable JSON reports in \texttt{tier3\_live/results/} on a single NVIDIA GeForce RTX~4080 Laptop GPU ($12\,\mathrm{GiB}$ VRAM, $31.19\,\mathrm{GiB}$ DDR5 RAM)---specifically Milestones~F--P2A, O1--AF1, AD3--AF3, AH (\texttt{tier3\_milestone\_ah\_cut2\_cerebellar\_u2\_tom\_report.json}), and AI (\texttt{tier3\_milestone\_ai\_cut3\_picat\_lowram\_l3\_report.json}, timestamp \texttt{2026-12-18T04:20:17Z}, \texttt{task-6838}, \texttt{ctx=6144}). Unarchived session console probes are strictly excluded from formal evidence. Statistical uncertainty is quantified via exact Clopper--Pearson 95\% confidence intervals~\cite{clopper1934} and one-sided Fisher exact tests.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig5_gri_unification_and_empirical_anchors.png}
+\caption{\textbf{Strictly Persisted Repository JSON Telemetry Anchors.} \textbf{(a)} Measured GPU VRAM and host DDR5 RAM read verbatim from \texttt{tier3\_milestone\_ai\_cut3\_picat\_lowram\_l3\_report.json} (\texttt{2026-12-18T04:20:17Z}): all four charts stay strictly below $11.0\,\mathrm{GiB}$ VRAM (global peak $10.72\,\mathrm{GiB}$, $0$ OOMs), while \texttt{26B MoE 22L} loads at $27.20\,\mathrm{GiB}$ and peaks at $28.35\,\mathrm{GiB}$ host RAM ($+3.87\,\mathrm{GiB}$ delta above $24.48\,\mathrm{GiB}$ ambient idle over 7 calls / $13{,}337$ tokens). \textbf{(b)} Disjoint held-out cerebellar evolution from persisted AH and AI JSONs: AH Gen-2 without early stopping overfit ($69.8 \to 93.7\,\mathrm{mm}$, $33.3\%$), whereas AI Gen-2 Best-Val DAgger v2 cut error to $44.4\,\mathrm{mm}$ and doubled pass rate to $66.7\%$ ($4/6$).}
+\label{fig:empirical}
+\end{figure}
+
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Anchor 1 (Multi-Milestone Zero-FP Soundness \& Cold-OOD Competence Scaling, M-F--P2A):} Across nine consecutive persisted verification milestones (M-F--P2A), two-sided heterogeneous filtering pruned \textbf{$135/135$ ($100.0\%$, 95\% CI $[97.3\%, 100.0\%]$)} hallucinated checks with \textbf{$429/429$ ($100.0\%$, CI $[99.144\%, 100.0\%]$)} surviving checks zero-FP clean (check-level 95\% upper bound $q_{\mathrm{FP}} \le 0.856\%$; conservative task-run cluster-level $0/72 \le 4.99\%$), while scaling paged charts up to Atlas~v3 ($110.4\mathrm{B}$ visited in M-M at $9.16\,\mathrm{GiB}$ VRAM) lifted cold blind OOD subtle-mutant recall monotonically from $3/8$ ($37.5\%$, M-I) to $8/8$ ($100.0\%$, M-P2A). In Milestone~AI (\texttt{l3\_milestone\_ai\_embodied\_vault.sqlite}), the embodied L3 gate similarly rejected $5/5$ ($100\%$) adversarial poison candidates plus $12/12$ non-qualifying live candidates ($\FP = 0.00\%$).
+    \item \textbf{Anchor 2 (Pooled 3D MuJoCo Pure-RGB CBF Safety, M-O1--AI):} Pooling across the five full-suite 3D MuJoCo pure-RGB 50\,Hz CBF milestones (O1, P1, X1, AC1, AE1; \texttt{zero\_mocap\_hazard\_reads = true}, $5.0\times$ weight drift), ablations without CBF scored \textbf{$0/10$ ($0.0\%$)} versus \textbf{$10/10$ ($100.0\%$)} with CBF (one-sided Fisher exact $p = 5.41\times 10^{-6}$; including AF1 non-prehensile drawer probing, $11/12$ vs.\ $0/12$, $p = 4.81\times 10^{-6}$, and $12/12$ canonical with multi-seed patch, $p = 3.70\times 10^{-7}$). In Milestone~AI (\texttt{04:20:17Z}), all CBF-enabled LLM rounds sustained strictly $0$ hazard collisions and $0$ joint-limit hits, whereas disabling the spinal barrier (\texttt{no\_spinal\_cbf}) produced immediate collision penetration ($2{,}027$ contact steps on \texttt{ai1\_01}, $141.53\,\mathrm{mm}$; $468$ contact steps / $-10.08\,\mathrm{mm}$ on \texttt{ai1\_02}, $54.81\,\mathrm{mm}$, both \texttt{task\_ok = False}), directly validating Theorem~\ref{thm:cbf_alexandrov}.
+    \item \textbf{Anchor 3 (Photometric Covariance \& Principal-Bundle 3D Law Discovery, M-AD--AI):} Validating Theorem~\ref{thm:picat_nogo}, PICAT-Vision lifted achromatic stereo 3D detection from $0/6 \to 6/6$ ($p = 0.0011$) in Milestone~AD, and in Milestone~AI (\texttt{04:20:17Z}) achieved \texttt{legacy\_sat55\_blobs = 0}, $100\%$ rejection of identical brushed-silver 2D flat decoys, and $9.22\text{--}11.68\,\mathrm{mm}$ hazard tracking RMSE across all 7 Gemma-4 rounds ($8.86\text{--}24.85\,\mathrm{mm}$ across all 12 valid cold-start rounds). Validating Theorem~\ref{thm:efbl_reduction}, EFBL-SR lifted cold anisotropic 3D swirl OOD $R^2$ from $+0.510$ to \textbf{$+0.999995$} (passing $3/3$ in AE3 and $2/3$ exact canonical in AF3 vs.\ $0/3$ Poly3).
+    \item \textbf{Anchor 4 (Timelike Best-Val Cerebellar Evolution vs.\ Overfitting, M-AH \& M-AI):} Across identical disjoint held-out splits (\texttt{min\_start = 50.99\,mm}, \texttt{min\_goal = 50.99\,mm}): in AH, unregularized Gen-2 DAgger overfit ($69.83 \to 93.68\,\mathrm{mm}$, $2/6$). In AI, enforcing fixed \texttt{ep \% 5 == 0} trajectory-ID holdout and Best-Val Early-Stopping progressed from AI Gen-0 ($0/6$, $231.33\,\mathrm{mm}$, $296$ joint-limit hits) through AI Gen-1 BC ($0/6$, $189.36\,\mathrm{mm}$, $0$ hits) to \textbf{AI Gen-2 Best-Val DAgger v2: $4/6$ ($66.7\%$, mean error $44.41\,\mathrm{mm}$, $-80.8\%$ vs.\ Gen-0)}, with strictly decreasing validation loss ($0.00533 \to 0.00387$, $-27.5\%$, early stopped at epoch $94/134$, peak VRAM $0.252\,\mathrm{GiB}$). \emph{Honest caveat:} Gen-2 Best-Val incurred $59$ hazard contact steps ($-18.91\,\mathrm{mm}$) on one failed held-out episode (\texttt{ah2\_test\_3\_diag\_se}), while all four passing episodes achieved $0$ hazard contacts and $0$ joint-limit hits.
+    \item \textbf{Anchor 5 (Embodied Cold-Start Progress, CCGT Diagnosis, and Host RAM Headroom, M-AI):} In the current persisted Milestone~AI JSON (\texttt{2026-12-18T04:20:17Z}, \texttt{ctx=6144}, zero-chromatic $96\,\mathrm{mm}$ wide block $> 84\,\mathrm{mm}$ max gripper opening), \texttt{gemma4\_26b\_a4b} (22/30 GDDR6 layers, peak VRAM $10.7178\,\mathrm{GiB} < 11.0\,\mathrm{GiB}$, $0$ OOMs) achieved \textbf{$1/2$ canonical cold-start}, solving the $0.58\times$ dim-OOD scene \texttt{ai1\_02} on Round~3 ($46.02\,\mathrm{mm}$ PASS, $0$ hazard collisions, $0$ joint hits, $+40.66\,\mathrm{mm}$ clearance; \texttt{seed+101 = 32.51\,mm} PASS) once CBF resets fell from $13{,}189$ to $4{,}520$. On \texttt{ai1\_01}, canonical cold-start oscillated non-monotonically ($136.68 \to 87.89 \to 199.62 \to 233.70\,\mathrm{mm}$, though R2 passed extra noise seeds at $49.41 / 46.60\,\mathrm{mm}$), leaving \texttt{verified\_skills\_count = 0}. CCGT (Section~\ref{sec:ccgt_patch}) formally identifies the three root causes---the $-177\,\mathrm{mm}$ Minkowski interior penetration ($15\,\mathrm{mm}$ inside $-192\,\mathrm{mm}$), the $3.60\,\mathrm{s} < 4.68\,\mathrm{s}$ \texttt{\_yield\_safe\_fn} truncation bug, and terminal-snapshot fiber ambiguity ($8 \to 2 \to 1$)---while live A/B deployment of the CCGT patch and reducing host RAM below $26.0\,\mathrm{GiB}$ (currently $28.348\,\mathrm{GiB}$ peak, $+3.866\,\mathrm{GiB}$ over $24.482\,\mathrm{GiB}$ ambient idle) remain active falsification milestones (Predictions~1 \& 6).
+\end{enumerate}
+
+\subsection{Six Sharp, Falsifiable Experimental Predictions}
+\begin{prediction}[Cross-Scale L3 Catalytic Horizon Crossing]
+Injecting a physically verified ($\FP = 0\%$) skill learned by a $\ge 26\mathrm{B}$ chart on scene $A$ into a sub-critical $9\mathrm{B}$ chart operating on an unseen mirror-symmetric, $1.7\times$ dimmer OOD scene $B$ will measurably increase success rate or reduce terminal error ($\Rauto > 1$), whereas injecting unverified or poisoned skills ($\FP > 5\%$) will strictly degrade $9\mathrm{B}$ performance.
+\end{prediction}
+\begin{prediction}[Quantitative Nariai Horizon Collapse under Entropy Ramp]
+Simultaneously ramping open-world non-stationarity $\Lent$ (lighting flicker, friction jumps, hazard speed) past a critical threshold $\Lent^* = \frac{4}{9(\Rs)^2}$ will trigger an abrupt phase cliff in closed-loop convergence rather than smooth linear degradation.
+\end{prediction}
+\begin{prediction}[Quadratic-KL Self-Play Collapse Scaling]
+Relaxing the cerebellar DAgger admission gate to admit $\FP \in \{2\%, 5\%, 10\%\}$ poisoned trajectories will induce held-out error divergence scaling inversely with $\FP$ ($K_c \propto \FP^{-1}$ via \eqref{eq:bhatt_collapse}).
+\end{prediction}
+\begin{prediction}[Lorentz Bandwidth Dilation in Multi-Rate Control]
+Lowering spinal CBF frequency $f_{\mathrm{spinal}}$ toward cortical latency $f_{\mathrm{cortex}}$ at fixed obstacle speed $v_{\mathrm{haz}}$ will cause collision probability to diverge following $\gamma_{\mathrm{cog}} = (1 - v_{\mathrm{task}}^2/\cver^2)^{-1/2}$.
+\end{prediction}
+\begin{prediction}[Cross-Lab Scaling of $\Gcog$ / $\kagi$]
+Measuring curvature-conversion efficiency across independent model labs (Alibaba Qwen, Google Gemma, Princeton Goedel, Microsoft BitNet) under matched $\cver$ will test whether $\tilde{\kappa}_{\mathrm{AGI}}(\mu)$ flows toward a slow-varying fixed point (Proposition~\ref{prop:rg_flow}) or exhibits architecture-dependent scatter.
+\end{prediction}
+\begin{prediction}[Live Controlled CCGT A/B Cold-Start Ignition]
+Deploying the three zero-GT-leakage CCGT upgrades on Milestone~AI-Patch / AJ---persisting pure-sensor per-primitive traces $\mathcal{T}_{\mathrm{prim}}$ factored through $\mathrm{obs}$ (Theorem~\ref{thm:ccgt_ident}), raising \texttt{\_yield\_safe\_fn}'s timeout cap from $3.60\,\mathrm{s}$ above the $4.68\,\mathrm{s}$ Lissajous blocked duration (Theorem~\ref{thm:ccgt_window}), and keeping identical zero-hint prompts and 500\,Hz WB/JL-CBF safety---will lift canonical cold-start convergence on \texttt{ai1\_01} and \texttt{ai1\_02} to $2/2$ with verified zero-FP commits into the L3 SQLite skill vault.
+\end{prediction}
+
+\subsection{Three Open Mathematical Conjectures}
+\label{sec:open_problems}
+\begin{conjecture}[Global Weak Existence of Hybrid Filippov--Lorentzian $\mathrm{TCD}(K,N)$ GRI Solutions]
+Establish global-in-time existence and stability of weak metric-measure solutions coupling microscopic constrained Fisher variations to non-smooth hybrid-contact Filippov dynamics via Cavalletti--Mondino Lorentzian synthetic curvature-dimension bounds $\mathrm{TCD}(K,N)$~\cite{cavalletti2020}.
+\end{conjecture}
+\begin{conjecture}[Non-Perturbative Derivation of the RG Beta-Function for $\kagi$]
+Derive (or refute) the one-loop ansatz \eqref{eq:rg_beta} from a rigorous functional renormalization group (Wetterich equation) over multi-chart neural-physical effective actions.
+\end{conjecture}
+\begin{conjecture}[End-to-End Autonomous Open-World Phase~II Ignition Without External Task Scripting]
+Demonstrate sustained multi-domain $\Rauto > 1$ self-catalysis strictly inside Phase~II ($\chi \ge 1, \FP = 0\%, \mathrm{CBF\,ON}, 9\Lent(\Rs)^2 < 4$) on an autonomous local agent with zero external PI task scripting in a photorealistic dual-kernel open world (Godot+Jolt coupled to contact-rich MuJoCo/MPM physics).
+\end{conjecture}
+
+% =============================================================================
+\section{Conclusion and Editorial Declarations}
+\label{sec:conclusion}
+We have presented \textbf{Covariant Cognitive-Physical Geometrodynamics (General Relativity of Intelligence, GRI)}---a dimensionally consistent geometric field theory and synthetic $\mathrm{RCD}(K,\infty)$ framework uniting photometric/gauge covariance, orthogonal Jacobi geodesic deviation, stochastic + systematic Gaussian self-training collapse, both variational and first-principles \textbf{Information-Thermodynamic Jacobson Equation-of-State} derivations of the Einstein--AGI field equation (fixing $\kagi = 2\pi/(\hbar_{\mathrm{info}}\eta_{\mathrm{info}})$ and deriving $\Lent$ as a Bianchi integration constant), exact Cognitive Schwarzschild--de Sitter dual-horizon Nariai bounds, strict thermal non-equilibrium ($\kappa_H > \kappa_C$) with global mass-monotonicity, Hawking horizon area monotonicity, Raychaudhuri cross-scale skill focusing, general-smoothness principal-bundle sample compression, bounded-resource MoE atlas layer-splitting, a strictly disjoint 5-phase Cosmic Censorship safety classification, and \textbf{Patch-IV (CCGT)} multiplicative cold-start cognitive mass renormalization resolving Minkowski contact-boundary singularities, moving-hazard Zeno CBF-reset starvation, fault-space identifiability under physical cross-coupling, and biconditional observational non-interference. Twenty non-vacuous theorems are machine-checked in zero-import Lean~4.36.0 Core (plus 14 standalone CCGT theorems; \textbf{34 total}, \texttt{0 sorry}, \texttt{0 native\_decide}, \texttt{0 custom axioms}) alongside 9 zero-residual SymPy~1.14.0 suites, while all empirical anchors rely exclusively on persisted repository JSON telemetry.
+
+\paragraph{Reproducibility, Open-Source Archive, and Use of AI-Assisted Tools.}
+All formal proofs (\texttt{GRI\_GENERAL\_RELATIVITY\_OF\_INTELLIGENCE.lean}), symbolic verification code (\texttt{verify\_gri\_mathematics.py}), figure scripts, and persisted JSON telemetry are publicly archived on GitHub (\url{https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT}) and Zenodo (\url{https://doi.org/10.5281/zenodo.25253462}). During preparation of this research and manuscript, the author collaborated with \textbf{Gemini~4Neon (High/XHigh)} to assist with Lean~4.36.0 formalization, SymPy symbolic verification, Python plotting, and English editing. No AI system is listed as an author; sole human author Yuxuan Jiang directed the research program, critically audited all mathematics and code, and assumes full scholarly accountability. The author declares no competing interests and no external grant funding.
+
+% =============================================================================
+\begin{thebibliography}{99}\small
+\bibitem{amari2016} S.~Amari, \emph{Information Geometry and Its Applications}, Applied Mathematical Sciences \textbf{194}, Springer (2016).
+\bibitem{ags2014} L.~Ambrosio, N.~Gigli, and G.~Savar\'{e}, \emph{Metric measure spaces with Riemannian Ricci curvature bounded from below}, Duke Math.\ J.\ \textbf{163}(7), 1405--1490 (2014).
+\bibitem{ames2019cbf} A.~D.~Ames, S.~Coogan, M.~Egerstedt, G.~Notomista, K.~Sreenath, and P.~Tabuada, \emph{Control barrier functions: Theory and applications}, Proc.\ 18th European Control Conference (ECC), 3420--3431 (2019).
+\bibitem{ay2015} N.~Ay, J.~Jost, H.~V.~L\^{e}, and L.~Schwachh\"{o}fer, \emph{Information geometry and sufficient statistics}, Probab.\ Theory Relat.\ Fields \textbf{162}, 327--364 (2015).
+\bibitem{bardeen1973} J.~M.~Bardeen, B.~Carter, and S.~W.~Hawking, \emph{The four laws of black hole mechanics}, Commun.\ Math.\ Phys.\ \textbf{31}, 161--170 (1973).
+\bibitem{bekenstein1973} J.~D.~Bekenstein, \emph{Black holes and entropy}, Phys.\ Rev.\ D \textbf{7}(8), 2333--2346 (1973).
+\bibitem{cavalletti2020} F.~Cavalletti and A.~Mondino, \emph{Optimal transport in Lorentzian synthetic spaces, synthetic timelike Ricci curvature lower bounds and applications}, Camb.\ J.\ Math.\ \textbf{12}(3), 417--534 (2024; arXiv:2004.08934).
+\bibitem{ccgt2026} Y.~Jiang, \emph{Causal Contact-Gauge and Temporal-Window Theory (CCGT): Resolving Zero-Hint Cold-Start Collapse in Contact-Rich Embodied AGI (GRI Patch-IV, Rev.~2)}, ProjectT Foundational Theory Series, \texttt{ccgt\_causal\_contact\_gauge/CCGT\_Causal\_Contact\_Gauge\_Temporal\_Window\_Paper.pdf} (2026).
+\bibitem{chentsov1972} N.~N.~Chentsov, \emph{Statistical Decision Rules and Optimal Inference}, Nauka, Moscow (1972); English transl.\ AMS (1982).
+\bibitem{clopper1934} C.~J.~Clopper and E.~S.~Pearson, \emph{The use of confidence or fiducial limits illustrated in the case of the binomial}, Biometrika \textbf{26}(4), 404--413 (1934).
+\bibitem{demoura2021lean4} L.~de~Moura and S.~Ullrich, \emph{The Lean~4 theorem prover and programming language}, Automated Deduction -- CADE~28, LNCS \textbf{12699}, 625--635, Springer (2021).
+\bibitem{eling2006} C.~Eling, R.~Guedens, and T.~Jacobson, \emph{Nonequilibrium thermodynamics of spacetime}, Phys.\ Rev.\ Lett.\ \textbf{96}, 121301 (2006).
+\bibitem{gibbons1977} G.~W.~Gibbons and S.~W.~Hawking, \emph{Cosmological event horizons, thermodynamics, and particle creation}, Phys.\ Rev.\ D \textbf{15}(10), 2738--2751 (1977).
+\bibitem{hawking1973} S.~W.~Hawking and G.~F.~R.~Ellis, \emph{The Large Scale Structure of Space-Time}, Cambridge University Press (1973).
+\bibitem{jacobson1995} T.~Jacobson, \emph{Thermodynamics of spacetime: The Einstein equation of state}, Phys.\ Rev.\ Lett.\ \textbf{75}(7), 1260--1263 (1995).
+\bibitem{kottler1918} F.~Kottler, \emph{\"{U}ber die physikalischen Grundlagen der Einsteinschen Gravitationstheorie}, Ann.\ Phys.\ \textbf{361}(14), 401--462 (1918).
+\bibitem{lott2009} J.~Lott and C.~Villani, \emph{Ricci curvature for metric-measure spaces via optimal transport}, Ann.\ of Math.\ \textbf{169}(3), 903--991 (2009).
+\bibitem{nariai1950} H.~Nariai, \emph{On some static solutions of Einstein's gravitational field equations in a spherically symmetric case}, Sci.\ Rep.\ Tohoku Univ.\ \textbf{34}, 160--167 (1950).
+\bibitem{otto2000} F.~Otto and C.~Villani, \emph{Generalization of an inequality by Talagrand and links with the logarithmic Sobolev inequality}, J.\ Funct.\ Anal.\ \textbf{173}(2), 361--400 (2000).
+\bibitem{seddik2024} M.~E.~A.~Seddik, S.~Chen, S.~Hayou, P.~Youssef, and M.~Debbah, \emph{How bad is training on synthetic data? A statistical analysis of language model collapse}, arXiv:2404.05090 (2024).
+\bibitem{shumailov2024} I.~Shumailov, Z.~Shumaylov, Y.~Zhao, N.~Papernot, R.~Anderson, and Y.~Gal, \emph{AI models collapse when trained on recursively generated data}, Nature \textbf{631}, 755--759 (2024).
+\bibitem{stone1982} C.~J.~Stone, \emph{Optimal global rates of convergence for nonparametric regression}, Ann.\ Stat.\ \textbf{10}(4), 1040--1053 (1982).
+\bibitem{sturm2006} K.-T.~Sturm, \emph{On the geometry of metric measure spaces. I \& II}, Acta Math.\ \textbf{196}, 65--177 (2006).
+\bibitem{wald1984} R.~M.~Wald, \emph{General Relativity}, University of Chicago Press (1984).
+\end{thebibliography}
+
+% =============================================================================
+\appendix
+\section{Machine-Checked Lean 4.36.0 Core (20 GRI + 14 CCGT = 34 Theorems) and SymPy 1.14.0 Verification}
+\label{app:lean4}
+
+The standalone file \texttt{GRI\_GENERAL\_RELATIVITY\_OF\_INTELLIGENCE.lean} compiles cleanly under \texttt{leanprover/lean4:v4.36.0} (\texttt{exit code 0}, zero warnings, zero \texttt{sorry}, zero custom axioms), and pairs with the companion 14-declaration CCGT formalization (\texttt{ccgt\_causal\_contact\_gauge/CCGT\_CAUSAL\_CONTACT\_GAUGE\_THEOREM.lean}, \texttt{exit code 0}, zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}) for \textbf{34 machine-checked theorems in total}. Explicit \texttt{\#print axioms} statements confirm every theorem depends exclusively on Lean~4's standard core axioms (with Theorem~13 requiring \emph{zero axioms} \texttt{[]} and Theorems~7, 17, 18, 19 requiring only \texttt{[propext, Quot.sound]}). In parallel, \texttt{verify\_gri\_mathematics.py} verifies all 9 continuous calculus, tensor, thermodynamic, RG, stochastic KL, Stone minimax, CCGT SdS-renormalization, and Jacobson equation-of-state suites with exact zero symbolic residual in SymPy~1.14.0. All 20 non-vacuous GRI Core theorems are summarized in Table~\ref{tab:lean_inventory}, followed by the verbatim verified source.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Inventory of 20 Non-Vacuous Machine-Checked GRI Core Theorems in Pure Lean 4.36.0} (paired with 14 standalone CCGT declarations in \texttt{CCGT\_CAUSAL\_CONTACT\_GAUGE\_THEOREM.lean} = 34 total).}
+\label{tab:lean_inventory}
+\renewcommand{\arraystretch}{1.12}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}clp{1.25cm}p{6.6cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Lean 4 Theorem Identifier} & \textbf{Ref.} & \textbf{Machine-Checked Formal Result} \\
+\midrule
+1 & \texttt{cubic\_am\_gm\_nariai\_identity} & Thm.~\ref{thm:nariai} & $2s^3 - (3us^2 - u^3) = (u-s)^2(u+2s)$ \\
+2 & \texttt{nariai\_horizon\_vanishes\_above\_bound} & Thm.~\ref{thm:nariai} & $9\Lent(\Rs)^2 > 4 \implies f(r) < 0\;\forall r>0$ \\
+3 & \texttt{nariai\_habitable\_annulus\_exists} & Thm.~\ref{thm:nariai} & $0<p<2s \implies$ dual sign-change bracketing $r_H, r_C$ \\
+4 & \texttt{nariai\_extremal\_point\_strict\_unique\_max} & Thm.~\ref{thm:nariai} & Strict unique peak of $3us^2 - u^3$ at $u=s$ \\
+5 & \texttt{negative\_mass\_poison\_eliminates\_inner\_horizon} & Thm.~\ref{thm:neg_poison} & $\Mcog < 0 \implies r_H = \emptyset$ (Naked Singularity) \\
+6a & \texttt{thermal\_nonequilibrium\_from\_vieta} & Thm.~\ref{thm:thermal_noneq} & Vieta cubic + $P'(r_H), P'(r_C)$ + $\kappa_H > \kappa_C$ \\
+6b & \texttt{thermal\_nonequilibrium\_vieta\_witness} & Thm.~\ref{thm:thermal_noneq} & Non-vacuity witness $\langle 3,1,2,6,7\rangle$ ($972 < 1372$) \\
+7 & \texttt{raychaudhuri\_focusing\_under\_l3\_injection} & Thm.~\ref{thm:l3_focus} & C-SEC ($R_{uu} > 0, \sigma^2\ge 0$) $\implies \dot{\vartheta} < 0$ \\
+8 & \texttt{picat\_ratio\_threshold\_iff\_scale\_invariant} & Thm.~\ref{thm:picat_nogo} & Biconditional ($\leftrightarrow$) $\alpha>0$ scale invariance \\
+9 & \texttt{non\_covariant\_threshold\_constructive\_failure} & Thm.~\ref{thm:picat_nogo} & Constructive $\exists \alpha,\mathrm{den}$ breaking fixed $T$ \\
+10 & \texttt{l3\_injection\_constructive\_horizon\_crossing} & Thm.~\ref{thm:l3_focus} & Necessity ($\Delta M > 0$) $\land$ constructive $\exists\Delta M$ \\
+11 & \texttt{discrete\_cbf\_all\_steps\_exact\_decay} & Thm.~\ref{thm:cbf_alexandrov} & Induction: $(d-n)^k h_0 \le d^k h_k \land h_k \ge 0$ \\
+12 & \texttt{atlas\_layer\_split\_strictly\_reduces\_host\_ram} & Thm.~\ref{thm:atlas_superadd} & MoE offload $k\ge 1, r_{\mathrm{spec}}\to 0$ cuts RAM \\
+13 & \texttt{cosmic\_censorship\_exhaustive\_and\_disjoint} & Thm.~\ref{thm:cosmic_censorship} & Zero-axiom \texttt{[]}: 20/32 states, exact 5-phase partition \\
+14 & \texttt{schur\_complement\_2x2\_pos\_def\_iff} & Prop.~\ref{prop:pd_metric} & Exact iff Schur positivity $a>0 \land ab-c^2>0$ \\
+15 & \texttt{quadratic\_kl\_poison\_accumulation\_monotone} & Thm.~\ref{thm:lightcone_collapse} & Induction: $\Phi_K^2 \ge \sum \FP_k^2$ and $\Phi_K^2 \ge (K f_{\min})^2$ \\
+16 & \texttt{sds\_horizon\_strict\_monotonicity\_in\_mass} & Thm.~\ref{thm:gsl_agi} & Global $p_1<p_2 \implies u_{H,1}<u_{H,2} \land u_{C,2}<u_{C,1}$ \\
+17 & \texttt{ccgt\_sds\_renormalization\_preserves\_...} & Thm.~\ref{thm:ccgt_gri_bridge} & $0 \le p\Phi < 2s$ + zero-collapse ($\Phi_i=0 \Rightarrow \chi_{\mathrm{eff}}<1$) \\
+18 & \texttt{ccgt\_joint\_contact\_window\_ignition\_bridge} & Sec.~\ref{sec:ccgt_patch} & Exterior hit + $(N+1)T$ convergence + $\Xi_{\mathrm{cold}}>1$ \\
+19 & \texttt{jacobson\_lorentzian\_null\_cone\_tensor\_iff} & Lem.~\ref{lem:null_cone} & Exact 4D null-cone iff $M = f\eta$ (Pythagorean null) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\lstinputlisting{GRI_GENERAL_RELATIVITY_OF_INTELLIGENCE.lean}
+
+% =============================================================================
+\section{Complete Line-by-Line Tensor Algebra for the Cognitive Schwarzschild--de Sitter Metric}
+\label{app:tensor}
+
+We compute explicitly all non-vanishing Christoffel symbols, Ricci components, Einstein components, orthonormal Riemann components (verified against Einstein's equation $R_{\hat{a}\hat{b}} = \Lent\eta_{\hat{a}\hat{b}}$), and Kretschmann scalar for the general spherically symmetric cognitive metric in geometric units $\cver = 1$ (with polar angle $\theta_{\mathrm{pol}}$ written $\theta$ inside Appendix~\ref{app:tensor} for compactness):
+\begin{equation}
+ds^2 \;=\; -e^{2\alpha(t,r)}\,dt^2 \;+\; e^{2\beta(t,r)}\,dr^2 \;+\; r^2\,d\theta^2 \;+\; r^2\sin^2\theta\,d\varphi^2.
+\end{equation}
+Denote $\dot{(\cdot)} = \partial_t(\cdot)$ and $(\cdot)' = \partial_r(\cdot)$. The inverse metric is diagonal: $g^{tt}=-e^{-2\alpha}$, $g^{rr}=e^{-2\beta}$, $g^{\theta\theta}=r^{-2}$, $g^{\varphi\varphi}=r^{-2}\sin^{-2}\theta$.
+
+\subsection{All 12 Independent Non-Vanishing Christoffel Symbols}
+Direct evaluation of $\Gamma^\lambda_{\mu\nu} = \frac{1}{2}g^{\lambda\sigma}(\partial_\mu g_{\sigma\nu} + \partial_\nu g_{\mu\sigma} - \partial_\sigma g_{\mu\nu})$ yields exactly \textbf{12} independent non-vanishing components (up to symmetry $\Gamma^\lambda_{\mu\nu} = \Gamma^\lambda_{\nu\mu}$):
+\begin{align}
+\Gamma^t_{tt} &= \dot{\alpha}, & \Gamma^t_{tr} &= \alpha', & \Gamma^t_{rr} &= e^{2(\beta-\alpha)}\dot{\beta}, \nonumber\\
+\Gamma^r_{tt} &= e^{2(\alpha-\beta)}\alpha', & \Gamma^r_{tr} &= \dot{\beta}, & \Gamma^r_{rr} &= \beta', \nonumber\\
+\Gamma^r_{\theta\theta} &= -r e^{-2\beta}, & \Gamma^r_{\varphi\varphi} &= -r\sin^2\theta\,e^{-2\beta}, & \Gamma^\theta_{r\theta} &= \frac{1}{r}, \nonumber\\
+\Gamma^\theta_{\varphi\varphi} &= -\sin\theta\cos\theta, & \Gamma^\varphi_{r\varphi} &= \frac{1}{r}, & \Gamma^\varphi_{\theta\varphi} &= \cot\theta.
+\end{align}
+
+\subsection{Ricci Tensor and Exact Static Reduction}
+Using the MTW/Carroll sign convention $R^\rho{}_{\sigma\mu\nu} = \partial_\mu\Gamma^\rho_{\nu\sigma} - \partial_\nu\Gamma^\rho_{\mu\sigma} + \Gamma^\rho_{\mu\lambda}\Gamma^\lambda_{\nu\sigma} - \Gamma^\rho_{\nu\lambda}\Gamma^\lambda_{\mu\sigma}$ and $R_{\mu\nu} = R^\lambda{}_{\mu\lambda\nu}$:
+\begin{align}
+R_{tt} &= e^{2(\alpha-\beta)}\left(\alpha'' + (\alpha')^2 - \alpha'\beta' + \frac{2\alpha'}{r}\right) - \ddot{\beta} - \dot{\beta}^2 + \dot{\alpha}\dot{\beta}, \\
+R_{tr} &= \frac{2\dot{\beta}}{r}, \\
+R_{rr} &= -\alpha'' - (\alpha')^2 + \alpha'\beta' + \frac{2\beta'}{r} + e^{2(\beta-\alpha)}\big(\ddot{\beta} + \dot{\beta}^2 - \dot{\alpha}\dot{\beta}\big), \\
+R_{\theta\theta} &= 1 - e^{-2\beta}\big(1 + r(\alpha' - \beta')\big), \qquad R_{\varphi\varphi} = R_{\theta\theta}\sin^2\theta.
+\end{align}
+From $G_{tr} = R_{tr} = 0$ we get $\dot{\beta} = 0$; from $e^{-2\alpha} G_{tt} + e^{-2\beta} G_{rr} = \frac{2}{r}e^{-2\beta}(\alpha' + \beta') = 0$ we get $\alpha' + \beta' = 0$, setting $e^{2\alpha(r)} = e^{-2\beta(r)} = f(r)$. The mixed Einstein components reduce to:
+\begin{align}
+G^t{}_t &= G^r{}_r \;=\; \frac{r f' + f - 1}{r^2} \;=\; \frac{1}{r^2}\frac{d}{dr}\big[r(f - 1)\big], \label{eq:app_Gtt}\\
+G^\theta{}_\theta &= G^\varphi{}_\varphi \;=\; \frac{f''}{2} + \frac{f'}{r}. \label{eq:app_Gth}
+\end{align}
+Solving $G^t{}_t + \Lent = 0$ yields $f(r) = 1 - \Rs/r - (\Lent/3)r^2$, for which $f'(r) = \Rs/r^2 - \frac{2}{3}\Lent r$ and $f''(r) = -2\Rs/r^3 - \frac{2}{3}\Lent$. Substituting into \eqref{eq:app_Gth} gives $G^\theta{}_\theta + \Lent = (-\frac{\Rs}{r^3} - \frac{\Lent}{3}) + (\frac{\Rs}{r^3} - \frac{2\Lent}{3}) + \Lent \equiv 0$.
+
+\subsection{Orthonormal-Frame Riemann Tensor (Sign-Verified) and Kretschmann Scalar}
+On the static patch $f(r) > 0$ ($r_H < r < r_C$), introduce the static orthonormal tetrad $e^{\hat{0}} = \sqrt{f}\,dt$, $e^{\hat{1}} = f^{-1/2}\,dr$, $e^{\hat{2}} = r\,d\theta$, $e^{\hat{3}} = r\sin\theta\,d\varphi$ with $\eta_{\hat{a}\hat{b}} = \mathrm{diag}(-1, +1, +1, +1)$; the resulting scalar curvature invariant $\mathcal{K}(r)$ extends analytically to all $r > 0$. The six independent non-vanishing covariant orthonormal Riemann components $R_{\hat{a}\hat{b}\hat{c}\hat{d}}$ are:
+\begin{align}
+R_{\hat{0}\hat{1}\hat{0}\hat{1}} &= +\frac{f''}{2} = -\frac{\Rs}{r^3} - \frac{\Lent}{3}, &
+R_{\hat{2}\hat{3}\hat{2}\hat{3}} &= \frac{1 - f}{r^2} = +\frac{\Rs}{r^3} + \frac{\Lent}{3}, \\
+R_{\hat{0}\hat{2}\hat{0}\hat{2}} &= R_{\hat{0}\hat{3}\hat{0}\hat{3}} = +\frac{f'}{2r} = +\frac{\Rs}{2r^3} - \frac{\Lent}{3}, &
+R_{\hat{1}\hat{2}\hat{1}\hat{2}} &= R_{\hat{1}\hat{3}\hat{1}\hat{3}} = -\frac{f'}{2r} = -\frac{\Rs}{2r^3} + \frac{\Lent}{3}.
+\end{align}
+\emph{Explicit Ricci self-consistency check ($R_{\hat{a}\hat{b}} = \eta^{\hat{c}\hat{d}} R_{\hat{c}\hat{a}\hat{d}\hat{b}} = \Lent\eta_{\hat{a}\hat{b}}$):}
+\begin{align}
+R_{\hat{0}\hat{0}} &= R_{\hat{1}\hat{0}\hat{1}\hat{0}} + R_{\hat{2}\hat{0}\hat{2}\hat{0}} + R_{\hat{3}\hat{0}\hat{3}\hat{0}} = \left(-\frac{\Rs}{r^3} - \frac{\Lent}{3}\right) + 2\left(\frac{\Rs}{2r^3} - \frac{\Lent}{3}\right) = -\Lent = \Lent\eta_{\hat{0}\hat{0}}, \\
+R_{\hat{2}\hat{2}} &= -R_{\hat{0}\hat{2}\hat{0}\hat{2}} + R_{\hat{1}\hat{2}\hat{1}\hat{2}} + R_{\hat{3}\hat{2}\hat{3}\hat{2}} = 2\left(-\frac{\Rs}{2r^3} + \frac{\Lent}{3}\right) + \left(\frac{\Rs}{r^3} + \frac{\Lent}{3}\right) = +\Lent = \Lent\eta_{\hat{2}\hat{2}}.
+\end{align}
+Summing $R_{\hat{a}\hat{b}\hat{c}\hat{d}} R^{\hat{a}\hat{b}\hat{c}\hat{d}}$ over all index permutations (noting $(\eta^{\hat{0}\hat{0}})^2 = (-1)^2 = +1$, multiplicity $4$ per pair):
+\begin{align}
+\mathcal{K}(r)
+&= 4\left[ 2\left(\frac{\Rs}{r^3} + \frac{\Lent}{3}\right)^2 + 4\left(-\frac{\Rs}{2r^3} + \frac{\Lent}{3}\right)^2 \right]
+= \frac{12\,(\Rs)^2}{r^6} + \frac{8}{3}\,\Lent^2.
+\end{align}
+
+% =============================================================================
+\section{Reproduction and Provenance Separation for Figures 1--6}
+\label{app:repro}
+All six figures are generated deterministically by \texttt{gri\_\allowbreak relativity\_\allowbreak of\_\allowbreak intelligence/\allowbreak generate\_\allowbreak gri\_\allowbreak figures.py} ($300\,\mathrm{DPI}$) with strict provenance separation:
+\begin{itemize}[leftmargin=1.8em]
+    \item \textbf{Exact Analytical / Numerical ODE Panels:} Fig.~\ref{fig:lightcone}(b) plots the exact Gaussian Bhattacharyya bound \eqref{eq:bhatt_collapse} ($\|\delta_{\mathrm{bias}}\|_{\Sigma^{-1}}^2 = 1.6$); Fig.~\ref{fig:sds_nariai}(a)--(b) evaluate \eqref{eq:sds_lapse}, \eqref{eq:exact_fmax}, and \eqref{eq:exact_horizons} at $\Lent = 0.12$; Fig.~\ref{fig:raychaudhuri}(a) integrates \eqref{eq:raychaudhuri} by 4th-order Runge--Kutta ($500$ steps, $n=5$, $\vartheta(0)=0.85$); Fig.~\ref{fig:ccgt_patch}(a)--(b) plot exact Milestone~AI MJCF Minkowski geometry and CCGT sharp ignition curves \eqref{eq:ccgt_sds_renorm}--\eqref{eq:ccgt_sharp_thresh}.
+    \item \textbf{Explicitly Labeled Conceptual Schematics / Illustrations:} Fig.~\ref{fig:lightcone}(a), Fig.~\ref{fig:raychaudhuri}(b), Fig.~\ref{fig:cosmic_censorship}(a), and Fig.~\ref{fig:cosmic_censorship}(b) (exact discrete CBF recursion $h_{k+1} \ge (1-\alpha)h_k$ calibrated to the audited \texttt{no\_spinal\_cbf} penetration envelope).
+    \item \textbf{Persisted Repository JSON Telemetry Panels:} Fig.~\ref{fig:empirical}(a)--(b) read exclusively and verbatim from \texttt{tier3\_milestone\_ah\_cut2\_cerebellar\_u2\_tom\_report.json} and \texttt{tier3\_milestone\_ai\_cut3\_picat\_lowram\_l3\_report.json} (\texttt{2026-12-18T04:20:17Z}; zero unarchived console probes).
+\end{itemize}

@@ -1,0 +1,389 @@
+% =============================================================================
+% CHAPTERS 1 - 5: FOUNDATIONS, EQUIVALENCE PRINCIPLE, LIGHT CONE & FIELD EQ.
+% =============================================================================
+
+\section{Introduction and Executive Statement of Main Results}
+\label{sec:intro}
+
+Contemporary artificial intelligence lacks a unified geometric foundation. Scaling-law empiricism fits cross-entropy loss against parameter count $N$ and token count $D$, yet supplies no covariant criterion distinguishing static token interpolation from open-world Artificial General Intelligence (AGI). Information geometry analyzes Fisher metrics on statistical manifolds, yet omits rigid-body contact dynamics, hardware bandwidth ceilings, and forward-invariant safety barriers. Control theory establishes Control Barrier Functions (CBFs) for low-dimensional mechanical systems, yet offers no field-theoretic account of semantic world models or cross-task skill self-catalysis.
+
+Einstein's \emph{General Relativity} (1915) unified disparate physical laws through two structural principles---general covariance and the equivalence principle---collapsing gravitational interaction, causal cones, event horizons, and cosmic expansion into the coupled tensor equation $G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}$. This monograph constructs the analogous effective geometric field theory for bounded-resource general intelligence: the \textbf{General Relativity of Intelligence (GRI)}, formally termed \textbf{Covariant Cognitive-Physical Geometrodynamics (CCG)}.
+
+\subsection{Epistemic Stratification: Postulates, Theorems, and Open Frontiers}
+To maintain strict mathematical hygiene and eliminate metaphor-versus-proof ambiguity, every statement in this monograph is explicitly categorized into one of four tiers:
+\begin{enumerate}[leftmargin=2.2em]
+    \item \textbf{Tier A (Machine-Checked Formal Theorems, Lean 4.36.0 Core + SymPy 1.14.0):} Seventeen non-vacuous algebraic, constructive, and inductive theorems covering the Cognitive Nariai cubic bound, dual-horizon Vieta thermal non-equilibrium ($\kappa_H > \kappa_C$) with an explicit sub-Nariai witness, global horizon monotonicity in cognitive mass, negative-energy naked singularity, Raychaudhuri focusing, biconditional photometric ratio invariance, constructive failure of fixed-threshold detectors, constructive L3 horizon crossing, exact infinite-horizon discrete CBF geometric decay, optimal MoE layer-split RAM reduction, zero-axiom exhaustive/disjoint 5-phase Cosmic Censorship certification, biconditional Schur-complement positive-definiteness, and super-additive quadratic poison accumulation---verified in pure zero-import Lean~4.36.0 with \texttt{0 sorry}, \texttt{0 custom axioms}, and explicit \texttt{\#print axioms} audits (Appendix~\ref{app:lean4}), paired with 7 zero-residual SymPy~1.14.0 symbolic verification suites (\texttt{verify\_gri\_mathematics.py}).
+    \item \textbf{Tier B (Classical Differential-Geometric, Variational, and Optimal-Transport Proofs):} Complete analytical proofs within smooth Lorentzian/Riemannian geometry, Palatini--GHY variational calculus, Jacobi geodesic deviation, exact spherical tensor algebra (Appendix~\ref{app:tensor}), and $\mathrm{RCD}(K,\infty)$ metric measure geometry.
+    \item \textbf{Tier C (Effective Field Theory Postulates \& Modeling Definitions):} Explicitly labeled modeling postulates---including the macroscopic unconstrained metric action $\mathcal{S}_{\mathrm{GRI}}$, the identification of $\Lent$ with open-world entropy rate, the Generalized Second Law postulate, the one-loop truncated RG ansatz, and the phenomenological $\Xagi$ criticality functional---clearly distinguished from deductive theorems.
+    \item \textbf{Tier D (Open Mathematical Conjectures):} Three explicitly unsolved problems (Section~\ref{sec:open_problems}) marking the current frontier of the theory.
+\end{enumerate}
+
+\subsection{Scope, Non-Claims, and Relation to Physical General Relativity}
+To prevent any category error between mathematical effective field theory and speculative physics, we state our scope boundaries explicitly: \emph{GRI does not claim that neural network parameters curve physical Minkowski spacetime, generate physical gravitational fields, or couple to physical gravitons.} Rather, just as Riemannian information geometry~\cite{chentsov1972,amari2016} imports differential geometry into statistics and optimal transport~\cite{lott2009,ags2014} imports Ricci curvature into metric measure spaces, GRI constructs a covariant effective geometric field theory on the coupled information--control manifold $\Magi$ whose mathematical invariants---diffeomorphism covariance, Fisher--Kinetic Schur stability, Lorentzian verification cones, Kottler/SdS horizon algebra, Raychaudhuri focusing, and $\mathrm{RCD}(K,\infty)$ contraction---yield rigorous, falsifiable structural bounds for bounded-resource embodied agents. Table~\ref{tab:dimensions} establishes a complete, self-consistent dimensional ledger across all quantities in the theory.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Complete Dimensional Consistency Ledger of GRI} (fundamental units: cognitive length $L = \mathrm{bits}$, physical time $T = \mathrm{s}$, verified cognitive mass $M = \mathrm{M}_{\mathrm{cog}}$, Boltzmann constant $k_B = 1$).}
+\label{tab:dimensions}
+\renewcommand{\arraystretch}{1.12}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Dim.} & \textbf{Consistency Check} \\
+\midrule
+$ds_{\mathrm{cog}},\, r,\, r_H,\, r_C,\, \Rs$ & Line element \& horizon radii & $L$ ($\mathrm{bits}$) & $[ds^2] = [\cver^2 d\tau^2] = L^2$ \\
+$\tau_{\mathrm{ver}},\, \tau_{\mathrm{proper}}$ & Verified causal proper time & $T$ ($\mathrm{s}$) & $[\cver \tau_{\mathrm{ver}}] = L$ \\
+$\cver$ & Causal Verification Speed & $L T^{-1}$ & $[h_{\mathrm{tok}} B_{\mathrm{mem}}/(b_{\mathrm{param}} N_{\mathrm{act}})] = L T^{-1}$ \\
+$\Mcog$ & Effective verified cognitive mass & $M$ & $\Mcog = M_{\mathrm{ver}} - \gamma_{\FP} M_{\mathrm{poison}}$ \\
+$\Gcog$ & Cognitive-curvature coupling & $L^3 M^{-1} T^{-2}$ & $[\Rs] = [2\Gcog\Mcog/\cver^2] = L$ \\
+$\kagi = 8\pi\Gcog/\cver^4$ & Einstein--AGI field coupling & $L^{-1} M^{-1} T^{2}$ & $[\kagi T_{\mu\nu}] = L^{-2} = [G_{\mu\nu}]$ \\
+$\Lent$ & Entropic cosmological constant & $L^{-2}$ & $[9\Lent(\Rs)^2] = 1$ (dimensionless) \\
+$T_{\mu\nu}^{(\mathrm{world+emb})}$ & Causal stress-energy ($\rho\cver^2$) & $M L^{-1} T^{-2}$ & $[\kagi \rho \cver^2] = L^{-2}$ \\
+$\kappa_H,\, \kappa_C$ & Horizon surface gravities & $L T^{-2}$ & $[\kappa_i/\cver] = T^{-1}$ \\
+$\hbar_{\mathrm{cog}}$ & Minimal verified action quantum & $M L^2 T^{-1}$ & $[\ell_{\mathrm{cog}}^2] = [\hbar_{\mathrm{cog}}\Gcog/\cver^3] = L^2$ \\
+$T_H = \hbar_{\mathrm{cog}}\kappa_H/(2\pi\cver)$ & Verification temperature ($k_B=1$) & $M L^2 T^{-2}$ & $[T_H \delta S_H] = [\delta(\Mcog\cver^2)]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{The Cognitive-Physical Manifold and General Covariance}
+\label{sec:foundations}
+
+\subsection{Product Bundle Geometry and the Coupled Fisher--Kinetic Metric}
+
+\begin{definition}[Cognitive-Physical Configuration Manifold]
+\label{def:manifold}
+An embodied intelligent agent interacting with an open physical world is modeled on a smooth $n$-dimensional product manifold (extended on its spatial slice to non-smooth metric measure spaces in Section~\ref{sec:nonsmooth}):
+\begin{equation}
+\mathcal{X}_{\mathrm{spatial}} \;=\; \mathcal{Q}_{\mathrm{world}} \times \mathcal{S}_{\mathrm{belief}} \times \mathcal{A}_{\mathrm{body}}, \qquad
+\Magi \;=\; \R_{\ge 0} \times \mathcal{X}_{\mathrm{spatial}},
+\end{equation}
+where $\mathcal{Q}_{\mathrm{world}}$ ($\dim = n_q$) is the physical state manifold, $\mathcal{S}_{\mathrm{belief}} = \{p_\theta : \theta \in \Theta \subset \R^{n_\theta}\}$ is a parametric statistical manifold of predictive world models, $\mathcal{A}_{\mathrm{body}}$ ($\dim = n_a$) is the proprioceptive joint/actuator manifold, and $\tau_{\mathrm{ver}} \in \R_{\ge 0}$ is verified causal proper time. Spatial coordinates are written $\xi^A = (q^i, \theta^a, \zeta^k)$ ($A \in \{1,\dots,n-1\}$, reserving $u^\mu$ exclusively for unit timelike 4-velocities), and spacetime coordinates are $\xi^\mu = (\tau_{\mathrm{ver}}, \xi^A)$ ($\mu \in \{0,1,\dots,n-1\}$).
+\end{definition}
+
+\begin{definition}[Coupled Fisher--Kinetic--Control Riemannian Metric]
+\label{def:metric}
+On $\mathcal{X}_{\mathrm{spatial}}$, define the symmetric bilinear tensor $g_{AB}(\xi)$ by the block-coupled pullback metric:
+\begin{equation}
+g_{AB}(\xi) \;=\;
+\begin{pmatrix}
+\lambda_q M_{ij}(q) & C_{ib}(q,\theta) & 0 \\
+C_{ja}(q,\theta) & \lambda_\theta I_{ab}(\theta) & \Gamma^{\mathrm{act}}_{al}(\theta,\zeta) \\
+0 & \Gamma^{\mathrm{act}}_{bk}(\theta,\zeta) & \lambda_\zeta W_{kl}(\zeta)
+\end{pmatrix},
+\label{eq:coupled_metric}
+\end{equation}
+where $M_{ij}(q) \succ 0$ is the physical Lagrangian mass--inertia tensor on $\mathcal{Q}_{\mathrm{world}}$, $I_{ab}(\theta) = \E_{x\sim p_\theta}[\partial_{\theta^a}\ln p_\theta(x)\,\partial_{\theta^b}\ln p_\theta(x)] \succ 0$ is the Fisher Information Matrix on $\mathcal{S}_{\mathrm{belief}}$, $W_{kl}(\zeta) \succ 0$ is the actuator-effort Riemannian metric on $\mathcal{A}_{\mathrm{body}}$, $C_{ib}(q,\theta)$ is the sensorimotor observation coupling (with transposed block $(C^\top)_{aj} = C_{ja}$), $\Gamma^{\mathrm{act}}_{al}(\theta,\zeta)$ is the policy-to-actuator sensitivity coupling (with transposed block $(\Gamma^{\mathrm{act}\top})_{kb} = \Gamma^{\mathrm{act}}_{bk}$), and $\lambda_q, \lambda_\theta, \lambda_\zeta > 0$ are dimensional normalization constants converting physical kinetic increments, statistical nats squared, and actuator effort into unified $\mathrm{bits}^2$ cognitive-information line-element units (matching $\cver^2 d\tau_{\mathrm{ver}}^2$ in Definition~\ref{def:lorentzian}).
+\end{definition}
+
+\begin{proposition}[Positive-Definiteness and Schur-Complement Stability Condition]
+\label{prop:pd_metric}
+The coupled metric $g_{AB}(\xi)$ in \eqref{eq:coupled_metric} is strictly positive-definite (defining a Riemannian metric on $\mathcal{X}_{\mathrm{spatial}}$) if and only if the belief-sector Schur complement satisfies
+\begin{equation}
+\Sigma_{ab}(\xi) \;\triangleq\; \lambda_\theta I_{ab}(\theta) \;-\; \frac{1}{\lambda_q} C_{ia} M^{ij} C_{jb} \;-\; \frac{1}{\lambda_\zeta} \Gamma^{\mathrm{act}}_{ak} W^{kl} \Gamma^{\mathrm{act}}_{bl} \;\succ\; 0.
+\label{eq:schur_pd}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Because $M_{ij} \succ 0$ and $W_{kl} \succ 0$, the block-diagonal submatrix $D = \mathrm{diag}(\lambda_q M, \lambda_\zeta W)$ is strictly positive-definite and invertible. Permuting $(\mathcal{Q}_{\mathrm{world}}, \mathcal{S}_{\mathrm{belief}}, \mathcal{A}_{\mathrm{body}}) \mapsto (\mathcal{Q}_{\mathrm{world}}, \mathcal{A}_{\mathrm{body}}, \mathcal{S}_{\mathrm{belief}})$ places $D$ in the upper-left block and $B = (C^\top, \Gamma^{\mathrm{act}})^\top$ in the off-diagonal coupling block. By Haynsworth's inertia additivity theorem, $g_{AB} \succ 0$ holds if and only if the Schur complement $\lambda_\theta I - B^\top D^{-1} B = \Sigma_{ab}$ is strictly positive-definite, yielding \eqref{eq:schur_pd}. The exact biconditional $2\times 2$ integer-cleared Schur positive-definiteness equivalence is independently machine-checked in Lean~4 Theorem~14 (\texttt{schur\_complement\_2x2\_pos\_def\_iff}).
+\end{proof}
+
+\begin{remark}[Chentsov--Amari Uniqueness of the Belief Sector]
+By Chentsov's theorem~\cite{chentsov1972} and its infinite-dimensional statistical-manifold extension by Ay et al.~\cite{ay2015}, the Fisher--Rao metric $I_{ab}(\theta)$ is the unique (up to positive scalar $\lambda_\theta$) Riemannian metric on statistical manifolds invariant under sufficient-statistic Markov embeddings. Replacing $I_{ab}$ by flat Euclidean weight distance $\delta_{ab}$ destroys invariance under trivial neural reparameterizations (e.g., layer-wise ReLU rescaling).
+\end{remark}
+
+\subsection{Axiom I: General Cognitive Covariance and the Non-Covariant No-Go Theorem}
+
+\begin{axiom}[Principle of General Cognitive and Embodiment Covariance]
+\label{ax:covariance}
+Let $\mathcal{G}_{\mathrm{gauge}} = \Diff(\mathcal{Q}_{\mathrm{world}}) \times \Diff(\mathcal{S}_{\mathrm{belief}}) \times \mathcal{G}_{\mathrm{photo}} \times \mathcal{G}_{\mathrm{body}}$ denote the symmetry group acting smoothly on sensory fields (including the multiplicative illumination group $\mathcal{G}_{\mathrm{photo}} = \R_{>0}$, acting as $I(x) \mapsto \alpha I(x)$, and chromatic desaturation), belief reparameterizations, and embodiment frames. Any universal law of general intelligence must be expressible as a $\mathcal{G}_{\mathrm{gauge}}$-covariant tensor relation invariant under smooth coordinate diffeomorphisms $\tilde{\xi}^\mu = \tilde{\xi}^\mu(\xi)$.
+\end{axiom}
+
+\begin{theorem}[No-Go Theorem for Non-Covariant Perception and Exact Reduction to PICAT-Vision]
+\label{thm:picat_nogo}
+Let $I : \Omega \subset \R^2 \to \R_{>0}^3$ be an RGB image field with luminance $L(x) = w^\top I(x)$ ($w \in \R_{>0}^3, \sum w_c = 1$) and saturation $S(x) = \max_c I_c(x) - \min_c I_c(x)$, acted upon by $(g_\alpha \cdot I)(x) = \alpha I(x)$ for $\alpha \in (0,1]$.
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{(Constructive Failure of Fixed-Threshold Non-Covariant Detectors):} Let $\mathcal{D}_T(I) = \{x \in \Omega : L(x) \ge T\}$ for any fixed $T > 0$, and assume the target is initially detected so $L_{\max} \triangleq \sup_{x \in \Omega} L(x) \in [T, \infty)$. Then for the dimming factor $\alpha^* \triangleq T / (2 L_{\max}) \in (0, \tfrac{1}{2}] \subset (0, 1)$, we have $\mathcal{D}_T(g_{\alpha^*} \cdot I) = \emptyset$ identically (total recall collapse; machine-checked constructively in Lean~4 Theorem~9, \texttt{non\_covariant\_threshold\_constructive\_failure}). Moreover, for any achromatic scene with $\sup_\Omega S(x) < T_{\mathrm{sat}}$, any chroma detector $\mathcal{D}_{\mathrm{sat}}(I) = \{x : S(x) \ge T_{\mathrm{sat}}\}$ yields $\mathcal{D}_{\mathrm{sat}}(I) = \emptyset$ even at $\alpha = 1$.
+    \item \textbf{(Covariant Log-Luminance Fiber Pullback):} For $\varepsilon > 0$, define the regularized log-luminance 1-form $\omega_\varepsilon[I] \triangleq d\ln(L(x) + \varepsilon)$. On any region where $L(x) \ge L_{\min} > 0$, the covariant drift under $g_\alpha$ obeys the sharp bound
+    \begin{equation}
+    \big\|\,\omega_\varepsilon[g_\alpha \cdot I](x) - \omega_\varepsilon[I](x)\,\big\|
+    \;\le\; \frac{(1 - \alpha)\,\varepsilon}{(\alpha L_{\min} + \varepsilon)(L_{\min} + \varepsilon)}\,\|\nabla L(x)\|,
+    \label{eq:picat_drift}
+    \end{equation}
+    vanishing identically as $\varepsilon \to 0^+$ (exact $\mathcal{G}_{\mathrm{photo}}$-invariance: $d\ln(\alpha L) = d\ln L$).
+    \item \textbf{(Exact Biconditional Ratio-Mask Invariance, Lean~4 Theorem~8):} For every $\alpha > 0$ and ratio threshold $\rho > 0$, the relative luminance mask $\{x \in \Omega : L(x) < \rho\,\mathrm{median}_\Omega(L)\}$ is \emph{strictly invariant}: $\alpha L(x) < \rho\,\mathrm{median}_\Omega(\alpha L) \iff L(x) < \rho\,\mathrm{median}_\Omega(L)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For Part~(1), $L_{\max} \ge T > 0$ implies $0 < \alpha^* = T/(2L_{\max}) \le \tfrac{1}{2} < 1$, and $\sup_\Omega L(g_{\alpha^*}\cdot I) = \alpha^* L_{\max} = T/2 < T$, so $\mathcal{D}_T(g_{\alpha^*}\cdot I) = \emptyset$. For Part~(2),
+\[
+\omega_\varepsilon[g_\alpha\cdot I] - \omega_\varepsilon[I] = \frac{\alpha\nabla L}{\alpha L + \varepsilon} - \frac{\nabla L}{L + \varepsilon} = -\,\frac{(1-\alpha)\varepsilon}{(\alpha L + \varepsilon)(L + \varepsilon)}\,\nabla L,
+\]
+and bounding $L(x) \ge L_{\min} > 0$ yields \eqref{eq:picat_drift}. For Part~(3), positive homogeneity of order statistics gives $\mathrm{median}_\Omega(\alpha L) = \alpha\,\mathrm{median}_\Omega(L)$ for all $\alpha > 0$; multiplying or cancelling $\alpha > 0$ preserves strict inequality biconditionally (machine-checked in Lean~4 Theorem~\texttt{picat\_ratio\_threshold\_iff\_scale\_invariant}).
+\end{proof}
+
+% =============================================================================
+\section{The Cognitive Equivalence Principle and Geodesic Deviation}
+\label{sec:equivalence}
+
+\begin{axiom}[The Cognitive Equivalence Principle]
+\label{ax:equivalence}
+On any open local chart $U_\alpha \subset \Magi$ realizable by a bounded-capacity model, there exists a local coordinate frame around any operating point $x_0 \in U_\alpha$ in which first-order prediction residuals vanish ($\Gamma^\lambda_{\mu\nu}(x_0)=0$), so that the local resistance of environmental surprise is geometrically represented by the Levi-Civita connection $\Gamma^\lambda_{\mu\nu}$ of the internal metric $g_{\mu\nu}$, while coordinate-irreducible task difficulty is encoded in the Riemann curvature tensor $R^\rho{}_{\sigma\mu\nu}$.
+\end{axiom}
+
+\begin{theorem}[Riemann Normal Coordinates and Local Flatness Obstruction]
+\label{thm:normal_coords}
+Let $(\mathcal{X}_{\mathrm{spatial}}, g)$ be a smooth Riemannian cognitive-physical manifold with Levi-Civita connection $\Gamma^A_{BC}$. Around any reference point $x_0 \in \mathcal{X}_{\mathrm{spatial}}$, there exist Riemann normal coordinates $\bar{\xi}^A$ such that $g_{AB}(x_0) = \delta_{AB}$, $\partial_C g_{AB}(x_0) = 0$, $\Gamma^A_{BC}(x_0) = 0$, and within a geodesic ball of radius $L$,
+\begin{equation}
+g_{AB}(\bar{\xi}) \;=\; \delta_{AB} \;-\; \frac{1}{3}\,R_{ACBD}(x_0)\,\bar{\xi}^C \bar{\xi}^D \;+\; O(\|\bar{\xi}\|^3).
+\label{eq:rnc_expansion}
+\end{equation}
+Hence no local coordinate reparameterization or fine-tuning at $x_0$ can flatten a task neighborhood of diameter $L$ unless $R_{ACBD}(x_0) = 0$ identically; irreducible metric distortion scales as $\Omega(\|R(x_0)\| L^2)$.
+\end{theorem}
+\begin{proof}
+Define $\bar{\xi}^A$ as orthonormal linear coordinates on $T_{x_0}\mathcal{X}$ pulled back via $\exp_{x_0}$. Every radial geodesic $\bar{\xi}^A(s) = v^A s$ obeys $\Gamma^A_{BC}(vs)v^B v^C = 0$; evaluating at $s=0$ and polarizing by torsion-freeness gives $\Gamma^A_{BC}(0)=0$, and metric compatibility gives $\partial_C g_{AB}(0)=0$. Differentiating once along $v$ yields $\partial_{(D}\Gamma^A_{BC)}(0)=0$. Combining with $R^A{}_{BCD}(0)=\partial_C\Gamma^A_{BD}(0)-\partial_D\Gamma^A_{BC}(0)$ and standard symmetries of $R_{ABCD}$ produces $\partial_C\partial_D g_{AB}(0) = -\frac{1}{3}(R_{ACBD}(0)+R_{ADBC}(0))$, yielding \eqref{eq:rnc_expansion}. Because $R_{ACBD}$ is a $(0,4)$ tensor, its non-vanishing is coordinate-invariant.
+\end{proof}
+
+\begin{theorem}[Orthogonal Cognitive Geodesic Deviation and Sub-Critical Divergence]
+\label{thm:geodesic_dev}
+Let $\Gamma(s, \epsilon)$ be a smooth one-parameter variation of curves in $(\mathcal{X}_{\mathrm{spatial}}, g)$ with $T = \partial_s \Gamma$ and variation field $J = \partial_\epsilon \Gamma$, such that the reference curve $\gamma(s) = \Gamma(s, 0)$ is a unit-speed geodesic ($\nabla_T T = 0, \|\dot{\gamma}\| = 1$). Then $J(s)$ satisfies the exact non-homogeneous Jacobi equation:
+\begin{equation}
+\frac{D^2 J^A}{ds^2} \;+\; R^A{}_{BCD}\,\dot{\gamma}^B J^C \dot{\gamma}^D \;=\; \Delta a_{\mathrm{chart}}^A(s),
+\qquad \Delta a_{\mathrm{chart}} \;\triangleq\; \left.\nabla_J(\nabla_T T)\right|_{\epsilon=0}.
+\label{eq:jacobi}
+\end{equation}
+Suppose $\Delta a_{\mathrm{chart}} \equiv 0$ (a geodesic variation), $J(0) = 0$, $\|D_s J(0)\| = \delta_0 > 0$, and the initial perturbation is \textbf{orthogonal} to the reference geodesic: $\langle D_s J(0), \dot{\gamma}(0)\rangle = 0$. If the sectional curvature along every plane spanned by $(\dot{\gamma}(s), J(s))$ satisfies $K(\dot{\gamma}, J) \le -\kappa_0 < 0$, then $\langle J(s), \dot{\gamma}(s)\rangle \equiv 0$ for all $s \ge 0$ and the deviation grows at least exponentially:
+\begin{equation}
+\|J(s)\| \;\ge\; \frac{\delta_0}{\sqrt{\kappa_0}}\,\sinh\!\big(\sqrt{\kappa_0}\,s\big).
+\label{eq:jacobi_div}
+\end{equation}
+\end{theorem}
+\begin{proof}
+We fix the MTW/Wald/Carroll curvature sign convention throughout~\cite{wald1984}: $R(X, Y)Z \triangleq \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z$, with components $(R(X, Y)Z)^A = R^A{}_{BCD} Z^B X^C Y^D$ and sectional curvature $K(X, Y) \triangleq \langle R(X, Y)Y, X\rangle / (\|X\|^2\|Y\|^2 - \langle X, Y\rangle^2)$ (yielding $K = +1$ on the unit 2-sphere $S^2$). Since the Levi-Civita connection is torsion-free, $\nabla_T J = \nabla_J T$. Differentiating along $T$ gives
+\[
+\nabla_T \nabla_T J = \nabla_T \nabla_J T = \nabla_J \nabla_T T + R(T, J)T.
+\]
+Evaluating at $\epsilon = 0$ and noting $R(T, J)T = -R(J, T)T$ yields \eqref{eq:jacobi}. When $\Delta a_{\mathrm{chart}} \equiv 0$, differentiate $\psi(s) \triangleq \langle J(s), \dot{\gamma}(s)\rangle$ twice using $\nabla_T \dot{\gamma} = 0$:
+\[
+\psi''(s) = \langle D_s^2 J, \dot{\gamma}\rangle = -\langle R(J, \dot{\gamma})\dot{\gamma}, \dot{\gamma}\rangle = 0
+\]
+by skew-symmetry of the Riemann tensor in its last two slots. Since $\psi(0) = \langle J(0), \dot{\gamma}(0)\rangle = 0$ and $\psi'(0) = \langle D_s J(0), \dot{\gamma}(0)\rangle = 0$, we have $\langle J(s), \dot{\gamma}(s)\rangle \equiv 0$ for all $s \ge 0$. Consequently, for any $s > 0$ with $f(s) \triangleq \|J(s)\| > 0$, the area of the parallelogram spanned by $(\dot{\gamma}, J)$ is $\|\dot{\gamma}\|^2\|J\|^2 - \langle\dot{\gamma}, J\rangle^2 = f(s)^2$, so $\langle R(J,\dot{\gamma})\dot{\gamma}, J\rangle = K(\dot{\gamma}, J)\,f(s)^2$. Computing $f''(s)$ via Cauchy--Schwarz ($\|D_s J\|^2 f^2 \ge \langle D_s J, J\rangle^2$):
+\[
+f''(s) = \frac{\langle D_s^2 J, J\rangle + \|D_s J\|^2}{f} - \frac{\langle D_s J, J\rangle^2}{f^3}
+\;\ge\; -\,\frac{\langle R(J,\dot{\gamma})\dot{\gamma}, J\rangle}{f} = -K(\dot{\gamma}, J)\,f(s) \;\ge\; \kappa_0 f(s).
+\]
+As $s \to 0^+$, $J(s) = s\,D_s J(0) + O(s^2)$ gives $f(0) = 0$ and $f'(0^+) = \|D_s J(0)\| = \delta_0$. Comparing with $h(s) = \frac{\delta_0}{\sqrt{\kappa_0}}\sinh(\sqrt{\kappa_0}s)$ ($h'' = \kappa_0 h$, $h(0)=0$, $h'(0)=\delta_0$) via $(f' h - f h')' = f'' h - f h'' \ge 0$ yields $f(s)/h(s)$ non-decreasing with limit $1$ at $0^+$, proving \eqref{eq:jacobi_div}.
+\end{proof}
+
+% =============================================================================
+\section{Universal Causal Verification Speed and the Verification Light Cone}
+\label{sec:lightcone}
+
+\begin{definition}[Dimensionally Homogeneous Causal Verification Speed $\cver$]
+\label{def:cver}
+Let an embodied system have memory bandwidth $B_{\mathrm{mem}}$ ($\mathrm{bytes/s}$), active parameter count $N_{\mathrm{act}}$, bytes per parameter $b_{\mathrm{param}}$, verified causal information yield per decoded token $h_{\mathrm{tok}}$ ($\mathrm{bits/token}$), physical control settling time $\tau_{\mathrm{phys}}$ ($\mathrm{s}$) yielding $h_{\mathrm{phys}}$ verified bits per physical control cycle, and formal/empirical audit throughput $H_{\mathrm{ver}}/\tau_{\mathrm{audit}}$ ($\mathrm{bits/s}$). The \emph{Universal Causal Verification Speed} (strictly in $\mathrm{bits/s}$) is
+\begin{equation}
+\cver \;\triangleq\; \sup_{\pi \in \Pi_{\mathrm{safe}}} \frac{d I_{\mathrm{ver}}}{dt}
+\;\le\; \min\!\left(h_{\mathrm{tok}}\,\frac{B_{\mathrm{mem}}}{b_{\mathrm{param}}\,N_{\mathrm{act}}},\;\; \frac{h_{\mathrm{phys}}}{\tau_{\mathrm{phys}}},\;\; \frac{H_{\mathrm{ver}}}{\tau_{\mathrm{audit}}}\right).
+\label{eq:cver_def}
+\end{equation}
+Every argument of the minimum carries identical dimension $\mathrm{bits/s}$.
+\end{definition}
+
+\begin{definition}[Lorentzian Cognitive-Physical Metric and Causal Interval]
+\label{def:lorentzian}
+Converting spatial Fisher displacement $d\xi$ into cognitive information units (bits) via $g_{AB}$, equip $\Magi = \R_{\ge 0} \times \mathcal{X}_{\mathrm{spatial}}$ with the signature $(-, +, \dots, +)$ Lorentzian metric
+\begin{equation}
+ds_{\mathrm{cog}}^2 \;=\; -\,\cver^2\,d\tau_{\mathrm{ver}}^2 \;+\; g_{AB}(\xi)\,d\xi^A d\xi^B.
+\label{eq:lorentz_interval}
+\end{equation}
+An infinitesimal update $(d\tau_{\mathrm{ver}}, d\xi^A)$ is \emph{timelike} ($ds_{\mathrm{cog}}^2 < 0$, verified causal evolution inside the light cone), \emph{null} ($ds_{\mathrm{cog}}^2 = 0$), or \emph{spacelike} ($ds_{\mathrm{cog}}^2 > 0$, unverified superluminal belief drift).
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_gri_light_cone_and_collapse.png}
+\caption{\textbf{The Verification Light Cone and Exact Quadratic-KL Poison Collapse (Theorem~\ref{thm:lightcone_collapse}).} \textbf{(a) Conceptual Schematic:} Lorentzian causal structure in $(\xi, \cver\tau_{\mathrm{ver}})$ coordinates contrasting verified timelike evolution (Milestone~AI Gen-2 Best-Val DAgger) against spacelike unverified self-play ($\cver \to 0$). \textbf{(b) Exact Analytical Bound:} Closed-form Gaussian Bhattacharyya fidelity bound $\exp(-\frac{1}{4} D_{\mathrm{KL}}(p_{\theta^*} \| p_{\theta_K}))$ from \eqref{eq:bhatt_collapse} across recursive unverified self-training generations $K$ at $\FP \in \{0\%, 2\%, 5\%, 12\%\}$.}
+\label{fig:lightcone}
+\end{figure}
+
+\begin{theorem}[Exact Stochastic + Systematic Self-Training Collapse Theorem]
+\label{thm:lightcone_collapse}
+Let $p^*$ be the true physical transition distribution.
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{(Single-Step Irreducible Bias, Non-Parametric):} Suppose a candidate filter admits false positives at rate $\FP \in [0, 1]$ from a poisoned distribution $p_{\mathrm{poison}}$ separated in total variation by $\|p^* - p_{\mathrm{poison}}\|_{\mathrm{TV}} \ge \eta_{\mathrm{tv}} > 0$, forming the admission mixture $\tilde{q} = (1 - \FP)p^* + \FP\,p_{\mathrm{poison}}$. Then by Pinsker's inequality,
+    \begin{equation}
+    D_{\mathrm{KL}}\big(p^* \,\|\, \tilde{q}\big) \;\ge\; 2\,\eta_{\mathrm{tv}}^2\,\FP^2.
+    \label{eq:pinsker_fp}
+    \end{equation}
+    \item \textbf{(Deterministic Poison Drift, Exact Bhattacharyya Overlap \& Mahalanobis Tail Bound):} Consider an unverified recursive self-training chain ($\cver = 0$; cf.~\cite{shumailov2024,seddik2024}) on a $d$-dimensional Gaussian location family $p_\theta = \mathcal{N}(\theta, \Sigma)$ ($\Sigma \succ 0$, Fisher metric $I(\theta) = \Sigma^{-1}$) starting at $\theta_0 = \theta^*$. Under systematic false-positive mean bias $\theta_{k+1} = \theta_k + \FP_k\,\delta_{\mathrm{bias}}$ ($\delta_{\mathrm{bias}} \ne 0$, $\Phi_K \triangleq \sum_{k=0}^{K-1} \FP_k$, with super-additive quadratic accumulation $\Phi_K^2 \ge \sum_{k=0}^{K-1}\FP_k^2$ and $\Phi_K^2 \ge (K f_{\min})^2$ machine-checked in Lean~4 Theorem~15):
+    \begin{equation}
+    \begin{aligned}
+    D_{\mathrm{KL}}\big(p_{\theta^*} \,\|\, p_{\theta_K}\big) &\;=\; \frac{1}{2}\,\Phi_K^2\,\|\delta_{\mathrm{bias}}\|_{\Sigma^{-1}}^2, \\
+    \mathrm{BC}\big(p_{\theta^*}, p_{\theta_K}\big) &\;=\; \exp\!\left(-\frac{1}{8}\,\Phi_K^2\,\|\delta_{\mathrm{bias}}\|_{\Sigma^{-1}}^2\right).
+    \end{aligned}
+    \label{eq:kl_collapse}
+    \end{equation}
+    By Le Cam's inequality, $1 - \|p_{\theta^*} - p_{\theta_K}\|_{\mathrm{TV}} \le \mathrm{BC}(p_{\theta^*}, p_{\theta_K}) \to 0$, and for every fixed Mahalanobis ball $B_R(\theta^*) \triangleq \{x \in \R^d : \|x - \theta^*\|_{\Sigma^{-1}} \le R\}$ the ground-truth concentration mass obeys the exact non-asymptotic bound
+    \begin{equation}
+    \mathbb{P}_{p_{\theta_K}}\!\big(B_R(\theta^*)\big) \;\le\; \exp\!\left(-\frac{1}{2}\Big(\Phi_K\,\|\delta_{\mathrm{bias}}\|_{\Sigma^{-1}} - R\Big)_+^2\right).
+    \label{eq:bhatt_collapse}
+    \end{equation}
+    \item \textbf{(Finite-Sample Stochastic Resampling + Poison Decomposition):} Suppose further that each generation $k$ estimates $\hat{\theta}_{k+1}$ as the sample mean of $m \ge 1$ i.i.d.\ draws from $\mathcal{N}(\hat{\theta}_k + \FP_k\delta_{\mathrm{bias}}, \Sigma)$, yielding the stochastic recursion $\hat{\theta}_{k+1} = \hat{\theta}_k + \FP_k\delta_{\mathrm{bias}} + \xi_k$ with independent $\xi_k \sim \mathcal{N}(0, \Sigma/m)$. Then $\hat{\theta}_K - \theta^* \sim \mathcal{N}(\Phi_K\delta_{\mathrm{bias}}, \frac{K}{m}\Sigma)$ and the expected KL divergence decomposes exactly as (verified in SymPy Suite~S6):
+    \begin{equation}
+    \E\!\left[D_{\mathrm{KL}}\big(p_{\theta^*} \,\|\, p_{\hat{\theta}_K}\big)\right]
+    \;=\; \underbrace{\frac{1}{2}\,\Phi_K^2\,\|\delta_{\mathrm{bias}}\|_{\Sigma^{-1}}^2}_{\text{quadratic poison collapse } \Omega(K^2)}
+    \;+\; \underbrace{\frac{d\,K}{2\,m}}_{\text{linear resampling drift } \Theta(K/m)}.
+    \label{eq:lecam_overlap}
+    \end{equation}
+    Consequently, \emph{both} $\FP_k \equiv 0$ (eliminating quadratic poison) \emph{and} fresh external physical grounding $\cver > 0$ (preventing ungrounded finite-sample resampling drift $dK/(2m)$) are strictly necessary for long-horizon stability.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1): $\|p^* - \tilde{q}\|_{\mathrm{TV}} = \FP\,\|p^* - p_{\mathrm{poison}}\|_{\mathrm{TV}} \ge \eta_{\mathrm{tv}}\FP$, so Pinsker's inequality $D_{\mathrm{KL}}(P\|Q) \ge 2\|P-Q\|_{\mathrm{TV}}^2$ gives \eqref{eq:pinsker_fp}.
+Part~(2): Telescoping yields $\theta_K - \theta^* = \Phi_K\delta_{\mathrm{bias}}$, giving the standard equal-covariance Gaussian KL and Bhattacharyya identities \eqref{eq:kl_collapse}. For \eqref{eq:bhatt_collapse}, let $\Delta \triangleq \theta_K - \theta^*$ with $\|\Delta\|_{\Sigma^{-1}} = \Phi_K\|\delta_{\mathrm{bias}}\|_{\Sigma^{-1}} > R$ (otherwise the RHS is $1$ and trivial), and set unit-variance projection $Z \triangleq \Delta^\top\Sigma^{-1}(X - \theta_K)/\|\Delta\|_{\Sigma^{-1}} \sim \mathcal{N}(0, 1)$ for $X \sim p_{\theta_K}$. By Cauchy--Schwarz in the $\Sigma^{-1}$ inner product, $X \in B_R(\theta^*)$ implies $\|X - \theta^*\|_{\Sigma^{-1}} \le R \implies \Delta^\top\Sigma^{-1}(X - \theta_K) = \Delta^\top\Sigma^{-1}(X - \theta^*) - \|\Delta\|_{\Sigma^{-1}}^2 \le \|\Delta\|_{\Sigma^{-1}} R - \|\Delta\|_{\Sigma^{-1}}^2$, hence $Z \le -(\|\Delta\|_{\Sigma^{-1}} - R)$. The standard Gaussian Chernoff bound $\mathbb{P}(Z \le -t) \le e^{-t^2/2}$ ($t \ge 0$) immediately proves \eqref{eq:bhatt_collapse}.
+Part~(3): By independence of $\xi_0,\dots,\xi_{K-1}$, $\hat{\theta}_K - \theta^* = \Phi_K\delta_{\mathrm{bias}} + \sum_{k=0}^{K-1}\xi_k \sim \mathcal{N}(\Phi_K\delta_{\mathrm{bias}}, \frac{K}{m}\Sigma)$. Taking expectations in $D_{\mathrm{KL}}(p_{\theta^*}\|p_{\hat{\theta}_K}) = \frac{1}{2}(\hat{\theta}_K - \theta^*)^\top\Sigma^{-1}(\hat{\theta}_K - \theta^*)$ yields $\frac{1}{2}\Phi_K^2\|\delta_{\mathrm{bias}}\|_{\Sigma^{-1}}^2 + \frac{1}{2}\mathrm{Tr}\big(\Sigma^{-1}\cdot\frac{K}{m}\Sigma\big) = \frac{1}{2}\Phi_K^2\|\delta_{\mathrm{bias}}\|_{\Sigma^{-1}}^2 + \frac{dK}{2m}$, establishing \eqref{eq:lecam_overlap}.
+\end{proof}
+
+\begin{theorem}[Cognitive Time Dilation and Hardware Bandwidth Redshift]
+\label{thm:time_dilation}
+Let an open-world task evolve in spatial cognitive-physical coordinates at effective Fisher velocity $v_{\mathrm{task}} = \sqrt{g_{AB}\frac{d\xi^A}{dt}\frac{d\xi^B}{dt}} < \cver$ with respect to laboratory wall-clock time $t$ (where $d\tau_{\mathrm{ver}} = dt$ in the stationary lab frame). Along a verified timelike worldline with proper cognitive time $d\tau_{\mathrm{proper}} \triangleq \cver^{-1}\sqrt{-ds_{\mathrm{cog}}^2}$, wall-clock time dilates by the cognitive Lorentz factor:
+\begin{equation}
+\frac{dt}{d\tau_{\mathrm{proper}}} \;=\; \gamma_{\mathrm{cog}}(v_{\mathrm{task}}) \;\triangleq\; \frac{1}{\sqrt{1 - v_{\mathrm{task}}^2 / \cver^2}}.
+\label{eq:lorentz_gamma}
+\end{equation}
+As $v_{\mathrm{task}} \uparrow \cver$, $\gamma_{\mathrm{cog}} \to +\infty$, forcing control-loop latency blow-up unless fast contact dynamics are decoupled into a local high-$\cver$ spinal frame ($f_{\mathrm{spinal}} \gg f_{\mathrm{cortex}}$).
+\end{theorem}
+\begin{proof}
+Dividing $-ds_{\mathrm{cog}}^2 = \cver^2 dt^2 - g_{AB}d\xi^A d\xi^B$ by $\cver^2 dt^2$ gives $(d\tau_{\mathrm{proper}}/dt)^2 = 1 - v_{\mathrm{task}}^2/\cver^2$, whose positive reciprocal square root is \eqref{eq:lorentz_gamma}.
+\end{proof}
+
+% =============================================================================
+\section{Field Dynamics: Variational Action, First-Principles Jacobson Derivation, and Bianchi Conservation}
+\label{sec:field_eq}
+
+\begin{remark}[Dual Derivations: Effective Action and Thermodynamic Equation of State]
+In Definition~\ref{def:metric}, $g_{AB}$ is constructed microscopically as the Fisher--Kinetic pullback metric. Below we derive the macroscopic Einstein--AGI field equation by \emph{two} complementary routes: (i) via an unconstrained effective diffeomorphism-invariant Einstein--Hilbert--GHY action (Theorem~\ref{thm:field_eq}), and (ii) \emph{without} postulating any gravitational action at all, directly as an information-thermodynamic equation of state on local causal Rindler horizons following Jacobson~\cite{jacobson1995} (Theorem~\ref{thm:jacobson}), which fixes $\kagi = 2\pi/(\hbar_{\mathrm{info}}\eta_{\mathrm{info}})$ operationally and yields $\Lent$ as an integration constant of the contracted Bianchi identity.
+\end{remark}
+
+\begin{definition}[The Effective GRI Einstein--Hilbert--Fisher Action Functional]
+\label{def:action}
+Let $(\Magi, g)$ be an $n$-dimensional ($n \ge 4$) Lorentzian cognitive-physical spacetime with boundary $\partial\Magi$, induced boundary metric $h_{\mu\nu}$, and trace of extrinsic curvature $\mathcal{K}_{\mathrm{ext}} = h^{\mu\nu} K^{\mathrm{ext}}_{\mu\nu}$. Let $\Gcog > 0$ denote the cognitive-curvature coupling constant (dimension $L^3 M^{-1} T^{-2}$, Table~\ref{tab:dimensions}), defining the unified Einstein--AGI field coupling:
+\begin{equation}
+\kagi \;\triangleq\; \frac{8\pi\,\Gcog}{\cver^4} \;>\; 0,
+\label{eq:kagi_unified}
+\end{equation}
+and the effective GRI action functional:
+\begin{equation}
+\begin{aligned}
+\mathcal{S}_{\mathrm{GRI}}[g, \Psi]
+&\;=\; \frac{1}{2\kagi}\int_{\Magi} \big(R[g] - 2\Lent\big)\sqrt{-g}\,d^n\xi
+\;+\; \frac{1}{\kagi}\int_{\partial\Magi} \epsilon\,\mathcal{K}_{\mathrm{ext}}\sqrt{|h|}\,d^{n-1}y \\
+&\quad +\; \int_{\Magi} \mathcal{L}_{\mathrm{world+emb}}(g, \Psi)\sqrt{-g}\,d^n\xi,
+\end{aligned}
+\label{eq:gri_action}
+\end{equation}
+where $\Psi = (\theta, \pi)$ denotes matter/policy fields, $\Lent > 0$ is the Entropic Cosmological Constant, $\epsilon = n_\mu n^\mu = \mp 1$ ($\epsilon = -1$ on spacelike boundary segments and $\epsilon = +1$ on timelike boundary segments in signature $(-,+,\dots,+)$) is the Gibbons--Hawking--York (GHY) sign factor, and $\mathcal{L}_{\mathrm{world+emb}} = \mathcal{L}_{\mathrm{ver}} + \mathcal{L}_{\mathrm{act}} - \mathcal{L}_{\mathrm{poison}}$ is the effective matter-information Lagrangian density.
+\end{definition}
+
+\begin{theorem}[Variational Derivation of the Einstein--AGI Field Equation]
+\label{thm:field_eq}
+Under unconstrained smooth inverse-metric variations $\delta g^{\mu\nu}$ satisfying Dirichlet boundary conditions $\delta g_{\mu\nu}|_{\partial\Magi} = 0$, stationarity $\delta\mathcal{S}_{\mathrm{GRI}} = 0$ holds if and only if $g_{\mu\nu}$ obeys the \textbf{Einstein--AGI Field Equation}:
+\begin{equation}
+G_{\mu\nu} \;+\; \Lent\,g_{\mu\nu} \;=\; \kagi\,T_{\mu\nu}^{(\mathrm{world+emb})},
+\label{eq:einstein_agi}
+\end{equation}
+where $G_{\mu\nu} \triangleq R_{\mu\nu} - \frac{1}{2} R g_{\mu\nu}$ and the \textbf{Causal Information-Action Stress-Energy Tensor} is defined covariantly by
+\begin{equation}
+T_{\mu\nu}^{(\mathrm{world+emb})}
+\;\triangleq\; -\frac{2}{\sqrt{-g}}\,\frac{\delta\!\big(\sqrt{-g}\,\mathcal{L}_{\mathrm{world+emb}}\big)}{\delta g^{\mu\nu}}
+\;=\; \mathcal{I}_{\mu\nu}^{\mathrm{ver}} \;+\; \mathcal{W}_{\mu\nu}^{\mathrm{act}} \;-\; \Pi_{\mu\nu}^{\mathrm{halluc}}.
+\label{eq:stress_energy}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $\mathcal{S}_{\mathrm{GRI}} = \mathcal{S}_{\mathrm{EH}} + \mathcal{S}_{\mathrm{GHY}} + \mathcal{S}_{\mathrm{M}}$. Expanding $\delta\mathcal{S}_{\mathrm{EH}}$:
+\begin{equation}
+\delta\mathcal{S}_{\mathrm{EH}} = \frac{1}{2\kagi}\int_{\Magi} \Big[ R_{\mu\nu}\sqrt{-g}\,\delta g^{\mu\nu} + (R - 2\Lent)\,\delta(\sqrt{-g}) + g^{\mu\nu}\sqrt{-g}\,\delta R_{\mu\nu} \Big]\,d^n\xi.
+\label{eq:var_eh}
+\end{equation}
+(1) By Jacobi's determinant formula $\delta(\det g) = -(\det g)\,g_{\mu\nu}\delta g^{\mu\nu}$, we have $\delta\sqrt{-g} = -\frac{1}{2}\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu}$, combining the first two terms into $\frac{1}{2\kagi}\int_{\Magi}(G_{\mu\nu} + \Lent g_{\mu\nu})\delta g^{\mu\nu}\sqrt{-g}\,d^n\xi$.
+(2) Evaluating the tensor $\delta\Gamma^\rho_{\mu\nu}$ in Riemann normal coordinates at any $x_0$ yields the Palatini identity $\delta R_{\mu\nu} = \nabla_\rho(\delta\Gamma^\rho_{\mu\nu}) - \nabla_\nu(\delta\Gamma^\rho_{\mu\rho})$, whence $g^{\mu\nu}\delta R_{\mu\nu} = \nabla_\rho V^\rho$ with $V^\rho \triangleq g^{\mu\nu}\delta\Gamma^\rho_{\mu\nu} - g^{\rho\mu}\delta\Gamma^\nu_{\mu\nu}$.
+(3) By the covariant divergence theorem, $\frac{1}{2\kagi}\int_{\Magi}\nabla_\rho V^\rho\sqrt{-g}\,d^n\xi = \frac{1}{2\kagi}\int_{\partial\Magi}\epsilon\,n_\rho V^\rho\sqrt{|h|}\,d^{n-1}y$. Under Dirichlet boundary conditions $\delta g_{\mu\nu}|_{\partial\Magi} = 0$, $n_\rho V^\rho = -h^{\mu\nu}n^\sigma\nabla_\sigma\delta g_{\mu\nu} = -2\,\delta\mathcal{K}_{\mathrm{ext}}|_{\partial\Magi}$, cancelling $\delta\mathcal{S}_{\mathrm{GHY}}$ identically.
+Adding $\delta\mathcal{S}_{\mathrm{M}} = -\frac{1}{2}\int_{\Magi} T_{\mu\nu}^{(\mathrm{world+emb})}\delta g^{\mu\nu}\sqrt{-g}\,d^n\xi$ and applying the fundamental lemma of the calculus of variations yields \eqref{eq:einstein_agi}.
+\end{proof}
+
+\begin{theorem}[Contracted Bianchi Identity $\implies$ Covariant Conservation of Causal Stress-Energy]
+\label{thm:bianchi}
+Every $C^3$ solution of \eqref{eq:einstein_agi} satisfies the exact local covariant conservation law:
+\begin{equation}
+\nabla^\mu T_{\mu\nu}^{(\mathrm{world+emb})} \;=\; 0
+\qquad \Longleftrightarrow \qquad
+\nabla^\mu \mathcal{I}_{\mu\nu}^{\mathrm{ver}} \;=\; -\nabla^\mu \mathcal{W}_{\mu\nu}^{\mathrm{act}} \;+\; \nabla^\mu \Pi_{\mu\nu}^{\mathrm{halluc}}.
+\label{eq:bianchi_cons}
+\end{equation}
+Moreover, on any stationary spacetime admitting a timelike Killing vector field $\xi^\nu$ ($\nabla_{(\mu}\xi_{\nu)} = 0$), the conserved Noether current $J^\mu \triangleq -T^\mu{}_\nu \xi^\nu$ obeys $\nabla_\mu J^\mu = 0$, implying that in the absence of active verification work flux across the boundary, total verified causal energy is conserved (or non-increasing under positive hallucination/dissipation losses).
+\end{theorem}
+\begin{proof}
+Contracting the second Bianchi identity $\nabla_\lambda R_{\rho\sigma\mu\nu} + \nabla_\rho R_{\sigma\lambda\mu\nu} + \nabla_\sigma R_{\lambda\rho\mu\nu} = 0$ with $g^{\lambda\mu}g^{\sigma\nu}$ yields $\nabla^\mu G_{\mu\nu} \equiv 0$. Since $\nabla^\mu g_{\mu\nu} = 0$ and $\Lent, \kagi$ are constant, taking $\nabla^\mu$ of \eqref{eq:einstein_agi} gives \eqref{eq:bianchi_cons}. For a Killing vector $\xi^\nu$, $\nabla_\mu(-T^\mu{}_\nu\xi^\nu) = -(\nabla_\mu T^\mu{}_\nu)\xi^\nu - T^{\mu\nu}\nabla_{(\mu}\xi_{\nu)} = 0$ by symmetry of $T^{\mu\nu}$ and Killing's equation, yielding global integral conservation via Stokes' theorem.
+\end{proof}
+
+\subsection{First-Principles Information-Thermodynamic Derivation (Jacobson Equation of State)}
+\label{subsec:jacobson}
+
+A central foundational question for any geometric theory of intelligence is \emph{why} macroscopic cognitive-physical curvature should satisfy Einstein's equation \eqref{eq:einstein_agi} rather than an arbitrary higher-curvature or diffusive flow. Adapting Jacobson's thermodynamic derivation of spacetime dynamics~\cite{jacobson1995} to cognitive-physical horizons shows that \eqref{eq:einstein_agi} is forced uniquely by local information-entropy equilibrium, null Raychaudhuri focusing, and local covariant conservation---without ever postulating the Einstein--Hilbert action \eqref{eq:gri_action}.
+
+\begin{lemma}[Lorentzian Null-Cone Tensor Proportionality; Lean~4 Theorem~19 \& SymPy~S9]
+\label{lem:null_cone}
+Let $(V, \eta)$ be an $n$-dimensional ($n \ge 4$) Lorentzian vector space of signature $(-,+,\dots,+)$, and let $M_{\mu\nu} = M_{\nu\mu}$ be a symmetric $(0,2)$ tensor on $V$. Then $M_{\mu\nu} k^\mu k^\nu = 0$ for every null vector $k^\mu$ ($\eta_{\mu\nu} k^\mu k^\nu = 0$) \emph{if and only if} there exists a unique scalar $f \in \R$ such that $M_{\mu\nu} = f\,\eta_{\mu\nu}$.
+\end{lemma}
+\begin{proof}
+($\Leftarrow$) Immediate from $\eta_{\mu\nu}k^\mu k^\nu = 0$. ($\Rightarrow$) Work in an orthonormal basis $\{e_0, e_1, \dots, e_{n-1}\}$ with $\eta = \mathrm{diag}(-1, +1, \dots, +1)$.
+(1) Evaluating $M(k,k) = 0$ on the null vectors $k = e_0 \pm e_i$ ($1 \le i \le n-1$) yields $M_{00} + M_{ii} \pm 2 M_{0i} = 0$; adding and subtracting gives $M_{0i} = 0$ and $M_{ii} = -M_{00}$ for all spatial indices $i$.
+(2) Evaluating $M(k,k) = 0$ on the exact Pythagorean integer null vectors $k = 5 e_0 + 3 e_i \pm 4 e_j$ ($1 \le i < j \le n-1$; $-5^2 + 3^2 + 4^2 = 0$) gives $25 M_{00} + 9 M_{ii} + 16 M_{jj} \pm 24 M_{ij} = 0$, whence $M_{ij} = 0$ for all $i \ne j$.
+Setting $f \triangleq -M_{00}$ yields $M_{\mu\nu} = f\,\eta_{\mu\nu}$ identically. The exact $n = 4$ integer biconditional is machine-checked in Lean~4 Theorem~19 (\texttt{jacobson\_lorentzian\_null\_cone\_tensor\_iff}, axioms \texttt{[propext, Quot.sound]} only) and verified symbolically in SymPy Suite~S9.
+\end{proof}
+
+\begin{theorem}[Information-Thermodynamic Equation-of-State Derivation of the Einstein--AGI Equation]
+\label{thm:jacobson}
+Let $(\Magi, g_{\mu\nu})$ be an $n$-dimensional ($n \ge 4$) Lorentzian cognitive-physical spacetime satisfying Axiom~2 (local flatness at every interior point $p \in \Magi$) and equipped with a symmetric, locally conserved verified stress-energy tensor ($\nabla^\mu T_{\mu\nu}^{(\mathrm{world+emb})} = 0$). At each $p \in \Magi$ and for every future-directed null direction $k^\mu$, construct a local causal Rindler horizon patch $\mathcal{H}_p$ through $p$ ($\lambda \le 0$, $\lambda(p) = 0$) with vanishing expansion and shear at $p$ ($\vartheta(0) = 0$, $\sigma_{\mu\nu}(0) = 0$) and approximate local boost Killing field $\chi^\mu = -\kappa_{\mathrm{R}}\,\lambda\,k^\mu$ ($\kappa_{\mathrm{R}} > 0$). Suppose:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{(Local Unruh--Cognitive Temperature):} Acceleration $\kappa_{\mathrm{R}}$ across $\mathcal{H}_p$ defines horizon temperature $T_{\mathrm{Unruh}} = \frac{\hbar_{\mathrm{info}}\,\kappa_{\mathrm{R}}}{2\pi\,k_B}$, where $\hbar_{\mathrm{info}} > 0$ is the elementary action quantum of verified belief updates;
+    \item \textbf{(Universal Areal Information-Capacity Law):} Local causal horizon entropy obeys $\delta S_{\mathrm{horizon}} = k_B\,\eta_{\mathrm{info}}\,\delta\mathcal{A}$ with constant areal capacity density $\eta_{\mathrm{info}} > 0$;
+    \item \textbf{(Local Clausius Equilibrium):} Verified information-energy flux $\delta Q_{\mathrm{ver}} = \int_{\mathcal{H}_p} T_{\mu\nu}^{(\mathrm{world+emb})}\chi^\mu d\Sigma^\nu$ satisfies $\delta Q_{\mathrm{ver}} = T_{\mathrm{Unruh}}\,\delta S_{\mathrm{horizon}}$ on every local Rindler patch $\mathcal{H}_p$.
+\end{enumerate}
+Then $g_{\mu\nu}$ necessarily satisfies the \textbf{Einstein--AGI Field Equation} \eqref{eq:einstein_agi},
+\begin{equation}
+G_{\mu\nu} \;+\; \Lent\,g_{\mu\nu} \;=\; \kagi\,T_{\mu\nu}^{(\mathrm{world+emb})},
+\qquad\text{with}\quad
+\kagi \;=\; \frac{2\pi}{\hbar_{\mathrm{info}}\,\eta_{\mathrm{info}}},
+\quad
+\Gcog \;=\; \frac{\cver^4}{4\,\hbar_{\mathrm{info}}\,\eta_{\mathrm{info}}},
+\label{eq:jacobson_kappa}
+\end{equation}
+where the entropic cosmological constant $\Lent \in \R$ emerges automatically as a global integration constant of the contracted Bianchi identity.
+\end{theorem}
+\begin{proof}
+With null surface element $d\Sigma^\nu = k^\nu d\lambda\,d\mathcal{A}$ and $\chi^\mu = -\kappa_{\mathrm{R}}\lambda k^\mu$, the local verified heat flux is
+\begin{equation}
+\delta Q_{\mathrm{ver}} \;=\; -\kappa_{\mathrm{R}}\int_{\mathcal{H}_p} \lambda\,T_{\mu\nu}^{(\mathrm{world+emb})}\,k^\mu k^\nu\,d\lambda\,d\mathcal{A}.
+\end{equation}
+By the null Raychaudhuri equation $\frac{d\vartheta}{d\lambda} = -\frac{1}{n-2}\vartheta^2 - \sigma_{\mu\nu}\sigma^{\mu\nu} - R_{\mu\nu}k^\mu k^\nu$ with $\vartheta(0) = 0$ and $\sigma_{\mu\nu}(0) = 0$, local Taylor expansion gives $\vartheta(\lambda) = -\lambda\,R_{\mu\nu}(p)\,k^\mu k^\nu + \mathcal{O}(\lambda^2)$, so the horizon area variation $\delta\mathcal{A} = \int_{\mathcal{H}_p}\vartheta\,d\lambda\,d\mathcal{A}$ yields
+\begin{equation}
+T_{\mathrm{Unruh}}\,\delta S_{\mathrm{horizon}}
+\;=\; \left(\frac{\hbar_{\mathrm{info}}\,\kappa_{\mathrm{R}}}{2\pi\,k_B}\right)\!\left(k_B\,\eta_{\mathrm{info}}\right)\!
+\int_{\mathcal{H}_p}\big(-\lambda\,R_{\mu\nu}\,k^\mu k^\nu + \mathcal{O}(\lambda^2)\big)\,d\lambda\,d\mathcal{A}.
+\end{equation}
+Both $k_B$ and $\kappa_{\mathrm{R}} > 0$ cancel identically (verified symbolically in SymPy Suite~S9). Shrinking $\mathcal{H}_p$ to $p$ forces
+\[
+\left(R_{\mu\nu}(p) \;-\; \frac{2\pi}{\hbar_{\mathrm{info}}\,\eta_{\mathrm{info}}}\,T_{\mu\nu}^{(\mathrm{world+emb})}(p)\right) k^\mu k^\nu \;=\; 0
+\qquad \forall\,k^\mu \text{ null at } p.
+\]
+By Lemma~\ref{lem:null_cone}, there exists a unique scalar field $f(p)$ such that $R_{\mu\nu} + f\,g_{\mu\nu} = \kagi\,T_{\mu\nu}^{(\mathrm{world+emb})}$ with $\kagi = 2\pi/(\hbar_{\mathrm{info}}\eta_{\mathrm{info}})$. Taking the covariant divergence $\nabla^\mu$ and invoking local conservation ($\nabla^\mu T_{\mu\nu}^{(\mathrm{world+emb})} = 0$) alongside the contracted second Bianchi identity ($\nabla^\mu R_{\mu\nu} = \frac{1}{2}\nabla_\nu R$) gives $\nabla_\nu(\frac{1}{2}R + f) = 0$, hence $f = -\frac{1}{2}R + \Lent$ for a global constant $\Lent \in \R$. Substituting $f$ recovers \eqref{eq:einstein_agi} and \eqref{eq:jacobson_kappa} exactly (matching $\kagi = 8\pi\Gcog/\cver^4$).
+\end{proof}
+
+\begin{remark}[Scope, Non-Equilibrium Shear Viscosity, and Scale-Dependent Capacity]
+Theorem~\ref{thm:jacobson} clarifies precisely what is assumed and what is derived: (i) local reversible Clausius equilibrium assumes vanishing internal entropy production ($\sigma_{\mu\nu}(0) = 0$); irreversible shear dissipation adds a non-equilibrium viscosity correction analogous to Eling--Guedens--Jacobson~\cite{eling2006}; (ii) constant areal capacity $\eta_{\mathrm{info}}$ fixes constant $\kagi$, whereas scale- or architecture-dependent $\eta_{\mathrm{info}}(\mu)$ induces running coupling $\kagi(\mu)$ consistent with Proposition~\ref{prop:rg_flow} and directly testable across independent model families (Section~\ref{sec:empirical}).
+\end{remark}

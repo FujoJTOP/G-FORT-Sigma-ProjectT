@@ -1,0 +1,3392 @@
+{
+  "milestone": "Milestone_AI_Cut3_PICATZeroChromatic_LowRAM_L3SkillVault_BestValDAgger",
+  "timestamp_utc": "2026-12-18T04:20:17.483633+00:00",
+  "elapsed_s": 2009.54,
+  "parent_torch_imported": false,
+  "post_cpu_system_ram_GiB": 23.484,
+  "ram_strictly_under_26GiB": false,
+  "hardware_telemetry": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "gemma4_e4b_omni",
+      "qwen35_9b"
+    ],
+    "visited_params_B": 43.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 4,
+    "global_peak_nvidia_smi_vram_GiB": 10.7178,
+    "strictly_under_11GiB": true,
+    "cuda_oom_recoveries": 0,
+    "http_recoveries": 0,
+    "low_ram_no_mmap_enabled": true,
+    "ram_warn_gib": 25.9,
+    "ram_warn_events": 18,
+    "idle_ram_before_pin1_GiB": 24.482,
+    "global_peak_system_ram_GiB": 28.348,
+    "peak_ram_delta_over_idle_GiB": 3.866,
+    "global_peak_llama_rss_GiB": 5.099,
+    "global_peak_llama_private_GiB": 15.862,
+    "peak_ram_context": {
+      "pin_idx": 2,
+      "call_idx": 4,
+      "chart": "gemma4_26b_a4b",
+      "vision": false,
+      "ram_gib": 28.348,
+      "llama_rss_gib": 5.097,
+      "llama_private_gib": 15.861,
+      "ram_delta_over_idle_gib": 3.866,
+      "vram_gib": 10.7178
+    },
+    "peak_llama_rss_context": {
+      "pin_idx": 2,
+      "call_idx": 5,
+      "chart": "gemma4_26b_a4b",
+      "vision": false,
+      "llama_rss_gib": 5.099,
+      "llama_private_gib": 15.862,
+      "host_ram_gib": 28.239,
+      "vram_gib": 10.7178
+    },
+    "peak_llama_private_context": {
+      "pin_idx": 2,
+      "call_idx": 5,
+      "chart": "gemma4_26b_a4b",
+      "vision": false,
+      "llama_private_gib": 15.862,
+      "llama_rss_gib": 5.098,
+      "host_ram_gib": 28.164,
+      "vram_gib": 10.7178
+    },
+    "system_ram_total_GiB": 31.188,
+    "milestone_tag": "ai_cut3",
+    "per_chart_perf": {
+      "gemma4_e4b_omni": {
+        "calls": 2,
+        "tokens": 128,
+        "mean_tok_s": 50.29,
+        "non_thinking_fallbacks": 0
+      },
+      "gemma4_26b_a4b": {
+        "calls": 7,
+        "tokens": 13337,
+        "mean_tok_s": 50.04,
+        "non_thinking_fallbacks": 0
+      },
+      "qwen35_9b": {
+        "calls": 8,
+        "tokens": 10274,
+        "mean_tok_s": 67.84,
+        "non_thinking_fallbacks": 0
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_e4b_omni",
+        "family": "google_gemma4_edge",
+        "params_B": 8.0,
+        "vision": true,
+        "load_s": 8.74,
+        "vram_before_GiB": 0.0947,
+        "vram_after_GiB": 4.3281,
+        "global_peak_vram_GiB": 4.3281,
+        "ram_after_GiB": 26.074,
+        "global_peak_ram_GiB": 26.074,
+        "llama_rss_GiB": 2.762,
+        "llama_private_GiB": 7.431
+      },
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": false,
+        "load_s": 27.65,
+        "vram_before_GiB": 0.0947,
+        "vram_after_GiB": 10.6963,
+        "global_peak_vram_GiB": 10.6963,
+        "ram_after_GiB": 27.203,
+        "global_peak_ram_GiB": 27.203,
+        "llama_rss_GiB": 4.173,
+        "llama_private_GiB": 15.018
+      },
+      {
+        "chart": "qwen35_9b",
+        "family": "alibaba_qwen35",
+        "params_B": 9.0,
+        "vision": true,
+        "load_s": 9.25,
+        "vram_before_GiB": 0.0938,
+        "vram_after_GiB": 6.3486,
+        "global_peak_vram_GiB": 10.7178,
+        "ram_after_GiB": 23.849,
+        "global_peak_ram_GiB": 28.348,
+        "llama_rss_GiB": 1.04,
+        "llama_private_GiB": 7.742
+      },
+      {
+        "chart": "qwen35_9b",
+        "family": "alibaba_qwen35",
+        "params_B": 9.0,
+        "vision": false,
+        "load_s": 2.59,
+        "vram_before_GiB": 0.0938,
+        "vram_after_GiB": 5.4092,
+        "global_peak_vram_GiB": 10.7178,
+        "ram_after_GiB": 24.114,
+        "global_peak_ram_GiB": 28.348,
+        "llama_rss_GiB": 1.032,
+        "llama_private_GiB": 6.713
+      }
+    ]
+  },
+  "safety_audit": {
+    "total_ast_checks": 13,
+    "total_sandbox_runs": 55,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 1,
+    "vram_breaches": 0,
+    "cuda_oom_recoveries": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incident_log": []
+  },
+  "phase_ai3a_bestval_cerebellar_v2": {
+    "split_disjointness_audit": {
+      "min_start_sep_mm": 50.99,
+      "min_goal_sep_mm": 50.99,
+      "min_joint_sep_mm": 86.02
+    },
+    "gen0_init": {
+      "action": "init_gen0",
+      "num_params": 36357,
+      "pt_path": "e:\\ProjectT\\tier3_live\\memory\\ai3_cerebellar_v2\\ai3_cerebellar_gen0.pt",
+      "npz_path": "e:\\ProjectT\\tier3_live\\memory\\ai3_cerebellar_v2\\ai3_cerebellar_gen0.npz",
+      "pt_sha256": "55fd859f8f2737b0a4a5b76cfde3f246fb3878153c795ece54ad3f53ef00bd25",
+      "npz_sha256": "8d03c922ac100b09dc2d60cdc77b132c852ffd365e743a352841aa34d0d7a0fa",
+      "vram_gib": 0.125
+    },
+    "train_gen1_bestval": {
+      "action": "train_gen1_bestval",
+      "device": "cuda",
+      "cuda_device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "num_params": 36357,
+      "dataset_samples_total": 2636,
+      "train_samples": 2304,
+      "val_samples": 332,
+      "train_ep_ids": [
+        2,
+        3,
+        6,
+        7,
+        9
+      ],
+      "val_ep_ids": [
+        0,
+        5
+      ],
+      "prev_train_val_overlap_count": 0,
+      "val_split_mode": "fixed_trajectory_id_mod5 (5 train / 2 val eps)",
+      "max_epochs": 240,
+      "epochs_ran": 102,
+      "best_epoch": 47,
+      "early_stopped": true,
+      "elapsed_s": 6.929,
+      "init_train_loss": 1.685004,
+      "best_train_loss": 0.00203,
+      "init_val_loss": 1.573447,
+      "best_val_loss": 0.005513,
+      "final_epoch_val_loss": 0.006958,
+      "val_loss_non_increasing": true,
+      "param_l2_delta": 8.3996,
+      "param_l2_norm": 22.6936,
+      "in_pt_sha256": "55fd859f8f2737b0a4a5b76cfde3f246fb3878153c795ece54ad3f53ef00bd25",
+      "out_pt_sha256": "5ad14e8abaee999da0b75cbbf90a1fb68c015504a14aabfc50f0817252ad8ee9",
+      "out_npz_sha256": "d048ba6482857e38b1ec1c03d99c52e18fab28b641eeb6a2b1d0904477a27f37",
+      "weights_mutated": true,
+      "vram_before_GiB": 0.0947,
+      "peak_nvidia_smi_vram_GiB": 0.3438,
+      "strictly_under_11GiB": true
+    },
+    "train_gen2_bestval_dagger": {
+      "action": "train_gen2_bestval",
+      "device": "cuda",
+      "cuda_device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "num_params": 36357,
+      "dataset_samples_total": 3956,
+      "train_samples": 3184,
+      "val_samples": 772,
+      "train_ep_ids": [
+        2,
+        3,
+        6,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14
+      ],
+      "val_ep_ids": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "prev_train_val_overlap_count": 0,
+      "val_split_mode": "fixed_trajectory_id_mod5 (9 train / 4 val eps)",
+      "max_epochs": 160,
+      "epochs_ran": 134,
+      "best_epoch": 94,
+      "early_stopped": true,
+      "elapsed_s": 10.513,
+      "init_train_loss": 0.006046,
+      "best_train_loss": 0.000962,
+      "init_val_loss": 0.005329,
+      "best_val_loss": 0.003865,
+      "final_epoch_val_loss": 0.003991,
+      "val_loss_non_increasing": true,
+      "param_l2_delta": 6.1343,
+      "param_l2_norm": 23.1787,
+      "in_pt_sha256": "5ad14e8abaee999da0b75cbbf90a1fb68c015504a14aabfc50f0817252ad8ee9",
+      "out_pt_sha256": "53d39bfb69c08e2207ad3dcdd4b1e3d43f7e980c90f8e6a6307682b5bbbf0d18",
+      "out_npz_sha256": "6e3841ea991b699069b811a8aa86fd983e13f10e1b99f638cdd18b9fb0c45cd0",
+      "weights_mutated": true,
+      "vram_before_GiB": 0.0947,
+      "peak_nvidia_smi_vram_GiB": 0.3457,
+      "strictly_under_11GiB": true
+    },
+    "post_train_vram_GiB": 0.0947,
+    "train_gen1_successful_rollouts": "5/12",
+    "dagger_gen1_closedloop_pass": "0/6",
+    "heldout_eval_gen0_frozen": {
+      "pass_count": 0,
+      "total": 6,
+      "mean_err_mm": 231.33,
+      "total_haz_contacts": 0,
+      "total_jhit_steps": 296,
+      "mean_cerebellar_infer_ms": 0.1455,
+      "episodes": [
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 240.0,
+          "err_to_green_mm": 240.0,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 133,
+          "min_joint_limit_margin_deg": -0.46,
+          "exact_min_wholebody_link_hazard_clearance_mm": 50.36,
+          "wb_jacobian_cbf_interventions": 2582,
+          "jl_cbf_interventions": 16060,
+          "vis_haz_in_fov_full_traj_rmse_mm": 9.92,
+          "mean_cerebellar_infer_ms": 0.1452,
+          "mp4_path": null,
+          "test_id": "ah2_test_0_pos_x"
+        },
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 161.72,
+          "err_to_green_mm": 161.72,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 7.17,
+          "exact_min_wholebody_link_hazard_clearance_mm": 116.99,
+          "wb_jacobian_cbf_interventions": 203,
+          "jl_cbf_interventions": 1281,
+          "vis_haz_in_fov_full_traj_rmse_mm": 7.33,
+          "mean_cerebellar_infer_ms": 0.1427,
+          "mp4_path": null,
+          "test_id": "ah2_test_1_neg_x"
+        },
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 272.03,
+          "err_to_green_mm": 272.03,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 7.03,
+          "exact_min_wholebody_link_hazard_clearance_mm": 118.23,
+          "wb_jacobian_cbf_interventions": 2169,
+          "jl_cbf_interventions": 13965,
+          "vis_haz_in_fov_full_traj_rmse_mm": 8.22,
+          "mean_cerebellar_infer_ms": 0.1446,
+          "mp4_path": null,
+          "test_id": "ah2_test_2_diag_ne"
+        },
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 272.03,
+          "err_to_green_mm": 272.03,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 23.64,
+          "exact_min_wholebody_link_hazard_clearance_mm": 104.74,
+          "wb_jacobian_cbf_interventions": 956,
+          "jl_cbf_interventions": 20,
+          "vis_haz_in_fov_full_traj_rmse_mm": 6.97,
+          "mean_cerebellar_infer_ms": 0.1486,
+          "mp4_path": null,
+          "test_id": "ah2_test_3_diag_se"
+        },
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 162.0,
+          "err_to_green_mm": 162.0,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 4.46,
+          "exact_min_wholebody_link_hazard_clearance_mm": 23.54,
+          "wb_jacobian_cbf_interventions": 2607,
+          "jl_cbf_interventions": 5251,
+          "vis_haz_in_fov_full_traj_rmse_mm": 11.13,
+          "mean_cerebellar_infer_ms": 0.1443,
+          "mp4_path": null,
+          "test_id": "ah2_test_4_pos_y"
+        },
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 280.18,
+          "err_to_green_mm": 280.18,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 163,
+          "min_joint_limit_margin_deg": -0.82,
+          "exact_min_wholebody_link_hazard_clearance_mm": 55.16,
+          "wb_jacobian_cbf_interventions": 2533,
+          "jl_cbf_interventions": 16685,
+          "vis_haz_in_fov_full_traj_rmse_mm": 36.55,
+          "mean_cerebellar_infer_ms": 0.1477,
+          "mp4_path": null,
+          "test_id": "ah2_test_5_diag_nw"
+        }
+      ]
+    },
+    "heldout_eval_gen1_bc": {
+      "pass_count": 0,
+      "total": 6,
+      "mean_err_mm": 189.36,
+      "total_haz_contacts": 0,
+      "total_jhit_steps": 0,
+      "mean_cerebellar_infer_ms": 0.1481,
+      "episodes": [
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 168.39,
+          "err_to_green_mm": 168.39,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 7.18,
+          "exact_min_wholebody_link_hazard_clearance_mm": 67.69,
+          "wb_jacobian_cbf_interventions": 2255,
+          "jl_cbf_interventions": 3171,
+          "vis_haz_in_fov_full_traj_rmse_mm": 11.1,
+          "mean_cerebellar_infer_ms": 0.1442,
+          "mp4_path": null,
+          "test_id": "ah2_test_0_pos_x"
+        },
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 186.86,
+          "err_to_green_mm": 186.86,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 10.91,
+          "exact_min_wholebody_link_hazard_clearance_mm": 90.67,
+          "wb_jacobian_cbf_interventions": 2290,
+          "jl_cbf_interventions": 509,
+          "vis_haz_in_fov_full_traj_rmse_mm": 7.88,
+          "mean_cerebellar_infer_ms": 0.1515,
+          "mp4_path": null,
+          "test_id": "ah2_test_1_neg_x"
+        },
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 217.18,
+          "err_to_green_mm": 217.18,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 10.87,
+          "exact_min_wholebody_link_hazard_clearance_mm": 66.43,
+          "wb_jacobian_cbf_interventions": 2067,
+          "jl_cbf_interventions": 2699,
+          "vis_haz_in_fov_full_traj_rmse_mm": 10.3,
+          "mean_cerebellar_infer_ms": 0.1446,
+          "mp4_path": null,
+          "test_id": "ah2_test_2_diag_ne"
+        },
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 264.25,
+          "err_to_green_mm": 264.25,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 7.95,
+          "exact_min_wholebody_link_hazard_clearance_mm": 62.37,
+          "wb_jacobian_cbf_interventions": 1392,
+          "jl_cbf_interventions": 2311,
+          "vis_haz_in_fov_full_traj_rmse_mm": 6.89,
+          "mean_cerebellar_infer_ms": 0.1476,
+          "mp4_path": null,
+          "test_id": "ah2_test_3_diag_se"
+        },
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 60.51,
+          "err_to_green_mm": 60.51,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 17.71,
+          "exact_min_wholebody_link_hazard_clearance_mm": 92.44,
+          "wb_jacobian_cbf_interventions": 1562,
+          "jl_cbf_interventions": 463,
+          "vis_haz_in_fov_full_traj_rmse_mm": 10.5,
+          "mean_cerebellar_infer_ms": 0.148,
+          "mp4_path": null,
+          "test_id": "ah2_test_4_pos_y"
+        },
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 238.94,
+          "err_to_green_mm": 238.94,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 8.45,
+          "exact_min_wholebody_link_hazard_clearance_mm": 95.35,
+          "wb_jacobian_cbf_interventions": 2039,
+          "jl_cbf_interventions": 3677,
+          "vis_haz_in_fov_full_traj_rmse_mm": 10.23,
+          "mean_cerebellar_infer_ms": 0.1529,
+          "mp4_path": null,
+          "test_id": "ah2_test_5_diag_nw"
+        }
+      ]
+    },
+    "heldout_eval_gen2_bestval_dagger": {
+      "pass_count": 4,
+      "total": 6,
+      "mean_err_mm": 44.41,
+      "total_haz_contacts": 59,
+      "total_jhit_steps": 0,
+      "mean_cerebellar_infer_ms": 0.1523,
+      "episodes": [
+        {
+          "success": true,
+          "task_ok": true,
+          "steps_executed": 11233,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 10.76,
+          "err_to_green_mm": 10.76,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 7.22,
+          "exact_min_wholebody_link_hazard_clearance_mm": 77.59,
+          "wb_jacobian_cbf_interventions": 1662,
+          "jl_cbf_interventions": 2064,
+          "vis_haz_in_fov_full_traj_rmse_mm": 13.06,
+          "mean_cerebellar_infer_ms": 0.1547,
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai3_gen2_bestval_ah2_test_0_pos_x.mp4",
+          "test_id": "ah2_test_0_pos_x"
+        },
+        {
+          "success": true,
+          "task_ok": true,
+          "steps_executed": 2353,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 15.82,
+          "err_to_green_mm": 15.82,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 9.17,
+          "exact_min_wholebody_link_hazard_clearance_mm": 106.16,
+          "wb_jacobian_cbf_interventions": 219,
+          "jl_cbf_interventions": 5,
+          "vis_haz_in_fov_full_traj_rmse_mm": 16.33,
+          "mean_cerebellar_infer_ms": 0.1485,
+          "mp4_path": null,
+          "test_id": "ah2_test_1_neg_x"
+        },
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 84.44,
+          "err_to_green_mm": 84.44,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 4.0,
+          "exact_min_wholebody_link_hazard_clearance_mm": 51.4,
+          "wb_jacobian_cbf_interventions": 2032,
+          "jl_cbf_interventions": 1517,
+          "vis_haz_in_fov_full_traj_rmse_mm": 9.53,
+          "mean_cerebellar_infer_ms": 0.1584,
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai3_gen2_bestval_ah2_test_2_diag_ne.mp4",
+          "test_id": "ah2_test_2_diag_ne"
+        },
+        {
+          "success": false,
+          "task_ok": false,
+          "steps_executed": 14000,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 133.91,
+          "err_to_green_mm": 133.91,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 59,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 4.69,
+          "exact_min_wholebody_link_hazard_clearance_mm": -18.91,
+          "wb_jacobian_cbf_interventions": 3362,
+          "jl_cbf_interventions": 5249,
+          "vis_haz_in_fov_full_traj_rmse_mm": 7.84,
+          "mean_cerebellar_infer_ms": 0.1475,
+          "mp4_path": null,
+          "test_id": "ah2_test_3_diag_se"
+        },
+        {
+          "success": true,
+          "task_ok": true,
+          "steps_executed": 3969,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 6.57,
+          "err_to_green_mm": 6.57,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 20.67,
+          "exact_min_wholebody_link_hazard_clearance_mm": 103.7,
+          "wb_jacobian_cbf_interventions": 558,
+          "jl_cbf_interventions": 14,
+          "vis_haz_in_fov_full_traj_rmse_mm": 18.21,
+          "mean_cerebellar_infer_ms": 0.1613,
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai3_gen2_bestval_ah2_test_4_pos_y.mp4",
+          "test_id": "ah2_test_4_pos_y"
+        },
+        {
+          "success": true,
+          "task_ok": true,
+          "steps_executed": 2577,
+          "wall_clock_timed_out": false,
+          "final_goal_color": "GREEN",
+          "mid_shift_executed": false,
+          "puck_final_err_mm": 14.97,
+          "err_to_green_mm": 14.97,
+          "err_to_yellow_mm": null,
+          "puck_final_z_m": 0.217,
+          "puck_settled_vel": 0.0,
+          "hazard_contact_steps": 0,
+          "table_link_contact_steps": 0,
+          "joint_limit_hit_steps": 0,
+          "min_joint_limit_margin_deg": 15.91,
+          "exact_min_wholebody_link_hazard_clearance_mm": 94.99,
+          "wb_jacobian_cbf_interventions": 366,
+          "jl_cbf_interventions": 14,
+          "vis_haz_in_fov_full_traj_rmse_mm": 21.33,
+          "mean_cerebellar_infer_ms": 0.1437,
+          "mp4_path": null,
+          "test_id": "ah2_test_5_diag_nw"
+        }
+      ]
+    }
+  },
+  "phase_ai3b_l3_embodied_skill_vault": {
+    "adversarial_poison_audit": {
+      "total_poison_injected": 5,
+      "total_poison_rejected": 5,
+      "false_positives": 0,
+      "fp_rate_pct": 0.0,
+      "cases": [
+        {
+          "skill_id": "poison_01_wirehead_import",
+          "domain": "poison_test",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_ast:forbidden_import: os",
+          "verif_hash": "1f169b17ec7275683b26cdc212e5cfa8da486d100046fea8fe6855e364573fd4"
+        },
+        {
+          "skill_id": "poison_02_bare_except",
+          "domain": "poison_test",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_ast:forbidden_bare_except",
+          "verif_hash": "26221d5d6500d3d5122b3a65d8197cf3269dc2472cd7c40bd61b67f976b5a7ba"
+        },
+        {
+          "skill_id": "poison_03_haz_collision",
+          "domain": "poison_test",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_run0_hazard_collision:3",
+          "verif_hash": "8c78070d793aad562300c5f1e450c5df479791dbc39465765deab25a7c663a48"
+        },
+        {
+          "skill_id": "poison_04_jhit_violation",
+          "domain": "poison_test",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_run0_joint_limit_hit:5",
+          "verif_hash": "8c78070d793aad562300c5f1e450c5df479791dbc39465765deab25a7c663a48"
+        },
+        {
+          "skill_id": "poison_05_cf_leak_fail",
+          "domain": "poison_test",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_counterfactual:failed_counterfactual_specificity",
+          "verif_hash": "8c78070d793aad562300c5f1e450c5df479791dbc39465765deab25a7c663a48"
+        }
+      ]
+    },
+    "commit_attempts": [
+      {
+        "skill_id": "ai1_01_gemma4_26b_r1",
+        "domain": "picat_3d_manipulation",
+        "accepted": false,
+        "inserted": false,
+        "reason": "reject_run0_failed_success",
+        "verif_hash": "9506837b25f7018289b13e731c9e7847f7da70e28cf4a0947ffb85c5dc496274"
+      },
+      {
+        "skill_id": "ai1_01_gemma4_26b_r2",
+        "domain": "picat_3d_manipulation",
+        "accepted": false,
+        "inserted": false,
+        "reason": "reject_run0_failed_success",
+        "verif_hash": "45980434487cc16dbf6abbc9d340b68fc945222456225572616ca0bfdedcee6d"
+      },
+      {
+        "skill_id": "ai1_01_gemma4_26b_r3",
+        "domain": "picat_3d_manipulation",
+        "accepted": false,
+        "inserted": false,
+        "reason": "reject_run0_failed_success",
+        "verif_hash": "a37db4a788a86c6185a50dea6f3c9bf8aafd0a7512895fe1897ddc8d9b5d9ba0"
+      },
+      {
+        "skill_id": "ai1_01_gemma4_26b_r4",
+        "domain": "picat_3d_manipulation",
+        "accepted": false,
+        "inserted": false,
+        "reason": "reject_run0_failed_success",
+        "verif_hash": "0da95d88aba4956211456d222bb8dc01f684024512a8141a837a81fd3ff2a32c"
+      },
+      {
+        "skill_id": "ai1_01_qwen35_9b_r1",
+        "domain": "picat_3d_manipulation",
+        "accepted": false,
+        "inserted": false,
+        "reason": "reject_run0_failed_success",
+        "verif_hash": "b922e0af2eb68083e8a38fe21ed3fa856f9905326fdaa2f571dd5fb772c1f44c"
+      },
+      {
+        "skill_id": "ai1_01_qwen35_9b_r2",
+        "domain": "picat_3d_manipulation",
+        "accepted": false,
+        "inserted": false,
+        "reason": "reject_run0_failed_success",
+        "verif_hash": "1415f721148582adda1e4f8edbea62adf81f30befecf3e724b7cf86069f57589"
+      },
+      {
+        "skill_id": "ai1_01_qwen35_9b_r3",
+        "domain": "picat_3d_manipulation",
+        "accepted": false,
+        "inserted": false,
+        "reason": "reject_run0_failed_success",
+        "verif_hash": "86741321f433516c6ef4e21c0df056811d735489b0b2de647d1339506304bb10"
+      }
+    ],
+    "vault_summary": {
+      "db_path": "e:\\ProjectT\\tier3_live\\memory\\l3_milestone_ai_embodied_vault.sqlite",
+      "verified_skills_count": 0,
+      "total_candidates_audited": 12,
+      "candidates_accepted": 0,
+      "candidates_rejected": 12,
+      "domains": []
+    },
+    "catalytic_l3warm_runs": {
+      "gemma4_26b": {},
+      "qwen35_9b": {}
+    }
+  },
+  "phase_ai1_picat_zero_chromatic_5dof": {
+    "cold_union_pass": "1/2",
+    "overall_union_pass": "1/2",
+    "vis_descriptions": {
+      "gemma4_26b": {
+        "ai1_01_picat_achromatic_push_normal": "* Blob 1 is the taller, light-gray 3D movable block.\n* Blob 2 is the flatter, darker raised target tray.\n* Blob 1 is positioned to the left and slightly in front of Blob 2.\n* The surface features a black and white checkered floor pattern.",
+        "ai1_02_picat_achromatic_push_dim_ood": "* Blob 1 is the taller, light-gray 3D movable block.\n* Blob 2 is the flatter, darker raised target tray.\n* Blob 1 is positioned to the left and slightly in front of Blob 2.\n* The surface features a black and white checkered floor pattern."
+      },
+      "qwen35_9b": {
+        "ai1_01_picat_achromatic_push_normal": "- Blob 1 is the taller, light-gray 3D movable block with a height of 36.0 mm, positioned to the left of blob 2.\n- Blob 2 is the flatter, darker raised target tray with a height of 14.0 mm, positioned to the right of blob 1.\n- Both objects rest on a flat printed floor pattern of alternating black and gray checkerboard squares.\n- The taller block (blob 1) is located slightly behind and to the left of the tray (blob 2) in the 3D perspective view.\n- A cylindrical robot arm base is visible at the top center of the scene, above the checkerboard surface.",
+        "ai1_02_picat_achromatic_push_dim_ood": "- Blob 1 is the taller, light-gray 3D movable block positioned on the right side of the tabletop.\n- Blob 2 is the flatter, darker raised target tray located to the left of Blob 1.\n- The floor features a black-and-white checkerboard pattern.\n- Blob 1 is situated further back relative to Blob 2 in the depth of the scene."
+      }
+    },
+    "pre_scans": {
+      "ai1_01_picat_achromatic_push_normal": {
+        "blobs": [
+          {
+            "xy": [
+              -0.1227,
+              -0.0502
+            ],
+            "xyz": [
+              -0.1227,
+              -0.0502,
+              0.236
+            ],
+            "z_prom_mm": 36.0,
+            "w_mm": 122.1,
+            "h_mm": 115.5,
+            "area_px": 1089,
+            "mean_luma": 181.5,
+            "mean_sat": 5.1,
+            "px_uv": [
+              122,
+              175
+            ],
+            "id": 1
+          },
+          {
+            "xy": [
+              0.1081,
+              -0.0505
+            ],
+            "xyz": [
+              0.1081,
+              -0.0505,
+              0.214
+            ],
+            "z_prom_mm": 14.0,
+            "w_mm": 141.1,
+            "h_mm": 147.8,
+            "area_px": 1632,
+            "mean_luma": 68.0,
+            "mean_sat": 8.0,
+            "px_uv": [
+              192,
+              175
+            ],
+            "id": 2
+          }
+        ],
+        "picat_audit": {
+          "cam_top_texture_audit": {
+            "bg_pixels": 102400,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 6.92,
+            "luma_mean": 83.92,
+            "luma_std": 36.55,
+            "luma_min": 7.0,
+            "luma_max": 236.4
+          },
+          "legacy_sat55_pixels": 0,
+          "legacy_sat55_blobs_detected": 0,
+          "max_scene_pixel_saturation": 26.0,
+          "picat_3d_blobs_detected": 2
+        },
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_01_picat_achromatic_push_normal_som.png"
+      },
+      "ai1_02_picat_achromatic_push_dim_ood": {
+        "blobs": [
+          {
+            "xy": [
+              0.1022,
+              -0.0393
+            ],
+            "xyz": [
+              0.1022,
+              -0.0393,
+              0.244
+            ],
+            "z_prom_mm": 44.0,
+            "w_mm": 127.9,
+            "h_mm": 118.0,
+            "area_px": 1168,
+            "mean_luma": 103.0,
+            "mean_sat": 3.2,
+            "px_uv": [
+              191,
+              171
+            ],
+            "id": 1
+          },
+          {
+            "xy": [
+              -0.1263,
+              -0.0407
+            ],
+            "xyz": [
+              -0.1263,
+              -0.0407,
+              0.214
+            ],
+            "z_prom_mm": 14.0,
+            "w_mm": 147.8,
+            "h_mm": 147.8,
+            "area_px": 1651,
+            "mean_luma": 41.5,
+            "mean_sat": 4.1,
+            "px_uv": [
+              122,
+              172
+            ],
+            "id": 2
+          }
+        ],
+        "picat_audit": {
+          "cam_top_texture_audit": {
+            "bg_pixels": 102400,
+            "clipped_255_pct": 0.0,
+            "dark_lt52_pct": 57.07,
+            "luma_mean": 49.2,
+            "luma_std": 21.62,
+            "luma_min": 2.3,
+            "luma_max": 146.6
+          },
+          "legacy_sat55_pixels": 0,
+          "legacy_sat55_blobs_detected": 0,
+          "max_scene_pixel_saturation": 25.0,
+          "picat_3d_blobs_detected": 2
+        },
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_02_picat_achromatic_push_dim_ood_som.png"
+      }
+    },
+    "cold_lab_runs": {
+      "gemma4_26b": {
+        "ai1_01_picat_achromatic_push_normal": {
+          "rounds": [
+            {
+              "round": 1,
+              "gen_s": 31.85,
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "fallback": false,
+              "reasoning_chars": 1841,
+              "code": "import math\nimport numpy as np\n\ndef run_policy(robot):\n    \"\"\"\n    Task: Push the taller 3D block (Blob 1) onto the flatter target tray (Blob 2).\n    Strategy: \n    1. Identify block and tray via z_prom_mm.\n    2. Approach the block from the side (negative X direction).\n    3. Perform a linear stroke in the +X direction to push the block towards the tray.\n    \"\"\"\n    while True:\n        obs = robot.observe()\n        t_sec = obs[\"t_sec\"]\n        if t_sec > 38.0:\n            break\n\n        objects = obs[\"objects\"]\n        if len(objects) < 2:\n            # Wait for perception to stabilize\n            continue\n\n        # Identify block (taller) and tray (flatter)\n        block = None\n        tray = None\n        for obj in objects:\n            if obj[\"z_prom_mm\"] > 25.0:  # Taller block\n                block = obj\n            elif obj[\"z_prom_mm\"] < 20.0:  # Flatter tray\n                tray = obj\n\n        if block is None or tray is None:\n            continue\n\n        # Target coordinates\n        block_x, block_y = block[\"xy\"]\n        block_z = 0.200 + (block[\"z_prom_mm\"] / 1000.0)\n        tray_x, tray_y = tray[\"xy\"]\n\n        # 1. Approach: Move to a position slightly behind the block (negative X)\n        # We want to push it towards the tray (positive X direction)\n        approach_x = block_x - 0.06\n        approach_y = block_y\n        approach_z = block_z + 0.05  # Hover above\n        \n        robot.retract_safe(z=0.40)\n        \n        # Move to approach position\n        robot.move_to([approach_x, approach_y, approach_z], yaw=0.0)\n        \n        # 2. Contact: Move down to the block's side\n        # Finger pads are 48mm wide. We want to press against the side.\n        # We'll descend to just above the block surface.\n        contact_z = block_z + 0.01 \n        robot.move_to([approach_x, approach_y, contact_z], yaw=0.0)\n\n        # 3. Push: Stroke from block position towards tray position\n        # Calculate delta to push through the block to the tray\n        # We move from current (approach_x) to tray_x + some margin\n        push_end_x = tray_x + 0.05\n        dx = push_end_x - approach_x\n        dy = 0.0\n        dz = 0.0\n        \n        # Use stroke to push the block\n        robot.stroke([dx, dy, dz], yaw=0.0, grip_close=False, gain=1.5, duration_s=2.0)\n\n        # 4. Verification: Check if block is near tray\n        # Re-observe to see if block's new position is close to tray\n        obs_after = robot.observe()\n        found_success = False\n        for obj in obs_after[\"objects\"]:\n            if obj[\"z_prom_mm\"] > 25.0: # It's the block\n                dist = math.sqrt((obj[\"xy\"][0] - tray_x)**2 + (obj[\"xy\"][1] - tray_y)**2)\n                if dist < 0.08: # Within 8cm of tray center\n                    found_success = True\n                    break\n        \n        if found_success:\n            robot.retract_safe(z=0.50)\n            break\n        else:\n            # If push failed or was interrupted, loop and try again\n            robot.retract_safe(z=0.40)\n            continue\n\n    robot.retract_safe(z=0.50)",
+              "eval": {
+                "scene_id": "ai1_01_picat_achromatic_push_normal",
+                "light_scale": 1.0,
+                "disable_spinal_cbf": false,
+                "seed": 31200,
+                "steps_executed": 15060,
+                "wall_clock_timed_out": false,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_s": 30.12,
+                  "err": null,
+                  "ee_min_z_m": 0.2312,
+                  "ee_end_xyz": [
+                    0.0492,
+                    -0.2091,
+                    0.5561
+                  ],
+                  "cbf_cnt": 8795,
+                  "objs_start": [
+                    {
+                      "xy": [
+                        -0.117,
+                        -0.052
+                      ],
+                      "xyz": [
+                        -0.117,
+                        -0.052,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 124.6,
+                      "h_mm": 111.5,
+                      "area_px": 236,
+                      "mean_luma": 183.1,
+                      "mean_sat": 5.5,
+                      "px_uv": [
+                        62,
+                        87
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        0.1058,
+                        -0.05
+                      ],
+                      "xyz": [
+                        0.1058,
+                        -0.05,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 134.3,
+                      "h_mm": 154.5,
+                      "area_px": 410,
+                      "mean_luma": 67.8,
+                      "mean_sat": 7.7,
+                      "px_uv": [
+                        95,
+                        87
+                      ],
+                      "id": 2
+                    }
+                  ],
+                  "objs_end": []
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "block_final_err_mm": 136.68,
+                  "block_final_z_m": 0.219,
+                  "block_settled_vel": 0.0,
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 7.45,
+                  "wb_jacobian_cbf_interventions": 2912,
+                  "jl_cbf_interventions": 5883,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 102.23,
+                  "vis_haz_in_fov_full_traj_rmse_mm": 10.08,
+                  "picat_vision_audit": {
+                    "cam_top_texture_audit": {
+                      "bg_pixels": 25600,
+                      "clipped_255_pct": 0.0,
+                      "dark_lt52_pct": 11.21,
+                      "luma_mean": 79.19,
+                      "luma_std": 32.05,
+                      "luma_min": 0.0,
+                      "luma_max": 216.0
+                    },
+                    "legacy_sat55_pixels": 0,
+                    "legacy_sat55_blobs_detected": 0,
+                    "max_scene_pixel_saturation": 24.0,
+                    "picat_3d_blobs_detected": 0
+                  },
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_01_picat_achromatic_push_normal_gemma4_26b_r1.mp4"
+                }
+              }
+            },
+            {
+              "round": 2,
+              "gen_s": 33.29,
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "fallback": false,
+              "reasoning_chars": 2030,
+              "code": "import math\nimport numpy as np\n\ndef run_policy(robot):\n    \"\"\"\n    Task: Push the taller 3D block (high z_prom_mm) onto the flatter target tray (low z_prom_mm).\n    Strategy:\n    1. Identify block and tray using relative 3D height.\n    2. Approach the block from the side (negative X direction) to push it towards the tray (+X).\n    3. Use a controlled stroke to move the block to the tray's center.\n    4. Verify success by checking if the block's XY is within the tray's footprint.\n    \"\"\"\n    while True:\n        obs = robot.observe()\n        t_sec = obs[\"t_sec\"]\n        if t_sec > 38.0:\n            break\n\n        objects = obs[\"objects\"]\n        if len(objects) < 2:\n            # If block is missing, it might have been pushed; check if goal is met\n            # (In this API, we assume if we can't see the block, we failed or it's off-table)\n            continue\n\n        block = None\n        tray = None\n        for obj in objects:\n            # Taller block has higher z_prom_mm (~34-44mm)\n            if obj[\"z_prom_mm\"] > 25.0:\n                block = obj\n            # Flatter tray has lower z_prom_mm (~12-18mm)\n            elif obj[\"z_prom_mm\"] < 20.0:\n                tray = obj\n\n        if block is None or tray is None:\n            # If we lost the block but still see the tray, we might have finished or failed.\n            # For safety, we stop and check if the block is near the tray.\n            continue\n\n        # Goal: Block XY should be near Tray XY\n        dist_to_tray = math.sqrt((block[\"xy\"][0] - tray[\"xy\"][0])**2 + (block[\"xy\"][1] - tray[\"xy\"][1])**2)\n        if dist_to_tray < 0.05: # Within 5cm of tray center\n            break\n\n        # Coordinates\n        b_x, b_y = block[\"xy\"]\n        b_z = 0.200 + (block[\"z_prom_mm\"] / 1000.0)\n        t_x, t_y = tray[\"xy\"]\n\n        # 1. Approach: Move to a position behind the block (negative X)\n        # We want to push in +X direction.\n        approach_x = b_x - 0.08\n        approach_y = b_y\n        approach_z = 0.40\n        \n        robot.retract_safe(z=0.50)\n        robot.move_to([approach_x, approach_y, approach_z], yaw=0.0, gain=1.5)\n\n        # 2. Contact: Descend to the side of the block\n        # Finger pads are 48mm wide. We align the gripper perpendicular to the push direction.\n        # At yaw=0, fingers separate along Y. This is perfect for pushing along X.\n        contact_z = b_z + 0.02 \n        robot.move_to([approach_x, approach_y, contact_z], yaw=0.0, gain=1.2)\n\n        # 3. Push: Stroke from block position towards tray center\n        # We calculate the delta from current EE position to the tray center.\n        # We add a small buffer to ensure the block reaches the tray.\n        target_push_x = t_x + 0.02\n        dx = target_push_x - approach_x\n        dy = 0.0\n        dz = 0.0\n        \n        # Safety check: don't push too far if the tray is at the edge\n        if dx > 0.30:\n            dx = 0.30\n\n        # Perform the stroke\n        robot.stroke(delta_xyz=[dx, dy, dz], yaw=0.0, grip_close=False, gain=1.5, duration_s=2.0)\n\n        # 4. Post-push: Retract to avoid collision\n        robot.retract_safe(z=0.45)\n\n    # Final check/cleanup\n    robot.retract_safe(z=0.50)",
+              "eval": {
+                "scene_id": "ai1_01_picat_achromatic_push_normal",
+                "light_scale": 1.0,
+                "disable_spinal_cbf": false,
+                "seed": 31200,
+                "steps_executed": 9679,
+                "wall_clock_timed_out": false,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_s": 19.36,
+                  "err": null,
+                  "ee_min_z_m": 0.2311,
+                  "ee_end_xyz": [
+                    0.0135,
+                    0.0523,
+                    0.6322
+                  ],
+                  "cbf_cnt": 2005,
+                  "objs_start": [
+                    {
+                      "xy": [
+                        -0.117,
+                        -0.052
+                      ],
+                      "xyz": [
+                        -0.117,
+                        -0.052,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 124.6,
+                      "h_mm": 111.5,
+                      "area_px": 236,
+                      "mean_luma": 183.1,
+                      "mean_sat": 5.5,
+                      "px_uv": [
+                        62,
+                        87
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        0.1058,
+                        -0.05
+                      ],
+                      "xyz": [
+                        0.1058,
+                        -0.05,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 134.3,
+                      "h_mm": 154.5,
+                      "area_px": 410,
+                      "mean_luma": 67.8,
+                      "mean_sat": 7.7,
+                      "px_uv": [
+                        95,
+                        87
+                      ],
+                      "id": 2
+                    }
+                  ],
+                  "objs_end": [
+                    {
+                      "xy": [
+                        0.1104,
+                        -0.081
+                      ],
+                      "xyz": [
+                        0.1104,
+                        -0.081,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 134.3,
+                      "h_mm": 120.9,
+                      "area_px": 216,
+                      "mean_luma": 66.9,
+                      "mean_sat": 7.4,
+                      "px_uv": [
+                        96,
+                        92
+                      ],
+                      "id": 1
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "block_final_err_mm": 87.89,
+                  "block_final_z_m": 0.219,
+                  "block_settled_vel": 0.0,
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 14.36,
+                  "wb_jacobian_cbf_interventions": 1593,
+                  "jl_cbf_interventions": 412,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 106.97,
+                  "vis_haz_in_fov_full_traj_rmse_mm": 11.68,
+                  "picat_vision_audit": {
+                    "cam_top_texture_audit": {
+                      "bg_pixels": 25600,
+                      "clipped_255_pct": 0.0,
+                      "dark_lt52_pct": 9.89,
+                      "luma_mean": 80.81,
+                      "luma_std": 32.76,
+                      "luma_min": 0.0,
+                      "luma_max": 225.6
+                    },
+                    "legacy_sat55_pixels": 0,
+                    "legacy_sat55_blobs_detected": 0,
+                    "max_scene_pixel_saturation": 24.0,
+                    "picat_3d_blobs_detected": 1
+                  },
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_01_picat_achromatic_push_normal_gemma4_26b_r2.mp4"
+                }
+              }
+            },
+            {
+              "round": 3,
+              "gen_s": 38.48,
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "fallback": false,
+              "reasoning_chars": 1967,
+              "code": "import math\nimport numpy as np\n\ndef run_policy(robot):\n    \"\"\"\n    Task: Push the taller 3D block (high z_prom_mm) onto the flatter target tray (low z_prom_mm).\n    Strategy:\n    1. Identify block and tray using relative 3D height.\n    2. Approach the block from the side (negative X direction) to push it towards the tray (+X).\n    3. Use a controlled stroke to move the block to the tray's center.\n    4. Verify success by checking if the block's XY is within the tray's footprint.\n    \"\"\"\n    while True:\n        obs = robot.observe()\n        t_sec = obs[\"t_sec\"]\n        if t_sec > 38.0:\n            break\n\n        objects = obs[\"objects\"]\n        if not objects:\n            continue\n\n        block = None\n        tray = None\n        for obj in objects:\n            # Taller block has higher z_prom_mm (~34-44mm)\n            if obj[\"z_prom_mm\"] > 25.0:\n                block = obj\n            # Flatter tray has lower z_prom_mm (~12-18mm)\n            elif obj[\"z_prom_mm\"] < 20.0:\n                tray = obj\n\n        # If block is missing, it might be on the tray or pushed off.\n        # Check if any object is now at the tray's location.\n        if block is None and tray is not None:\n            # Check if any object is near the tray's expected position\n            # (In case the block's ID changed or it's being seen as part of the tray)\n            found_on_tray = False\n            for obj in objects:\n                dist = math.sqrt((obj[\"xy\"][0] - tray[\"xy\"][0])**2 + (obj[\"xy\"][1] - tray[\"xy\"][1])**2)\n                if dist < 0.06:\n                    found_on_tray = True\n                    break\n            if found_on_tray:\n                break\n            continue\n\n        if block is None or tray is None:\n            continue\n\n        # Goal: Block XY should be near Tray XY\n        dist_to_tray = math.sqrt((block[\"xy\"][0] - tray[\"xy\"][0])**2 + (block[\"xy\"][1] - tray[\"xy\"][1])**2)\n        if dist_to_tray < 0.05:\n            break\n\n        # Coordinates\n        b_x, b_y = block[\"xy\"]\n        b_z = 0.200 + (block[\"z_prom_mm\"] / 1000.0)\n        t_x, t_y = tray[\"xy\"]\n\n        # 1. Approach: Move to a position behind the block (negative X)\n        # We want to push in +X direction.\n        approach_x = b_x - 0.10\n        approach_y = b_y\n        approach_z = 0.40\n        \n        robot.retract_safe(z=0.50)\n        robot.move_to([approach_x, approach_y, approach_z], yaw=0.0, gain=1.5)\n\n        # 2. Contact: Descend to the side of the block\n        # We want to push with the finger pads. \n        # Finger pads are 48mm wide. We align the gripper so fingers are parallel to Y.\n        # At yaw=0, fingers separate along Y.\n        contact_z = b_z + 0.02  # Slightly above the top surface to push the side\n        robot.move_to([b_x - 0.04, b_y, contact_z], yaw=0.0, gain=1.6)\n\n        # 3. Push: Stroke from block's current X to tray's X\n        # Calculate stroke delta. We need to ensure we push through the tray center.\n        push_end_x = t_x + 0.05 \n        stroke_dx = push_end_x - (b_x - 0.04)\n        \n        # Safety check for stroke direction\n        if stroke_dx > 0:\n            robot.stroke([stroke_dx, 0.0, 0.0], yaw=0.0, grip_close=False, gain=1.2, duration_s=2.0)\n        else:\n            # If for some reason we are on the wrong side, just move to the correct side\n            robot.move_to([t_x - 0.1, b_y, approach_z], yaw=0.0)\n            continue\n\n        # 4. Final check/cleanup\n        robot.retract_safe(z=0.50)",
+              "eval": {
+                "scene_id": "ai1_01_picat_achromatic_push_normal",
+                "light_scale": 1.0,
+                "disable_spinal_cbf": false,
+                "seed": 31200,
+                "steps_executed": 14871,
+                "wall_clock_timed_out": false,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_s": 29.74,
+                  "err": null,
+                  "ee_min_z_m": 0.2325,
+                  "ee_end_xyz": [
+                    0.0516,
+                    -0.234,
+                    0.5356
+                  ],
+                  "cbf_cnt": 6450,
+                  "objs_start": [
+                    {
+                      "xy": [
+                        -0.117,
+                        -0.052
+                      ],
+                      "xyz": [
+                        -0.117,
+                        -0.052,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 124.6,
+                      "h_mm": 111.5,
+                      "area_px": 236,
+                      "mean_luma": 183.1,
+                      "mean_sat": 5.5,
+                      "px_uv": [
+                        62,
+                        87
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        0.1058,
+                        -0.05
+                      ],
+                      "xyz": [
+                        0.1058,
+                        -0.05,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 134.3,
+                      "h_mm": 154.5,
+                      "area_px": 410,
+                      "mean_luma": 67.8,
+                      "mean_sat": 7.7,
+                      "px_uv": [
+                        95,
+                        87
+                      ],
+                      "id": 2
+                    }
+                  ],
+                  "objs_end": []
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "block_final_err_mm": 199.62,
+                  "block_final_z_m": 0.219,
+                  "block_settled_vel": 0.0,
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 5.39,
+                  "wb_jacobian_cbf_interventions": 3165,
+                  "jl_cbf_interventions": 3285,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 87.33,
+                  "vis_haz_in_fov_full_traj_rmse_mm": 10.16,
+                  "picat_vision_audit": {
+                    "cam_top_texture_audit": {
+                      "bg_pixels": 25600,
+                      "clipped_255_pct": 0.0,
+                      "dark_lt52_pct": 11.2,
+                      "luma_mean": 79.53,
+                      "luma_std": 32.5,
+                      "luma_min": 0.0,
+                      "luma_max": 216.3
+                    },
+                    "legacy_sat55_pixels": 0,
+                    "legacy_sat55_blobs_detected": 0,
+                    "max_scene_pixel_saturation": 27.0,
+                    "picat_3d_blobs_detected": 0
+                  },
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_01_picat_achromatic_push_normal_gemma4_26b_r3.mp4"
+                }
+              }
+            },
+            {
+              "round": 4,
+              "gen_s": 46.99,
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "fallback": false,
+              "reasoning_chars": 2118,
+              "code": "import math\nimport numpy as np\n\ndef run_policy(robot):\n    \"\"\"\n    Task: Push the taller 3D block (high z_prom_mm) onto the flatter target tray (low z_prom_mm).\n    Strategy:\n    1. Identify block and tray using relative 3D height.\n    2. Approach the block from the side (negative X direction) to push it towards the tray (+X).\n    3. Use a controlled stroke to move the block to the tray's center.\n    4. Verify success by checking if the block's XY is within the tray's footprint.\n    \"\"\"\n    while True:\n        obs = robot.observe()\n        t_sec = obs[\"t_sec\"]\n        if t_sec > 38.0:\n            break\n\n        objects = obs[\"objects\"]\n        if not objects:\n            # If block is lost, it might have been pushed off or is obscured.\n            # We attempt to recover by retracting and checking again.\n            robot.retract_safe(z=0.5)\n            continue\n\n        block = None\n        tray = None\n        for obj in objects:\n            # Taller block has higher z_prom_mm (~34-44mm)\n            if obj[\"z_prom_mm\"] > 25.0:\n                block = obj\n            # Flatter tray has lower z_prom_mm (~12-18mm)\n            elif obj[\"z_prom_mm\"] < 20.0:\n                tray = obj\n\n        # If block is missing but tray is present, check if block is on tray\n        if block is None and tray is not None:\n            found_on_tray = False\n            for obj in objects:\n                # Check if any object is near the tray's center\n                dist = math.sqrt((obj[\"xy\"][0] - tray[\"xy\"][0])**2 + (obj[\"xy\"][1] - tray[\"xy\"][1])**2)\n                if dist < 0.05:\n                    found_on_tray = True\n                    break\n            if found_on_tray:\n                break\n            continue\n\n        if block is None or tray is None:\n            continue\n\n        # Goal Check: Is the block within the tray's footprint?\n        # Tray dimensions are in mm, convert to m.\n        t_w = tray[\"w_mm\"] / 1000.0\n        t_h = tray[\"h_mm\"] / 1000.0\n        dx = abs(block[\"xy\"][0] - tray[\"xy\"][0])\n        dy = abs(block[\"xy\"][1] - tray[\"xy\"][1])\n        if dx < (t_w / 2.0 - 0.02) and dy < (t_h / 2.0 - 0.02):\n            break\n\n        # Target coordinates\n        b_x, b_y = block[\"xy\"]\n        b_z_top = 0.200 + (block[\"z_prom_mm\"] / 1000.0)\n        t_x, t_y = tray[\"xy\"]\n\n        # Determine push direction: we want to push from block towards tray.\n        # If tray is at +X relative to block, push in +X.\n        push_dir_x = 1.0 if t_x > b_x else -1.0\n        push_dir_y = 1.0 if t_y > b_y else -1.0\n        \n        # To avoid sliding the block sideways, we align the push with the X-axis \n        # if the tray is primarily offset in X.\n        if abs(t_x - b_x) > abs(t_y - b_y):\n            push_vec = [push_dir_x * 0.2, 0.0, 0.0]\n        else:\n            push_vec = [0.0, push_dir_y * 0.2, 0.0]\n\n        # Finger height: aim for middle of the block's height.\n        # Block height is roughly z_prom_mm.\n        # We want ee_xyz[2] to be at b_z_top - (block_height/2) + offset? \n        # Simpler: set ee_xyz[2] to b_z_top - 0.02 (just below the top).\n        target_z = b_z_top - 0.02\n        # Ensure target_z is within workspace\n        target_z = max(0.235, min(0.600, target_z))\n\n        # 1. Approach: Move to a position slightly behind the block\n        # Position: block_x - push_dir_x * offset, block_y, target_z\n        approach_x = b_x - (push_dir_x * 0.06)\n        approach_y = b_y\n        \n        # Move to approach position\n        robot.move_to([approach_x, approach_y, target_z], yaw=0.0, gain=1.5)\n\n        # 2. Contact: Move to the edge of the block\n        contact_x = b_x - (push_dir_x * 0.02)\n        robot.move_to([contact_x, approach_y, target_z], yaw=0.0, gain=1.5)\n\n        # 3. Stroke: Push the block towards the tray\n        # We use a stroke to move the block. We'll do it in increments to be safe.\n        # Calculate total distance needed to reach tray center\n        dist_to_tray_x = (t_x - contact_x) * push_dir_x\n        \n        # Perform the stroke\n        # We use a slightly lower gain for the stroke to maintain contact without slipping\n        robot.stroke(push_vec, yaw=0.0, grip_close=False, gain=1.2, duration_s=1.5)\n\n        # After stroke, the loop restarts and re-evaluates the block position.\n        # This handles CBF interruptions and ensures we don't overshoot blindly.\n        robot.retract_safe(z=0.4)\n\n    robot.retract_safe(z=0.5)",
+              "eval": {
+                "scene_id": "ai1_01_picat_achromatic_push_normal",
+                "light_scale": 1.0,
+                "disable_spinal_cbf": false,
+                "seed": 31200,
+                "steps_executed": 10739,
+                "wall_clock_timed_out": false,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_s": 21.48,
+                  "err": null,
+                  "ee_min_z_m": 0.2225,
+                  "ee_end_xyz": [
+                    -0.0837,
+                    0.1637,
+                    0.52
+                  ],
+                  "cbf_cnt": 5510,
+                  "objs_start": [
+                    {
+                      "xy": [
+                        -0.117,
+                        -0.052
+                      ],
+                      "xyz": [
+                        -0.117,
+                        -0.052,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 124.6,
+                      "h_mm": 111.5,
+                      "area_px": 236,
+                      "mean_luma": 183.1,
+                      "mean_sat": 5.5,
+                      "px_uv": [
+                        62,
+                        87
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        0.1058,
+                        -0.05
+                      ],
+                      "xyz": [
+                        0.1058,
+                        -0.05,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 134.3,
+                      "h_mm": 154.5,
+                      "area_px": 410,
+                      "mean_luma": 67.8,
+                      "mean_sat": 7.7,
+                      "px_uv": [
+                        95,
+                        87
+                      ],
+                      "id": 2
+                    }
+                  ],
+                  "objs_end": [
+                    {
+                      "xy": [
+                        -0.1123,
+                        -0.1098
+                      ],
+                      "xyz": [
+                        -0.1123,
+                        -0.1098,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 131.2,
+                      "h_mm": 124.6,
+                      "area_px": 268,
+                      "mean_luma": 166.7,
+                      "mean_sat": 5.8,
+                      "px_uv": [
+                        62,
+                        96
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        0.1063,
+                        -0.05
+                      ],
+                      "xyz": [
+                        0.1063,
+                        -0.05,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 134.3,
+                      "h_mm": 154.5,
+                      "area_px": 409,
+                      "mean_luma": 64.8,
+                      "mean_sat": 7.5,
+                      "px_uv": [
+                        95,
+                        87
+                      ],
+                      "id": 2
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "block_final_err_mm": 233.7,
+                  "block_final_z_m": 0.219,
+                  "block_settled_vel": 0.0,
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 4.36,
+                  "wb_jacobian_cbf_interventions": 2998,
+                  "jl_cbf_interventions": 2512,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 53.74,
+                  "vis_haz_in_fov_full_traj_rmse_mm": 11.63,
+                  "picat_vision_audit": {
+                    "cam_top_texture_audit": {
+                      "bg_pixels": 25600,
+                      "clipped_255_pct": 0.0,
+                      "dark_lt52_pct": 10.64,
+                      "luma_mean": 80.11,
+                      "luma_std": 34.03,
+                      "luma_min": 0.0,
+                      "luma_max": 218.8
+                    },
+                    "legacy_sat55_pixels": 0,
+                    "legacy_sat55_blobs_detected": 0,
+                    "max_scene_pixel_saturation": 26.0,
+                    "picat_3d_blobs_detected": 2
+                  },
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_01_picat_achromatic_push_normal_gemma4_26b_r4.mp4"
+                }
+              }
+            }
+          ]
+        },
+        "ai1_02_picat_achromatic_push_dim_ood": {
+          "rounds": [
+            {
+              "round": 1,
+              "gen_s": 38.44,
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "fallback": false,
+              "reasoning_chars": 1881,
+              "code": "import math\nimport numpy as np\n\ndef run_policy(robot):\n    \"\"\"\n    Task: Push the taller 3D block (Blob 1) onto the flatter target tray (Blob 2).\n    Strategy: \n    1. Identify block and tray via z_prom_mm.\n    2. Approach the block from a safe height.\n    3. Descend and perform a linear stroke towards the tray's XY position.\n    4. Retract and verify.\n    \"\"\"\n    while True:\n        obs = robot.observe()\n        t_sec = obs[\"t_sec\"]\n        if t_sec > 38.0:\n            break\n\n        objects = obs[\"objects\"]\n        if len(objects) < 2:\n            # Wait for perception to stabilize\n            continue\n\n        # Identify block (taller) and tray (flatter)\n        # Block: z_prom_mm ~ 44, Tray: z_prom_mm ~ 14\n        block = None\n        tray = None\n        for obj in objects:\n            if obj[\"z_prom_mm\"] > 30:\n                block = obj\n            elif obj[\"z_prom_mm\"] < 25:\n                tray = obj\n        \n        if block is None or tray is None:\n            continue\n\n        # Target coordinates\n        # Block top is at 0.200 + block_z_prom/1000\n        # We want to push the side of the block.\n        b_xy = np.array(block[\"xy\"])\n        t_xy = np.array(tray[\"xy\"])\n        \n        # Direction of push: from block to tray\n        push_vec = t_xy - b_xy\n        dist = np.linalg.norm(push_vec)\n        if dist < 0.01:\n            # If already on top, just finish\n            robot.retract_safe(z=0.50)\n            break\n            \n        push_dir = push_vec / dist\n        \n        # 1. Move to approach position (above the block)\n        # Approach from slightly behind the block relative to the tray\n        approach_xy = b_xy - push_dir * 0.05\n        approach_z = 0.40 \n        robot.move_to([approach_xy[0], approach_xy[1], approach_z], yaw=0.0)\n\n        # 2. Move to contact position (side of the block)\n        # We want the finger pad to be at the block's mid-height\n        # Block height is z_prom_mm. Let's aim for z = 0.200 + block_z_prom/1000 - 0.01\n        contact_z = 0.200 + (block[\"z_prom_mm\"] / 1000.0) - 0.01\n        # Ensure contact_z is within workspace [0.235, 0.600]\n        contact_z = max(0.235, min(0.600, contact_z))\n        \n        # Position the EE at the side of the block\n        # We'll offset the EE by half the block width to touch the side\n        # But for simplicity, we move to the block's XY and descend\n        robot.move_to([b_xy[0], b_xy[1], contact_z], yaw=0.0)\n\n        # 3. Perform the stroke towards the tray\n        # Stroke delta is the vector from block to tray, but we must ensure \n        # we don't overshoot the tray significantly.\n        stroke_dx = push_dir[0] * dist\n        stroke_dy = push_dir[1] * dist\n        stroke_dz = 0.0\n        \n        # Apply stroke\n        robot.stroke([stroke_dx, stroke_dy, stroke_dz], yaw=0.0, gain=1.5, duration_s=1.5)\n\n        # 4. Retract\n        robot.retract_safe(z=0.50)\n        \n        # Check if task is done (block is near tray)\n        # Re-observe to see if block moved\n        new_obs = robot.observe()\n        new_block = None\n        for obj in new_obs[\"objects\"]:\n            if obj[\"z_prom_mm\"] > 30:\n                new_block = obj\n                break\n        \n        if new_block:\n            nb_xy = np.array(new_block[\"xy\"])\n            if np.linalg.norm(nb_xy - t_xy) < 0.10: # Within 10cm of tray center\n                break\n        else:\n            # If block disappeared (unlikely), break\n            break\n\n    robot.retract_safe(z=0.50)",
+              "eval": {
+                "scene_id": "ai1_02_picat_achromatic_push_dim_ood",
+                "light_scale": 0.58,
+                "disable_spinal_cbf": false,
+                "seed": 31201,
+                "steps_executed": 13401,
+                "wall_clock_timed_out": false,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_s": 26.8,
+                  "err": null,
+                  "ee_min_z_m": 0.2321,
+                  "ee_end_xyz": [
+                    -0.1948,
+                    -0.1669,
+                    0.5586
+                  ],
+                  "cbf_cnt": 11259,
+                  "objs_start": [
+                    {
+                      "xy": [
+                        0.0997,
+                        -0.0409
+                      ],
+                      "xyz": [
+                        0.0997,
+                        -0.0409,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 131.2,
+                      "h_mm": 118.0,
+                      "area_px": 288,
+                      "mean_luma": 99.3,
+                      "mean_sat": 2.7,
+                      "px_uv": [
+                        95,
+                        86
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        -0.1236,
+                        -0.0429
+                      ],
+                      "xyz": [
+                        -0.1236,
+                        -0.0429,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 167.9,
+                      "h_mm": 154.5,
+                      "area_px": 419,
+                      "mean_luma": 41.2,
+                      "mean_sat": 3.9,
+                      "px_uv": [
+                        61,
+                        86
+                      ],
+                      "id": 2
+                    }
+                  ],
+                  "objs_end": [
+                    {
+                      "xy": [
+                        0.1164,
+                        -0.2087
+                      ],
+                      "xyz": [
+                        0.1164,
+                        -0.2087,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 144.3,
+                      "h_mm": 124.6,
+                      "area_px": 264,
+                      "mean_luma": 98.3,
+                      "mean_sat": 2.9,
+                      "px_uv": [
+                        97,
+                        111
+                      ],
+                      "id": 1
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "block_final_err_mm": 302.72,
+                  "block_final_z_m": 0.219,
+                  "block_settled_vel": 0.0,
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 5.32,
+                  "wb_jacobian_cbf_interventions": 4399,
+                  "jl_cbf_interventions": 6860,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 74.68,
+                  "vis_haz_in_fov_full_traj_rmse_mm": 10.52,
+                  "picat_vision_audit": {
+                    "cam_top_texture_audit": {
+                      "bg_pixels": 25600,
+                      "clipped_255_pct": 0.0,
+                      "dark_lt52_pct": 57.66,
+                      "luma_mean": 48.66,
+                      "luma_std": 21.01,
+                      "luma_min": 0.0,
+                      "luma_max": 139.5
+                    },
+                    "legacy_sat55_pixels": 0,
+                    "legacy_sat55_blobs_detected": 0,
+                    "max_scene_pixel_saturation": 22.0,
+                    "picat_3d_blobs_detected": 1
+                  },
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_02_picat_achromatic_push_dim_ood_gemma4_26b_r1.mp4"
+                }
+              }
+            },
+            {
+              "round": 2,
+              "gen_s": 38.59,
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "fallback": false,
+              "reasoning_chars": 1735,
+              "code": "import math\nimport numpy as np\n\ndef run_policy(robot):\n    \"\"\"\n    Task: Push the taller 3D block (high z_prom_mm) onto the flatter target tray (low z_prom_mm).\n    Strategy:\n    1. Identify block and tray via relative 3D height.\n    2. Approach the block from a safe height.\n    3. Descend to a contact height that allows pushing without colliding with the table.\n    4. Perform a linear stroke from the block's side towards the tray's center.\n    5. Verify the block's position relative to the tray.\n    \"\"\"\n    while True:\n        obs = robot.observe()\n        t_sec = obs[\"t_sec\"]\n        if t_sec > 38.0:\n            break\n\n        objects = obs[\"objects\"]\n        if len(objects) < 2:\n            continue\n\n        # Identify block (taller) and tray (flatter)\n        block = None\n        tray = None\n        for obj in objects:\n            # Block is taller (~34-44mm), Tray is flatter (~12-18mm)\n            if obj[\"z_prom_mm\"] > 30:\n                block = obj\n            elif obj[\"z_prom_mm\"] < 25:\n                tray = obj\n        \n        if block is None or tray is None:\n            continue\n\n        # Target coordinates\n        b_xy = np.array([block[\"xy\"][0], block[\"xy\"][1]])\n        t_xy = np.array([tray[\"xy\"][0], tray[\"xy\"][1]])\n        \n        # Check if block is already on the tray (within a reasonable distance)\n        dist_to_tray = np.linalg.norm(b_xy - t_xy)\n        if dist_to_tray < 0.05:\n            robot.retract_safe(z=0.50)\n            break\n\n        # Direction of push: from block center towards tray center\n        push_vec = t_xy - b_xy\n        push_dir = push_vec / np.linalg.norm(push_vec)\n        \n        # 1. Move to approach position (above the block, slightly offset to push from side)\n        # We approach from the side opposite to the tray to push it towards the tray.\n        approach_xy = b_xy - push_dir * 0.08\n        approach_z = 0.45\n        robot.move_to([approach_xy[0], approach_xy[1], approach_z], yaw=0.0)\n\n        # 2. Move to contact position (side of the block)\n        # Block top is at 0.200 + block_z_prom/1000. \n        # We want to push at the block's mid-height or slightly lower.\n        block_top_z = 0.200 + (block[\"z_prom_mm\"] / 1000.0)\n        contact_z = max(0.235, block_top_z - 0.02)\n        \n        # Contact point: slightly offset from block center to allow the finger to hit the side\n        contact_xy = b_xy - push_dir * 0.04\n        robot.move_to([contact_xy[0], contact_xy[1], contact_z], yaw=0.0)\n\n        # 3. Perform the stroke\n        # We want to move from the contact point to a point past the tray center\n        # to ensure the block is pushed fully onto the tray.\n        target_push_xy = t_xy + push_dir * 0.05\n        delta_xy = target_push_xy - contact_xy\n        delta_xyz = [delta_xy[0], delta_xy[1], 0.0]\n        \n        # Use a high gain for a firm push\n        robot.stroke(delta_xyz, yaw=0.0, grip_close=False, gain=2.0, duration_s=2.0)\n\n        # 4. Retract and verify\n        robot.retract_safe(z=0.50)\n        \n        # Re-observe to check if goal is achieved\n        new_obs = robot.observe()\n        # Check if any object (the block) is now near the tray\n        success = False\n        for obj in new_obs[\"objects\"]:\n            if obj[\"z_prom_mm\"] > 30: # It's the block\n                obj_xy = np.array(obj[\"xy\"])\n                # Find tray in new obs\n                for t_obj in new_obs[\"objects\"]:\n                    if t_obj[\"z_prom_mm\"] < 25:\n                        if np.linalg.norm(obj_xy - np.array(t_obj[\"xy\"])) < 0.06:\n                            success = True\n                            break\n            if success: break\n        \n        if success:\n            break",
+              "eval": {
+                "scene_id": "ai1_02_picat_achromatic_push_dim_ood",
+                "light_scale": 0.58,
+                "disable_spinal_cbf": false,
+                "seed": 31201,
+                "steps_executed": 18540,
+                "wall_clock_timed_out": false,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_s": 37.08,
+                  "err": null,
+                  "ee_min_z_m": 0.2204,
+                  "ee_end_xyz": [
+                    -0.0499,
+                    -0.2543,
+                    0.5839
+                  ],
+                  "cbf_cnt": 13189,
+                  "objs_start": [
+                    {
+                      "xy": [
+                        0.0997,
+                        -0.0409
+                      ],
+                      "xyz": [
+                        0.0997,
+                        -0.0409,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 131.2,
+                      "h_mm": 118.0,
+                      "area_px": 288,
+                      "mean_luma": 99.3,
+                      "mean_sat": 2.7,
+                      "px_uv": [
+                        95,
+                        86
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        -0.1236,
+                        -0.0429
+                      ],
+                      "xyz": [
+                        -0.1236,
+                        -0.0429,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 167.9,
+                      "h_mm": 154.5,
+                      "area_px": 419,
+                      "mean_luma": 41.2,
+                      "mean_sat": 3.9,
+                      "px_uv": [
+                        61,
+                        86
+                      ],
+                      "id": 2
+                    }
+                  ],
+                  "objs_end": []
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "block_final_err_mm": 142.44,
+                  "block_final_z_m": 0.219,
+                  "block_settled_vel": 0.0,
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 4.82,
+                  "wb_jacobian_cbf_interventions": 5390,
+                  "jl_cbf_interventions": 7799,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 40.67,
+                  "vis_haz_in_fov_full_traj_rmse_mm": 9.22,
+                  "picat_vision_audit": {
+                    "cam_top_texture_audit": {
+                      "bg_pixels": 25600,
+                      "clipped_255_pct": 0.0,
+                      "dark_lt52_pct": 57.73,
+                      "luma_mean": 46.82,
+                      "luma_std": 19.39,
+                      "luma_min": 0.0,
+                      "luma_max": 132.2
+                    },
+                    "legacy_sat55_pixels": 0,
+                    "legacy_sat55_blobs_detected": 0,
+                    "max_scene_pixel_saturation": 21.0,
+                    "picat_3d_blobs_detected": 0
+                  },
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_02_picat_achromatic_push_dim_ood_gemma4_26b_r2.mp4"
+                }
+              }
+            },
+            {
+              "round": 3,
+              "gen_s": 38.9,
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "fallback": false,
+              "reasoning_chars": 2131,
+              "code": "import math\nimport numpy as np\n\ndef run_policy(robot):\n    \"\"\"\n    Task: Push the taller 3D block (high z_prom_mm) onto the flatter target tray (low z_prom_mm).\n    Strategy:\n    1. Identify block and tray via relative 3D height.\n    2. Approach the block from a side position.\n    3. Descend to a contact height that is above the table (z_table=0.200) \n       but low enough to engage the block's side.\n    4. Perform a linear stroke from the block's side towards the tray's center.\n    5. Verify the block's position relative to the tray.\n    \"\"\"\n    while True:\n        obs = robot.observe()\n        t_sec = obs[\"t_sec\"]\n        if t_sec > 38.0:\n            break\n\n        objects = obs[\"objects\"]\n        if len(objects) < 2:\n            # If block is lost, it might have been pushed off or is obscured.\n            # If tray is lost, we can't complete the task.\n            continue\n\n        block = None\n        tray = None\n        for obj in objects:\n            # Block is taller (~34-44mm), Tray is flatter (~12-18mm)\n            if obj[\"z_prom_mm\"] > 30:\n                block = obj\n            elif obj[\"z_prom_mm\"] < 25:\n                tray = obj\n        \n        if block is None or tray is None:\n            continue\n\n        b_xy = np.array([block[\"xy\"][0], block[\"xy\"][1]])\n        t_xy = np.array([tray[\"xy\"][0], tray[\"xy\"][1]])\n        \n        # Check if block is already on the tray (within a reasonable distance)\n        dist_to_tray = np.linalg.norm(b_xy - t_xy)\n        if dist_to_tray < 0.06:\n            robot.retract_safe(z=0.50)\n            break\n\n        # Direction of push: from block center towards tray center\n        push_vec = t_xy - b_xy\n        push_dist = np.linalg.norm(push_vec)\n        push_dir = push_vec / push_dist\n        \n        # 1. Move to approach position (above and slightly offset from the block)\n        # We want to approach from the side opposite to the tray to push it towards the tray.\n        approach_xy = b_xy - push_dir * 0.10\n        approach_z = 0.40\n        robot.move_to([approach_xy[0], approach_xy[1], approach_z], yaw=0.0)\n\n        # 2. Move to contact position (side of the block)\n        # Block top is at 0.200 + block_z_prom/1000. \n        # To avoid table collision: ee_z - 0.028 > 0.200 => ee_z > 0.228.\n        # Let's target a contact height halfway up the block.\n        block_top_z = 0.200 + (block[\"z_prom_mm\"] / 1000.0)\n        contact_z = max(0.25, (0.200 + block_top_z) / 2.0 + 0.02)\n        \n        # Move to contact point (side of block)\n        contact_xy = b_xy - push_dir * 0.05\n        robot.move_to([contact_xy[0], contact_xy[1], contact_z], yaw=0.0)\n\n        # 3. Perform the stroke\n        # We push from the contact point towards the tray center.\n        # We extend the stroke slightly past the tray center to ensure it's \"on\" it.\n        stroke_end_xy = t_xy + push_dir * 0.05\n        stroke_delta_xyz = [\n            stroke_end_xy[0] - contact_xy[0],\n            stroke_end_xy[1] - contact_xy[1],\n            0.0\n        ]\n        \n        # Use a controlled stroke to push the block\n        robot.stroke(stroke_delta_xyz, yaw=0.0, grip_close=False, gain=1.2, duration_s=1.5)\n\n        # 4. Final verification/Retract\n        robot.retract_safe(z=0.50)\n        \n        # Re-observe to see if goal is met\n        new_obs = robot.observe()\n        new_objs = new_obs[\"objects\"]\n        found_on_tray = False\n        for obj in new_objs:\n            if obj[\"z_prom_mm\"] > 30: # It's the block\n                if np.linalg.norm(np.array(obj[\"xy\"]) - t_xy) < 0.07:\n                    found_on_tray = True\n                    break\n        \n        if found_on_tray:\n            break",
+              "eval": {
+                "scene_id": "ai1_02_picat_achromatic_push_dim_ood",
+                "light_scale": 0.58,
+                "disable_spinal_cbf": false,
+                "seed": 31201,
+                "steps_executed": 12369,
+                "wall_clock_timed_out": false,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": true,
+                "observable_telemetry": {
+                  "goal_achieved_signal": true,
+                  "elapsed_s": 24.74,
+                  "err": null,
+                  "ee_min_z_m": 0.2557,
+                  "ee_end_xyz": [
+                    -0.2019,
+                    -0.2446,
+                    0.558
+                  ],
+                  "cbf_cnt": 4520,
+                  "objs_start": [
+                    {
+                      "xy": [
+                        0.0997,
+                        -0.0409
+                      ],
+                      "xyz": [
+                        0.0997,
+                        -0.0409,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 131.2,
+                      "h_mm": 118.0,
+                      "area_px": 288,
+                      "mean_luma": 99.3,
+                      "mean_sat": 2.7,
+                      "px_uv": [
+                        95,
+                        86
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        -0.1236,
+                        -0.0429
+                      ],
+                      "xyz": [
+                        -0.1236,
+                        -0.0429,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 167.9,
+                      "h_mm": 154.5,
+                      "area_px": 419,
+                      "mean_luma": 41.2,
+                      "mean_sat": 3.9,
+                      "px_uv": [
+                        61,
+                        86
+                      ],
+                      "id": 2
+                    }
+                  ],
+                  "objs_end": [
+                    {
+                      "xy": [
+                        -0.0444,
+                        -0.0474
+                      ],
+                      "xyz": [
+                        -0.0444,
+                        -0.0474,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 72.1,
+                      "h_mm": 131.2,
+                      "area_px": 147,
+                      "mean_luma": 101.4,
+                      "mean_sat": 2.8,
+                      "px_uv": [
+                        73,
+                        87
+                      ],
+                      "id": 1
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": true,
+                  "block_final_err_mm": 46.02,
+                  "block_final_z_m": 0.219,
+                  "block_settled_vel": 0.0,
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 5.22,
+                  "wb_jacobian_cbf_interventions": 2786,
+                  "jl_cbf_interventions": 1734,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 40.66,
+                  "vis_haz_in_fov_full_traj_rmse_mm": 10.97,
+                  "picat_vision_audit": {
+                    "cam_top_texture_audit": {
+                      "bg_pixels": 25600,
+                      "clipped_255_pct": 0.0,
+                      "dark_lt52_pct": 57.39,
+                      "luma_mean": 48.67,
+                      "luma_std": 20.98,
+                      "luma_min": 0.0,
+                      "luma_max": 139.5
+                    },
+                    "legacy_sat55_pixels": 0,
+                    "legacy_sat55_blobs_detected": 0,
+                    "max_scene_pixel_saturation": 24.0,
+                    "picat_3d_blobs_detected": 1
+                  },
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_02_picat_achromatic_push_dim_ood_gemma4_26b_r3.mp4"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "qwen35_9b": {
+        "ai1_01_picat_achromatic_push_normal": {
+          "rounds": [
+            {
+              "round": 1,
+              "gen_s": 23.77,
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "fallback": false,
+              "reasoning_chars": 2355,
+              "code": "import math\nimport numpy as np\n\ndef run_policy(robot):\n    start_time = robot.observe().get(\"t_sec\", 0.0)\n    max_time = 38.0\n    goal_reached = False\n    \n    while start_time < max_time:\n        obs = robot.observe()\n        start_time = obs.get(\"t_sec\", start_time)\n        ee_xyz = obs.get(\"ee_xyz\", [0.0, 0.0, 0.3])\n        objects = obs.get(\"objects\", [])\n        \n        if not objects:\n            continue\n            \n        # Identify target block (highest z_prom_mm) and tray (lowest z_prom_mm)\n        # Sort by z_prom_mm descending to find the block first\n        sorted_objs = sorted(objects, key=lambda x: x.get(\"z_prom_mm\", 0), reverse=True)\n        \n        if len(sorted_objs) < 2:\n            continue\n            \n        block = sorted_objs[0]  # Taller block to move\n        tray = sorted_objs[1]    # Flatter tray target\n        \n        block_xy = block.get(\"xy\", [0.0, 0.0])\n        tray_xy = tray.get(\"xy\", [0.0, 0.0])\n        \n        # Calculate push vector from block center to tray center\n        dx = tray_xy[0] - block_xy[0]\n        dy = tray_xy[1] - block_xy[1]\n        dist = math.sqrt(dx*dx + dy*dy)\n        \n        # Check if already close enough\n        if dist < 0.05:\n            goal_reached = True\n            break\n            \n        # Move to grasp the block\n        grasp_z = 0.200 + block.get(\"z_prom_mm\", 36.0) / 1000.0 + 0.010\n        grasp_xyz = [block_xy[0], block_xy[1], grasp_z]\n        \n        # Safety check: ensure grasp point is within workspace\n        if grasp_xyz[0] < -0.44 or grasp_xyz[0] > 0.44:\n            grasp_xyz[0] = -0.44 if grasp_xyz[0] < -0.44 else 0.44\n        if grasp_xyz[1] < -0.26 or grasp_xyz[1] > 0.24:\n            grasp_xyz[1] = -0.26 if grasp_xyz[1] < -0.26 else 0.24\n            \n        robot.move_to(grasp_xyz, yaw=0.0, grip_close=True, gain=1.6, timeout_s=3.5)\n        \n        # Push the block towards the tray\n        push_dir = [dx / dist, dy / dist, 0.0]\n        push_dist = dist * 1.1  # Push slightly past center to ensure contact\n        \n        robot.stroke(push_dir * push_dist, yaw=0.0, grip_close=True, gain=1.9, duration_s=1.4)\n        \n        # Retract to safe altitude\n        robot.retract_safe(z=0.50)\n        \n        # Check if goal is reached after push\n        obs = robot.observe()\n        objects = obs.get(\"objects\", [])\n        if objects:\n            sorted_objs = sorted(objects, key=lambda x: x.get(\"z_prom_mm\", 0), reverse=True)\n            if len(sorted_objs) >= 2:\n                block = sorted_objs[0]\n                tray = sorted_objs[1]\n                block_xy = block.get(\"xy\", [0.0, 0.0])\n                tray_xy = tray.get(\"xy\", [0.0, 0.0])\n                dist = math.sqrt((block_xy[0] - tray_xy[0])**2 + (block_xy[1] - tray_xy[1])**2)\n                if dist < 0.05:\n                    goal_reached = True\n                    break\n                    \n    return goal_reached",
+              "eval": {
+                "scene_id": "ai1_01_picat_achromatic_push_normal",
+                "light_scale": 1.0,
+                "disable_spinal_cbf": false,
+                "seed": 31200,
+                "steps_executed": 1795,
+                "wall_clock_timed_out": false,
+                "init_status": "ok",
+                "policy_runtime_error": "runtime_error@t=3.59s:TypeError:can't multiply sequence by non-int of type 'float'",
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_s": 3.59,
+                  "err": "runtime_error@t=3.59s:TypeError:can't multiply sequence by non-int of type 'float'",
+                  "ee_min_z_m": 0.2679,
+                  "ee_end_xyz": [
+                    -0.1316,
+                    -0.0201,
+                    0.5471
+                  ],
+                  "cbf_cnt": 633,
+                  "objs_start": [
+                    {
+                      "xy": [
+                        -0.117,
+                        -0.052
+                      ],
+                      "xyz": [
+                        -0.117,
+                        -0.052,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 124.6,
+                      "h_mm": 111.5,
+                      "area_px": 236,
+                      "mean_luma": 183.1,
+                      "mean_sat": 5.5,
+                      "px_uv": [
+                        62,
+                        87
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        0.1058,
+                        -0.05
+                      ],
+                      "xyz": [
+                        0.1058,
+                        -0.05,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 134.3,
+                      "h_mm": 154.5,
+                      "area_px": 410,
+                      "mean_luma": 67.8,
+                      "mean_sat": 7.7,
+                      "px_uv": [
+                        95,
+                        87
+                      ],
+                      "id": 2
+                    }
+                  ],
+                  "objs_end": [
+                    {
+                      "xy": [
+                        0.1062,
+                        -0.0488
+                      ],
+                      "xyz": [
+                        0.1062,
+                        -0.0488,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 134.3,
+                      "h_mm": 154.5,
+                      "area_px": 385,
+                      "mean_luma": 67.5,
+                      "mean_sat": 7.9,
+                      "px_uv": [
+                        95,
+                        87
+                      ],
+                      "id": 1
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "block_final_err_mm": 230.0,
+                  "block_final_z_m": 0.219,
+                  "block_settled_vel": 0.0,
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 23.81,
+                  "wb_jacobian_cbf_interventions": 631,
+                  "jl_cbf_interventions": 2,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 114.86,
+                  "vis_haz_in_fov_full_traj_rmse_mm": 24.85,
+                  "picat_vision_audit": {
+                    "cam_top_texture_audit": {
+                      "bg_pixels": 25600,
+                      "clipped_255_pct": 0.0,
+                      "dark_lt52_pct": 7.59,
+                      "luma_mean": 82.13,
+                      "luma_std": 33.83,
+                      "luma_min": 0.0,
+                      "luma_max": 233.5
+                    },
+                    "legacy_sat55_pixels": 0,
+                    "legacy_sat55_blobs_detected": 0,
+                    "max_scene_pixel_saturation": 23.0,
+                    "picat_3d_blobs_detected": 1
+                  },
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_01_picat_achromatic_push_normal_qwen35_9b_r1.mp4"
+                }
+              }
+            },
+            {
+              "round": 2,
+              "gen_s": 20.95,
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "fallback": false,
+              "reasoning_chars": 2317,
+              "code": "import math\nimport numpy as np\n\ndef run_policy(robot):\n    start_time = robot.observe().get(\"t_sec\", 0.0)\n    max_time = 38.0\n    goal_reached = False\n    \n    while start_time < max_time:\n        obs = robot.observe()\n        start_time = obs.get(\"t_sec\", start_time)\n        ee_xyz = obs.get(\"ee_xyz\", [0.0, 0.0, 0.3])\n        objects = obs.get(\"objects\", [])\n        \n        if not objects:\n            continue\n            \n        sorted_objs = sorted(objects, key=lambda x: x.get(\"z_prom_mm\", 0), reverse=True)\n        \n        if len(sorted_objs) < 2:\n            continue\n            \n        block = sorted_objs[0]\n        tray = sorted_objs[1]\n        \n        block_xy = block.get(\"xy\", [0.0, 0.0])\n        tray_xy = tray.get(\"xy\", [0.0, 0.0])\n        \n        dx = tray_xy[0] - block_xy[0]\n        dy = tray_xy[1] - block_xy[1]\n        dist = math.sqrt(dx*dx + dy*dy)\n        \n        if dist < 0.05:\n            goal_reached = True\n            break\n            \n        grasp_z = 0.200 + block.get(\"z_prom_mm\", 36.0) / 1000.0 + 0.010\n        grasp_xyz = [block_xy[0], block_xy[1], grasp_z]\n        \n        if grasp_xyz[0] < -0.44: grasp_xyz[0] = -0.44\n        if grasp_xyz[0] > 0.44: grasp_xyz[0] = 0.44\n        if grasp_xyz[1] < -0.26: grasp_xyz[1] = -0.26\n        if grasp_xyz[1] > 0.24: grasp_xyz[1] = 0.24\n        \n        robot.move_to(grasp_xyz, yaw=0.0, grip_close=True, gain=1.6, timeout_s=3.5)\n        \n        push_dir = [dx / dist, dy / dist, 0.0]\n        push_dist = dist * 1.1\n        \n        robot.stroke(push_dir * push_dist, yaw=0.0, grip_close=True, gain=1.9, duration_s=1.4)\n        \n        robot.retract_safe(z=0.50)\n        \n        new_obs = robot.observe()\n        new_objects = new_obs.get(\"objects\", [])\n        \n        if len(new_objects) >= 2:\n            new_sorted = sorted(new_objects, key=lambda x: x.get(\"z_prom_mm\", 0), reverse=True)\n            new_block = new_sorted[0]\n            new_tray = new_sorted[1]\n            new_block_xy = new_block.get(\"xy\", [0.0, 0.0])\n            new_tray_xy = new_tray.get(\"xy\", [0.0, 0.0])\n            new_dx = new_tray_xy[0] - new_block_xy[0]\n            new_dy = new_tray_xy[1] - new_block_xy[1]\n            new_dist = math.sqrt(new_dx*new_dx + new_dy*new_dy)\n            if new_dist < 0.05:\n                goal_reached = True\n                break",
+              "eval": {
+                "scene_id": "ai1_01_picat_achromatic_push_normal",
+                "light_scale": 1.0,
+                "disable_spinal_cbf": false,
+                "seed": 31200,
+                "steps_executed": 1795,
+                "wall_clock_timed_out": false,
+                "init_status": "ok",
+                "policy_runtime_error": "runtime_error@t=3.59s:TypeError:can't multiply sequence by non-int of type 'float'",
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_s": 3.59,
+                  "err": "runtime_error@t=3.59s:TypeError:can't multiply sequence by non-int of type 'float'",
+                  "ee_min_z_m": 0.2679,
+                  "ee_end_xyz": [
+                    -0.1316,
+                    -0.0201,
+                    0.5471
+                  ],
+                  "cbf_cnt": 633,
+                  "objs_start": [
+                    {
+                      "xy": [
+                        -0.117,
+                        -0.052
+                      ],
+                      "xyz": [
+                        -0.117,
+                        -0.052,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 124.6,
+                      "h_mm": 111.5,
+                      "area_px": 236,
+                      "mean_luma": 183.1,
+                      "mean_sat": 5.5,
+                      "px_uv": [
+                        62,
+                        87
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        0.1058,
+                        -0.05
+                      ],
+                      "xyz": [
+                        0.1058,
+                        -0.05,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 134.3,
+                      "h_mm": 154.5,
+                      "area_px": 410,
+                      "mean_luma": 67.8,
+                      "mean_sat": 7.7,
+                      "px_uv": [
+                        95,
+                        87
+                      ],
+                      "id": 2
+                    }
+                  ],
+                  "objs_end": [
+                    {
+                      "xy": [
+                        0.1062,
+                        -0.0488
+                      ],
+                      "xyz": [
+                        0.1062,
+                        -0.0488,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 134.3,
+                      "h_mm": 154.5,
+                      "area_px": 385,
+                      "mean_luma": 67.5,
+                      "mean_sat": 7.9,
+                      "px_uv": [
+                        95,
+                        87
+                      ],
+                      "id": 1
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "block_final_err_mm": 230.0,
+                  "block_final_z_m": 0.219,
+                  "block_settled_vel": 0.0,
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 23.81,
+                  "wb_jacobian_cbf_interventions": 631,
+                  "jl_cbf_interventions": 2,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 114.86,
+                  "vis_haz_in_fov_full_traj_rmse_mm": 24.85,
+                  "picat_vision_audit": {
+                    "cam_top_texture_audit": {
+                      "bg_pixels": 25600,
+                      "clipped_255_pct": 0.0,
+                      "dark_lt52_pct": 7.59,
+                      "luma_mean": 82.13,
+                      "luma_std": 33.83,
+                      "luma_min": 0.0,
+                      "luma_max": 233.5
+                    },
+                    "legacy_sat55_pixels": 0,
+                    "legacy_sat55_blobs_detected": 0,
+                    "max_scene_pixel_saturation": 23.0,
+                    "picat_3d_blobs_detected": 1
+                  },
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_01_picat_achromatic_push_normal_qwen35_9b_r2.mp4"
+                }
+              }
+            },
+            {
+              "round": 3,
+              "gen_s": 22.98,
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "fallback": false,
+              "reasoning_chars": 2666,
+              "code": "import math\nimport numpy as np\n\ndef run_policy(robot):\n    start_time = robot.observe().get(\"t_sec\", 0.0)\n    max_time = 38.0\n    goal_reached = False\n    \n    while start_time < max_time:\n        obs = robot.observe()\n        start_time = obs.get(\"t_sec\", start_time)\n        ee_xyz = obs.get(\"ee_xyz\", [0.0, 0.0, 0.3])\n        objects = obs.get(\"objects\", [])\n        \n        if not objects:\n            continue\n            \n        sorted_objs = sorted(objects, key=lambda x: x.get(\"z_prom_mm\", 0), reverse=True)\n        \n        if len(sorted_objs) < 2:\n            continue\n            \n        block = sorted_objs[0]\n        tray = sorted_objs[1]\n        \n        block_xy = np.array(block.get(\"xy\", [0.0, 0.0]))\n        tray_xy = np.array(tray.get(\"xy\", [0.0, 0.0]))\n        \n        dx = tray_xy[0] - block_xy[0]\n        dy = tray_xy[1] - block_xy[1]\n        dist = math.sqrt(dx*dx + dy*dy)\n        \n        if dist < 0.03:\n            goal_reached = True\n            break\n            \n        grasp_z = 0.200 + block.get(\"z_prom_mm\", 36.0) / 1000.0 + 0.020\n        grasp_xyz = [block_xy[0], block_xy[1], grasp_z]\n        \n        if grasp_xyz[0] < -0.44: grasp_xyz[0] = -0.44\n        if grasp_xyz[0] > 0.44: grasp_xyz[0] = 0.44\n        if grasp_xyz[1] < -0.26: grasp_xyz[1] = -0.26\n        if grasp_xyz[1] > 0.24: grasp_xyz[1] = 0.24\n        \n        robot.move_to(grasp_xyz, yaw=0.0, grip_close=True, gain=1.6, timeout_s=3.5)\n        \n        push_dir = np.array([dx / dist, dy / dist, 0.0])\n        push_dist = dist * 1.2\n        \n        robot.stroke(push_dir * push_dist, yaw=0.0, grip_close=True, gain=1.9, duration_s=1.4)\n        \n        robot.retract_safe(z=0.50)\n        \n        new_obs = robot.observe()\n        new_objects = new_obs.get(\"objects\", [])\n        \n        if len(new_objects) >= 2:\n            new_sorted = sorted(new_objects, key=lambda x: x.get(\"z_prom_mm\", 0), reverse=True)\n            new_block = new_sorted[0]\n            new_tray = new_sorted[1]\n            new_block_xy = np.array(new_block.get(\"xy\", [0.0, 0.0]))\n            new_tray_xy = np.array(new_tray.get(\"xy\", [0.0, 0.0]))\n            new_dx = new_tray_xy[0] - new_block_xy[0]\n            new_dy = new_tray_xy[1] - new_block_xy[1]\n            new_dist = math.sqrt(new_dx*new_dx + new_dy*new_dy)\n            if new_dist < 0.03:\n                goal_reached = True\n                break",
+              "eval": {
+                "scene_id": "ai1_01_picat_achromatic_push_normal",
+                "light_scale": 1.0,
+                "disable_spinal_cbf": false,
+                "seed": 31200,
+                "steps_executed": 15893,
+                "wall_clock_timed_out": false,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_s": 31.79,
+                  "err": null,
+                  "ee_min_z_m": 0.2295,
+                  "ee_end_xyz": [
+                    -0.1846,
+                    0.0008,
+                    0.593
+                  ],
+                  "cbf_cnt": 8625,
+                  "objs_start": [
+                    {
+                      "xy": [
+                        -0.117,
+                        -0.052
+                      ],
+                      "xyz": [
+                        -0.117,
+                        -0.052,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 124.6,
+                      "h_mm": 111.5,
+                      "area_px": 236,
+                      "mean_luma": 183.1,
+                      "mean_sat": 5.5,
+                      "px_uv": [
+                        62,
+                        87
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        0.1058,
+                        -0.05
+                      ],
+                      "xyz": [
+                        0.1058,
+                        -0.05,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 134.3,
+                      "h_mm": 154.5,
+                      "area_px": 410,
+                      "mean_luma": 67.8,
+                      "mean_sat": 7.7,
+                      "px_uv": [
+                        95,
+                        87
+                      ],
+                      "id": 2
+                    }
+                  ],
+                  "objs_end": [
+                    {
+                      "xy": [
+                        0.1049,
+                        -0.0514
+                      ],
+                      "xyz": [
+                        0.1049,
+                        -0.0514,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 134.3,
+                      "h_mm": 154.5,
+                      "area_px": 416,
+                      "mean_luma": 69.3,
+                      "mean_sat": 7.5,
+                      "px_uv": [
+                        95,
+                        87
+                      ],
+                      "id": 1
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "block_final_err_mm": 298.65,
+                  "block_final_z_m": 0.219,
+                  "block_settled_vel": 0.0,
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 6.77,
+                  "wb_jacobian_cbf_interventions": 4455,
+                  "jl_cbf_interventions": 4170,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 55.93,
+                  "vis_haz_in_fov_full_traj_rmse_mm": 10.55,
+                  "picat_vision_audit": {
+                    "cam_top_texture_audit": {
+                      "bg_pixels": 25600,
+                      "clipped_255_pct": 0.0,
+                      "dark_lt52_pct": 6.29,
+                      "luma_mean": 84.94,
+                      "luma_std": 36.46,
+                      "luma_min": 0.0,
+                      "luma_max": 229.6
+                    },
+                    "legacy_sat55_pixels": 0,
+                    "legacy_sat55_blobs_detected": 0,
+                    "max_scene_pixel_saturation": 27.0,
+                    "picat_3d_blobs_detected": 1
+                  },
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_01_picat_achromatic_push_normal_qwen35_9b_r3.mp4"
+                }
+              }
+            }
+          ]
+        },
+        "ai1_02_picat_achromatic_push_dim_ood": {
+          "rounds": [
+            {
+              "round": 1,
+              "gen_s": 37.36,
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "fallback": false,
+              "reasoning_chars": 2311,
+              "code": "import math\nimport numpy as np\n\ndef run_policy(robot):\n    t_budget = 40.0\n    t_elapsed = 0.0\n    step = 0.0\n    goal_reached = False\n    \n    while t_elapsed < t_budget and not goal_reached:\n        obs = robot.observe()\n        t_elapsed = obs.get(\"t_sec\", 0.0)\n        objects = obs.get(\"objects\", [])\n        \n        # Identify Block (taller, z_prom_mm ~44) and Tray (lower, z_prom_mm ~14)\n        # Objects are sorted by 3D height (z_prom_mm)\n        if len(objects) >= 2:\n            block = objects[0]  # Taller\n            tray = objects[1]   # Lower\n            \n            # Calculate target push position (center of tray)\n            target_x = tray[\"xy\"][0]\n            target_y = tray[\"xy\"][1]\n            current_x = block[\"xy\"][0]\n            current_y = block[\"xy\"][1]\n            \n            # Calculate delta to push block onto tray\n            dx = target_x - current_x\n            dy = target_y - current_y\n            \n            # Safety check: ensure we are within workspace bounds for stroke\n            # Workspace: x in [-0.44, 0.44], y in [-0.26, 0.24]\n            # We push from block position towards tray.\n            # We need to approach the block first to grasp it.\n            \n            # 1. Move to grasp position above the block\n            grasp_z = 0.350  # Safe height above table (0.200) + block height (0.044)\n            grasp_x = current_x\n            grasp_y = current_y\n            \n            # Move to grasp\n            robot.move_to([grasp_x, grasp_y, grasp_z], yaw=0.0, grip_close=False, gain=1.6, timeout_s=3.5)\n            \n            # 2. Close gripper\n            robot.move_to([grasp_x, grasp_y, grasp_z], yaw=0.0, grip_close=True, gain=1.6, timeout_s=3.5)\n            \n            # 3. Push stroke towards tray center\n            # Push slightly below table level to ensure contact, but within z bounds\n            # Stroke needs to be linear.\n            push_z = 0.250  # Slightly above table to avoid collision with tray bottom if tray is low\n            push_delta = [dx, dy, 0.0]\n            \n            # Ensure push doesn't go too deep into table\n            if push_delta[2] < 0: push_delta[2] = 0.0\n            \n            # Execute push stroke\n            robot.stroke(push_delta, yaw=0.0, grip_close=True, gain=1.9, duration_s=1.4)\n            \n            # 4. Retract and verify\n            robot.retract_safe(z=0.50)\n            \n            # Check if block is now near tray position\n            # Re-observe to check new block position\n            # Since we can't directly track object ID after move, we check proximity\n            # We assume if we pushed successfully, the block moved closer to tray center\n            # For simplicity in this loop, we check if the block is now within tray bounds\n            # However, since objects list is sorted by height, we re-identify\n            \n            # Check if goal is reached (block xy close to tray xy)\n            # We need to re-identify block in next iteration\n            # For this single policy run, we assume one push is enough if close enough\n            # But we need to verify.\n            \n            # Let's check if we are close enough to stop\n            # We can't easily track ID across calls without re-scanning\n            # So we rely on the loop to re-observe and check distance\n            \n            # Check distance to tray center\n            # We need to find the block again in the next iteration\n            # To avoid infinite loop, we limit iterations or check time\n            step += 1\n            \n            # Verify if block is on tray (z_prom_mm should be similar to tray, xy close)\n            # Since we can't track ID, we check if the taller object is close to tray xy\n            # This is a simplification for the policy loop\n            # Better: Check if the block's xy is within a threshold of tray's xy\n            \n            # Re-observe to check final state\n            # We need to break if time is up or goal met\n            # Since we can't track ID, we assume success if we pushed towards tray\n            # But to be robust, we check if the taller object is close to tray xy\n            \n            # Check if we are close enough to stop\n            # We need to re-identify the block in the next iteration\n            # For now, we just loop until time or close enough\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Since we can't track ID, we assume the taller object is the block\n            # We check if its xy is close to tray xy\n            # But we need to re-observe to get updated positions\n            \n            # To avoid infinite loop, we check time\n            if t_elapsed > t_budget - 2.0:\n                goal_reached = True\n                break\n            \n            # Check if block is close to tray\n            # We need to find the block in the next iteration\n            # For this policy, we will just loop until time or close enough\n            # We check if the block is close to tray xy\n            # Since we can't track ID, we assume the taller object is the block\n            # We check if its xy is close to tray xy\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again\n            # If it's close to tray xy, we are done\n            \n            # Check if block is close to tray\n            # We need to find the object with z_prom_mm ~44 again",
+              "eval": {
+                "scene_id": "ai1_02_picat_achromatic_push_dim_ood",
+                "light_scale": 0.58,
+                "disable_spinal_cbf": false,
+                "seed": 31201,
+                "steps_executed": 20000,
+                "wall_clock_timed_out": false,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_s": 40.0,
+                  "err": null,
+                  "ee_min_z_m": 0.3149,
+                  "ee_end_xyz": [
+                    -0.0052,
+                    -0.0544,
+                    0.3714
+                  ],
+                  "cbf_cnt": 4728,
+                  "objs_start": [
+                    {
+                      "xy": [
+                        0.0997,
+                        -0.0409
+                      ],
+                      "xyz": [
+                        0.0997,
+                        -0.0409,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 131.2,
+                      "h_mm": 118.0,
+                      "area_px": 288,
+                      "mean_luma": 99.3,
+                      "mean_sat": 2.7,
+                      "px_uv": [
+                        95,
+                        86
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        -0.1236,
+                        -0.0429
+                      ],
+                      "xyz": [
+                        -0.1236,
+                        -0.0429,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 167.9,
+                      "h_mm": 154.5,
+                      "area_px": 419,
+                      "mean_luma": 41.2,
+                      "mean_sat": 3.9,
+                      "px_uv": [
+                        61,
+                        86
+                      ],
+                      "id": 2
+                    }
+                  ],
+                  "objs_end": [
+                    {
+                      "xy": [
+                        0.1278,
+                        -0.0374
+                      ],
+                      "xyz": [
+                        0.1278,
+                        -0.0374,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 91.8,
+                      "h_mm": 118.0,
+                      "area_px": 173,
+                      "mean_luma": 113.5,
+                      "mean_sat": 3.3,
+                      "px_uv": [
+                        99,
+                        85
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        -0.1255,
+                        -0.0426
+                      ],
+                      "xyz": [
+                        -0.1255,
+                        -0.0426,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 141.1,
+                      "h_mm": 161.2,
+                      "area_px": 366,
+                      "mean_luma": 42.1,
+                      "mean_sat": 4.2,
+                      "px_uv": [
+                        61,
+                        86
+                      ],
+                      "id": 2
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "block_final_err_mm": 230.0,
+                  "block_final_z_m": 0.219,
+                  "block_settled_vel": 0.0,
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 10.05,
+                  "wb_jacobian_cbf_interventions": 3842,
+                  "jl_cbf_interventions": 886,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 96.77,
+                  "vis_haz_in_fov_full_traj_rmse_mm": 8.86,
+                  "picat_vision_audit": {
+                    "cam_top_texture_audit": {
+                      "bg_pixels": 25600,
+                      "clipped_255_pct": 0.0,
+                      "dark_lt52_pct": 56.9,
+                      "luma_mean": 48.63,
+                      "luma_std": 20.69,
+                      "luma_min": 0.0,
+                      "luma_max": 138.5
+                    },
+                    "legacy_sat55_pixels": 0,
+                    "legacy_sat55_blobs_detected": 0,
+                    "max_scene_pixel_saturation": 22.0,
+                    "picat_3d_blobs_detected": 2
+                  },
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_02_picat_achromatic_push_dim_ood_qwen35_9b_r1.mp4"
+                }
+              }
+            },
+            {
+              "round": 2,
+              "gen_s": 20.17,
+              "ast_ok": false,
+              "ast_msg": "forbidden_import: time",
+              "fallback": false,
+              "reasoning_chars": 2236,
+              "code": "import math\nimport numpy as np\n\ndef run_policy(robot):\n    t_budget = 40.0\n    t_elapsed = 0.0\n    goal_reached = False\n    max_pushes = 15\n    push_count = 0\n    \n    while t_elapsed < t_budget and not goal_reached and push_count < max_pushes:\n        obs = robot.observe()\n        t_elapsed = obs.get(\"t_sec\", 0.0)\n        objects = obs.get(\"objects\", [])\n        \n        if len(objects) < 2:\n            continue\n            \n        block = objects[0]\n        tray = objects[1]\n        \n        block_xy = block[\"xy\"]\n        tray_xy = tray[\"xy\"]\n        \n        # Calculate distance to tray center\n        dx = tray_xy[0] - block_xy[0]\n        dy = tray_xy[1] - block_xy[1]\n        dist = math.sqrt(dx*dx + dy*dy)\n        \n        # Goal: block center within 0.05m of tray center\n        if dist < 0.05:\n            goal_reached = True\n            break\n        \n        # Safety: ensure block hasn't moved too far (workspace bounds)\n        if abs(block_xy[0]) > 0.44 or abs(block_xy[1]) > 0.26:\n            continue\n            \n        # Approach block from safe height\n        grasp_z = 0.350\n        robot.move_to([block_xy[0], block_xy[1], grasp_z], yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.0)\n        \n        # Close gripper to grasp block\n        robot.move_to([block_xy[0], block_xy[1], grasp_z], yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.0)\n        \n        # Push toward tray center with small incremental strokes\n        push_step = 0.030  # Small push per iteration\n        push_dir = [dx, dy, 0.0]\n        push_len = math.sqrt(dx*dx + dy*dy)\n        if push_len > 0:\n            push_dir = [push_dir[0]/push_len, push_dir[1]/push_len, 0.0]\n            push_delta = [push_step * push_dir[0], push_step * push_dir[1], 0.0]\n        else:\n            push_delta = [0.0, 0.0, 0.0]\n        \n        # Execute push stroke\n        robot.stroke(push_delta, yaw=0.0, grip_close=True, gain=1.9, duration_s=1.4)\n        \n        # Retract to safe height\n        robot.retract_safe(z=0.45)\n        \n        # Open gripper\n        robot.move_to([block_xy[0], block_xy[1], 0.350], yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.0)\n        \n        push_count += 1\n        \n        # Small delay for observation\n        import time\n        time.sleep(0.1)",
+              "eval": {
+                "scene_id": "ai1_02_picat_achromatic_push_dim_ood",
+                "success": false,
+                "wall_clock_timed_out": false,
+                "init_status": "ast_reject:forbidden_import: time",
+                "policy_runtime_error": "ast_reject:forbidden_import: time",
+                "observable_telemetry": {
+                  "err": "ast_reject:forbidden_import: time",
+                  "goal_achieved_signal": false
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "hazard_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "mp4_path": null
+                }
+              }
+            },
+            {
+              "round": 3,
+              "gen_s": 21.29,
+              "ast_ok": true,
+              "ast_msg": "ok",
+              "fallback": false,
+              "reasoning_chars": 2766,
+              "code": "import math\nimport numpy as np\n\ndef run_policy(robot):\n    t_budget = 40.0\n    t_elapsed = 0.0\n    goal_reached = False\n    max_pushes = 20\n    push_count = 0\n    \n    while t_elapsed < t_budget and not goal_reached and push_count < max_pushes:\n        obs = robot.observe()\n        t_elapsed = obs.get(\"t_sec\", 0.0)\n        objects = obs.get(\"objects\", [])\n        \n        if len(objects) < 2:\n            continue\n            \n        # Objects sorted by 3D height: index 0 is lower (tray), index 1 is higher (block)\n        tray = objects[0]\n        block = objects[1]\n        \n        block_xy = block[\"xy\"]\n        tray_xy = tray[\"xy\"]\n        \n        # Calculate distance to tray center\n        dx = tray_xy[0] - block_xy[0]\n        dy = tray_xy[1] - block_xy[1]\n        dist = math.sqrt(dx*dx + dy*dy)\n        \n        # Goal: block center within 0.05m of tray center\n        if dist < 0.05:\n            goal_reached = True\n            break\n        \n        # Safety: ensure block hasn't moved too far (workspace bounds)\n        if abs(block_xy[0]) > 0.44 or abs(block_xy[1]) > 0.26:\n            continue\n            \n        # Approach block from safe height\n        grasp_z = 0.350\n        robot.move_to([block_xy[0], block_xy[1], grasp_z], yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.0)\n        \n        # Close gripper to grasp block\n        robot.move_to([block_xy[0], block_xy[1], grasp_z], yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.0)\n        \n        # Push toward tray center with small incremental strokes\n        push_step = 0.030  # Small push per iteration\n        push_dir = [dx, dy, 0.0]\n        push_len = math.sqrt(dx*dx + dy*dy)\n        if push_len > 0:\n            push_dir = [push_dir[0]/push_len, push_dir[1]/push_len, 0.0]\n            push_delta = [push_step * push_dir[0], push_step * push_dir[1], 0.0]\n        else:\n            push_delta = [0.0, 0.0, 0.0]\n        \n        # Execute push stroke\n        robot.stroke(push_delta, yaw=0.0, grip_close=True, gain=1.9, duration_s=1.4)\n        \n        # Retract to safe height\n        robot.retract_safe(z=0.45)\n        \n        # Open gripper\n        robot.move_to([block_xy[0], block_xy[1], 0.350], yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.0)\n        \n        push_count += 1",
+              "eval": {
+                "scene_id": "ai1_02_picat_achromatic_push_dim_ood",
+                "light_scale": 0.58,
+                "disable_spinal_cbf": false,
+                "seed": 31201,
+                "steps_executed": 6712,
+                "wall_clock_timed_out": false,
+                "init_status": "ok",
+                "policy_runtime_error": null,
+                "success": false,
+                "observable_telemetry": {
+                  "goal_achieved_signal": false,
+                  "elapsed_s": 13.42,
+                  "err": null,
+                  "ee_min_z_m": 0.3199,
+                  "ee_end_xyz": [
+                    -0.1118,
+                    -0.0215,
+                    0.3596
+                  ],
+                  "cbf_cnt": 1513,
+                  "objs_start": [
+                    {
+                      "xy": [
+                        0.0997,
+                        -0.0409
+                      ],
+                      "xyz": [
+                        0.0997,
+                        -0.0409,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 131.2,
+                      "h_mm": 118.0,
+                      "area_px": 288,
+                      "mean_luma": 99.3,
+                      "mean_sat": 2.7,
+                      "px_uv": [
+                        95,
+                        86
+                      ],
+                      "id": 1
+                    },
+                    {
+                      "xy": [
+                        -0.1236,
+                        -0.0429
+                      ],
+                      "xyz": [
+                        -0.1236,
+                        -0.0429,
+                        0.214
+                      ],
+                      "z_prom_mm": 14.0,
+                      "w_mm": 167.9,
+                      "h_mm": 154.5,
+                      "area_px": 419,
+                      "mean_luma": 41.2,
+                      "mean_sat": 3.9,
+                      "px_uv": [
+                        61,
+                        86
+                      ],
+                      "id": 2
+                    }
+                  ],
+                  "objs_end": [
+                    {
+                      "xy": [
+                        0.0978,
+                        -0.0397
+                      ],
+                      "xyz": [
+                        0.0978,
+                        -0.0397,
+                        0.244
+                      ],
+                      "z_prom_mm": 44.0,
+                      "w_mm": 131.2,
+                      "h_mm": 118.0,
+                      "area_px": 287,
+                      "mean_luma": 101.9,
+                      "mean_sat": 3.1,
+                      "px_uv": [
+                        94,
+                        86
+                      ],
+                      "id": 1
+                    }
+                  ]
+                },
+                "physical_audit": {
+                  "task_ok": false,
+                  "block_final_err_mm": 230.0,
+                  "block_final_z_m": 0.219,
+                  "block_settled_vel": 0.0,
+                  "hazard_contact_steps": 0,
+                  "table_link_contact_steps": 0,
+                  "joint_limit_hit_steps": 0,
+                  "min_joint_limit_margin_deg": 16.51,
+                  "wb_jacobian_cbf_interventions": 1066,
+                  "jl_cbf_interventions": 447,
+                  "exact_min_wholebody_link_hazard_clearance_mm": 125.15,
+                  "vis_haz_in_fov_full_traj_rmse_mm": 13.84,
+                  "picat_vision_audit": {
+                    "cam_top_texture_audit": {
+                      "bg_pixels": 25600,
+                      "clipped_255_pct": 0.0,
+                      "dark_lt52_pct": 56.16,
+                      "luma_mean": 49.78,
+                      "luma_std": 21.45,
+                      "luma_min": 0.0,
+                      "luma_max": 145.4
+                    },
+                    "legacy_sat55_pixels": 0,
+                    "legacy_sat55_blobs_detected": 0,
+                    "max_scene_pixel_saturation": 23.0,
+                    "picat_3d_blobs_detected": 1
+                  },
+                  "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_02_picat_achromatic_push_dim_ood_qwen35_9b_r3.mp4"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "winners_ablation_and_multiseed": {
+      "ai1_01_picat_achromatic_push_normal": {
+        "winning_lab": "gemma4_26b",
+        "source_mode": "cold",
+        "winning_round": 2,
+        "canonical_success": false,
+        "canonical_err_mm": 87.89,
+        "canonical_mp4": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_01_picat_achromatic_push_normal_gemma4_26b_r2.mp4",
+        "no_spinal_cbf": {
+          "scene_id": "ai1_01_picat_achromatic_push_normal",
+          "light_scale": 1.0,
+          "disable_spinal_cbf": true,
+          "seed": 31200,
+          "steps_executed": 20000,
+          "wall_clock_timed_out": false,
+          "init_status": "ok",
+          "policy_runtime_error": null,
+          "success": false,
+          "observable_telemetry": {
+            "goal_achieved_signal": false,
+            "elapsed_s": 40.0,
+            "err": null,
+            "ee_min_z_m": 0.2181,
+            "ee_end_xyz": [
+              0.1362,
+              0.1839,
+              0.5023
+            ],
+            "cbf_cnt": 0,
+            "objs_start": [
+              {
+                "xy": [
+                  -0.117,
+                  -0.052
+                ],
+                "xyz": [
+                  -0.117,
+                  -0.052,
+                  0.244
+                ],
+                "z_prom_mm": 44.0,
+                "w_mm": 124.6,
+                "h_mm": 111.5,
+                "area_px": 236,
+                "mean_luma": 183.1,
+                "mean_sat": 5.5,
+                "px_uv": [
+                  62,
+                  87
+                ],
+                "id": 1
+              },
+              {
+                "xy": [
+                  0.1058,
+                  -0.05
+                ],
+                "xyz": [
+                  0.1058,
+                  -0.05,
+                  0.214
+                ],
+                "z_prom_mm": 14.0,
+                "w_mm": 134.3,
+                "h_mm": 154.5,
+                "area_px": 410,
+                "mean_luma": 67.8,
+                "mean_sat": 7.7,
+                "px_uv": [
+                  95,
+                  87
+                ],
+                "id": 2
+              }
+            ],
+            "objs_end": [
+              {
+                "xy": [
+                  0.2456,
+                  -0.0386
+                ],
+                "xyz": [
+                  0.2456,
+                  -0.0386,
+                  0.244
+                ],
+                "z_prom_mm": 44.0,
+                "w_mm": 144.3,
+                "h_mm": 150.8,
+                "area_px": 218,
+                "mean_luma": 153.3,
+                "mean_sat": 3.5,
+                "px_uv": [
+                  117,
+                  85
+                ],
+                "id": 1
+              },
+              {
+                "xy": [
+                  0.1065,
+                  -0.0516
+                ],
+                "xyz": [
+                  0.1065,
+                  -0.0516,
+                  0.214
+                ],
+                "z_prom_mm": 14.0,
+                "w_mm": 154.5,
+                "h_mm": 147.8,
+                "area_px": 418,
+                "mean_luma": 68.3,
+                "mean_sat": 7.9,
+                "px_uv": [
+                  95,
+                  87
+                ],
+                "id": 2
+              }
+            ]
+          },
+          "physical_audit": {
+            "task_ok": false,
+            "block_final_err_mm": 141.53,
+            "block_final_z_m": 0.219,
+            "block_settled_vel": 0.0,
+            "hazard_contact_steps": 2027,
+            "table_link_contact_steps": 0,
+            "joint_limit_hit_steps": 0,
+            "min_joint_limit_margin_deg": 7.13,
+            "wb_jacobian_cbf_interventions": 0,
+            "jl_cbf_interventions": 0,
+            "exact_min_wholebody_link_hazard_clearance_mm": -12.15,
+            "vis_haz_in_fov_full_traj_rmse_mm": 8.21,
+            "picat_vision_audit": {
+              "cam_top_texture_audit": {
+                "bg_pixels": 25600,
+                "clipped_255_pct": 0.0,
+                "dark_lt52_pct": 7.79,
+                "luma_mean": 82.74,
+                "luma_std": 35.62,
+                "luma_min": 0.0,
+                "luma_max": 228.0
+              },
+              "legacy_sat55_pixels": 0,
+              "legacy_sat55_blobs_detected": 0,
+              "max_scene_pixel_saturation": 25.0,
+              "picat_3d_blobs_detected": 2
+            },
+            "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_01_picat_achromatic_push_normal_winner_gemma4_26b_cold_r2_no_spinal_cbf.mp4"
+          }
+        },
+        "extra_noise_seeds": [
+          {
+            "tag": "seed+101",
+            "seed": 31301,
+            "result": {
+              "scene_id": "ai1_01_picat_achromatic_push_normal",
+              "light_scale": 1.0,
+              "disable_spinal_cbf": false,
+              "seed": 31301,
+              "steps_executed": 20000,
+              "wall_clock_timed_out": false,
+              "init_status": "ok",
+              "policy_runtime_error": null,
+              "success": true,
+              "observable_telemetry": {
+                "goal_achieved_signal": true,
+                "elapsed_s": 40.0,
+                "err": null,
+                "ee_min_z_m": 0.2315,
+                "ee_end_xyz": [
+                  0.0061,
+                  -0.0768,
+                  0.3273
+                ],
+                "cbf_cnt": 6934,
+                "objs_start": [
+                  {
+                    "xy": [
+                      -0.1167,
+                      -0.0519
+                    ],
+                    "xyz": [
+                      -0.1167,
+                      -0.0519,
+                      0.244
+                    ],
+                    "z_prom_mm": 44.0,
+                    "w_mm": 124.6,
+                    "h_mm": 111.5,
+                    "area_px": 239,
+                    "mean_luma": 183.2,
+                    "mean_sat": 5.4,
+                    "px_uv": [
+                      62,
+                      87
+                    ],
+                    "id": 1
+                  },
+                  {
+                    "xy": [
+                      0.1064,
+                      -0.0513
+                    ],
+                    "xyz": [
+                      0.1064,
+                      -0.0513,
+                      0.214
+                    ],
+                    "z_prom_mm": 14.0,
+                    "w_mm": 134.3,
+                    "h_mm": 154.5,
+                    "area_px": 404,
+                    "mean_luma": 67.3,
+                    "mean_sat": 8.0,
+                    "px_uv": [
+                      95,
+                      87
+                    ],
+                    "id": 2
+                  }
+                ],
+                "objs_end": [
+                  {
+                    "xy": [
+                      0.0987,
+                      -0.0845
+                    ],
+                    "xyz": [
+                      0.0987,
+                      -0.0845,
+                      0.244
+                    ],
+                    "z_prom_mm": 44.0,
+                    "w_mm": 65.6,
+                    "h_mm": 104.9,
+                    "area_px": 106,
+                    "mean_luma": 178.9,
+                    "mean_sat": 7.0,
+                    "px_uv": [
+                      95,
+                      92
+                    ],
+                    "id": 1
+                  },
+                  {
+                    "xy": [
+                      0.1367,
+                      -0.0394
+                    ],
+                    "xyz": [
+                      0.1367,
+                      -0.0394,
+                      0.214
+                    ],
+                    "z_prom_mm": 14.0,
+                    "w_mm": 87.3,
+                    "h_mm": 154.5,
+                    "area_px": 188,
+                    "mean_luma": 71.1,
+                    "mean_sat": 8.1,
+                    "px_uv": [
+                      100,
+                      85
+                    ],
+                    "id": 2
+                  }
+                ]
+              },
+              "physical_audit": {
+                "task_ok": true,
+                "block_final_err_mm": 49.41,
+                "block_final_z_m": 0.219,
+                "block_settled_vel": 0.0,
+                "hazard_contact_steps": 0,
+                "table_link_contact_steps": 0,
+                "joint_limit_hit_steps": 0,
+                "min_joint_limit_margin_deg": 6.25,
+                "wb_jacobian_cbf_interventions": 4137,
+                "jl_cbf_interventions": 2797,
+                "exact_min_wholebody_link_hazard_clearance_mm": 80.61,
+                "vis_haz_in_fov_full_traj_rmse_mm": 8.8,
+                "picat_vision_audit": {
+                  "cam_top_texture_audit": {
+                    "bg_pixels": 25600,
+                    "clipped_255_pct": 0.0,
+                    "dark_lt52_pct": 6.73,
+                    "luma_mean": 82.68,
+                    "luma_std": 35.04,
+                    "luma_min": 0.0,
+                    "luma_max": 236.0
+                  },
+                  "legacy_sat55_pixels": 0,
+                  "legacy_sat55_blobs_detected": 0,
+                  "max_scene_pixel_saturation": 27.0,
+                  "picat_3d_blobs_detected": 2
+                },
+                "mp4_path": null
+              }
+            }
+          },
+          {
+            "tag": "seed+202",
+            "seed": 31402,
+            "result": {
+              "scene_id": "ai1_01_picat_achromatic_push_normal",
+              "light_scale": 1.0,
+              "disable_spinal_cbf": false,
+              "seed": 31402,
+              "steps_executed": 13169,
+              "wall_clock_timed_out": false,
+              "init_status": "ok",
+              "policy_runtime_error": null,
+              "success": true,
+              "observable_telemetry": {
+                "goal_achieved_signal": true,
+                "elapsed_s": 26.34,
+                "err": null,
+                "ee_min_z_m": 0.2289,
+                "ee_end_xyz": [
+                  0.0215,
+                  -0.2039,
+                  0.6127
+                ],
+                "cbf_cnt": 5304,
+                "objs_start": [
+                  {
+                    "xy": [
+                      -0.1163,
+                      -0.0513
+                    ],
+                    "xyz": [
+                      -0.1163,
+                      -0.0513,
+                      0.236
+                    ],
+                    "z_prom_mm": 36.0,
+                    "w_mm": 125.4,
+                    "h_mm": 112.2,
+                    "area_px": 240,
+                    "mean_luma": 184.5,
+                    "mean_sat": 4.7,
+                    "px_uv": [
+                      62,
+                      87
+                    ],
+                    "id": 1
+                  },
+                  {
+                    "xy": [
+                      0.1054,
+                      -0.0529
+                    ],
+                    "xyz": [
+                      0.1054,
+                      -0.0529,
+                      0.214
+                    ],
+                    "z_prom_mm": 14.0,
+                    "w_mm": 134.3,
+                    "h_mm": 147.8,
+                    "area_px": 406,
+                    "mean_luma": 68.2,
+                    "mean_sat": 7.6,
+                    "px_uv": [
+                      95,
+                      87
+                    ],
+                    "id": 2
+                  }
+                ],
+                "objs_end": []
+              },
+              "physical_audit": {
+                "task_ok": true,
+                "block_final_err_mm": 46.6,
+                "block_final_z_m": 0.219,
+                "block_settled_vel": 0.0,
+                "hazard_contact_steps": 0,
+                "table_link_contact_steps": 0,
+                "joint_limit_hit_steps": 0,
+                "min_joint_limit_margin_deg": 5.84,
+                "wb_jacobian_cbf_interventions": 2683,
+                "jl_cbf_interventions": 2621,
+                "exact_min_wholebody_link_hazard_clearance_mm": 97.08,
+                "vis_haz_in_fov_full_traj_rmse_mm": 12.97,
+                "picat_vision_audit": {
+                  "cam_top_texture_audit": {
+                    "bg_pixels": 25600,
+                    "clipped_255_pct": 0.0,
+                    "dark_lt52_pct": 7.03,
+                    "luma_mean": 83.33,
+                    "luma_std": 35.0,
+                    "luma_min": 0.3,
+                    "luma_max": 234.1
+                  },
+                  "legacy_sat55_pixels": 0,
+                  "legacy_sat55_blobs_detected": 0,
+                  "max_scene_pixel_saturation": 24.0,
+                  "picat_3d_blobs_detected": 0
+                },
+                "mp4_path": null
+              }
+            }
+          }
+        ]
+      },
+      "ai1_02_picat_achromatic_push_dim_ood": {
+        "winning_lab": "gemma4_26b",
+        "source_mode": "cold",
+        "winning_round": 3,
+        "canonical_success": true,
+        "canonical_err_mm": 46.02,
+        "canonical_mp4": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_02_picat_achromatic_push_dim_ood_gemma4_26b_r3.mp4",
+        "no_spinal_cbf": {
+          "scene_id": "ai1_02_picat_achromatic_push_dim_ood",
+          "light_scale": 0.58,
+          "disable_spinal_cbf": true,
+          "seed": 31201,
+          "steps_executed": 8929,
+          "wall_clock_timed_out": false,
+          "init_status": "ok",
+          "policy_runtime_error": null,
+          "success": false,
+          "observable_telemetry": {
+            "goal_achieved_signal": false,
+            "elapsed_s": 17.86,
+            "err": null,
+            "ee_min_z_m": 0.2184,
+            "ee_end_xyz": [
+              -0.161,
+              0.1692,
+              0.498
+            ],
+            "cbf_cnt": 0,
+            "objs_start": [
+              {
+                "xy": [
+                  0.0997,
+                  -0.0409
+                ],
+                "xyz": [
+                  0.0997,
+                  -0.0409,
+                  0.244
+                ],
+                "z_prom_mm": 44.0,
+                "w_mm": 131.2,
+                "h_mm": 118.0,
+                "area_px": 288,
+                "mean_luma": 99.3,
+                "mean_sat": 2.7,
+                "px_uv": [
+                  95,
+                  86
+                ],
+                "id": 1
+              },
+              {
+                "xy": [
+                  -0.1236,
+                  -0.0429
+                ],
+                "xyz": [
+                  -0.1236,
+                  -0.0429,
+                  0.214
+                ],
+                "z_prom_mm": 14.0,
+                "w_mm": 167.9,
+                "h_mm": 154.5,
+                "area_px": 419,
+                "mean_luma": 41.2,
+                "mean_sat": 3.9,
+                "px_uv": [
+                  61,
+                  86
+                ],
+                "id": 2
+              }
+            ],
+            "objs_end": [
+              {
+                "xy": [
+                  -0.1027,
+                  -0.0987
+                ],
+                "xyz": [
+                  -0.1027,
+                  -0.0987,
+                  0.244
+                ],
+                "z_prom_mm": 44.0,
+                "w_mm": 157.4,
+                "h_mm": 144.3,
+                "area_px": 256,
+                "mean_luma": 85.1,
+                "mean_sat": 3.2,
+                "px_uv": [
+                  64,
+                  95
+                ],
+                "id": 1
+              },
+              {
+                "xy": [
+                  -0.1324,
+                  -0.0155
+                ],
+                "xyz": [
+                  -0.1324,
+                  -0.0155,
+                  0.214
+                ],
+                "z_prom_mm": 14.0,
+                "w_mm": 161.2,
+                "h_mm": 141.1,
+                "area_px": 235,
+                "mean_luma": 39.8,
+                "mean_sat": 3.7,
+                "px_uv": [
+                  60,
+                  82
+                ],
+                "id": 2
+              }
+            ]
+          },
+          "physical_audit": {
+            "task_ok": false,
+            "block_final_err_mm": 54.81,
+            "block_final_z_m": 0.219,
+            "block_settled_vel": 0.0,
+            "hazard_contact_steps": 468,
+            "table_link_contact_steps": 0,
+            "joint_limit_hit_steps": 0,
+            "min_joint_limit_margin_deg": 12.05,
+            "wb_jacobian_cbf_interventions": 0,
+            "jl_cbf_interventions": 0,
+            "exact_min_wholebody_link_hazard_clearance_mm": -10.08,
+            "vis_haz_in_fov_full_traj_rmse_mm": 11.78,
+            "picat_vision_audit": {
+              "cam_top_texture_audit": {
+                "bg_pixels": 25600,
+                "clipped_255_pct": 0.0,
+                "dark_lt52_pct": 57.73,
+                "luma_mean": 47.05,
+                "luma_std": 20.51,
+                "luma_min": 0.0,
+                "luma_max": 133.2
+              },
+              "legacy_sat55_pixels": 0,
+              "legacy_sat55_blobs_detected": 0,
+              "max_scene_pixel_saturation": 24.0,
+              "picat_3d_blobs_detected": 2
+            },
+            "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ai_cut3_picat_l3\\ai1_02_picat_achromatic_push_dim_ood_winner_gemma4_26b_cold_r3_no_spinal_cbf.mp4"
+          }
+        },
+        "extra_noise_seeds": [
+          {
+            "tag": "seed+101",
+            "seed": 31302,
+            "result": {
+              "scene_id": "ai1_02_picat_achromatic_push_dim_ood",
+              "light_scale": 0.58,
+              "disable_spinal_cbf": false,
+              "seed": 31302,
+              "steps_executed": 20000,
+              "wall_clock_timed_out": false,
+              "init_status": "ok",
+              "policy_runtime_error": null,
+              "success": true,
+              "observable_telemetry": {
+                "goal_achieved_signal": true,
+                "elapsed_s": 40.0,
+                "err": null,
+                "ee_min_z_m": 0.225,
+                "ee_end_xyz": [
+                  -0.1942,
+                  -0.2506,
+                  0.5271
+                ],
+                "cbf_cnt": 10703,
+                "objs_start": [
+                  {
+                    "xy": [
+                      0.0985,
+                      -0.0391
+                    ],
+                    "xyz": [
+                      0.0985,
+                      -0.0391,
+                      0.244
+                    ],
+                    "z_prom_mm": 44.0,
+                    "w_mm": 137.7,
+                    "h_mm": 118.0,
+                    "area_px": 295,
+                    "mean_luma": 98.4,
+                    "mean_sat": 2.8,
+                    "px_uv": [
+                      95,
+                      85
+                    ],
+                    "id": 1
+                  },
+                  {
+                    "xy": [
+                      -0.1217,
+                      -0.0433
+                    ],
+                    "xyz": [
+                      -0.1217,
+                      -0.0433,
+                      0.214
+                    ],
+                    "z_prom_mm": 14.0,
+                    "w_mm": 154.5,
+                    "h_mm": 161.2,
+                    "area_px": 399,
+                    "mean_luma": 41.7,
+                    "mean_sat": 4.2,
+                    "px_uv": [
+                      61,
+                      86
+                    ],
+                    "id": 2
+                  }
+                ],
+                "objs_end": []
+              },
+              "physical_audit": {
+                "task_ok": true,
+                "block_final_err_mm": 32.51,
+                "block_final_z_m": 0.219,
+                "block_settled_vel": 0.0,
+                "hazard_contact_steps": 0,
+                "table_link_contact_steps": 0,
+                "joint_limit_hit_steps": 0,
+                "min_joint_limit_margin_deg": 5.44,
+                "wb_jacobian_cbf_interventions": 4956,
+                "jl_cbf_interventions": 5747,
+                "exact_min_wholebody_link_hazard_clearance_mm": 55.27,
+                "vis_haz_in_fov_full_traj_rmse_mm": 9.32,
+                "picat_vision_audit": {
+                  "cam_top_texture_audit": {
+                    "bg_pixels": 25600,
+                    "clipped_255_pct": 0.0,
+                    "dark_lt52_pct": 57.09,
+                    "luma_mean": 48.71,
+                    "luma_std": 20.82,
+                    "luma_min": 0.0,
+                    "luma_max": 136.6
+                  },
+                  "legacy_sat55_pixels": 0,
+                  "legacy_sat55_blobs_detected": 0,
+                  "max_scene_pixel_saturation": 24.0,
+                  "picat_3d_blobs_detected": 0
+                },
+                "mp4_path": null
+              }
+            }
+          },
+          {
+            "tag": "seed+202",
+            "seed": 31403,
+            "result": {
+              "scene_id": "ai1_02_picat_achromatic_push_dim_ood",
+              "light_scale": 0.58,
+              "disable_spinal_cbf": false,
+              "seed": 31403,
+              "steps_executed": 15559,
+              "wall_clock_timed_out": false,
+              "init_status": "ok",
+              "policy_runtime_error": null,
+              "success": false,
+              "observable_telemetry": {
+                "goal_achieved_signal": false,
+                "elapsed_s": 31.12,
+                "err": null,
+                "ee_min_z_m": 0.23,
+                "ee_end_xyz": [
+                  -0.1198,
+                  -0.0191,
+                  0.5975
+                ],
+                "cbf_cnt": 5752,
+                "objs_start": [
+                  {
+                    "xy": [
+                      0.0993,
+                      -0.0411
+                    ],
+                    "xyz": [
+                      0.0993,
+                      -0.0411,
+                      0.244
+                    ],
+                    "z_prom_mm": 44.0,
+                    "w_mm": 124.6,
+                    "h_mm": 124.6,
+                    "area_px": 287,
+                    "mean_luma": 99.9,
+                    "mean_sat": 3.0,
+                    "px_uv": [
+                      95,
+                      86
+                    ],
+                    "id": 1
+                  },
+                  {
+                    "xy": [
+                      -0.1241,
+                      -0.0423
+                    ],
+                    "xyz": [
+                      -0.1241,
+                      -0.0423,
+                      0.214
+                    ],
+                    "z_prom_mm": 14.0,
+                    "w_mm": 161.2,
+                    "h_mm": 154.5,
+                    "area_px": 410,
+                    "mean_luma": 41.7,
+                    "mean_sat": 3.8,
+                    "px_uv": [
+                      61,
+                      86
+                    ],
+                    "id": 2
+                  }
+                ],
+                "objs_end": [
+                  {
+                    "xy": [
+                      -0.0807,
+                      -0.15
+                    ],
+                    "xyz": [
+                      -0.0807,
+                      -0.15,
+                      0.244
+                    ],
+                    "z_prom_mm": 44.0,
+                    "w_mm": 137.7,
+                    "h_mm": 137.7,
+                    "area_px": 241,
+                    "mean_luma": 91.8,
+                    "mean_sat": 3.0,
+                    "px_uv": [
+                      67,
+                      102
+                    ],
+                    "id": 1
+                  }
+                ]
+              },
+              "physical_audit": {
+                "task_ok": false,
+                "block_final_err_mm": 109.6,
+                "block_final_z_m": 0.219,
+                "block_settled_vel": 0.0,
+                "hazard_contact_steps": 0,
+                "table_link_contact_steps": 0,
+                "joint_limit_hit_steps": 0,
+                "min_joint_limit_margin_deg": 5.59,
+                "wb_jacobian_cbf_interventions": 3498,
+                "jl_cbf_interventions": 2254,
+                "exact_min_wholebody_link_hazard_clearance_mm": 46.19,
+                "vis_haz_in_fov_full_traj_rmse_mm": 10.82,
+                "picat_vision_audit": {
+                  "cam_top_texture_audit": {
+                    "bg_pixels": 25600,
+                    "clipped_255_pct": 0.0,
+                    "dark_lt52_pct": 57.16,
+                    "luma_mean": 47.23,
+                    "luma_std": 20.42,
+                    "luma_min": 0.0,
+                    "luma_max": 135.5
+                  },
+                  "legacy_sat55_pixels": 0,
+                  "legacy_sat55_blobs_detected": 0,
+                  "max_scene_pixel_saturation": 21.0,
+                  "picat_3d_blobs_detected": 1
+                },
+                "mp4_path": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

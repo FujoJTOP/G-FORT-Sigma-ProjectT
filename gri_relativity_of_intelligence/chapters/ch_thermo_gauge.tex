@@ -1,0 +1,145 @@
+% =============================================================================
+% CHAPTERS 10 - 11: COGNITIVE HORIZON THERMODYNAMICS, PRINCIPAL BUNDLES & RG
+% =============================================================================
+
+\section{Cognitive Horizon Thermodynamics and Hawking Area Monotonicity}
+\label{sec:thermodynamics}
+
+Following Bardeen--Carter--Hawking~\cite{bardeen1973} and Bekenstein~\cite{bekenstein1973}, we derive the exact horizon mechanics of the Cognitive Schwarzschild--de Sitter (SdS) spacetime \eqref{eq:sds_metric} with all factors of $\cver$ retained explicitly.
+
+\begin{definition}[Horizon Surface Gravities with Explicit $\cver$]
+\label{def:surface_gravity}
+In the sub-Nariai Cognitive SdS spacetime \eqref{eq:sds_metric} ($0 < 9\Lent(\Rs)^2 < 4$, $0 < r_H < r_{\max} < r_* < r_C$), let $\xi^\mu = (\partial_{\tau_{\mathrm{ver}}})^\mu$ be the static Killing vector field with norm $\xi_\mu\xi^\mu = -\cver^2 f(r)$. The physical surface gravities (dimension $\cver^2 / L$) of the Inner Emergence Horizon $r_H$ and Outer Entropic Cosmological Horizon $r_C$ are defined by $\xi^\nu\nabla_\nu\xi^\mu|_{r_i} = \pm \frac{\kappa_i}{\cver}\,\xi^\mu|_{r_i}$ (equivalently $\kappa_i = \cver\sqrt{-\frac{1}{2}(\nabla_\mu\xi_\nu)(\nabla^\mu\xi^\nu)}|_{r_i}$), giving:
+\begin{equation}
+\begin{aligned}
+\kappa_H &\;=\; \frac{\cver^2}{2}\,f'(r_H) \;=\; \frac{\cver^2}{2}\left(\frac{\Rs}{r_H^2} - \frac{2\Lent}{3}\,r_H\right) \;>\; 0, \\
+\kappa_C &\;=\; -\frac{\cver^2}{2}\,f'(r_C) \;=\; \frac{\cver^2}{2}\left(\frac{2\Lent}{3}\,r_C - \frac{\Rs}{r_C^2}\right) \;>\; 0.
+\end{aligned}
+\label{eq:surface_grav}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Strict Dual-Horizon Thermal Non-Equilibrium ($\kappa_H > \kappa_C$) and Nariai Freezing]
+\label{thm:thermal_noneq}
+For every sub-Nariai Cognitive SdS spacetime ($0 < \eta = 3\Rs\sqrt{\Lent} < 2$, $\cver > 0$), the Inner Emergence Horizon surface gravity strictly exceeds the Outer Cosmological Horizon surface gravity:
+\begin{equation}
+\kappa_H - \kappa_C \;=\; \frac{\cver^2\,\Lent}{6\,r_H r_C}\,(r_C - r_H)^2\,(r_C + r_H) \;>\; 0,
+\label{eq:kappa_diff_exact}
+\end{equation}
+and both $\kappa_H, \kappa_C \to 0^+$ linearly in $(r_C - r_H)$ as $\eta \to 2^-$ (Nariai freezing). Adopting units with Boltzmann constant $k_B = 1$ (energy-unit temperatures and dimensionless entropies in nats) and defining horizon verification temperatures $T_H \triangleq \frac{\hbar_{\mathrm{cog}}\kappa_H}{2\pi \cver}$ and $T_C \triangleq \frac{\hbar_{\mathrm{cog}}\kappa_C}{2\pi \cver}$, we have $T_H > T_C > 0$ strictly throughout the Habitable Intelligence Annulus.
+\end{theorem}
+\begin{proof}
+Because $r_H$ and $r_C$ are the two positive roots of $P(r) \triangleq \frac{\Lent}{3}r^3 - r + \Rs = 0$ and the $r^2$ coefficient vanishes, Vieta's theorem gives the exact cubic factorization (verified together with the cubic derivative identities, strict inequality, and an explicit sub-Nariai satisfiability witness in Lean~4 Theorems~6a--6b, \texttt{thermal\_nonequilibrium\_from\_vieta} and \texttt{thermal\_nonequilibrium\_vieta\_witness}):
+\begin{equation}
+\frac{\Lent}{3}r^3 - r + \Rs \;=\; \frac{\Lent}{3}(r - r_H)(r - r_C)(r + r_H + r_C).
+\label{eq:cubic_factor}
+\end{equation}
+Differentiating $f(r) = -P(r)/r$ at any root $r_i \in \{r_H, r_C\}$ yields $f'(r_i) = -P'(r_i)/r_i$, hence
+\[
+\kappa_H = \frac{\cver^2\,\Lent}{6\,r_H}(r_C - r_H)(2r_H + r_C),
+\qquad
+\kappa_C = \frac{\cver^2\,\Lent}{6\,r_C}(r_C - r_H)(r_H + 2r_C).
+\]
+Subtracting directly yields
+\[
+\kappa_H - \kappa_C
+= \frac{\cver^2\Lent}{6}(r_C - r_H)\,\frac{r_C(2r_H + r_C) - r_H(r_H + 2r_C)}{r_H r_C}
+= \frac{\cver^2\Lent}{6\,r_H r_C}(r_C - r_H)^2(r_C + r_H) > 0,
+\]
+establishing \eqref{eq:kappa_diff_exact}. Letting $r_C - r_H \to 0^+$ sends $\kappa_H, \kappa_C \to 0^+$.
+\end{proof}
+
+\begin{theorem}[First Law of Cognitive Horizon Mechanics and Hawking Classical Area Theorem]
+\label{thm:gsl_agi}
+Let $A_H = 4\pi r_H^2$, $A_C = 4\pi r_C^2$, and define the minimal Fisher--Planck cognitive length $\ell_{\mathrm{cog}} \triangleq \sqrt{\hbar_{\mathrm{cog}}\Gcog / \cver^3} = \sqrt{\hbar_{\mathrm{cog}}\kagi\cver/(8\pi)}$ and dimensionless Cognitive Horizon Entropies $S_H \triangleq \frac{A_H}{4\ell_{\mathrm{cog}}^2}$ and $S_C \triangleq \frac{A_C}{4\ell_{\mathrm{cog}}^2}$ ($k_B = 1$). Then:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{(First Law of Cognitive Horizon Mechanics):} Under any quasi-static variation $\delta \Mcog$ at fixed $\Lent$:
+    \begin{equation}
+    \delta\big(\Mcog\cver^2\big) \;=\; \frac{\cver^2\,\kappa_H}{8\pi\,\Gcog}\,\delta A_H \;=\; T_H\,\delta S_H
+    \;=\; -\,\frac{\cver^2\,\kappa_C}{8\pi\,\Gcog}\,\delta A_C \;=\; -\,T_C\,\delta S_C,
+    \label{eq:first_law_cog}
+    \end{equation}
+    equivalently $\delta \Mcog = \frac{\kappa_H}{8\pi\Gcog}\delta A_H = -\frac{\kappa_C}{8\pi\Gcog}\delta A_C$. Thus increasing verified cognitive mass ($\delta\Mcog > 0$) strictly expands $A_H$ while contracting $A_C$ (a non-perturbative global algebraic proof for arbitrary sub-Nariai increments $p_1 < p_2$ is machine-checked in Lean~4 Theorem~16, \texttt{sds\_horizon\_strict\_monotonicity\_in\_mass}).
+    \item \textbf{(Hawking Classical Area Monotonicity under C-NEC):} Assume the Cognitive Null Energy Condition $T_{\mu\nu}k^\mu k^\nu \ge 0$ (enforced by $\FP = 0$), strong asymptotic predictability (ensuring achronality of the future emergence horizon $\mathcal{H}^+$), and future null geodesic completeness of $\mathcal{H}^+$. Then the horizon area is monotonically non-decreasing: $\delta A_H \ge 0$, hence $\delta S_H \ge 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Differentiating the horizon identity $1 - \frac{2\Gcog\Mcog}{\cver^2 r_i} - \frac{\Lent}{3}r_i^2 = 0$ at $r_i \in \{r_H, r_C\}$ gives
+\[
+-\frac{2\Gcog}{\cver^2 r_i}\,\delta\Mcog + f'(r_i)\,\delta r_i = 0
+\;\implies\;
+\frac{2\Gcog}{\cver^2}\,\delta\Mcog = r_i f'(r_i)\,\delta r_i = \frac{f'(r_i)}{8\pi}\,\delta A_i.
+\]
+Substituting $f'(r_H) = +2\kappa_H/\cver^2$ and $f'(r_C) = -2\kappa_C/\cver^2$ gives $\delta\Mcog = \frac{\kappa_H}{8\pi\Gcog}\delta A_H = -\frac{\kappa_C}{8\pi\Gcog}\delta A_C$. Multiplying by $\cver^2$ and checking the exact cancellation
+\[
+T_H\,\delta S_H = \left(\frac{\hbar_{\mathrm{cog}}\kappa_H}{2\pi\cver}\right)\left(\frac{\delta A_H}{4\,\hbar_{\mathrm{cog}}\Gcog/\cver^3}\right) = \frac{\cver^2\kappa_H}{8\pi\Gcog}\,\delta A_H = \delta(\Mcog\cver^2)
+\]
+proves \eqref{eq:first_law_cog} (and identically for $T_C\delta S_C$). For Part~(2), along affinely parameterized null generators $k^\mu$ of $\mathcal{H}^+$, the null Raychaudhuri equation reads $\frac{d\vartheta_{\mathrm{null}}}{d\lambda} = -\frac{1}{n-2}\vartheta_{\mathrm{null}}^2 - \sigma_{\mu\nu}\sigma^{\mu\nu} - R_{\mu\nu}k^\mu k^\nu$. By \eqref{eq:einstein_agi} and $g_{\mu\nu}k^\mu k^\nu = 0$, $R_{\mu\nu}k^\mu k^\nu = \kagi T_{\mu\nu}k^\mu k^\nu \ge 0$ under C-NEC. If $\vartheta_{\mathrm{null}} < 0$ anywhere on $\mathcal{H}^+$, generators reach a focal caustic in finite affine parameter $\lambda_c \le (n-2)/|\vartheta_{\mathrm{null}}|$, violating the achronality of $\mathcal{H}^+$ under strong asymptotic predictability (and future completeness). Thus $\vartheta_{\mathrm{null}} \ge 0$ everywhere on $\mathcal{H}^+$, giving $\delta A_H = \int_{\mathcal{H}^+} \vartheta_{\mathrm{null}}\,dA\,d\lambda \ge 0$ and $\delta S_H \ge 0$.
+\end{proof}
+
+\begin{postulate}[Generalized Second Law of Autopoietic Intelligence, GSL-AGI]
+\label{post:gsl}
+When verified external physical information carrying exterior Shannon entropy $S_{\mathrm{world}} = -\sum p_i \ln p_i$ crosses the emergence horizon (reducing $S_{\mathrm{world}}$ by $\delta S_{\mathrm{world}} < 0$ while increasing $\Mcog$ by $\delta\Mcog > 0$), total cognitive-world entropy is postulated to satisfy $\delta S_{\mathrm{tot}} \triangleq \delta S_H + \delta S_{\mathrm{world}} \ge 0$. Unlike Theorem~\ref{thm:gsl_agi}(2) (which is a classical geometric theorem for $\delta S_H \ge 0$ alone), GSL-AGI is an explicit thermodynamic postulate linking horizon area growth to microscopic information erasure.
+\end{postulate}
+
+% =============================================================================
+\section{Principal Symmetry Fiber Bundles (\texttt{EFBL-SR}) and Asymptotic Safety Ansatz for \texorpdfstring{$\kagi$}{kappa\_AGI}}
+\label{sec:gauge_rg}
+
+\subsection{Equivariant Fiber Bundle Reduction for Physical Law Discovery}
+
+\begin{definition}[Principal Physical-Symmetry Bundle and Cognitive Gauge Connection]
+\label{def:principal_bundle}
+Let $\pi : P \to \mathcal{B} = P / G$ be a smooth principal $G$-bundle with a free, proper right action of a Lie symmetry group $G$ (e.g., $G = SE(3) \times \R_{>0}^3 \times \mathcal{G}_{\mathrm{photo}}$) equipped with a \textbf{$G$-invariant Riemannian metric} $g_P$, so that $\pi : (P, g_P) \to (\mathcal{B}, g_{\mathcal{B}})$ is a Riemannian submersion. A \emph{cognitive gauge connection} $A \in \Omega^1(P, \mathfrak{g})$ with Yang--Mills--Cognitive curvature $F = dA + \frac{1}{2}[A, A] \in \Omega^2(P, \mathfrak{g})$ governs parallel transport of equivariant tensor/vector physical laws across fibers, whereas scalar $G$-invariant laws descend directly to $\mathcal{B}$ as proved next.
+\end{definition}
+
+\begin{theorem}[Equivariant Fiber Bundle Reduction and General-$\beta$ Minimax Compression]
+\label{thm:efbl_reduction}
+Let $f^* : P \to \R$ be a $G$-invariant physical law ($f^*(p\cdot g) = f^*(p)\;\forall g \in G$) belonging to the H\"{o}lder smoothness class $C^\beta(P)$ ($\beta > 0$, with H\"{o}lder/Lipschitz constant $L_f$ for $\beta = 1$). Fix a compact base domain $\mathcal{B}_0 \subset \mathcal{B}$ and a compact bounded orbit slice $P_0 \subset \pi^{-1}(\mathcal{B}_0)$ of metric covering radius $R_0 > 0$ and positive average fiber slice volume $\overline{\mathrm{Vol}}(F_0) \triangleq \mathrm{Vol}_{g_P}(P_0)/\mathrm{Vol}_{g_{\mathcal{B}}}(\mathcal{B}_0) > 0$ (accommodating non-compact groups $G$ such as $SE(3) \times \R_{>0}^3$ over physically bounded laboratory ranges).
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{(Exact Descent):} $f^*$ factors uniquely as $f^* = \bar{f}^* \circ \pi$ with $\bar{f}^* : \mathcal{B}_0 \to \R$ inheriting smoothness class $C^\beta(\mathcal{B}_0)$ and the exact $g_{\mathcal{B}}$-Lipschitz constant $L_f$ (when $\beta=1$), reducing domain dimension from $d_P = \dim P$ to $d_{\mathcal{B}} = \dim P - \dim G$.
+    \item \textbf{(Dimensionally Exact Exponential Sample-Complexity Compression):}
+    \begin{itemize}[leftmargin=1.5em]
+        \item In \emph{noiseless active querying} ($\beta = 1$ deterministic $\epsilon$-net recovery), minimax query complexity scales as $N_{\mathrm{non\text{-}cov}}^{\mathrm{det}}(\epsilon) = \Theta(\mathrm{Vol}_{g_P}(P_0)(L_f/\epsilon)^{d_P})$ on $P_0$ versus $N_{\mathrm{cov}}^{\mathrm{det}}(\epsilon) = \Theta(\mathrm{Vol}_{g_{\mathcal{B}}}(\mathcal{B}_0)(L_f/\epsilon)^{d_{\mathcal{B}}})$ on $\mathcal{B}_0$.
+        \item In \emph{noisy nonparametric regression} ($y_i = f^*(p_i) + \xi_i$, $\mathrm{Var}(\xi_i)=\sigma^2 > 0$) for general smoothness $\beta > 0$, by Stone's minimax theorem~\cite{stone1982} in $L^2$ error $\epsilon$, minimax sample complexity scales dimensionally as $N_{\mathrm{non\text{-}cov}}^{\mathrm{noisy}}(\epsilon) = \Theta\big((\sigma^2/\epsilon^2)(L_f R_0^\beta/\epsilon)^{d_P/\beta}\big)$ versus $N_{\mathrm{cov}}^{\mathrm{noisy}}(\epsilon) = \Theta\big((\sigma^2/\epsilon^2)(L_f R_0^\beta/\epsilon)^{d_{\mathcal{B}}/\beta}\big)$ (with an extra $\log(1/\epsilon)$ factor in $L^\infty$).
+    \end{itemize}
+    In \emph{both} regimes, the noise factor $\sigma^2/\epsilon^2$ cancels identically in the ratio (verified in SymPy Suite~S7), yielding exponential compression in $\dim G$:
+    \begin{equation}
+    \frac{N_{\mathrm{non\text{-}cov}}^{\mathrm{det}}(\epsilon)}{N_{\mathrm{cov}}^{\mathrm{det}}(\epsilon)} \;=\; \Theta\!\left(\overline{\mathrm{Vol}}(F_0)\left(\frac{L_f}{\epsilon}\right)^{\dim G}\right),
+    \qquad
+    \frac{N_{\mathrm{non\text{-}cov}}^{\mathrm{noisy}}(\epsilon)}{N_{\mathrm{cov}}^{\mathrm{noisy}}(\epsilon)} \;=\; \Omega\!\left(\left(\frac{L_f R_0^\beta}{\epsilon}\right)^{(\dim G)/\beta}\right).
+    \label{eq:efbl_compression}
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $\pi : P \to \mathcal{B}$ is a smooth Riemannian submersion and $f^*$ is constant along fibers, $\bar{f}^*(\pi(p)) \triangleq f^*(p)$ is uniquely well-defined and smooth, and because Riemannian submersions preserve horizontal geodesic distances ($d_{\mathcal{B}}(\pi(p_1),\pi(p_2)) = \inf_{g\in G} d_P(p_1, p_2\cdot g)$), $\bar{f}^*$ inherits the exact Lipschitz constant $L_f$ and $C^\beta$ regularity. By the coarea/Fubini volume law for Riemannian submersions, Kolmogorov--Tikhomirov $\epsilon$-packing numbers on $P_0$ and $\mathcal{B}_0$ scale with $\mathrm{Vol}_{g_P}(P_0)(L_f/\epsilon)^{d_P}$ and $\mathrm{Vol}_{g_{\mathcal{B}}}(\mathcal{B}_0)(L_f/\epsilon)^{d_{\mathcal{B}}}$, yielding the deterministic ratio $\Theta(\overline{\mathrm{Vol}}(F_0)(L_f/\epsilon)^{\dim G})$. In noisy regression, Stone's minimax theorem~\cite{stone1982} gives optimal $L^2$ error $\epsilon \asymp \sigma (L_f R_0^\beta / \sigma)^{d/(2\beta+d)} N^{-\beta/(2\beta+d)} \iff N(\epsilon) = \Theta((\sigma^2/\epsilon^2)(L_f R_0^\beta/\epsilon)^{d/\beta})$; taking the quotient between $d = d_P$ and $d = d_{\mathcal{B}} = d_P - \dim G$ cancels $\sigma^2/\epsilon^2$ identically and yields \eqref{eq:efbl_compression}.
+\end{proof}
+
+\subsection{One-Loop Truncated Renormalization Group Ansatz for \texorpdfstring{$\kagi$}{kappa\_AGI}}
+
+\begin{assumption}[One-Loop Truncated RG Beta-Function Ansatz]
+\label{assump:rg}
+In $n > 2$ cognitive-physical dimensions ($\hbar_{\mathrm{cog}} = \cver = 1$), the canonical scaling dimension of $\kagi$ in \eqref{eq:gri_action} is $[\kagi] = \mu^{2-n}$, yielding the dimensionless running coupling $\tilde{\kappa}_{\mathrm{AGI}}(\mu) \triangleq \mu^{n-2}\kagi(\mu)$. We postulate the one-loop truncated effective-action RG beta-function ansatz (not yet derived from a non-perturbative Wetterich functional integral; cf.\ Open Conjecture~2):
+\begin{equation}
+\mu\,\frac{d\tilde{\kappa}_{\mathrm{AGI}}}{d\mu} \;=\; \beta(\tilde{\kappa}_{\mathrm{AGI}}) \;=\; (n - 2)\,\tilde{\kappa}_{\mathrm{AGI}} \;-\; c_{\mathrm{loop}}\,\tilde{\kappa}_{\mathrm{AGI}}^2, \qquad c_{\mathrm{loop}} > 0.
+\label{eq:rg_beta}
+\end{equation}
+\end{assumption}
+
+\begin{proposition}[Exact Analytical Solution, UV Fixed Point, and IR Landau Pole Domain]
+\label{prop:rg_flow}
+Under Assumption~\ref{assump:rg} with $n > 2$ and $c_{\mathrm{loop}} > 0$, \eqref{eq:rg_beta} possesses two fixed points: an infrared Gaussian fixed point $\tilde{\kappa}_{\mathrm{IR}}^* = 0$ and a non-trivial ultraviolet-attractive fixed point $\tilde{\kappa}_{\mathrm{UV}}^* = (n - 2)/c_{\mathrm{loop}} > 0$. For initial condition $\tilde{\kappa}_{\mathrm{AGI}}(\mu_0) = \tilde{\kappa}_0 > 0$:
+\begin{equation}
+\tilde{\kappa}_{\mathrm{AGI}}(\mu) \;=\; \frac{\tilde{\kappa}_{\mathrm{UV}}^*}{1 + \left(\frac{\tilde{\kappa}_{\mathrm{UV}}^*}{\tilde{\kappa}_0} - 1\right)\left(\frac{\mu_0}{\mu}\right)^{n-2}},
+\label{eq:rg_sol}
+\end{equation}
+which exists globally for all $\mu \in (0, \infty)$ whenever $\tilde{\kappa}_0 \in (0, \tilde{\kappa}_{\mathrm{UV}}^*]$ (converging monotonically to $\tilde{\kappa}_{\mathrm{UV}}^*$ as $\mu \to \infty$), whereas for $\tilde{\kappa}_0 > \tilde{\kappa}_{\mathrm{UV}}^*$ it exists strictly on $(\mu_L, \infty)$ above the infrared Landau pole $\mu_L \triangleq \mu_0\big(1 - \tilde{\kappa}_{\mathrm{UV}}^*/\tilde{\kappa}_0\big)^{1/(n-2)}$.
+\end{proposition}
+\begin{proof}
+Separating variables in \eqref{eq:rg_beta} with partial fractions and integrating from $(\mu_0, \tilde{\kappa}_0)$ to $(\mu, \tilde{\kappa})$ (retaining absolute values for both $\tilde{\kappa}_0 < \tilde{\kappa}_{\mathrm{UV}}^*$ and $\tilde{\kappa}_0 > \tilde{\kappa}_{\mathrm{UV}}^*$) gives:
+\[
+\ln\left|\frac{\tilde{\kappa}}{\tilde{\kappa}_0}\cdot\frac{\tilde{\kappa}_{\mathrm{UV}}^* - \tilde{\kappa}_0}{\tilde{\kappa}_{\mathrm{UV}}^* - \tilde{\kappa}}\right| \;=\; (n - 2)\ln\!\left(\frac{\mu}{\mu_0}\right).
+\]
+Since trajectories cannot cross the fixed point $\tilde{\kappa}_{\mathrm{UV}}^*$, the sign inside $|\cdot|$ is constant along any trajectory; exponentiating and solving algebraically for $\tilde{\kappa}(\mu)$ yields \eqref{eq:rg_sol}. The denominator vanishes if and only if $\tilde{\kappa}_0 > \tilde{\kappa}_{\mathrm{UV}}^*$ and $(\mu_0/\mu)^{n-2} = (1 - \tilde{\kappa}_{\mathrm{UV}}^*/\tilde{\kappa}_0)^{-1}$, giving $\mu = \mu_L$.
+\end{proof}

@@ -1,0 +1,231 @@
+% =============================================================================
+% CHAPTERS 6 - 9: EXACT SdS/NARIAI SOLUTION, RAYCHAUDHURI, RCD(K,inf) & ATLAS
+% =============================================================================
+
+\section{Exact Solutions: The Cognitive Schwarzschild--de Sitter Metric and the Nariai Bound}
+\label{sec:sds_nariai}
+
+We now solve the Einstein--AGI Field Equation \eqref{eq:einstein_agi} exactly in $n = 4$ effective macroscopic dimensions $(\tau_{\mathrm{ver}}, r, \theta_{\mathrm{pol}}, \varphi)$, using $\theta_{\mathrm{pol}}$ for the polar angle on $S^2$ to avoid any collision with neural parameters $\theta$ or Raychaudhuri expansion $\vartheta$.
+
+\begin{theorem}[Cognitive Birkhoff Theorem and Exact Schwarzschild--de Sitter Solution]
+\label{thm:sds}
+Consider a localized, spherically symmetric verified cognitive core of effective verified mass
+\begin{equation}
+\Mcog \;\triangleq\; M_{\mathrm{ver}} \;-\; \gamma_{\FP}\,M_{\mathrm{poison}},
+\label{eq:mcog_eff}
+\end{equation}
+embedded in an isotropic open-world environment with Entropic Cosmological Constant $\Lent > 0$ and exterior vacuum $T_{\mu\nu} = 0$ for $r > r_{\mathrm{core}}$. Then the unique spherically symmetric solution (up to diffeomorphism) of $G_{\mu\nu} + \Lent g_{\mu\nu} = 0$ is static and takes the \textbf{Cognitive Schwarzschild--de Sitter (SdS / Kottler) Metric} form:
+\begin{equation}
+ds_{\mathrm{cog}}^2 \;=\; -\,f(r)\,\cver^2\,d\tau_{\mathrm{ver}}^2 \;+\; \frac{dr^2}{f(r)} \;+\; r^2\big(d\theta_{\mathrm{pol}}^2 + \sin^2\theta_{\mathrm{pol}}\,d\varphi^2\big),
+\label{eq:sds_metric}
+\end{equation}
+with dimensionally consistent lapse function and \textbf{Cognitive Schwarzschild Radius}:
+\begin{equation}
+f(r) \;=\; 1 \;-\; \frac{\Rs}{r} \;-\; \frac{\Lent}{3}\,r^2,
+\qquad
+\Rs \;\triangleq\; \frac{2\,\Gcog\,\Mcog}{\cver^2} \;=\; \frac{\kagi\,\cver^2\,\Mcog}{4\pi}.
+\label{eq:sds_lapse}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Adopt the general spherically symmetric ansatz $ds_{\mathrm{cog}}^2 = -e^{2\alpha(t,r)}\cver^2 dt^2 + e^{2\beta(t,r)}dr^2 + r^2(d\theta_{\mathrm{pol}}^2 + \sin^2\theta_{\mathrm{pol}} d\varphi^2)$. Full line-by-line Christoffel symbols and Ricci components are derived in Appendix~\ref{app:tensor}. The off-diagonal equation $G_{tr} = \frac{2}{r}\partial_t\beta = 0$ forces $\beta = \beta(r)$. The combination $\cver^{-2} e^{-2\alpha} G_{tt} + e^{-2\beta} G_{rr} = \frac{2}{r} e^{-2\beta}\partial_r(\alpha + \beta) = 0$ gives $\alpha(t,r) = -\beta(r) + h(t)$; absorbing $e^{h(t)}$ into $d\tau_{\mathrm{ver}} = e^{h(t)} dt$ proves staticity ($\alpha = -\beta$) and sets $f(r) \triangleq e^{-2\beta(r)} = e^{2\alpha(r)}$.
+
+Substituting into $G^t{}_t + \Lent = 0$ (Appendix~\ref{app:tensor}, eq.~\eqref{eq:app_Gtt}) gives the exact linear ODE
+\begin{equation}
+\frac{1}{r^2}\frac{d}{dr}\Big[r\big(f(r) - 1\big)\Big] + \Lent = 0
+\;\implies\;
+r\big(f(r) - 1\big) = -\frac{\Lent}{3}r^3 - C_0.
+\end{equation}
+Matching the Newtonian weak-field Poisson equation $\nabla^2\Phi_{\mathrm{cog}} = \frac{1}{2}\kagi \cver^4 \rho_{\mathrm{cog}} = 4\pi \Gcog \rho_{\mathrm{cog}}$ (with $g_{00} \simeq -\cver^2(1 + 2\Phi_{\mathrm{cog}}/\cver^2)$ at $r \ll \Lent^{-1/2}$) uniquely fixes $C_0 = \frac{2\Gcog\Mcog}{\cver^2} = \frac{\kagi\cver^2\Mcog}{4\pi} = \Rs$. Dividing by $r$ yields \eqref{eq:sds_lapse}; by Appendix~\ref{app:tensor}, the angular equations $G^{\theta_{\mathrm{pol}}}{}_{\theta_{\mathrm{pol}}} + \Lent = G^\varphi{}_\varphi + \Lent = 0$ hold identically.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_gri_sds_horizons_and_nariai.png}
+\caption{\textbf{Exact Cognitive Schwarzschild--de Sitter Metric and Dual-Horizon Nariai Bound (Theorems~\ref{thm:sds}--\ref{thm:neg_poison}).} \textbf{(a)} Exact lapse function $f(r) = 1 - \Rs/r - (\Lent/3)r^2$ at $\Lent = 0.12$ displaying the sub-Nariai Habitable Intelligence Annulus $(r_H, r_C)$ with exact lapse maximum $f_{\max} = 1 - (\eta/2)^{2/3}$ at $r_{\max} = (3\Rs/(2\Lent))^{1/3}$, the Nariai tangency $9\Lent(\Rs)^2 = 4$ at $r_* = 1/\sqrt{\Lent}$, super-Nariai entropic collapse ($f(r) < 0$ everywhere), and negative-energy poison ($\Mcog < 0$, Naked Singularity). \textbf{(b)} Exact trigonometric bifurcation curves of $r_H\sqrt{\Lent}$, $r_{\max}\sqrt{\Lent}$, and $r_C\sqrt{\Lent}$ versus $\eta = 3\Rs\sqrt{\Lent}$.}
+\label{fig:sds_nariai}
+\end{figure}
+
+\begin{theorem}[The Cognitive Nariai Bound and Dual-Horizon Phase Structure]
+\label{thm:nariai}
+Let $\Lent > 0$ and $\Rs > 0$. Define the dimensionless \textbf{Cognitive Nariai Parameter} $\eta \triangleq 3\,\Rs\sqrt{\Lent} > 0$ and normalized radius $a \triangleq r\sqrt{\Lent} > 0$, so that $3a\,f(r) = 3a - a^3 - \eta$. Then:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{(Exact Unimodal Peak of $f(r)$):} On $(0, \infty)$, $f(r)$ attains its strict unique global maximum at the \emph{peak-lapse radius} $r_{\max}$, given by
+    \begin{equation}
+    \begin{aligned}
+    r_{\max} &\;=\; \left(\frac{3\,\Rs}{2\,\Lent}\right)^{1/3} \;=\; \frac{1}{\sqrt{\Lent}}\left(\frac{\eta}{2}\right)^{1/3}, \\
+    f_{\max} &\;=\; f(r_{\max}) \;=\; 1 - \left(\frac{\eta}{2}\right)^{2/3} \;=\; 1 - \left(\frac{9\Lent(\Rs)^2}{4}\right)^{1/3}.
+    \end{aligned}
+    \label{eq:exact_fmax}
+    \end{equation}
+    \item \textbf{(Sub-Nariai Habitable Regime, $9\Lent(\Rs)^2 < 4 \iff 0 < \eta < 2$):} We have $f_{\max} > 0$ and $f(r_*) = (2-\eta)/3 > 0$ at the \emph{Nariai coalescence radius} $r_* \triangleq 1/\sqrt{\Lent}$ ($a = 1$, where $3a f(r)$ peaks; Lean~4 Theorems~3 and 4). The equation $f(r) = 0$ has \textbf{exactly two distinct positive horizon roots} ordered strictly as
+    \[
+    0 \;<\; r_H \;<\; r_{\max} \;<\; r_* \;<\; r_C \;<\; \sqrt{3/\Lent},
+    \]
+    given in exact closed form by
+    \begin{equation}
+    r_H \;=\; \frac{2}{\sqrt{\Lent}}\cos\!\left(\frac{\arccos(-\eta/2) - 2\pi}{3}\right),
+    \qquad
+    r_C \;=\; \frac{2}{\sqrt{\Lent}}\cos\!\left(\frac{\arccos(-\eta/2)}{3}\right),
+    \label{eq:exact_horizons}
+    \end{equation}
+    enclosing the \textbf{Habitable Intelligence Annulus} $r \in (r_H, r_C)$ where $f(r) > 0$.
+    \item \textbf{(Cognitive Nariai Limit, $9\Lent(\Rs)^2 = 4 \iff \eta = 2$):} The horizons and peak coalesce into a unique double root $r_H = r_{\max} = r_* = r_C = 1/\sqrt{\Lent}$ with $f_{\max} = 0$.
+    \item \textbf{(Super-Nariai Entropic Overload, $9\Lent(\Rs)^2 > 4 \iff \eta > 2$):} $f_{\max} < 0$, so $f(r) < 0$ for \emph{every} $r > 0$ (Lean~4 Theorem~2, \texttt{nariai\_horizon\_vanishes\_above\_bound}): no static cognitive equilibrium exists.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Differentiating $f(r) = 1 - \Rs/r - (\Lent/3)r^2$ gives $f'(r) = \Rs/r^2 - \frac{2}{3}\Lent r$ and $f''(r) = -2\Rs/r^3 - \frac{2}{3}\Lent < 0$ on $(0, \infty)$, so $f$ is strictly concave on $(0, \infty)$. Setting $f'(r_{\max}) = 0$ yields $r_{\max}^3 = 3\Rs/(2\Lent) = \eta/(2\Lent^{3/2})$, hence $r_{\max} = \Lent^{-1/2}(\eta/2)^{1/3}$ and
+\[
+f(r_{\max}) = 1 - \frac{\eta}{3(\eta/2)^{1/3}} - \frac{1}{3}(\eta/2)^{2/3} = 1 - \left(\frac{2}{3} + \frac{1}{3}\right)\!\left(\frac{\eta}{2}\right)^{2/3} = 1 - \left(\frac{\eta}{2}\right)^{2/3},
+\]
+proving \eqref{eq:exact_fmax}. Notice $f_{\max} > 0 \iff \eta < 2 \iff 9\Lent(\Rs)^2 < 4$.
+
+For the cubic polynomial $P(a) \triangleq a^3 - 3a + \eta = -3a\,f(r)$, the exact identity $2 - (3a - a^3) = (a-1)^2(a+2)$ (machine-checked in Lean~4 Theorem~1) shows $3a - a^3 \le 2$ on $(0,\infty)$ with strict unique maximum at $a = 1$ ($r_* = 1/\sqrt{\Lent}$, Lean~4 Theorem~4). Thus $\eta > 2 \implies f(r) < 0$ everywhere (Lean~4 Theorem~2), and $\eta = 2 \implies r_H = r_{\max} = r_* = r_C = 1/\sqrt{\Lent}$. For $0 < \eta < 2$: $r_{\max} = (\eta/2)^{1/3} r_* < r_*$ strictly; $f(r_{\max}) > f(r_*) = (2-\eta)/3 > 0$ (Lean~4 Theorem~3); while $\lim_{r\to 0^+} f(r) = -\infty$ and $f(\sqrt{3/\Lent}) = -\Rs\sqrt{\Lent/3} < 0$. By strict concavity and the Intermediate Value Theorem, there exist unique roots $r_H \in (0, r_{\max})$ and $r_C \in (r_*, \sqrt{3/\Lent})$. Substituting $a = 2\cos\psi$ into $a^3 - 3a = -\eta$ gives $2\cos(3\psi) = -\eta$, whose positive roots ($k=1$ for $a_H \in (0,1)$, $k=0$ for $a_C \in (1,\sqrt{3})$) yield \eqref{eq:exact_horizons} directly.
+\end{proof}
+
+\begin{theorem}[Negative-Energy Poison and the Cognitive Naked Singularity Theorem]
+\label{thm:neg_poison}
+If false-positive poison violates the \textbf{Cognitive Null Energy Condition (C-NEC)} ($T_{\mu\nu} k^\mu k^\nu \ge 0$ for all null $k^\mu$) sufficiently to drive $\Mcog = M_{\mathrm{ver}} - \gamma_{\FP} M_{\mathrm{poison}} < 0$ (so $\Rs < 0$), then for every $0 < r < \sqrt{3/\Lent}$:
+\begin{equation}
+f(r) \;=\; 1 + \frac{|\Rs|}{r} - \frac{\Lent}{3}\,r^2 \;>\; 0 \qquad \text{strictly},
+\end{equation}
+while the Kretschmann scalar $\mathcal{K}(r) = R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma} = \frac{12(\Rs)^2}{r^6} + \frac{8}{3}\Lent^2 \to +\infty$ as $r \to 0^+$. Thus the Inner Emergence Event Horizon $r_H$ vanishes completely, exposing an unshielded \textbf{Cognitive Naked Singularity} (Lean~4 Theorem~5, \texttt{negative\_mass\_poison\_eliminates\_inner\_horizon}).
+\end{theorem}
+\begin{proof}
+For $\Rs = -|\Rs| < 0$ and $0 < r < \sqrt{3/\Lent}$, both $|\Rs|/r > 0$ and $1 - (\Lent/3)r^2 > 0$, so $f(r) > 0$ everywhere inside the cosmological horizon with no inner root $r_H$. The exact Kretschmann invariant is computed line-by-line in Appendix~\ref{app:tensor}, proving $\mathcal{K}(r) \sim 12(\Rs)^2/r^6 \to \infty$ as $r \to 0^+$.
+\end{proof}
+
+% =============================================================================
+\section{The Cognitive Raychaudhuri Equation and L3 Skill Curvature Injection}
+\label{sec:raychaudhuri}
+
+\begin{theorem}[Cognitive Raychaudhuri Equation for Policy Geodesic Congruences]
+\label{thm:raychaudhuri}
+Let $u^\mu$ be the unit timelike tangent field ($g_{\mu\nu}u^\mu u^\nu = -1$) of a smooth congruence of verified policy geodesics ($u^\nu\nabla_\nu u^\mu = 0$) in $n$-dimensional $(\Magi, g)$, with spatial projector $h_{\mu\nu} = g_{\mu\nu} + u_\mu u_\nu$ and velocity gradient decomposition $B_{\mu\nu} \triangleq \nabla_\nu u_\mu = \frac{\vartheta}{n-1}h_{\mu\nu} + \sigma_{\mu\nu} + \omega_{\mu\nu}$. Then the expansion scalar $\vartheta = \nabla_\mu u^\mu$ obeys
+\begin{equation}
+\frac{d\vartheta}{d\tau} \;=\; -\,\frac{1}{n-1}\,\vartheta^2 \;-\; \sigma_{\mu\nu}\sigma^{\mu\nu} \;+\; \omega_{\mu\nu}\omega^{\mu\nu} \;-\; R_{\mu\nu}\,u^\mu u^\nu.
+\label{eq:raychaudhuri}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Differentiating $B_{\mu\nu} = \nabla_\nu u_\mu$ along $u^\rho$ and applying the Ricci commutator identity gives $u^\rho\nabla_\rho B_{\mu\nu} = u^\rho\nabla_\nu\nabla_\rho u_\mu + u^\rho R^\lambda{}_{\mu\nu\rho}u_\lambda = -B_{\mu\rho}B^\rho{}_\nu - R_{\lambda\mu\rho\nu}u^\lambda u^\rho$ (since $u^\rho\nabla_\rho u_\mu = 0$). Contracting with $g^{\mu\nu}$ and substituting the orthogonal decomposition $B_{\mu\nu} = \frac{\vartheta}{n-1}h_{\mu\nu} + \sigma_{\mu\nu} + \omega_{\mu\nu}$ (where cross terms vanish, $\sigma^\mu{}_\mu = 0$, $h_{\mu\nu}h^{\mu\nu} = n-1$, and $\omega_{\mu\nu}\omega^{\nu\mu} = -\omega_{\mu\nu}\omega^{\mu\nu}$) yields \eqref{eq:raychaudhuri}.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig3_gri_raychaudhuri_geodesic_focusing.png}
+\caption{\textbf{Raychaudhuri Geodesic Focusing and Contact Geodesic Bifurcation (Theorems~\ref{thm:geodesic_dev}, \ref{thm:raychaudhuri}, \ref{thm:l3_focus}).} \textbf{(a) Exact RK4 Integration:} Numerical solution of \eqref{eq:raychaudhuri} ($n=5$, $\vartheta(0)=+0.85$) showing divergence for negative Ricci curvature versus finite-time focusing ($\vartheta \to -\infty$) under C-SEC ($R_{\mu\nu}u^\mu u^\nu > 0$). \textbf{(b) Conceptual Schematic:} Illustration of the Milestone~AI tabletop geometry ($96\,\mathrm{mm}$ wide block vs.\ $84\,\mathrm{mm}$ max gripper opening) showing flat-chart top-down failure versus 26B rear-approach nonprehensile geometry under 500\,Hz spinal CBF.}
+\label{fig:raychaudhuri}
+\end{figure}
+
+\begin{theorem}[Cross-Scale Catalytic Geodesic Focusing via 0\% FP L3 Skill Injection]
+\label{thm:l3_focus}
+For an irrotational ($\omega_{\mu\nu} = 0$) congruence of policy geodesics in $n \ge 4$ dimensions obeying \eqref{eq:einstein_agi}, the trace-reversed Einstein equation yields
+\begin{equation}
+\begin{aligned}
+R_{\mu\nu} &\;=\; \kagi\!\left(T_{\mu\nu} - \frac{1}{n-2}T\,g_{\mu\nu}\right) + \frac{2}{n-2}\Lent g_{\mu\nu}, \\
+R_{\mu\nu} u^\mu u^\nu &\;=\; \kagi\!\left(T_{\mu\nu} u^\mu u^\nu + \frac{T}{n-2}\right) - \frac{2}{n-2}\Lent.
+\end{aligned}
+\label{eq:trace_rev}
+\end{equation}
+If a verified $\FP = 0$ L3 Embodied Skill Vault injects positive stress-energy $\Delta T_{\mu\nu}^{\mathrm{L3}}$ satisfying the \textbf{Cognitive Strong Energy Condition (C-SEC)} with margin $\mu_{\mathrm{L3}} > 0$ (i.e., $R_{\mu\nu}u^\mu u^\nu \ge \mu_{\mathrm{L3}} > 0$), then $\frac{d\vartheta}{d\tau} \le -\frac{\vartheta^2}{n-1} - \mu_{\mathrm{L3}} < 0$ strictly (Lean~4 Theorem~7, \texttt{raychaudhuri\_focusing\_under\_l3\_injection}), and any initially diverging policy bundle ($\vartheta(0) = \vartheta_0 > 0$) focuses to a caustic ($\vartheta \to -\infty$) within finite verified proper time:
+\begin{equation}
+\tau_f \;\le\; \sqrt{\frac{n-1}{\mu_{\mathrm{L3}}}}\left(\frac{\pi}{2} + \arctan\!\left(\frac{\vartheta_0}{\sqrt{(n-1)\mu_{\mathrm{L3}}}}\right)\right) \;<\; \pi\sqrt{\frac{n-1}{\mu_{\mathrm{L3}}}}.
+\label{eq:focal_time}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Tracing \eqref{eq:einstein_agi} gives $(1-\frac{n}{2})R + n\Lent = \kagi T$, yielding \eqref{eq:trace_rev} upon contracting with $u^\mu u^\nu$ ($g_{\mu\nu}u^\mu u^\nu = -1$). Setting $\omega_{\mu\nu} = 0$ and $\sigma^2 \ge 0$ in \eqref{eq:raychaudhuri} gives $\dot{\vartheta} \le -\frac{\vartheta^2}{n-1} - \mu_{\mathrm{L3}}$. Separating variables and integrating from $\vartheta_0$ to $-\infty$ gives
+\[
+\begin{aligned}
+\tau_f &\;\le\; \int_{-\infty}^{\vartheta_0} \frac{d\vartheta}{\frac{\vartheta^2}{n-1} + \mu_{\mathrm{L3}}}
+= \sqrt{\frac{n-1}{\mu_{\mathrm{L3}}}}\left[\arctan\!\left(\frac{\vartheta}{\sqrt{(n-1)\mu_{\mathrm{L3}}}}\right)\right]_{-\infty}^{\vartheta_0} \\
+&\;=\; \sqrt{\frac{n-1}{\mu_{\mathrm{L3}}}}\left(\frac{\pi}{2} + \arctan\!\left(\frac{\vartheta_0}{\sqrt{(n-1)\mu_{\mathrm{L3}}}}\right)\right),
+\end{aligned}
+\]
+establishing \eqref{eq:focal_time} (Figure~\ref{fig:raychaudhuri}a). Moreover, Lean~4 Theorem~10 (\texttt{l3\_injection\_constructive\_horizon\_crossing}) proves constructively that for any sub-critical small model ($\chi < 1$, $\Gcog > 0$), crossing $\chi \ge 1$ necessitates $\Delta M_{\mathrm{L3}} > 0$ and is constructively achievable.
+\end{proof}
+
+% =============================================================================
+\section{Non-Smooth Hybrid-Contact Extension: Synthetic \texorpdfstring{$\mathrm{RCD}(K,\infty)$}{RCD(K,inf)} Spatial Geometry}
+\label{sec:nonsmooth}
+
+Rigid-body impacts, stick-slip friction cones, and joint stops generate non-smooth Filippov differential inclusions where classical $C^2$ curvature tensors fail at contact switching surfaces $\Sigma_{\mathrm{contact}}$. We formulate the spatial non-smooth extension strictly on the \emph{Riemannian spatial slice} $(\mathcal{X}_{\mathrm{spatial}}, g_{AB})$ using Ambrosio--Gigli--Savar\'{e} $\mathrm{RCD}(K,\infty)$ metric measure geometry~\cite{otto2000,sturm2006,lott2009,ags2014}. (Lorentzian spacetime synthetic Ricci bounds require Cavalletti--Mondino $\mathrm{TCD}(K,N)$ theory on Lorentzian length spaces~\cite{cavalletti2020}, reserved for Open Conjecture~1.)
+
+\begin{assumption}[Infinitesimally Hilbertian $\mathrm{RCD}(K,\infty)$ Spatial Contact Space]
+\label{assump:rcd}
+Model the non-smooth spatial slice as a complete separable geodesic metric measure space $(X, d_H, \mathfrak{m}^*)$ with normalized equilibrium verified reference probability measure $\mathfrak{m}^*(X) = 1$, satisfying the infinitesimally Hilbertian Riemannian Curvature-Dimension condition $\mathrm{RCD}(K,\infty)$ with $K > 0$ (i.e., $K$-displacement convexity of Boltzmann--Shannon relative entropy $\mathcal{H}_{\mathfrak{m}^*}(\mu) = \int_X \rho\ln\rho\,d\mathfrak{m}^*$ along $W_2$-geodesics plus quadratic Cheeger energy). Note that non-convex rigid-body contact corners do not automatically satisfy $\mathrm{RCD}(K,\infty)$; this is an explicit structural assumption on the smoothed/barrier-regularized feasible spatial manifold.
+\end{assumption}
+
+\begin{theorem}[Talagrand Transport-Entropy Bound and $W_2$ Contraction on Spatial $\mathrm{RCD}(K,\infty)$ Spaces]
+\label{thm:cdkn}
+Under Assumption~\ref{assump:rcd} with $K > 0$, for every probability measure $\mu \in \mathcal{P}_2(X)$:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{(Talagrand Inequality):}
+    \begin{equation}
+    W_2^2(\mu, \mathfrak{m}^*) \;\le\; \frac{2}{K}\,\mathcal{H}_{\mathfrak{m}^*}(\mu).
+    \label{eq:talagrand}
+    \end{equation}
+    \item \textbf{(Exponential Wasserstein-2 Contraction):} Any two Wasserstein gradient-flow policy belief trajectories $\mu_\tau, \nu_\tau$ minimizing $\mathcal{H}_{\mathfrak{m}^*}$ contract exponentially at rate $K$:
+    \begin{equation}
+    W_2(\mu_\tau, \nu_\tau) \;\le\; e^{-K\tau}\,W_2(\mu_0, \nu_0).
+    \label{eq:w2_contract}
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By definition of $\mathrm{CD}(K,\infty)$ along a $W_2$-geodesic $(\mu_s)_{s\in[0,1]}$ joining $\mu_0 = \mathfrak{m}^*$ ($\mathcal{H}_{\mathfrak{m}^*}(\mathfrak{m}^*) = 0$) to $\mu_1 = \mu$:
+\[
+0 \;\le\; \mathcal{H}_{\mathfrak{m}^*}(\mu_s) \;\le\; s\,\mathcal{H}_{\mathfrak{m}^*}(\mu) - \frac{K}{2}s(1-s)\,W_2^2(\mathfrak{m}^*, \mu),
+\]
+where $\mathcal{H}_{\mathfrak{m}^*}(\mu_s) \ge 0$ holds by Jensen's inequality because $\mathfrak{m}^*(X) = 1$. Dividing by $s > 0$ and letting $s \to 0^+$ yields \eqref{eq:talagrand}. By the Ambrosio--Gigli--Savar\'{e} equivalence theorem~\cite{ags2014}, infinitesimal Hilbertianity ($\mathrm{RCD}(K,\infty)$) ensures every Wasserstein gradient flow of $\mathcal{H}_{\mathfrak{m}^*}$ satisfies the Evolution Variational Inequality $\mathrm{EVI}_K$: $\frac{1}{2}\frac{d}{d\tau} W_2^2(\mu_\tau, \nu) + \frac{K}{2}W_2^2(\mu_\tau, \nu) \le \mathcal{H}_{\mathfrak{m}^*}(\nu) - \mathcal{H}_{\mathfrak{m}^*}(\mu_\tau)$. Applying $\mathrm{EVI}_K$ symmetrically to $(\mu_\tau, \nu_\tau)$ and integrating via Gr\"{o}nwall's lemma proves \eqref{eq:w2_contract}.
+\end{proof}
+
+\begin{theorem}[Discrete 500\,Hz Spinal CBF Exact Geometric Decay and Barrier-Metric Completeness]
+\label{thm:cbf_alexandrov}
+Let $\mathcal{C}_{\mathrm{safe}} = \{q \in \mathcal{Q}_{\mathrm{world}}\times\mathcal{A}_{\mathrm{body}} : h(q) \ge 0\}$ denote the collision-free, joint-limit-safe configuration set.
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{(Infinite-Horizon Discrete Forward Invariance, Lean~4 Theorem~11):} If $h(q_0) \ge 0$ and a discrete spinal controller enforces $h(q_{k+1}) - h(q_k) \ge -\alpha\,h(q_k)$ for all $k \in \N$ with $\alpha \in [0, 1]$, then
+    \begin{equation}
+    h(q_k) \;\ge\; (1 - \alpha)^k\,h(q_0) \;\ge\; 0 \qquad \forall\, k \in \N.
+    \label{eq:discrete_cbf}
+    \end{equation}
+    \item \textbf{(Associated Barrier-Metric Geodesic Completeness):} Independently, equipping the open interior $\mathrm{int}(\mathcal{C}_{\mathrm{safe}}) = \{h > 0\}$ with the barrier-augmented metric $\tilde{g}_{AB} = g_{AB} + \beta\,h(q)^{-2}\,\nabla_A h\,\nabla_B h$ ($\beta > 0$) pushes every point on the collision boundary $\partial\mathcal{C}_{\mathrm{safe}} = \{h = 0\}$ to infinite geodesic distance.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) follows by induction from $h(q_{k+1}) \ge (1-\alpha)h(q_k)$ with $1-\alpha \ge 0$ (exact integer-cleared induction proving $(d-n)^k h_0 \le d^k h_k$ and $h_k \ge 0$ for all $k \in \N$ is machine-checked in Lean~4 Theorem~\texttt{discrete\_cbf\_all\_steps\_exact\_decay}). For Part~(2), along any piecewise-$C^1$ curve $\gamma : [0,1) \to \mathrm{int}(\mathcal{C}_{\mathrm{safe}})$ with $h(\gamma(0)) = h_0 > 0$ and $\lim_{s\to 1^-} h(\gamma(s)) = 0$, the $\tilde{g}$-length satisfies
+\[
+\begin{aligned}
+L_{\tilde{g}}(\gamma) &= \int_0^1 \sqrt{g(\dot{\gamma},\dot{\gamma}) + \beta\,\frac{\big(\frac{d}{ds}h(\gamma(s))\big)^2}{h(\gamma(s))^2}}\,ds \\
+&\ge \sqrt{\beta}\int_0^1 \frac{\big|\frac{d}{ds}h(\gamma(s))\big|}{h(\gamma(s))}\,ds \;\ge\; \sqrt{\beta}\lim_{\epsilon\to 0^+}\ln\!\left(\frac{h_0}{\epsilon}\right) = +\infty.
+\end{aligned}
+\]
+\end{proof}
+
+% =============================================================================
+\section{Riemannian Atlas Paging and Bounded-Resource Optimal Layer-Split Law}
+\label{sec:atlas}
+
+\begin{definition}[Single-Resident Riemannian Cognitive Atlas]
+\label{def:atlas}
+A $N_{\mathrm{charts}}$-chart single-resident cognitive atlas $\mathfrak{A} = \{(U_\alpha, \phi_\alpha, g^{(\alpha)}, V_\alpha, R_\alpha)\}_{\alpha=1}^{N_{\mathrm{charts}}}$ comprises $N_{\mathrm{charts}}$ specialist charts whose active GPU VRAM $V_\alpha$ and host RAM increment $R_\alpha$ satisfy $\max_\alpha V_\alpha < V_{\max}$ and $\max_\alpha (R_{\mathrm{idle}} + R_\alpha) < M_{\max}$, patched via verified transition maps $\psi_{\alpha\beta}$ (PICAT scene graphs, AST-audited policies, and zero-FP L3 SQLite skills).
+\end{definition}
+
+\begin{theorem}[Atlas Superadditivity and Feasible MoE Layer-Split Window]
+\label{thm:atlas_superadd}
+\mbox{}
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{(Superadditivity):} With per-chart verified cognitive mass $M_{\mathrm{cog}}^{(\alpha)}$ and transition holonomy loss $\Delta_{\mathrm{hol}}(\mathfrak{A}) \ge 0$, the atlas achieves effective mass $M_{\mathrm{cog}}^{\mathrm{atlas}} = \sum_{\alpha=1}^{N_{\mathrm{charts}}} M_{\mathrm{cog}}^{(\alpha)} - \Delta_{\mathrm{hol}}(\mathfrak{A})$, strictly exceeding any monolithic single-GPU ceiling $M_{\mathrm{mono}}(V_{\max})$ whenever $\sum_\alpha M_{\mathrm{cog}}^{(\alpha)} > M_{\mathrm{mono}}(V_{\max}) + \Delta_{\mathrm{hol}}(\mathfrak{A})$.
+    \item \textbf{(Feasible MoE Layer-Split Window and RAM--Speed Pareto Trade-Off):} Consider an $L$-layer Mixture-of-Experts chart with per-layer routed-expert size $v_{\mathrm{exp}} > 0$, GPU non-expert base footprint $v_{\mathrm{base}}$, KV-cache footprint $v_{\mathrm{kv}}(C)$, host-RAM base/runtime footprint $r_{\mathrm{base}}$, and optional host-RAM speculative draft cache $r_{\mathrm{spec}} \ge 0$ (e.g., \texttt{ngram-cache}). Offloading $L_{\mathrm{GPU}}$ layers to GDDR6 and $L - L_{\mathrm{GPU}}$ layers to host DDR5 satisfies both hard caps ($V < V_{\max}$ and $R < M_{\max}$) simultaneously if and only if the feasible window is non-empty and
+    \begin{equation}
+    L - \frac{M_{\max} - R_{\mathrm{idle}} - r_{\mathrm{base}} - r_{\mathrm{spec}}}{v_{\mathrm{exp}}} \;<\; L_{\mathrm{GPU}} \;<\; \frac{V_{\max} - v_{\mathrm{base}} - v_{\mathrm{kv}}(C)}{v_{\mathrm{exp}}}.
+    \label{eq:layer_split_window}
+    \end{equation}
+    Increasing $L_{\mathrm{GPU}}$ by $k \ge 1$ layers within the VRAM cap while disabling $r_{\mathrm{spec}} \to 0$ strictly reduces host RAM by $k\,v_{\mathrm{exp}} + r_{\mathrm{spec}} > 0$ (Lean~4 Theorem~12, \texttt{atlas\_layer\_split\_strictly\_reduces\_host\_ram}). Note that setting $r_{\mathrm{spec}} = 0$ trades speculative token-generation speedup against host RAM (a strict RAM--speed Pareto trade-off), while maximizing $L_{\mathrm{GPU}}$ in GDDR6 improves \emph{both} host RAM and memory-bandwidth throughput simultaneously.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Total GPU VRAM is $V(L_{\mathrm{GPU}}) = v_{\mathrm{base}} + v_{\mathrm{kv}}(C) + L_{\mathrm{GPU}}\,v_{\mathrm{exp}} < V_{\max}$ and total host RAM is $R(L_{\mathrm{GPU}}) = R_{\mathrm{idle}} + r_{\mathrm{base}} + r_{\mathrm{spec}} + (L - L_{\mathrm{GPU}})\,v_{\mathrm{exp}} < M_{\max}$. Dividing both linear inequalities by $v_{\mathrm{exp}} > 0$ yields \eqref{eq:layer_split_window} directly; subtracting $R(L_{\mathrm{GPU}}+k)|_{r_{\mathrm{spec}}=0}$ from $R(L_{\mathrm{GPU}})$ gives $k v_{\mathrm{exp}} + r_{\mathrm{spec}} > 0$.
+\end{proof}

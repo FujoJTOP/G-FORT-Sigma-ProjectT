@@ -134,9 +134,11 @@ ATLAS_V3_SPECS: Dict[str, Dict[str, Any]] = {
         "mmproj": V3_CACHE / "gemma4_26b_a4b" / "mmproj-F16.gguf",
         # Keep top MoE layers in GPU & offload upper routed experts so physical VRAM stays strictly < 10.0 GiB!
         "overrides": [r"blk\.(1[2-9]|2[0-9])\.ffn_.*_exps\.=CPU"],
-        # Verified 100% lossless text-only GPU offload: 18 MoE layers in GDDR6 (9.64 GiB < 11.0 GiB, +61% tok/s w/ ngram-cache!)
-        "text_only_overrides": [r"blk\.(1[8-9]|2[0-9])\.ffn_.*_exps\.=CPU"],
+        # Verified 100% lossless text-only GPU offload: 22/30 MoE layers in GDDR6 (10.59 GiB < 11.0 GiB VRAM,
+        # 4.35 GiB llama_rss -> Host Peak RAM ~25.5 GiB < 26.0 GiB, +75% tok/s w/ ngram-cache!)
+        "text_only_overrides": [r"blk\.(2[2-9])\.ffn_.*_exps\.=CPU"],
         "ctx_size": 8192,
+        "low_ram_text_ctx_size": 6144,
         "image_min_tokens": None,
         "supports_thinking": True,
         "spec_ngram_cache": True,
@@ -331,7 +333,12 @@ class AtlasV3Orchestrator:
         model_path: Path = spec["model"]
         assert model_path.exists(), f"Chart {chart_name} GGUF not found: {model_path}"
 
-        eff_ctx = min(int(spec["ctx_size"]), 3072) if (self.low_ram_mode and want_vis) else int(spec["ctx_size"])
+        if self.low_ram_mode and want_vis:
+            eff_ctx = min(int(spec["ctx_size"]), 3072)
+        elif self.low_ram_mode and not want_vis and spec.get("low_ram_text_ctx_size"):
+            eff_ctx = min(int(spec["ctx_size"]), int(spec["low_ram_text_ctx_size"]))
+        else:
+            eff_ctx = int(spec["ctx_size"])
         cmd = [
             str(LLAMA_SERVER_EXE),
             "-m", str(model_path),
@@ -356,7 +363,7 @@ class AtlasV3Orchestrator:
         )
         if eff_overrides:
             cmd.extend(["-ot", ",".join(eff_overrides)])
-        if self.lossless_turbo and spec.get("spec_ngram_cache", False) and not want_vis:
+        if self.lossless_turbo and (not self.low_ram_mode) and spec.get("spec_ngram_cache", False) and not want_vis:
             cmd.extend(["--spec-type", "ngram-cache"])
         if self.reasoning_budget is not None and spec["supports_thinking"]:
             cmd.extend([

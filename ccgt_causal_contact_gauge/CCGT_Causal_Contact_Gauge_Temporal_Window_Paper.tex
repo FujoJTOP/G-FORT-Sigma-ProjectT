@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+
+\tcbuselibrary{skins,breakable}
+\sloppy
+\emergencystretch=2.5em
+
+\definecolor{navy}{HTML}{0F172A}
+\definecolor{accent}{HTML}{1D4ED8}
+\definecolor{emerald}{HTML}{15803D}
+\definecolor{crimson}{HTML}{B91C1C}
+\definecolor{slate}{HTML}{475569}
+\definecolor{softbg}{HTML}{F8FAFC}
+\definecolor{amberbg}{HTML}{FFFBEB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=emerald,
+  urlcolor=accent,
+  pdftitle={CCGT: Causal Contact-Gauge and Temporal-Window Theory (GRI Patch-IV, Rev. 2)},
+  pdfauthor={Yuxuan Jiang, ProjectT Autonomous Embodied AGI Laboratory}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{slate}\textsc{Yuxuan Jiang --- ProjectT Foundation Series}}
+\rhead{\small\color{slate}\textsc{CCGT: Causal Contact-Gauge \& Temporal-Window Theory (GRI Patch-IV, Rev.\,2)}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+% Unified theorem counter per section so Definitions, Theorems, Corollaries, Propositions, Assumptions & Remarks never collide
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{assumption}[theorem]{Modeling Assumption}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtcolorbox{honestbox}[1]{
+  colback=amberbg,
+  colframe=crimson,
+  fonttitle=\bfseries\sffamily,
+  title=#1,
+  breakable,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newcommand{\XiAGI}{\Xi_{\mathrm{AGI}}}
+\newcommand{\Xicold}{\Xi_{\mathrm{AGI}}^{\mathrm{cold}}}
+\newcommand{\Xistat}{\Xi_{\mathrm{AGI}}^{\mathrm{static}}}
+\newcommand{\Sext}{\mathcal{S}_{\mathrm{ext}}}
+\newcommand{\Ccol}{\mathcal{C}_{\mathrm{col}}}
+\newcommand{\Tprim}{\mathcal{T}_{\mathrm{prim}}}
+\newcommand{\leantag}[1]{\par\smallskip\noindent{\footnotesize\color{slate}\textbf{Machine-Checked Lean~4.36.0 Symbol:} \texttt{#1}}}
+
+\title{\vspace{-0.9cm}
+{\large\color{accent}\textsc{ProjectT Foundational Theory Series --- Patch-IV to GRI \& E-G-FORT (Rev.\,2)}}\\[0.45em]
+{\LARGE\bfseries\color{navy} Causal Contact-Gauge and Temporal-Window Theory (CCGT):\\
+Resolving Zero-Hint Cold-Start Collapse in Contact-Rich Embodied AGI}\\[0.4em]
+{\normalsize\color{slate} Constructive Mathematical Feasibility, Machine-Checked Lean~4.36.0 Verification (14/14),\\
+and Biconditional Observational Non-Interference}
+}
+\author{\textbf{Yuxuan Jiang}\\
+{\small ProjectT Autonomous Embodied AGI Laboratory}}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Across zero-hint, zero-FSM embodied control benchmarks on a physics-simulated (MuJoCo) 5-DOF articulated manipulator with hard mechanical joint limits, bidirectional actuator/sensor delay, inertial backlash, and a moving 2D Lissajous overhead safety barrier (500\,Hz Whole-Body and Joint-Limit Control Barrier Functions, WB/JL-CBF), frontier local vision-language models (26B--35B MoE strictly under 11.0\,GiB VRAM) repeatedly exhibit cold-start collapse (0/2 prior runs; 1/2 canonical with non-monotonic self-repair oscillation on \texttt{ai1\_01} after context-limit repair), even when zero-chromatic PICAT-Vision perception succeeds (\texttt{legacy\_sat55\_blobs = 0}, 2D flat silver decoy 100\% rejected). Existing ProjectT foundation theories---the \emph{General Relativity of Intelligence} (GRI), \emph{Embodied G-FORT} (E-G-FORT), \emph{PICAT-Vision}, and \emph{AEI-G-FORT}---capture cognitive horizons, illumination-invariant 3D perception, static safety invariance, and hardware bandwidth, yet omit three coupled non-smooth geometric, temporal, and information-theoretic obstructions active during cold-start physical contact.
+
+We establish the \textbf{Causal Contact-Gauge and Temporal-Window Theory (CCGT)}, formalizing \textbf{Patch-IV} to GRI and E-G-FORT. First, we prove the \emph{Minkowski Contact-Boundary Discontinuity Theorem} and construct an explicit non-empty exterior shadow $\Sext(+\hat{\mathbf{x}})$ with exact ray-cast pushing-face contact (verified on Milestone~AI's exact MuJoCo MJCF dimensions: a 230\,mm $\times$ 30\,mm continuous feasible rectangle for $\delta_{\mathrm{clear}}=18$\,mm, exposing why persisted Gemma-4~R1 commanded $x_{\mathrm{cmd}}=-177$\,mm [15\,mm inside $\Ccol$] and prior superseded R1 commanded $-137$\,mm [55\,mm inside $\Ccol$]). Second, we prove the \emph{Hazard-Induced Zeno CBF-Reset Starvation Theorem} and construct a \emph{Phase-Locked Window Operator} $\Pi_{\mathrm{phase}}$ with an exact worst-case finite-time bound $T_{\mathrm{total}} \le (N+1)T$ accounting for arbitrary initial phase wait; evaluated on Milestone~AI's actual Lissajous corridor ($T_x = 7.14$\,s, worst-case \texttt{\_yield\_safe\_fn} blocked duration $B = 4.68$\,s, $W_{\mathrm{open}} = 2.46$\,s), this guarantees $T_{\mathrm{total}} \le 21.42\,\mathrm{s} < 40.0\,\mathrm{s}$ and uncovers a concrete simulator bug where \texttt{\_yield\_safe\_fn}'s 3.60\,s timeout cap truncates below $B = 4.68$\,s. Third, we prove exact fiber cardinalities of terminal snapshot telemetry (16 fault states collapsed to 3 classes with fibers 1, 7, 8), establish a generic parameterized bijection theorem under explicit decoupled-channel assumptions, and analyze a realistic physically cross-coupled sensor channel ($t_4 = f_4 \vee f_1$) proving exact residual ambiguity reduction from 8 to 2 (12 classes). Fourth, we formulate the patched cold-start criticality ansatz $\Xicold$, prove its exact symbolic sharp ignition threshold, and prove \emph{biconditional deterministic observational non-interference $\iff$ factorization through pure sensors}. All \textbf{14/14} formal declarations are machine-checked in \textbf{Lean~4.36.0} with 0 errors, 0 warnings, 0~\texttt{sorry}, 0~\texttt{native\_decide}, and 0 custom axioms.
+\end{abstract}
+
+\tableofcontents
+\vspace{0.5em}
+
+\begin{honestbox}{Strict Provenance \& Empirical Epistemic Covenant}
+In strict compliance with ProjectT's anti-hype discipline, this paper separates four distinct epistemic tiers:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Tier 1 --- Machine-Checked Mathematics (Verified 14/14 in Lean~4.36.0):} All 14 theorems, corollaries, propositions, and witnesses in \texttt{CCGT\_\allowbreak CAUSAL\_\allowbreak CONTACT\_\allowbreak GAUGE\_\allowbreak THEOREM.lean} compile with exit code 0, 0~\texttt{sorry}, 0~\texttt{native\_decide}, 0 warnings, and 0 custom axioms (verified verbatim via \texttt{\#print axioms}).
+  \item \textbf{Tier 2a --- Current Persisted JSON (\texttt{tier3\_\allowbreak milestone\_\allowbreak ai\_\allowbreak cut3\_\allowbreak picat\_\allowbreak lowram\_\allowbreak l3\_\allowbreak report.json}, \texttt{2026-12-18T04:20:17Z}, \texttt{task-6838}):} Gemma-4 \texttt{ai1\_01} R1 (\texttt{objs\_start xy = [-0.117, -0.052]}, \texttt{z\_prom\_mm = 44.0}, commanded \texttt{approach\_x = block\_x - 0.06 = -177\,mm}, \texttt{ee\_min\_z = 231.2\,mm}, \texttt{err = 136.68\,mm}, \texttt{cbf = 8,795}), R1--R4 oscillation (\texttt{136.68 $\to$ 87.89 $\to$ 199.62 $\to$ 233.70\,mm}, \texttt{haz = 0, jhit = 0}; R2 passing extra seeds \texttt{49.41 / 46.60\,mm}); Gemma-4 \texttt{ai1\_02} dim-OOD R1--R3 (\texttt{302.72 [cbf=11,259] $\to$ 142.44 [cbf=13,189] $\to$ 46.02\,mm PASS [cbf=4,520, haz=0, jhit=0, clr=+40.66\,mm]}; extra seeds \texttt{seed+101 = 32.51\,mm PASS}, \texttt{seed+202 = 109.60\,mm FAIL [haz=0, jhit=0]}); L3 vault currently \texttt{0/12} accepted (\texttt{verified\_skills\_count = 0}); peak LLM VRAM \texttt{10.7178\,GiB}; \texttt{haz\_rmse = 8.86--24.85\,mm} across all 12 valid cold-start rounds (\texttt{9.22--11.68\,mm} across all 7 Gemma-4 rounds); and persisted \texttt{no\_spinal\_cbf} outcomes (\texttt{task\_ok = False}, \texttt{141.53\,mm} [2,027 contacts] on \texttt{ai1\_01} and \texttt{54.81\,mm} [468 contacts] on \texttt{ai1\_02}).
+  \item \textbf{Tier 2b --- Superseded / Unarchived Console Logs (NOT in Current On-Disk JSON):} Superseded \texttt{task-6647} (\texttt{03:21:01Z}, \texttt{ctx=4096} truncated R2/R3; Gemma-4~R1 \texttt{contact\_x = bx - 0.02 = -137\,mm}, \texttt{err = 278.03\,mm}, \texttt{0/2} cold-start); superseded \texttt{task-6629} ablation (\texttt{no\_spinal\_cbf} \texttt{29.67\,mm} with 515 hazard contacts, \texttt{success = False}, vs active WB-CBF \texttt{145.84\,mm}); and standalone \texttt{\_\_main\_\_} non-phase-locked physical-solvability oracle console run (\texttt{5,183} steps = \texttt{10.37\,s} incl.\ 0.39\,s init/settle, \texttt{24.13\,mm}).
+  \item \textbf{Tier 3 --- Constructive Feasibility vs Future Live Deployment:} This paper proves mathematical/physical feasibility and non-interference. Live closed-loop A/B deployment of persistent $\Tprim$ and bug-fixed phase-locked waiting on Milestone~AI-Patch / AJ is scheduled next and is \emph{not} claimed here as already empirically audited.
+\end{enumerate}
+\end{honestbox}
+
+% ============================================================================
+\section{Introduction: The Embodied Cold-Start Paradox}
+% ============================================================================
+
+In ProjectT's \emph{General Relativity of Intelligence} (GRI) monograph~\cite{gri2026}, effective cognitive emergence under bounded resources is modeled by a Schwarzschild--de~Sitter metric potential $f(r) = 1 - \frac{2M}{r} - \frac{\Lambda}{3}r^2$ (in geometric units $G_{\mathrm{cog}} = c_{\mathrm{ver}} = 1$), where a dual-horizon Habitable Intelligence Annulus $r_H < r < r_C$ exists iff the sub-Nariai bound $0 < 9\Lambda (R_S)^2 = 36 M^2 \Lambda < 4$ holds, while supercritical agency requires $\XiAGI \ge 1$ (including horizon ratio $\chi = R_S / R_{\mathrm{env}} \ge 1$, zero false positives, and CBF invariance).
+
+Empirical stress testing in Milestones~AG, AH-R, and AI uncovered an acute \textbf{Embodied Cold-Start Paradox}:
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Perception and static synthesis already operate cleanly under 11.0\,GiB VRAM:} On Milestone~AI's current persisted JSON (\texttt{task-6838}, Tier~2a), \texttt{gemma4\_26b\_a4b} (22/30 MoE layers in GDDR6, peak VRAM 10.7178\,GiB) receives spotless zero-chromatic PICAT-Vision observations (\texttt{legacy\_sat55\_blobs = 0}, 2D flat silver decoy 100\% rejected, Gemma-4 hazard tracking RMSE 9.22--11.68\,mm [8.86--24.85\,mm across all 12 valid cold-start rounds]) and even solves the dim-OOD scene \texttt{ai1\_02} on Round~3 (\texttt{46.02\,mm}, \texttt{haz = 0, jhit = 0, clr = +40.66\,mm}) once CBF resets drop from 13,189 to 4,520. In an earlier superseded ablation (\texttt{task-6629}, Tier~2b), a Gemma-4 policy pushed the block to 29.67\,mm error with WB-CBF disabled (515 hazard contacts, \texttt{success = False}), vs 145.84\,mm with active WB-CBF.
+  \item \textbf{Cold-start under active dynamic safety collapses or oscillates:} Prior runs (\texttt{task-6647}, Tier~2b) stalled at 0/2 (Gemma-4~R1 \texttt{err = 278.03\,mm} from top-edge kick), and even after raising \texttt{ctx = 6144} in current persisted \texttt{task-6838} (Tier~2a), \texttt{ai1\_01} canonical cold-start oscillated non-monotonically across four rounds ($136.68 \to 87.89 \to 199.62 \to 233.70$\,mm, while \texttt{no\_spinal\_cbf} suffered 2,027 / 468 contacts with \texttt{task\_ok = False}), preventing \texttt{ai1\_01} skill admission into the 0.00\% FP SQLite L3 Skill Vault.
+\end{itemize}
+
+\noindent This paradox is not a breakdown of PICAT-Vision or static model scale; rather, it exposes three non-smooth physical and informational obstructions absent from static $\Xistat$:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Contact-Manifold Geometry:} Discontinuous contact-normal flipping across the Minkowski boundary $\partial(\mathcal{O} \oplus (-\mathcal{E}))$;
+  \item \textbf{Dynamic Safety-Barrier Timing:} Moving 2D Lissajous CBF yields causing Zeno setup-reset starvation whenever setup latency exceeds the open corridor window $W_{\mathrm{open}}$;
+  \item \textbf{Sensory Identifiability Rank:} Start/end terminal snapshots collapsing 16 physical fault states into 3 coarse equivalence classes (worst-case ambiguity 8).
+\end{enumerate}
+
+The remainder of this paper formalizes \textbf{CCGT} (Patch-IV to GRI and E-G-FORT), proves constructive feasibility across all three pillars, analyzes realistic sensor cross-coupling, and verifies all 14 declarations in Lean~4.36.0.
+
+% ============================================================================
+\section{Pillar I: Minkowski Contact-Boundary Discontinuity and Constructive Exterior Feasibility}
+% ============================================================================
+
+Let a rigid movable object $\mathcal{O} \subset \mathbb{R}^3$ rest on a horizontal tabletop $z = z_{\mathrm{tbl}}$ with centroid $(c_x, c_y)$, horizontal half-extents $(r_x, r_y)$, and vertical height $h_{\mathcal{O}} > 0$ ($z_{\mathrm{top}} = z_{\mathrm{tbl}} + h_{\mathcal{O}}$). Let the manipulator finger-pad assembly $\mathcal{E}(q)$ centered at $p_{\mathrm{ee}} = (x_{\mathrm{ee}}, y_{\mathrm{ee}}, z_{\mathrm{ee}})$ have half-extents $(e_x, e_y, e_z)$ at fixed orientation $\mathrm{yaw} = 0$ and lateral alignment $|y_{\mathrm{ee}} - c_y| \le r_y + e_y$, so finger tips extend downward to $z_{\mathrm{tip}} = z_{\mathrm{ee}} - e_z$.
+
+\begin{definition}[Configuration-Space Minkowski Collision Set and Exterior Shadow]
+\label{def:mink}
+Along pushing direction $\mathbf{u} = +\hat{\mathbf{x}}$ with horizontal support radii $r_{\mathcal{O}} = r_x$ and $r_{\mathcal{E}} = e_x$ (at $\mathrm{yaw} = 0$), define:
+\begin{align}
+  \Ccol^{(x)} &:= \bigl[c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}),\; c_x + (r_{\mathcal{O}} + r_{\mathcal{E}})\bigr], \label{eq:mink_col}\\
+  \operatorname{int}(\Ccol^{(x)}) &:= \bigl(c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}),\; c_x + (r_{\mathcal{O}} + r_{\mathcal{E}})\bigr). \label{eq:mink_int}
+\end{align}
+Given workspace half-extent $X_{\max} > 0$, chosen horizontal safety clearance $\delta_{\mathrm{clear}} > 0$, chosen tabletop vertical margin $\delta_z > 0$, and lower hardware clamp $z_{\min}$, the \textbf{Exterior Minkowski Shadow} $\Sext(+\hat{\mathbf{x}})$ is
+\begin{multline}
+  \Sext(+\hat{\mathbf{x}}) := \Bigl\{(x_{\mathrm{pre}}, z_{\mathrm{ee}}) \in \mathbb{R}^2 :\;
+  -X_{\max} \le x_{\mathrm{pre}} \le c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}) - \delta_{\mathrm{clear}},\\
+  z_{\min} \le z_{\mathrm{ee}},\quad
+  z_{\mathrm{tbl}} + \delta_z \le z_{\mathrm{ee}} - e_z < z_{\mathrm{tbl}} + h_{\mathcal{O}}
+  \Bigr\}. \label{eq:sext}
+\end{multline}
+\end{definition}
+
+\begin{theorem}[Minkowski Interior Approach Singularity]
+\label{thm:mink_sing}
+For every clearance $\delta_{\mathrm{clear}} \ge 0$, any pre-contact coordinate $x_{\mathrm{pre}} \in \operatorname{int}(\Ccol^{(x)})$ satisfies $x_{\mathrm{pre}} \in \Ccol^{(x)}$ and strictly violates the exterior shadow bound $x_{\mathrm{pre}} \le c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}) - \delta_{\mathrm{clear}}$. Physically, descending vertically from above $z_{\mathrm{top}}$ at $x_{\mathrm{pre}} \in \operatorname{int}(\Ccol^{(x)})$ strikes the upper face $\mathbf{n} = +\hat{\mathbf{z}}$ (or upper-left edge) prior to lateral side alignment, inducing downward clamping or backward impulse kick ($\langle \Delta x_{\mathrm{obj}}, +\hat{\mathbf{x}} \rangle \le 0$).
+\leantag{CCGT.minkowski\_interior\_collision\_failure}
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:mink_int}, $c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}) < x_{\mathrm{pre}} < c_x + (r_{\mathcal{O}} + r_{\mathcal{E}})$, so $x_{\mathrm{pre}} \in \Ccol^{(x)}$. Since $\delta_{\mathrm{clear}} \ge 0$, $c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}) - \delta_{\mathrm{clear}} \le c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}) < x_{\mathrm{pre}}$, strictly contradicting exterior shadow membership.
+\end{proof}
+
+\begin{theorem}[Constructive Exterior Shadow Non-Emptiness \& Exact Pushing-Face Hit]
+\label{thm:mink_feas}
+Suppose $r_{\mathcal{O}} > 0$, $r_{\mathcal{E}} > 0$, $\delta_{\mathrm{clear}} > 0$, $0 < \delta_z < h_{\mathcal{O}}$, $-X_{\max} \le c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}) - \delta_{\mathrm{clear}}$, and $z_{\min} \le z_{\mathrm{tbl}} + \delta_z + e_z$. Then $\Sext(+\hat{\mathbf{x}})$ is \textbf{strictly non-empty}, witnessed constructively by $x_{\mathrm{pre}}^* = c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}) - \delta_{\mathrm{clear}}$ and $z_{\mathrm{ee}}^* = z_{\mathrm{tbl}} + \delta_z + e_z$. Moreover, the horizontal ray-cast $x(s) = x_{\mathrm{pre}}^* + s$ satisfies:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item $x_{\mathrm{pre}}^* < c_x - r_{\mathcal{O}}$ and $z_{\mathrm{tbl}} < z_{\mathrm{ee}}^* - e_z < z_{\mathrm{top}}$;
+  \item Strict collision-free approach $x(s) < c_x - (r_{\mathcal{O}} + r_{\mathcal{E}})$ for all $0 \le s < \delta_{\mathrm{clear}}$;
+  \item Exact pushing-face contact $x(s^*) = c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}) < c_x$ at unique positive sweep distance $s^* = \delta_{\mathrm{clear}} > 0$.
+\end{enumerate}
+\leantag{CCGT.minkowski\_exterior\_shadow\_nonempty\_and\_contact\_hit}
+\end{theorem}
+
+\begin{proof}
+Direct substitution into~\eqref{eq:sext}: $-X_{\max} \le x_{\mathrm{pre}}^*$ and $z_{\min} \le z_{\mathrm{ee}}^*$ hold by hypothesis; $z_{\mathrm{ee}}^* - e_z = z_{\mathrm{tbl}} + \delta_z \in (z_{\mathrm{tbl}}, z_{\mathrm{tbl}} + h_{\mathcal{O}})$ since $0 < \delta_z < h_{\mathcal{O}}$. For $0 \le s < \delta_{\mathrm{clear}}$, $x(s) = c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}) - (\delta_{\mathrm{clear}} - s) < c_x - (r_{\mathcal{O}} + r_{\mathcal{E}})$, and at $s^* = \delta_{\mathrm{clear}}$, $x(s^*) = c_x - (r_{\mathcal{O}} + r_{\mathcal{E}}) < c_x$ because $r_{\mathcal{O}} + r_{\mathcal{E}} > 0$.
+\end{proof}
+
+\begin{corollary}[Exact Milestone~AI MJCF Feasibility \& Persisted Violation Audit]
+\label{cor:mink_ai}
+Substitute Milestone~AI's exact MuJoCo MJCF constants ($c_x = -120$, $r_{\mathcal{O}} = 48$, $r_{\mathcal{E}} = 24$ at $\mathrm{yaw}=0$, $X_{\max} = 440$, $z_{\mathrm{tbl}} = 200$, $h_{\mathcal{O}} = 38$, $e_z = 28$, $z_{\min} = 235$\,mm) with chosen safety margins $\delta_{\mathrm{clear}} = 18$\,mm and $\delta_z = 7$\,mm:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Every point in the full rectangle $[-440, -210] \times [235, 265]$\,mm (a 230\,mm horizontal band for $\delta_{\mathrm{clear}}=18$\,mm [248\,mm at $\delta_{\mathrm{clear}}=0$] $\times$ a 30\,mm continuous / 31 integer-mm vertical band; $[235, 266)$\,mm is 31\,mm continuous) lies strictly inside $\Sext(+\hat{\mathbf{x}})$;
+  \item In current persisted JSON (\texttt{task-6838}, Tier~2a), PICAT reported \texttt{bx = -117\,mm}, so Gemma-4~R1 commanded \texttt{approach\_x = bx - 60 = -177\,mm} (penetrating \textbf{15\,mm} inside $x^* = -192$\,mm, \texttt{ee\_min\_z = 231.2\,mm}, \texttt{err = 136.68\,mm}). In superseded \texttt{task-6647} (Tier~2b), Gemma-4~R1 further stepped inward to \texttt{contact\_x = bx - 20 = -137\,mm} (\textbf{55\,mm} inside $x^* = -192$\,mm; \textbf{52\,mm} inside at GT $c_x = -120$\,mm, $-140$\,mm), causing a top-edge backward kick (\texttt{err = 278.03\,mm}). All three interior commands ($-177, -137, -140$\,mm) are formally proved inside $\operatorname{int}(\Ccol^{(x)}) = (-192, -48)$\,mm.
+\end{enumerate}
+\leantag{CCGT.minkowski\_milestone\_ai\_physical\_witness}
+\end{corollary}
+
+\begin{proof}
+All seven conjuncts follow by linear integer arithmetic on the stated MJCF constants and margins (machine-checked via \texttt{omega} in Lean~4).
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_ccgt_minkowski_contact_gauge.png}
+  \caption{\textbf{CCGT Theorems~\ref{thm:mink_sing}--\ref{thm:mink_feas} and Corollary~\ref{cor:mink_ai}.} (a)~Analytical configuration-space Minkowski collision geometry $\Ccol$ on Milestone~AI's exact MuJoCo MJCF dimensions ($\mathrm{yaw}=0$, table-feasible slice $z_{\mathrm{ee}} \in [228, 266]$\,mm) overlaid with the current persisted JSON empirical Gemma-4~R1 command ($x_{\mathrm{cmd}} = -177$\,mm, 15\,mm inside $x^* = -192$\,mm, \texttt{err = 136.68\,mm}). (b)~Conceptual schematic illustrating the discontinuous qualitative $+X$ impulse flip across $\partial\Ccol$ when descending from above $z_{\mathrm{top}}$ toward $z_{\mathrm{ee}} = 245$\,mm.}
+  \label{fig:mink}
+\end{figure}
+
+% ============================================================================
+\section{Pillar II: Dynamic Safety-Barrier Causal-Window Starvation and Phase-Locked Convergence}
+% ============================================================================
+
+Even when a policy satisfies Theorem~\ref{thm:mink_feas}, a moving overhead obstacle guarded by 500\,Hz WB-CBF induces periodic safe-retraction intervals. In \texttt{embodied\_3d\_picat\_zero\_chromatic\_5dof.py} (line~642), the moving hazard follows a 2D Lissajous path
+\[
+  p_{\mathrm{haz}}(t) = \bigl[0.34 \sin(0.88 t + 1.85),\; -0.04 + 0.055 \cos(0.55 t + 1.85),\; 0.390\bigr]\,\mathrm{m},
+\]
+with horizontal $x$-axis period $T_x = 2\pi / 0.88 = 7.140\,\mathrm{s}$, lateral $y$-axis period $T_y = 2\pi / 0.55 = 11.424\,\mathrm{s}$ (at constant vertical height $z = 0.390\,\mathrm{m}$), and combined Lissajous period $35.70\,\mathrm{s}$ ($\omega_x : \omega_y = 8 : 5$). Across a single horizontal corridor cycle $T > 0$ with worst-case blocked duration $B = \rho T$, the open causal window is $W_{\mathrm{open}} = T - B = (1 - \rho)T$.
+
+\begin{definition}[Usable Post-Setup Causal Window]
+\label{def:win}
+For open causal window $W_{\mathrm{open}}$ and setup latency $\tau_{\mathrm{setup}}$, define the usable contact window and effective pushing duty by
+\begin{equation}
+  \Delta W(W_{\mathrm{open}}, \tau_{\mathrm{setup}}) := \max(0,\; W_{\mathrm{open}} - \tau_{\mathrm{setup}}),
+  \qquad
+  \eta_{\mathrm{eff}} := \frac{\Delta W}{T} = \max\!\left(0,\; 1 - \rho - \frac{\tau_{\mathrm{setup}}}{T}\right).
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Hazard-Induced Zeno CBF-Reset Starvation]
+\label{thm:starve}
+For all integers $T, B, \tau_{\mathrm{setup}}, v_{\mathrm{push}}$ satisfying $T - B \le \tau_{\mathrm{setup}}$, we have $\Delta W(T - B, \tau_{\mathrm{setup}}) = 0$ and $v_{\mathrm{push}} \cdot \Delta W(T - B, \tau_{\mathrm{setup}}) = 0$. Physically, when every CBF yield retracts the arm and resets incomplete setup progress, unaligned execution produces zero net displacement per cycle.
+\leantag{CCGT.causal\_window\_zeno\_starvation}
+\end{theorem}
+
+\begin{proof}
+Since $T - B \le \tau_{\mathrm{setup}}$, the piecewise definition gives $\Delta W(T-B, \tau_{\mathrm{setup}}) = 0$, hence $v_{\mathrm{push}} \cdot 0 = 0$.
+\end{proof}
+
+\begin{theorem}[Constructive Phase-Locked Finite-Time Convergence with Initial-Phase Wait]
+\label{thm:phaselock}
+Consider idealized periodic corridor clearance with period $T > 0$, open window $W_{\mathrm{open}} > \tau_{\mathrm{setup}}$ ($\Delta W > 0$), effective push speed $v_{\mathrm{push}} > 0$, and integer-quantized distance gap $D_0 - \epsilon_{\mathrm{tol}} \in \mathbb{Z}_{\ge 0}$ and per-cycle displacement $s_{\mathrm{cycle}} = v_{\mathrm{push}}\,\Delta W \in \mathbb{Z}_{>0}$. Under a \textbf{Phase-Locked Window Operator} $\Pi_{\mathrm{phase}}$ that waits safely outside CBF reach for an arbitrary initial phase alignment time $0 \le T_{\mathrm{wait},0} \le T$ before executing synchronized cycles (yielding zero mid-stroke CBF resets under constant-window, delay-free clearance), define
+\begin{equation}
+  N := \left\lceil \frac{D_0 - \epsilon_{\mathrm{tol}}}{s_{\mathrm{cycle}}} \right\rceil
+     = \left\lfloor \frac{(D_0 - \epsilon_{\mathrm{tol}}) + s_{\mathrm{cycle}} - 1}{s_{\mathrm{cycle}}} \right\rfloor \ge 0.
+\end{equation}
+Then $N \cdot s_{\mathrm{cycle}} \ge D_0 - \epsilon_{\mathrm{tol}}$ and total completion time satisfies the exact worst-case bound
+\begin{equation}
+  0 \le T_{\mathrm{wait},0} + N \cdot T \le (N + 1) \cdot T < \infty.
+\end{equation}
+\leantag{CCGT.phase\_locked\_finite\_time\_convergence}
+\end{theorem}
+
+\begin{proof}
+For integer $A = D_0 - \epsilon_{\mathrm{tol}} + s_{\mathrm{cycle}} - 1 \ge 0$ and $s_{\mathrm{cycle}} > 0$, Euclidean division yields $A = N \cdot s_{\mathrm{cycle}} + r$ with $0 \le r < s_{\mathrm{cycle}}$, so $N \cdot s_{\mathrm{cycle}} = (D_0 - \epsilon_{\mathrm{tol}}) + (s_{\mathrm{cycle}} - 1 - r) \ge D_0 - \epsilon_{\mathrm{tol}}$. Since $0 \le T_{\mathrm{wait},0} \le T$ and $N \ge 0, T > 0$, adding $N \cdot T$ gives $0 \le T_{\mathrm{wait},0} + N \cdot T \le (N + 1)T$.
+\end{proof}
+
+\begin{corollary}[Milestone~AI Lissajous-Corridor Budget Witness \& \texttt{\_yield\_safe\_fn} Truncation Diagnosis]
+\label{cor:win_ai}
+Evaluating Milestone~AI's actual 2D Lissajous hazard ($T_x = 7140$\,ms) against \texttt{\_yield\_safe\_fn} (\texttt{hypot < 0.228\,m}, lookahead $t_p \in \{0, 0.20, 0.42\}$\,s) at off-center block start $(-0.12, -0.05)$ gives worst-case blocked duration $B = 4680$\,ms ($\rho \approx 0.655$) and open window $W_{\mathrm{open}} = 2460$\,ms (at exterior pre-contact $(-0.21, -0.05)$, $B \approx 4080$\,ms, $W_{\mathrm{open}} \approx 3060$\,ms; off-center positions exhibit alternating asymmetric sub-windows). Under assumed nominal kinematic parameters $\tau_{\mathrm{setup}} = 1400$\,ms ($\Delta W = 1060$\,ms) and $v_{\mathrm{push}} = 90$\,mm/s ($s_{\mathrm{cycle}} = 95$\,mm/cycle) for gap $D_0 - \epsilon_{\mathrm{tol}} = 230 - 50 = 180$\,mm:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item $N = 2$ synchronized cycles suffice ($2 \times 95 = 190\,\mathrm{mm} \ge 180\,\mathrm{mm}$), with worst-case time including arbitrary initial phase wait $(N + 1)T_x = 21.42\,\mathrm{s} < 40.0\,\mathrm{s}$;
+  \item \textbf{Concrete Simulator Bug Diagnosed:} \texttt{\_yield\_safe\_fn} (line~1003) caps its wait at 1,800 steps ($3600\,\mathrm{ms} < B = 4680\,\mathrm{ms}$), so \texttt{move\_to} can prematurely exit waiting straight into an active hazard window.
+\end{enumerate}
+\leantag{CCGT.phase\_locked\_milestone\_ai\_lissajous\_witness}
+\end{corollary}
+
+\begin{proof}
+Direct decidable integer verification over $T_x = 7140$, $B = 4680$, $\tau_{\mathrm{setup}} = 1400$, $v_{\mathrm{push}} = 90$, and $3600 < 4680$ (machine-checked via \texttt{decide} with zero axioms).
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_ccgt_causal_window_phase_diagram.png}
+  \caption{\textbf{CCGT Theorems~\ref{thm:starve}--\ref{thm:phaselock} and Corollary~\ref{cor:win_ai}.} (a)~Analytical 2D causal-window phase diagram showing Milestone~AI's actual Lissajous corridor point ($\rho = 4680/7140 \approx 0.655$, nominal $\tau_{\mathrm{setup}}/T_x \approx 0.196$) versus an illustrative unaligned point inside the Zeno starvation zone. (b)~Exact worst-case bound $(N+1)T_x$ and aligned bound $N T_x$ vs the 40.0\,s budget cap; the dotted orange line marks the unarchived non-phase-locked console oracle run (10.37\,s, Tier~2b) strictly as an empirical reference.}
+  \label{fig:window}
+\end{figure}
+
+% ============================================================================
+\section{Pillar III: Fault Space Identifiability --- Exact Fibers, Decoupled Bijection, and Physical Cross-Coupling}
+% ============================================================================
+
+Formalize the discrete 4-axis cold-start physical fault space $\mathcal{F} = \{0,1\}^4$ (16 states):
+\[
+  f = (f_{\mathrm{Mink}},\; f_{\mathrm{high}},\; f_{\mathrm{CBF}},\; f_{\mathrm{sign}}) \in \mathcal{F},
+\]
+representing Minkowski interior penetration, high-$z$ air miss, CBF stroke abort, and wrong push sign. (We note that on a single isolated descent, $f_{\mathrm{Mink}}$ and $f_{\mathrm{high}}$ are physically mutually exclusive, so $\mathcal{F}$ is a conservative superset of single-descent faults; across multi-stroke episodes both can occur.)
+
+\begin{theorem}[Terminal Snapshot Exact Fiber Cardinalities \& Non-Identifiability]
+\label{thm:nonid}
+Let $\Psi_{\mathrm{term}} : \mathcal{F} \to \{0,1\}^2$ denote terminal start/end snapshot telemetry returning \texttt{(moved\_positive, cbf\_stroke\_abort)}. Across all 16 states of $\mathcal{F}$, the exact fiber cardinalities are:
+\[
+  |\Psi_{\mathrm{term}}^{-1}(1,0)| = 1,\quad
+  |\Psi_{\mathrm{term}}^{-1}(0,0)| = 7,\quad
+  |\Psi_{\mathrm{term}}^{-1}(0,1)| = 8,\quad
+  |\Psi_{\mathrm{term}}^{-1}(1,1)| = 0.
+\]
+Hence $|\operatorname{Im}(\Psi_{\mathrm{term}})| = 3$, worst-case ambiguity class size is 8, and no deterministic decoder $\mathrm{Dec} : \{0,1\}^2 \to \mathcal{F}$ recovers every fault ($\forall \mathrm{Dec},\; \exists f,\; \mathrm{Dec}(\Psi_{\mathrm{term}}(f)) \neq f$).
+\leantag{CCGT.terminal\_\allowbreak telemetry\_\allowbreak fiber\_\allowbreak cardinalities\_\allowbreak and\_\allowbreak non\_\allowbreak identifiability}
+\end{theorem}
+
+\begin{proof}
+Exhaustive enumeration over all 16 states verifies the four exact fiber counts and $|\operatorname{Im}(\Psi_{\mathrm{term}})| = 3$. Because distinct faults $f_1 = (1,0,0,0)$ and $f_2 = (0,1,0,0)$ both map to $(0,0)$, any decoder matching $f_1$ necessarily errs on $f_2$.
+\end{proof}
+
+\begin{assumption}[Decoupled Per-Primitive Sensor Fidelity]
+\label{assump:decoupled}
+To isolate what an ideal per-primitive sensory micro-trace $\Tprim$ can identify, suppose an abstract sensor channel $\mathrm{ch} : \mathcal{F} \to \mathrm{Obs}$ resolves the four pure-observation predicates without noise or cross-coupling (encoder descent stall, $z_{\mathrm{tip}} \ge z_{\mathrm{top}}^{\mathrm{PICAT}}$ air-miss, stroke CBF-abort counter, and signed PICAT displacement). In physical execution, real sensors violate this idealization via: (i) \textbf{physical cross-coupling} ($f_{\mathrm{Mink}} \to t_4$, since top-edge hits kick the block backward); (ii) \textbf{PICAT height noise} (persisted JSON \texttt{z\_prom\_mm = 44.0\,mm} vs true $h_{\mathcal{O}} = 38.0$\,mm, $+6$\,mm error); and (iii) \textbf{benign CBF proximity yields} incrementing \texttt{cbf\_events} without aborting the push.
+\end{assumption}
+
+\begin{theorem}[Generic Parameterized Decoupled-Channel Bijection]
+\label{thm:bijection}
+Under Modeling Assumption~\ref{assump:decoupled}, for \emph{any} observation type $\mathrm{Obs}$, sensor channel $\mathrm{ch} : \mathcal{F} \to \mathrm{Obs}$, and decoder $\mathrm{dec} : \mathrm{Obs} \to \mathcal{F}$ satisfying $\forall f,\; \mathrm{dec}(\mathrm{ch}(f)) = f$ and $\forall o,\; \mathrm{ch}(\mathrm{dec}(o)) = o$, the channel $\mathrm{ch}$ is strictly bijective (injective and surjective) and collapses every fault fiber to size 1.
+\leantag{CCGT.decoupled\_channel\_bijection}
+\end{theorem}
+
+\begin{proof}
+Injectivity: $\mathrm{ch}(f_1) = \mathrm{ch}(f_2) \Rightarrow \mathrm{dec}(\mathrm{ch}(f_1)) = \mathrm{dec}(\mathrm{ch}(f_2)) \Rightarrow f_1 = f_2$. Surjectivity: every $o \in \mathrm{Obs}$ has preimage $f = \mathrm{dec}(o)$ with $\mathrm{ch}(f) = o$. Singleton fibers follow immediately from injectivity.
+\end{proof}
+
+\begin{proposition}[Realistic Cross-Coupled Sensor Channel Residual Ambiguity]
+\label{prop:coupled}
+Model the dominant physical cross-coupling of rigid-body top-edge kicks explicitly via $\Tprim^{\mathrm{coup}}(f) = (f_{\mathrm{Mink}}, f_{\mathrm{high}}, f_{\mathrm{CBF}}, f_{\mathrm{sign}} \vee f_{\mathrm{Mink}})$. Then over all 16 states:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Distinguishable equivalence classes increase fourfold from 3 (Theorem~\ref{thm:nonid}) to \textbf{12};
+  \item All 8 states with $f_{\mathrm{Mink}} = 0$ have exact fiber size \textbf{1} (unique single-round ID);
+  \item All 8 states with $f_{\mathrm{Mink}} = 1$ partition into 4 pairs of exact residual ambiguity \textbf{2} (down from 8), witnessed by $(1,0,0,0) \neq (1,0,0,1)$ colliding under $\Tprim^{\mathrm{coup}}$---showing that resolving $f_{\mathrm{Mink}}$ first automatically unlocks unique $f_{\mathrm{sign}}$ identification on the next round.
+\end{enumerate}
+\leantag{CCGT.coupled\_sensor\_residual\_ambiguity}
+\end{proposition}
+
+\begin{proof}
+Case analysis over all 16 Boolean quadruples establishes image size 12, singleton fibers whenever $f_{\mathrm{Mink}} = \mathrm{false}$, size-2 fibers whenever $f_{\mathrm{Mink}} = \mathrm{true}$, and the explicit colliding pair (machine-checked via \texttt{decide} with zero axioms).
+\end{proof}
+
+% ============================================================================
+\section{Pillar IV: GRI Patch-IV Cold-Start Criticality Ansatz and Biconditional Non-Interference}
+% ============================================================================
+
+\begin{definition}[Phenomenological Cold-Start Criticality Ansatz]
+\label{def:xi_cold}
+To couple CCGT Pillars~I--III into GRI's dimensionless criticality number $\Xistat$~\cite{gri2026}, define the phenomenological ansatz
+\begin{equation}
+  \Xicold \;=\; \Xistat \cdot
+  \underbrace{\Phi_{\mathrm{Mink}}(p_{\mathrm{pre}})}_{\mathbf{1}[p_{\mathrm{pre}} \in \Sext(\mathbf{u})]} \cdot
+  \underbrace{\Phi_{\mathrm{win}}(\tau_{\mathrm{setup}}, W_{\mathrm{open}})}_{\max(0,\, 1 - \tau_{\mathrm{setup}}/W_{\mathrm{open}})} \cdot
+  \underbrace{\Phi_{\mathrm{id}}(\mathcal{T}_{\mathrm{obs}})}_{\log_2|\operatorname{Im}(\mathcal{T}_{\mathrm{obs}})| / d_{\mathrm{active}}},
+  \label{eq:xi_cold}
+\end{equation}
+where $d_{\mathrm{active}} = 4$ is the active fault dimensionality and $\log_2|\operatorname{Im}(\mathcal{T}_{\mathrm{obs}})| \in [0, d_{\mathrm{active}}]$ measures effective fault-channel identifiability bits (so $\Phi_{\mathrm{Mink}} \in \{0,1\}$ and $\Phi_{\mathrm{win}}, \Phi_{\mathrm{id}} \in [0,1]$).
+\end{definition}
+
+\begin{theorem}[Multiplicative Zero-Collapse of Cold-Start Criticality]
+\label{thm:zero_collapse}
+In cleared-denominator exact arithmetic ($\Xicold = \mathrm{Num}/\mathrm{Den}$ with $\mathrm{Den} > 0$), if any single CCGT factor vanishes ($\Phi_{\mathrm{Mink}} = 0 \lor \Phi_{\mathrm{win}} = 0 \lor \Phi_{\mathrm{id}} = 0$), then $\Xicold = 0 < 1$ regardless of arbitrarily large static capacity $\Xistat > 0$.
+\leantag{CCGT.ccgt\_cold\_start\_zero\_collapse}
+\end{theorem}
+
+\begin{proof}
+Multiplication by zero in any factor sets the numerator to $0 < \mathrm{Den}$.
+\end{proof}
+
+\begin{theorem}[Exact Symbolic Sharp Ignition Threshold \& Lissajous Illustrative Witness]
+\label{thm:ignition}
+For rational static criticality $\Xistat = s_N / s_D$ ($s_D > 0$), exterior feasibility $\Phi_{\mathrm{Mink}} = 1$, and strictly bounded positive factors $0 < w_N \le w_D$ ($\Phi_{\mathrm{win}} = w_N/w_D$) and $0 < i_N \le i_D$ ($\Phi_{\mathrm{id}} = i_N/i_D$):
+\begin{equation}
+  \Xicold > 1 \;\Longleftrightarrow\; \Xistat > (\Phi_{\mathrm{win}}\,\Phi_{\mathrm{id}})^{-1}
+  \;\Longleftrightarrow\; s_N (w_N i_N) > s_D (w_D i_D),
+\end{equation}
+and supercritical cold-start ignition necessarily implies $\Xistat > 1$ ($s_N > s_D$). In particular, substituting Milestone~AI's real Lissajous corridor window fraction $\Phi_{\mathrm{win}} = 1060/2460 = 53/123 \approx 0.431$ (Corollary~\ref{cor:win_ai}) and $\Phi_{\mathrm{id}} = 1$ yields the sharp threshold $\Xistat > 123/53 \approx 2.321$; at a \emph{hypothetical illustrative} static criticality $\Xistat = 5/2 = 2.5$, we obtain $\Xicold = 265/246 \approx 1.077 > 1$.
+\leantag{CCGT.ccgt\_sharp\_ignition\_threshold, CCGT.ccgt\_lissajous\_ignition\_witness}
+\end{theorem}
+
+\begin{proof}
+Since $0 < w_N i_N \le w_D i_D$ and $s_D > 0$, multiplying $s_N \le s_D$ by $w_N i_N$ gives $s_N (w_N i_N) \le s_D (w_N i_N) \le s_D (w_D i_D)$, contradicting $s_N (w_N i_N) > s_D (w_D i_D)$. The illustrative witness $5 \cdot 1 \cdot 53 \cdot 1 = 265 > 2 \cdot 123 \cdot 1 = 246$ is direct.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig3_ccgt_identifiability_and_xi_cold_ignition.png}
+  \caption{\textbf{CCGT Theorems~\ref{thm:nonid}, \ref{thm:bijection}, Proposition~\ref{prop:coupled}, and Theorems~\ref{thm:zero_collapse}--\ref{thm:ignition}.} (a)~Exact Lean-verified identifiability spectrum over all 16 fault states: Terminal Snapshot (3 classes, max ambiguity 8) $\to$ Physically Coupled Trace (12 classes, max ambiguity 2) $\to$ Decoupled Trace (16 classes, unique ID). (b)~Sharp ignition threshold under Milestone~AI's actual Lissajous fraction $\Phi_{\mathrm{win}} = 53/123$, with the hypothetical illustrative witness $\Xistat = 2.5 \Rightarrow \Xicold = 265/246 = 1.077 > 1$.}
+  \label{fig:xi_cold}
+\end{figure}
+
+\begin{theorem}[Biconditional Observational Non-Interference \& Zero-GT-Leakage Invariance]
+\label{thm:noleak}
+Let $W$ be the space of hidden full physical worlds, $\mathrm{obs} : W \to \mathrm{Obs}$ the allowed pure-sensor channel, and $h : W \to \mathrm{Trace}$ any diagnostic trace (with $\mathrm{Trace}$ nonempty). Then $h$ satisfies \textbf{deterministic observational non-interference} if and only if $h$ factors strictly through $\mathrm{obs}$:
+\begin{multline}
+  \bigl(\forall w_1, w_2 \in W,\; \mathrm{obs}(w_1) = \mathrm{obs}(w_2) \Rightarrow h(w_1) = h(w_2)\bigr) \\
+  \Longleftrightarrow\;
+  \bigl(\exists g : \mathrm{Obs} \to \mathrm{Trace},\; \forall w \in W,\; h(w) = g(\mathrm{obs}(w))\bigr).
+\end{multline}
+Conversely, any GT-leaking trace $h_{\mathrm{bad}}(\mu_{\mathrm{GT}}, o) = (o, \mu_{\mathrm{GT}})$ violates non-interference (witnessed on $\mu = 44$ vs $85$ at identical $o = 180$) and admits no pure factorization $g \circ \mathrm{obs}$.
+\leantag{CCGT.ccgt\_\allowbreak observational\_\allowbreak noninterference\_\allowbreak iff\_\allowbreak factorization,\; CCGT.ccgt\_\allowbreak gt\_\allowbreak leaking\_\allowbreak trace\_\allowbreak violates\_\allowbreak noninterference}
+\end{theorem}
+
+\begin{proof}
+($\Leftarrow$) If $h = g \circ \mathrm{obs}$ and $\mathrm{obs}(w_1) = \mathrm{obs}(w_2)$, then $h(w_1) = g(\mathrm{obs}(w_1)) = g(\mathrm{obs}(w_2)) = h(w_2)$. ($\Rightarrow$) Given non-interference and an arbitrary default $d \in \mathrm{Trace}$, define $g(o) := h(w_o)$ choosing any $w_o$ with $\mathrm{obs}(w_o) = o$ if one exists, else $d$; then $\mathrm{obs}(w_o) = \mathrm{obs}(w) \Rightarrow h(w) = h(w_o) = g(\mathrm{obs}(w))$. In the probabilistic setting (derived here in prose, not in Lean), the causal fork $\mathrm{GT} \leftarrow W \to \mathrm{Obs} \to T = g(\mathrm{Obs})$ gives $H(T \mid \mathrm{Obs}) = 0$, hence $I(T; \mathrm{GT} \mid \mathrm{Obs}) = H(T \mid \mathrm{Obs}) - H(T \mid \mathrm{Obs}, \mathrm{GT}) = 0$, which implies the data-processing inequality $I(T; \mathrm{GT}) \le I(\mathrm{Obs}; \mathrm{GT})$. Code conformance to $h = g \circ \mathrm{obs}$ in Python is enforced externally by the AST sandbox and independent audit.
+\end{proof}
+
+\begin{remark}[Integration into the GRI Schwarzschild--de~Sitter Metric Potential]
+\label{rem:gri}
+In GRI Rev.~3's effective metric $f(r) = 1 - \frac{2M}{r} - \frac{\Lambda}{3}r^2$ ($G_{\mathrm{cog}} = c_{\mathrm{ver}} = 1$)~\cite{gri2026}, CCGT acts as a multiplicative renormalization $M_{\mathrm{eff}}^{\mathrm{cold}} = M \cdot \Phi_{\mathrm{Mink}} \cdot \Phi_{\mathrm{win}} \cdot \Phi_{\mathrm{id}}$, preserving the sub-Nariai bound $36 (M_{\mathrm{eff}}^{\mathrm{cold}})^2 \Lambda = 9\Lambda (R_{S,\mathrm{eff}}^{\mathrm{cold}})^2 < 4$. Whenever any CCGT factor vanishes, $M_{\mathrm{eff}}^{\mathrm{cold}} \to 0$, shrinking the inner emergence horizon $r_H \approx 2 M_{\mathrm{eff}}^{\mathrm{cold}} + O(\Lambda (M_{\mathrm{eff}}^{\mathrm{cold}})^3) \to 0$ and horizon ratio $\chi = R_{S,\mathrm{eff}}^{\mathrm{cold}} / R_{\mathrm{env}} \to 0$ into pure de~Sitter noise; restoring $(\Phi_{\mathrm{Mink}}, \Phi_{\mathrm{win}}, \Phi_{\mathrm{id}}) > 0$ re-establishes $r_H > 0$ and supercritical $\chi \ge 1$.
+\end{remark}
+
+% ============================================================================
+\section{Machine-Checked Lean~4.36.0 Verification Audit}
+% ============================================================================
+
+All 14 declarations in \texttt{ccgt\_\allowbreak causal\_\allowbreak contact\_\allowbreak gauge/\allowbreak CCGT\_\allowbreak CAUSAL\_\allowbreak CONTACT\_\allowbreak GAUGE\_\allowbreak THEOREM.lean} were compiled standalone via \texttt{lean} (v4.36.0, pure \texttt{Init}, 0~\texttt{sorry}, 0~\texttt{native\_decide}, 0 custom axioms), exiting with code~0, \textbf{0 errors}, and \textbf{0 warnings}. Table~\ref{tab:lean_audit} records the verbatim \texttt{\#print axioms} audit.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Lean~4.36.0 Kernel Verification \& Axiom Audit (14/14 Declarations, 0 Warnings, 0 \texttt{sorry}).}
+\label{tab:lean_audit}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}p{0.36\textwidth}p{0.40\textwidth}p{0.19\textwidth}@{}}
+\toprule
+\textbf{Lean~4 Declaration (\texttt{CCGT.*})} & \textbf{Exact Mathematical Guarantee Proved in Lean} & \textbf{Kernel Axioms} \\
+\midrule
+\texttt{minkowski\_\allowbreak interior\_\allowbreak collision\_\allowbreak failure} & Interior approach enters $\Ccol$ and violates $\Sext$ & \texttt{propext, Quot.sound} \\
+\texttt{minkowski\_\allowbreak exterior\_\allowbreak shadow\_\allowbreak nonempty\_\allowbreak and\_\allowbreak contact\_\allowbreak hit} & Constructive non-empty $\Sext$ + exact ray hit $s^*$ & \texttt{propext, Quot.sound} \\
+\texttt{minkowski\_\allowbreak milestone\_\allowbreak ai\_\allowbreak physical\_\allowbreak witness} & Full $[-440,-210]\times[235,265]$ band; $-137/-177/-140$ inside & \texttt{propext, Classical.choice, Quot.sound} \\
+\texttt{causal\_\allowbreak window\_\allowbreak zeno\_\allowbreak starvation} & $T - B \le \tau_{\mathrm{setup}} \Rightarrow \Delta W = 0, v\Delta W = 0$ & \texttt{propext, Quot.sound} \\
+\texttt{phase\_\allowbreak locked\_\allowbreak finite\_\allowbreak time\_\allowbreak convergence} & Discrete cycle bound $N s \ge D_0 - \epsilon$, time $\le (N+1)T$ & \texttt{propext, Quot.sound} \\
+\texttt{phase\_\allowbreak locked\_\allowbreak milestone\_\allowbreak ai\_\allowbreak lissajous\_\allowbreak witness} & Lissajous $T_x=7140, B=4680, N=2, 21.42\,\mathrm{s}<40\,\mathrm{s}, 3600<B$ & \texttt{(none)} \\
+\texttt{terminal\_\allowbreak telemetry\_\allowbreak fiber\_\allowbreak cardinalities\_\allowbreak and\_\allowbreak non\_\allowbreak identifiability} & Exact fibers 1, 7, 8, 0 across 16 states; $|\mathrm{Im}|=3$; no decoder & \texttt{(none)} \\
+\texttt{decoupled\_\allowbreak channel\_\allowbreak bijection} & Generic parameterized bijection \& singleton fibers & \texttt{(none)} \\
+\texttt{coupled\_\allowbreak sensor\_\allowbreak residual\_\allowbreak ambiguity} & Coupled $t_4 = f_4 \vee f_1$: 12 classes, 8 singletons, 4 pairs & \texttt{(none)} \\
+\texttt{ccgt\_\allowbreak cold\_\allowbreak start\_\allowbreak zero\_\allowbreak collapse} & Any $\Phi_i = 0 \Rightarrow \Xicold = 0 < 1$ for all $\Xistat$ & \texttt{propext, Quot.sound} \\
+\texttt{ccgt\_\allowbreak sharp\_\allowbreak ignition\_\allowbreak threshold} & Exact symbolic threshold ($0 < p_N \le p_D$); implies $s_N > s_D$ & \texttt{propext, Quot.sound} \\
+\texttt{ccgt\_\allowbreak lissajous\_\allowbreak ignition\_\allowbreak witness} & Illustrative Lissajous witness ($53/123$, $265 > 246$) & \texttt{propext, Classical.choice, Quot.sound} \\
+\texttt{ccgt\_\allowbreak observational\_\allowbreak noninterference\_\allowbreak iff\_\allowbreak factorization} & Biconditional non-interference $\iff \exists g, h = g \circ \mathrm{obs}$ (Shannon $I=0$ derived in prose, not Lean) & \texttt{propext, Classical.choice, Quot.sound} \\
+\texttt{ccgt\_\allowbreak gt\_\allowbreak leaking\_\allowbreak trace\_\allowbreak violates\_\allowbreak noninterference} & Negative witness rejecting $h_{\mathrm{bad}}(\mu,o)=(o,\mu)$ & \texttt{(none)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Zero-Cheating Engineering Realization Roadmap}
+% ============================================================================
+
+Note what \texttt{embodied\_3d\_picat\_zero\_chromatic\_5dof.py} \emph{already} provides vs the exact targeted CCGT upgrades for Milestone~AI-Patch and Cut~4 (Milestone~AJ):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Already Present in Simulator:} \texttt{robot.observe()} already exposes \texttt{(hazard\_xyz, hazard\_vel)} (lines~783--784); \texttt{move\_to}/\texttt{stroke} already return Python dicts containing \texttt{ee\_xyz} and \texttt{cbf\_events} (lines~587, 608); and \texttt{move\_to} already invokes \texttt{\_yield\_safe\_fn} (lines~571--572).
+  \item \textbf{Three Concrete Zero-Cheating CCGT Upgrades:}
+    \begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+      \item \textbf{Persist Per-Primitive Pure-Observation Trace ($\Tprim$) Across Rounds:} Record a compact capped list of per-call pure sensor summaries \texttt{\{prim, ee\_start, ee\_end, cbf\_events, blob\_delta\_xy\}} into \texttt{observable\_telemetry} returned to the LLM on repair rounds (strictly factored through \texttt{obs} per Theorem~\ref{thm:noleak}, zero GT, zero strategy hints).
+      \item \textbf{Fix the \texttt{\_yield\_safe\_fn} 3.60\,s Truncation Bug (Corollary~\ref{cor:win_ai}):} Raise the internal wait horizon above the actual 4.68\,s Lissajous blocked duration (e.g., to 5.5\,s) and optionally expose a task-agnostic \texttt{wait\_clear(xyz)} primitive that synchronizes cleanly to corridor exit without relaxing 500\,Hz WB/JL-CBF safety.
+      \item \textbf{Controlled Pre/Post-CCGT Empirical A/B Audit:} Execute identical zero-hint prompts (\texttt{ai1\_01}, \texttt{ai1\_02}, U1, U2) under independent hostile audit (0~P0 $|$ 0~P0-M) to test live verified commits into the 0.00\% FP SQLite L3 Skill Vault ($\mathcal{R}_{\mathrm{auto}} > 1$).
+    \end{enumerate}
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{gri2026}
+Yuxuan Jiang, ProjectT Autonomous Embodied AGI Laboratory,
+\emph{Covariant Cognitive-Physical Geometrodynamics, Synthetic Curvature-Dimension Bounds, and the Emergence Event Horizon of Open-World AGI (General Relativity of Intelligence, Monograph Rev.~3, Hostile Referee PASS: 0~P0, 0~P1)},
+\texttt{gri\_\allowbreak relativity\_\allowbreak of\_\allowbreak intelligence/\allowbreak GRI\_\allowbreak General\_\allowbreak Relativity\_\allowbreak of\_\allowbreak Intelligence\_\allowbreak Monograph.pdf}, 2026.
+
+\bibitem{egfort2026}
+Yuxuan Jiang, ProjectT Autonomous Embodied AGI Laboratory,
+\emph{E-G-FORT: Unified Embodied General Framework for Open-World Real-Time Control, PICAT-Vision Photometric Invariance, and AEI-G-FORT Autopoietic Ignition},
+ProjectT Foundation Series, 2026.
+\end{thebibliography}
+
+\end{document}

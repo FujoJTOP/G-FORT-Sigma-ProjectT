@@ -1,0 +1,12 @@
+{
+  "S1_Einstein_and_Kretschmann_residual_zero": true,
+  "S1_R_scalar": "4*Lambda",
+  "S2_SdS_peak_residual_zero": true,
+  "S3_Killing_Vieta_FirstLaw_residual_zero": true,
+  "S4_Raychaudhuri_focal_time_residual_zero": true,
+  "S5_RG_ODE_residual_zero": true,
+  "S6_Stochastic_KL_collapse_verified": true,
+  "S7_Stone_general_beta_compression_zero_residual": true,
+  "S8_CCGT_SdS_renormalization_and_ignition_zero_residual": true,
+  "S9_Jacobson_Information_Thermodynamic_Derivation_zero_residual": true
+}

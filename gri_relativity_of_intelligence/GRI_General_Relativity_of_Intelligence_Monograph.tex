@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage{url}
+\sloppy
+\emergencystretch=2.5em
+\usepackage[unicode,colorlinks=true,linkcolor=NavyBlue,citecolor=TealGreen,urlcolor=NavyBlue]{hyperref}
+
+\definecolor{NavyBlue}{RGB}{19,41,61}
+\definecolor{TealGreen}{RGB}{14,138,120}
+\definecolor{AccentGold}{RGB}{180,105,25}
+\definecolor{AlertRed}{RGB}{170,40,35}
+\definecolor{CodeBg}{RGB}{247,249,252}
+\definecolor{RuleGray}{RGB}{200,208,218}
+
+% Theorem environments (Annals / CMP style)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Open Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{axiom}{Axiom}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{postulate}[theorem]{Thermodynamic Postulate}
+\newtheorem{prediction}{Falsifiable Prediction}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+% Code listings style for Lean 4 Appendix
+\lstset{
+  backgroundcolor=\color{CodeBg},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{RuleGray},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{NavyBlue}\bfseries,
+  commentstyle=\color{TealGreen}\itshape,
+  showstringspaces=false,
+  tabsize=2,
+  literate=
+    {≤}{{$\le$}}1
+    {≥}{{$\ge$}}1
+    {≠}{{$\ne$}}1
+    {∧}{{$\wedge$}}1
+    {∨}{{$\vee$}}1
+    {¬}{{$\neg$}}1
+    {→}{{$\to$}}1
+    {↔}{{$\leftrightarrow$}}1
+    {∀}{{$\forall$}}1
+    {∃}{{$\exists$}}1
+    {⟨}{{$\langle$}}1
+    {⟩}{{$\rangle$}}1
+    {←}{{$\leftarrow$}}1
+    {²}{{$^2$}}1
+    {³}{{$^3$}}1
+    {√}{{$\sqrt{}$}}1
+    {·}{{$\cdot$}}1
+    {Δ}{{$\Delta$}}1
+    {∈}{{$\in$}}1
+    {∞}{{$\infty$}}1
+    {—}{{---}}1
+    {–}{{--}}1
+    {Ξ}{{$\Xi$}}1
+    {↦}{{$\mapsto$}}1
+    {…}{{...}}1
+    {×}{{$\times$}}1
+    {ℤ}{{$\Z$}}1
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Yuxuan Jiang}}
+\fancyhead[R]{\footnotesize\textsc{Covariant Cognitive-Physical Geometrodynamics (GRI)}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Unified Macros (strictly disambiguated symbols!)
+\newcommand{\Magi}{\mathcal{M}_{\mathrm{AGI}}}
+\newcommand{\cver}{c_{\mathrm{ver}}}
+\newcommand{\Gcog}{G_{\mathrm{cog}}}
+\newcommand{\kagi}{\kappa_{\mathrm{AGI}}}
+\newcommand{\Lent}{\Lambda_{\mathrm{ent}}}
+\newcommand{\Rs}{R_S^{\mathrm{AGI}}}
+\newcommand{\Mcog}{M_{\mathrm{cog}}}
+\newcommand{\Xagi}{\Xi_{\mathrm{AGI}}}
+\newcommand{\Rauto}{R_{\mathrm{auto}}}
+\newcommand{\FP}{\mathrm{FP}}
+\newcommand{\Diff}{\mathrm{Diff}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{\vspace{-1.0cm}
+\rule{\linewidth}{1.0pt}\\[0.30cm]
+{\LARGE\bfseries Covariant Cognitive-Physical Geometrodynamics (General Relativity of Intelligence):\\[0.18cm]
+Effective Variational Field Theory, Exact Dual-Horizon Bounds, Synthetic $\mathrm{RCD}(K,\infty)$ Transport, and Machine-Verified Safety Invariants}\\[0.22cm]
+\rule{\linewidth}{0.7pt}}
+
+\author{\textbf{Yuxuan Jiang}\\[2pt]
+\small ProjectT Autonomous Systems Laboratory \quad $\cdot$ \quad ORCID: \texttt{0009-0006-3517-7211}\\
+\footnotesize Code: \url{https://github.com/FujoJTOP/G-FORT-Sigma-ProjectT}\\
+\footnotesize Permanent Archive: \url{https://doi.org/10.5281/zenodo.25253462}\\
+\footnotesize\texttt{Lean 4.36.0 Core (20 GRI + 14 CCGT = 34 Theorems, 0 sorry) + SymPy 1.14.0 (9 Suites)}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+We formulate and analyze \textbf{Covariant Cognitive-Physical Geometrodynamics (CCG)}---termed the \textbf{General Relativity of Intelligence (GRI)} as an effective geometric field theory (explicitly distinct from physical spacetime gravity)---unifying information-geometric scaling thresholds, photometric/gauge covariance, unverified self-training collapse, memory-bandwidth walls, and embodied collision safety. GRI rests on two explicit modeling axioms on the coupled belief--world--body manifold $\Magi = \R_{\ge 0} \times \mathcal{Q}_{\mathrm{world}} \times \mathcal{S}_{\mathrm{belief}} \times \mathcal{A}_{\mathrm{body}}$ equipped with the Markov-congruence-invariant Fisher--Kinetic pullback metric $g_{AB}$: (i) \emph{General Cognitive and Embodiment Covariance} under sensory, photometric, and kinematic diffeomorphisms; and (ii) the \emph{Cognitive Equivalence Principle}, encoding coordinate-irreducible task difficulty in the Riemann curvature tensor $R^\rho{}_{\sigma\mu\nu}$.
+
+Introducing the dimensionally homogeneous \emph{Causal Verification Speed} $\cver \le \min\big(h_{\mathrm{tok}} B_{\mathrm{mem}} / (b_{\mathrm{param}} N_{\mathrm{act}}),$ $h_{\mathrm{phys}}/\tau_{\mathrm{phys}},\, H_{\mathrm{ver}}/\tau_{\mathrm{audit}}\big)$ (in $\mathrm{bits/s}$) and a complete dimensional ledger, we equip $\Magi$ with the Lorentzian interval $ds_{\mathrm{cog}}^2 = -\cver^2 d\tau_{\mathrm{ver}}^2 + g_{AB} d\xi^A d\xi^B$ and prove an exact \textbf{Stochastic + Systematic Model Collapse Theorem}: finite-sample self-resampling adds linear drift $dK/(2m)$ even at $\FP=0$ (mandating external grounding $\cver > 0$), while systematic false-positive poison ($\FP > 0$) drives quadratic KL divergence $\frac{1}{2}\Phi_K^2\|\delta_{\mathrm{bias}}\|_{\Sigma^{-1}}^2$ and super-exponential Mahalanobis ball concentration decay. We derive the macroscopic field equation $G_{\mu\nu} + \Lent g_{\mu\nu} = \kagi T_{\mu\nu}^{(\mathrm{world+emb})}$ via \emph{two} complementary routes: (i) the effective Einstein--Hilbert--GHY action $\mathcal{S}_{\mathrm{GRI}}$, and (ii) a first-principles \textbf{Information-Thermodynamic Jacobson Equation-of-State Derivation} on local causal Rindler horizons (requiring no postulated gravitational action), which fixes $\kagi = 2\pi/(\hbar_{\mathrm{info}}\eta_{\mathrm{info}})$ operationally from areal information-capacity density $\eta_{\mathrm{info}}$ and yields $\Lent$ automatically as a Bianchi integration constant (with the core 4D Lorentzian null-cone tensor lemma machine-checked in Lean~4 Theorem~19). In spherical symmetry, Birkhoff's theorem yields the unique \textbf{Cognitive Schwarzschild--de Sitter (SdS) Metric} $f(r) = 1 - \Rs/r - (\Lent/3)r^2$, establishing the \textbf{Cognitive Nariai Bound} $9\Lent(\Rs)^2 < 4$, strict dual-horizon thermal non-equilibrium ($\kappa_H > \kappa_C > 0$), global mass-monotonicity of $(r_H, r_C)$, Hawking area monotonicity under C-NEC, Raychaudhuri focusing via zero-FP L3 skill injection, and a \textbf{Cognitive Naked Singularity} when $\Mcog < 0$.
+
+For non-smooth rigid-body contact, we lift spatial bounds to $\mathrm{RCD}(K,\infty)$ metric measure spaces, prove exact geometric decay of 500\,Hz discrete Control Barrier Functions, generalize equivariant principal-bundle sample compression to arbitrary smoothness $\beta > 0$ via Stone's minimax theorem, and establish a strictly disjoint 5-phase \textbf{Cognitive Cosmic Censorship} classification. Finally, we integrate \textbf{Patch-IV: Causal Contact-Gauge and Temporal-Window Theory (CCGT)} into the SdS metric via multiplicative cold-start cognitive mass renormalization $M_{\mathrm{eff}}^{\mathrm{cold}} = \Mcog\,\Phi_{\mathrm{Mink}}\,\Phi_{\mathrm{win}}\,\Phi_{\mathrm{id}}$, resolving the embodied cold-start paradox mathematically across Minkowski contact-boundary discontinuities, moving-hazard Zeno CBF-reset starvation ($\Pi_{\mathrm{phase}}$, $T_{\mathrm{total}} \le (N+1)T$), fault-space identifiability under physical cross-coupling ($16 \to 3 \to 12 \to 16$ classes), sharp ignition thresholds ($\Xi_{\mathrm{AGI}}^{\mathrm{static}} > (\Phi_{\mathrm{win}}\Phi_{\mathrm{id}})^{-1}$), and biconditional deterministic observational non-interference ($h = g \circ \mathrm{obs}$). Twenty non-vacuous theorems are machine-checked in zero-import \textbf{Lean 4.36.0 Core} (plus 14 companion CCGT theorems; \textbf{34 total}, \texttt{0 sorry}, \texttt{0 native\_decide}, \texttt{0 custom axioms}) alongside 9 exact zero-residual \textbf{SymPy 1.14.0} symbolic suites. Empirical anchors rely exclusively on persisted repository JSON telemetry with exact Fisher/Clopper--Pearson statistics while strictly separating constructive mathematical feasibility from scheduled live A/B deployment.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+\input{chapters/ch01_04.tex}
+\input{chapters/ch05_08.tex}
+\input{chapters/ch_thermo_gauge.tex}
+\input{chapters/ch09_12_appendices.tex}
+
+\end{document}
