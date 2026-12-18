@@ -1099,7 +1099,10 @@ def execute_ai1_picat_episode(
             "cbf_cnt": state["wb_int"] + state["jl_int"],
             "objs_start": state["init_blobs"],
             "objs_end": state["cur_blobs"],
-            "primitive_trace": primitive_trace[:14],
+            "primitive_trace": [
+                e for e in primitive_trace
+                if not (e["prim"] == "move_to" and e["cmd"][2] >= 0.48)
+            ][:8],
         },
         "physical_audit": {
             "task_ok": task_ok,

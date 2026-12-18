@@ -234,7 +234,7 @@ class EmbodiedL3SkillVault:
             for r in rows
         ]
 
-    def format_retrieval_context(self, domain: Optional[str] = None, limit: int = 3) -> str:
+    def format_retrieval_context(self, domain: Optional[str] = None, limit: int = 3, max_code_chars: int = 4800) -> str:
         skills = self.retrieve_relevant_skills(domain=domain, limit=limit)
         if not skills:
             return "(L3 Embodied Skill Vault currently empty — operating strictly cold-start.)"
@@ -244,7 +244,7 @@ class EmbodiedL3SkillVault:
                 f"[L3 Verified Embodied Skill #{idx}: {sk['skill_id']} | domain={sk['domain']} | sha256={sk['verif_hash'][:12]}]\n"
                 f"Description: {sk['description']}\n"
                 f"Verified Physical Lesson: {sk['causal_lesson']}\n"
-                f"Verified Reference Pattern:\n```python\n{sk['code_or_law'][:1200]}\n```"
+                f"Verified Reference Pattern:\n```python\n{sk['code_or_law'][:int(max_code_chars)]}\n```"
             )
         return "\n\n".join(parts)
 
