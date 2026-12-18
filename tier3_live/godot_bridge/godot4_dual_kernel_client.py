@@ -205,6 +205,7 @@ class GodotDualKernelClient:
         poses: Dict,
         cams: Optional[List[str]] = None,
         jolt_door_impulse: Optional[float] = None,
+        jolt_gate_impulse_mj: Optional[List[float]] = None,
     ) -> Tuple[Dict, Dict[str, np.ndarray]]:
         req: Dict = {
             "op": "sync_and_render",
@@ -213,6 +214,8 @@ class GodotDualKernelClient:
         }
         if jolt_door_impulse is not None:
             req["jolt_door_impulse"] = float(jolt_door_impulse)
+        if jolt_gate_impulse_mj is not None:
+            req["jolt_gate_impulse_mj"] = [float(x) for x in jolt_gate_impulse_mj]
         return self._rpc(req)
 
     def jolt_interact(
