@@ -544,6 +544,120 @@ def make_fig6_ccgt_cold_start_patch():
     plt.close(fig)
 
 
+def make_fig7_4lab_nariai_cliff_and_kappa():
+    """Live 4-Lab 720-Trial RTX 4080 Nariai Phase Cliff & Cross-Lab Coupling Decomposition."""
+    rep = json.loads((OUT_DIR.parent / "gri_eddington_nariai_kappa_report.json").read_text(encoding="utf-8"))
+    ms = rep["per_model_summaries"]
+    cliff = rep["capable_3model_nariai_cliff_tests"]
+    decomp = rep["cross_lab_coupling_decomposition"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 5.0))
+    fig.patch.set_facecolor("white")
+
+    # Panel (a): Horizon-Dependent Nariai Phase Cliff at Lambda=3.0 vs Lambda<=2.0 (720 live trials)
+    ax1.set_facecolor(LIGHT_BG)
+    horizons = np.array([2, 4, 6, 8])
+
+    # Pooled capable (3 models, 18 trials per L) at Lambda <= 2.0 (100% everywhere) vs Lambda = 3.0
+    ax1.plot(horizons, [100, 100, 100, 100], color=TEAL, lw=2.4, ls="--", marker="s", ms=6.5,
+             label=r"Capable 3-Model Pool ($\Lambda_{\mathrm{ent}} \leq 2.0$: 360/360 = 100%)")
+
+    # Individual capable models at Lambda = 3.0
+    m_styles = [
+        ("Gemma-4-E4B-8B",  BLUE,   "o", "Google Gemma-4-8B Dense ($\\Lambda=3.0$)"),
+        ("Qwen-3.5-9B",     GOLD,   "^", "Alibaba Qwen-3.5-9B Dense ($\\Lambda=3.0$)"),
+        ("Gemma-4-26B-MoE", RED,    "D", "Google Gemma-4-26B MoE ($\\Lambda=3.0$)"),
+    ]
+    for mname, col, mk, lbl in m_styles:
+        rates_3 = [100.0 * c["rate"] for c in ms[mname]["cells"] if c["lambda_ent"] == 3.0]
+        ax1.plot(horizons, rates_3, color=col, lw=1.6, alpha=0.72, ls=":", marker=mk, ms=6.0, label=lbl)
+
+    # Pooled 3-model curve at Lambda = 3.0 with exact Clopper-Pearson 95% CIs
+    prof = cliff["lam3_horizon_collapse_profile"]
+    y_pool = np.array([100.0 * prof[f"L{L}"]["rate"] for L in horizons])
+    y_lo = np.array([100.0 * (prof[f"L{L}"]["rate"] - prof[f"L{L}"]["ci95"][0]) for L in horizons])
+    y_hi = np.array([100.0 * (prof[f"L{L}"]["ci95"][1] - prof[f"L{L}"]["rate"]) for L in horizons])
+    ax1.errorbar(horizons, y_pool, yerr=[y_lo, y_hi], color=NAVY, lw=2.6, marker="o", ms=7.2,
+                 capsize=4.5, elinewidth=1.4, zorder=8,
+                 label=r"Pooled 3-Model Cliff ($\Lambda=3.0$, 95% CP CI)")
+
+    # Sub-critical BitNet & specialist Goedel reference band at bottom-left
+    ax1.axhline(100.0 * ms["BitNet-1.58-2.4B"]["overall_rate"], color=SLATE, lw=1.2, ls="-.", alpha=0.8)
+    ax1.text(2.08, 4.5, "Microsoft BitNet-2.4B: 2/144 (1.4%, Sub-Critical)", fontsize=7.3, color=SLATE, fontweight="bold")
+    ax1.annotate(
+        r"Horizon Cliff ($\Lambda=3.0$):" "\n"
+        r"$L=2$: 18/18 (100%) $\rightarrow$ $L=8$: 3/18 (16.7%)" "\n"
+        r"Spearman $\rho=-0.646$, $p=9.0\times 10^{-10}$" "\n"
+        r"$\Lambda=2$ vs $3$ ($L\geq 6$): $p=3.9\times 10^{-11}$",
+        xy=(6, 44.4), xytext=(2.12, 22.0),
+        arrowprops=dict(arrowstyle="->", color=NAVY, lw=1.3),
+        fontsize=7.3, fontweight="bold", color=NAVY,
+        bbox=dict(boxstyle="round,pad=0.30", fc="white", ec=NAVY, alpha=0.94),
+    )
+
+    ax1.set_xticks(horizons)
+    ax1.set_xticklabels([f"L={L}" for L in horizons])
+    ax1.set_xlim(1.7, 8.35)
+    ax1.set_ylim(-6, 136)
+    ax1.set_yticks([0, 20, 40, 60, 80, 100])
+    ax1.set_xlabel("Causal Binding Horizon Length $L$ (steps)")
+    ax1.set_ylabel("Exact Verified State-Tracking Accuracy (%)")
+    ax1.set_title("(a) Live 4-Lab 720-Trial Nariai Horizon Cliff (Pred. 2)")
+    ax1.grid(True, ls=":", alpha=0.55)
+    ax1.legend(loc="upper center", ncol=2, framealpha=0.95, fontsize=6.6, columnspacing=0.9)
+
+    # Panel (b): Cross-Lab Coupling Decomposition (Geometric R_S/M_ver vs Hardware-Redshifted kappa_AGI)
+    ax2.set_facecolor(LIGHT_BG)
+    labels = ["Google\n8B Dense\n(GDDR6)", "Alibaba\n9B Dense\n(GDDR6)", "Google\n26B MoE\n(DDR5 Offl.)", "Princeton\nGoedel-8B\n(Specialist)"]
+    m_keys = ["Gemma-4-E4B-8B", "Qwen-3.5-9B", "Gemma-4-26B-MoE", "Goedel-Prover-8B"]
+    rs_m_vals = [ms[k]["R_S_over_M_ver"] for k in m_keys]
+    kap_vals = [ms[k]["kappa_agi_hat"] for k in m_keys]
+    x = np.arange(len(labels))
+    w = 0.35
+
+    ax2_r = ax2.twinx()
+    b1 = ax2.bar(x - w / 2, rs_m_vals, width=w, color=[TEAL, TEAL, TEAL, SLATE],
+                 edgecolor=NAVY, lw=0.9, label=r"Geometric Ratio $\hat{R}_S / \hat{M}_{\mathrm{ver}}$ (left)")
+    b2 = ax2_r.bar(x + w / 2, kap_vals, width=w, color=[BLUE, BLUE, GOLD, RED], alpha=0.86,
+                   edgecolor=NAVY, lw=0.9, label=r"Hardware-Coupled $\hat{\kappa}_{\mathrm{AGI}} \propto c_{\mathrm{ver}}^{-2}$ (right, log)")
+
+    ax2_r.set_yscale("log")
+    ax2.set_ylim(0, 2.25)
+    ax2_r.set_ylim(0.05, 450)
+
+    for bar, v in zip(b1, rs_m_vals):
+        ax2.text(bar.get_x() + bar.get_width() / 2, v + 0.04, f"{v:.2f}", ha="center", va="bottom",
+                 fontsize=7.6, fontweight="bold", color="#0B5345")
+    for bar, v in zip(b2, kap_vals):
+        ax2_r.text(bar.get_x() + bar.get_width() / 2, v * 1.18, f"{v:.2f}" if v < 10 else f"{v:.1f}",
+                   ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=NAVY)
+
+    ax2.annotate(
+        "Capable 3-Model Pool:\n"
+        r"$\hat{R}_S/\hat{M}_{\mathrm{ver}} = 0.893 \pm 0.033$ (CV = 3.7%)" "\n"
+        r"$\hat{\kappa}_{\mathrm{AGI}}$ 10.4$\times$ shift $\approx$ $(c_{\mathrm{8B}}/c_{\mathrm{26B}})^2 = 9.8\times$",
+        xy=(1.0, 0.92), xytext=(0.05, 1.50),
+        arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.2),
+        fontsize=7.3, fontweight="bold", color="#0B5345",
+        bbox=dict(boxstyle="round,pad=0.28", fc="white", ec=TEAL, alpha=0.94),
+    )
+
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(labels, fontsize=7.8)
+    ax2.set_ylabel(r"Geometric Ratio $\hat{R}_S / \hat{M}_{\mathrm{ver}}$ (steps/bit)", color="#0B5345")
+    ax2_r.set_ylabel(r"Measured $\hat{\kappa}_{\mathrm{AGI}} = 4\pi \hat{R}_S / (\hat{M}_{\mathrm{ver}} c_{\mathrm{ver}}^2)$ (log)", color=BLUE)
+    ax2.set_title(r"(b) 4-Lab $\hat{R}_S/\hat{M}_{\mathrm{ver}}$ Tightness vs $c_{\mathrm{ver}}^{-2}$ Redshift (Pred. 5)")
+    ax2.grid(True, axis="y", ls=":", alpha=0.55)
+
+    h1, l1 = ax2.get_legend_handles_labels()
+    h2, l2 = ax2_r.get_legend_handles_labels()
+    ax2.legend(h1 + h2, l1 + l2, loc="upper left", bbox_to_anchor=(0.0, 1.0), framealpha=0.94, fontsize=7.1)
+
+    fig.tight_layout(w_pad=2.2)
+    fig.savefig(OUT_DIR / "fig7_gri_4lab_nariai_cliff_and_kappa.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     make_fig1_light_cone_and_collapse()
     make_fig2_sds_horizons_and_nariai()
@@ -551,4 +665,5 @@ if __name__ == "__main__":
     make_fig4_cosmic_censorship_phase_diagram()
     make_fig5_unification_and_empirical_anchors()
     make_fig6_ccgt_cold_start_patch()
-    print("Regenerated all 6 strictly-verified GRI figures in:", OUT_DIR)
+    make_fig7_4lab_nariai_cliff_and_kappa()
+    print("Regenerated all 7 strictly-verified GRI figures in:", OUT_DIR)
