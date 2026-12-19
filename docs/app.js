@@ -8,6 +8,7 @@
 
   const BASE = document.body.dataset.base || "./";
   const PAGE = document.body.dataset.page || "home";
+  const ARTICLE_ID = document.body.dataset.article || "";
   const LANG_KEY = "projectt_product_lang";
 
   let lang = localStorage.getItem(LANG_KEY) || "zh";
@@ -46,7 +47,7 @@
         </a>
         <nav class="nav-links" aria-label="Main navigation">
           ${NAV_ITEMS.map((item) => `
-            <a href="${href(item.route)}" class="${PAGE === item.id ? "active" : ""}">
+            <a href="${href(item.route)}" class="${(PAGE === item.id || (PAGE === "article" && item.id === "blog")) ? "active" : ""}">
               ${lang === "zh" ? item.zh : item.en}
             </a>
           `).join("")}
@@ -174,7 +175,7 @@
       <section class="hero">
         <div class="container">
           <div class="hero-top reveal is-visible">
-            <a class="eyebrow-pill" href="${href("blog/")}">
+            <a class="eyebrow-pill" href="${href("blog/gri-breakthrough/")}">
               <span class="eyebrow-badge">${t("homeAnnouncementBadge")}</span>
               <span>${t("homeAnnouncementText")}</span>
               <span aria-hidden="true">→</span>
@@ -486,8 +487,10 @@
      Page 6: BLOG / 新闻 (/blog/)
      ------------------------------------------------------------------------ */
   function blogCardHtml(post) {
+    const author = post.authorZh ? `<span>· ${lang === "zh" ? post.authorZh : post.authorEn}</span>` : "";
+    const tagAttr = post.permalink ? `data-permalink="${post.permalink}"` : `data-post-id="${post.id}"`;
     return `
-      <article class="blog-card reveal is-visible" data-post-id="${post.id}">
+      <article class="blog-card reveal is-visible" ${tagAttr}>
         <div class="blog-thumb">
           <img src="${asset(post.cover)}" alt="${lang === "zh" ? post.titleZh : post.titleEn}" loading="lazy" />
         </div>
@@ -496,6 +499,7 @@
             <div class="blog-meta">
               <span class="blog-cat">${lang === "zh" ? post.catZh : post.catEn}</span>
               <span>${lang === "zh" ? post.dateZh : post.dateEn}</span>
+              ${author}
             </div>
             <h3>${lang === "zh" ? post.titleZh : post.titleEn}</h3>
             <p>${lang === "zh" ? post.excerptZh : post.excerptEn}</p>
@@ -509,13 +513,16 @@
   function renderBlog() {
     const featured = BLOG_POSTS[0];
     const cats = [
-      { key: "all",          zh: "全部", en: "All" },
-      { key: "product",      zh: "产品", en: "Product" },
-      { key: "safety",       zh: "安全", en: "Safety" },
-      { key: "perspectives", zh: "观点", en: "Perspectives" },
-      { key: "company",      zh: "公司", en: "Company" },
+      { key: "all",          zh: "全部",     en: "All" },
+      { key: "breakthrough", zh: "重磅突破", en: "Breakthrough" },
+      { key: "product",      zh: "产品",     en: "Product" },
+      { key: "safety",       zh: "安全",     en: "Safety" },
+      { key: "perspectives", zh: "观点",     en: "Perspectives" },
+      { key: "company",      zh: "公司",     en: "Company" },
     ];
     const rest = BLOG_POSTS.filter((p) => activeBlogCat === "all" || p.catKey === activeBlogCat);
+    const featAttr = featured.permalink ? `data-permalink="${featured.permalink}"` : `data-post-id="${featured.id}"`;
+    const featAuthor = featured.authorZh ? `<span>· ${t("blogByPrefix")}${lang === "zh" ? featured.authorZh : featured.authorEn}</span>` : "";
 
     return `
       <section class="page-hero">
@@ -528,7 +535,7 @@
 
       <section class="section-tight">
         <div class="container">
-          <article class="blog-featured reveal is-visible" data-post-id="${featured.id}">
+          <article class="blog-featured reveal is-visible" ${featAttr}>
             <div class="blog-featured-media">
               <video autoplay muted loop playsinline poster="${asset(featured.cover)}">
                 <source src="${asset(featured.video)}" type="video/mp4" />
@@ -539,7 +546,7 @@
                 <div class="blog-meta">
                   <span class="blog-cat">${lang === "zh" ? featured.catZh : featured.catEn}</span>
                   <span>${lang === "zh" ? featured.dateZh : featured.dateEn}</span>
-                  <span>· ${lang === "zh" ? featured.readZh : featured.readEn}</span>
+                  ${featAuthor}
                 </div>
                 <h2>${lang === "zh" ? featured.titleZh : featured.titleEn}</h2>
                 <p>${lang === "zh" ? featured.excerptZh : featured.excerptEn}</p>
@@ -561,6 +568,92 @@
           </div>
         </div>
       </section>
+
+      ${ctaBandHtml()}
+    `;
+  }
+
+  /* ------------------------------------------------------------------------
+     Page 6B: DEDICATED LONG-FORM ARTICLE (/blog/gri-breakthrough/)
+     ------------------------------------------------------------------------ */
+  function renderArticle() {
+    const post = BLOG_POSTS.find((p) => p.id === ARTICLE_ID) || BLOG_POSTS[0];
+    const sections = lang === "zh" ? (post.sectionsZh || []) : (post.sectionsEn || []);
+    const author = lang === "zh" ? (post.authorZh || "ProjectT项目组") : (post.authorEn || "ProjectT Team");
+
+    return `
+      <article class="longform-wrap">
+        <div class="container">
+          <header class="longform-header reveal is-visible">
+            <a class="back-link" href="${href("blog/")}">← ${t("blogBack")}</a>
+            <div class="blog-meta">
+              <span class="blog-cat">${lang === "zh" ? post.catZh : post.catEn}</span>
+              <span>${lang === "zh" ? post.dateZh : post.dateEn}</span>
+              <span>· ${lang === "zh" ? post.readZh : post.readEn}</span>
+            </div>
+            <h1 class="longform-title">${lang === "zh" ? post.titleZh : post.titleEn}</h1>
+            <p class="longform-subtitle">${lang === "zh" ? post.excerptZh : post.excerptEn}</p>
+            <div class="longform-byline">
+              <div class="longform-author">
+                ${logoSvg(22)}
+                <span>${t("blogByPrefix")}${author}</span>
+              </div>
+              <span>${lang === "zh" ? "发布日期：" : "Published "}${lang === "zh" ? post.dateZh : post.dateEn}</span>
+            </div>
+          </header>
+
+          <div class="longform-hero-media reveal is-visible">
+            ${post.video
+              ? `<video autoplay muted loop playsinline poster="${asset(post.cover)}"><source src="${asset(post.video)}" type="video/mp4" /></video>`
+              : `<img src="${asset(post.cover)}" alt="" />`}
+          </div>
+
+          ${sections.length ? `
+            <nav class="longform-toc reveal is-visible" aria-label="Article contents">
+              <div class="longform-toc-label">${t("blogTocLabel")}</div>
+              <ul class="longform-toc-list">
+                ${sections.map((s) => `<li><a href="#${s.id}">${s.heading}</a></li>`).join("")}
+              </ul>
+            </nav>
+          ` : ""}
+
+          <div class="longform-body">
+            ${sections.map((s) => `
+              <section class="longform-section reveal is-visible" id="${s.id}">
+                <h2>${s.heading}</h2>
+                ${(s.paragraphs || []).map((p) => `<p>${p}</p>`).join("")}
+                ${s.callout ? `
+                  <div class="insight-callout">
+                    <div class="insight-callout-title">${s.callout.title}</div>
+                    <p>${s.callout.text}</p>
+                  </div>
+                ` : ""}
+                ${s.formula ? `
+                  <div class="formula-card">
+                    <div class="formula-label">${s.formula.label}</div>
+                    <div class="formula-expr">${s.formula.expr}</div>
+                    <div class="formula-note">${s.formula.note}</div>
+                  </div>
+                ` : ""}
+                ${(s.paragraphsAfter || []).map((p) => `<p>${p}</p>`).join("")}
+                ${s.bullets ? `
+                  <ul class="longform-bullets">
+                    ${s.bullets.map((b) => `<li><div><strong>${b.lead}</strong> — ${b.body}</div></li>`).join("")}
+                  </ul>
+                ` : ""}
+              </section>
+            `).join("")}
+
+            <footer class="longform-signature reveal is-visible">
+              <div>
+                <div class="sig-team">${t("blogByPrefix")}${author}</div>
+                <div class="sig-date">${lang === "zh" ? post.dateZh : post.dateEn} · ProjectT</div>
+              </div>
+              <a class="btn btn-soft" href="${href("blog/")}">← ${t("blogBack")}</a>
+            </footer>
+          </div>
+        </div>
+      </article>
 
       ${ctaBandHtml()}
     `;
@@ -739,7 +832,12 @@
       });
     });
 
-    // Blog cards & featured article open reader modal
+    // Blog cards with dedicated permalink navigate to full article page; others open reader modal
+    main.querySelectorAll("[data-permalink]").forEach((card) => {
+      card.addEventListener("click", () => {
+        window.location.href = href(card.dataset.permalink);
+      });
+    });
     main.querySelectorAll("[data-post-id]").forEach((card) => {
       card.addEventListener("click", () => openPostModal(card.dataset.postId));
     });
@@ -792,6 +890,7 @@
     else if (PAGE === "safety") main.innerHTML = renderSafety();
     else if (PAGE === "roadmap") main.innerHTML = renderRoadmap();
     else if (PAGE === "blog") main.innerHTML = renderBlog();
+    else if (PAGE === "article") main.innerHTML = renderArticle();
     else if (PAGE === "about") main.innerHTML = renderAbout();
     bindPageEvents();
     syncHeaderTheme();

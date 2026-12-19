@@ -31,8 +31,8 @@ const COPY = {
     playVideo: "播放画面",
 
     /* Home */
-    homeAnnouncementBadge: "新品发布",
-    homeAnnouncementText: "认识 ProjectT：面向真实世界的下一代通用智能产品",
+    homeAnnouncementBadge: "重磅新闻 · 2026-12-18",
+    homeAnnouncementText: "对于 GRI 的重大突破与部分技术详解 — ProjectT项目组",
     homeTitleHtml: "面向真实世界的<strong>通用智能</strong>。",
     homeLead: "ProjectT 不止停留在对话框里。它被设计用来清晰思考、主动核验自己的判断，并在现实世界中与人安全、稳定地协同工作。",
     homeCtaPrimary: "探索产品",
@@ -91,10 +91,13 @@ const COPY = {
 
     /* Blog (新闻) */
     blogKicker: "新闻",
-    blogTitle: "产品发布、公司动态与长期思考。",
-    blogLead: "在这里了解 ProjectT 的最新产品进展、设计理念以及我们对通用智能未来的官方观点。",
+    blogTitle: "产品发布、技术突破与长期思考。",
+    blogLead: "在这里了解 ProjectT 的重大突破、产品进展以及我们对通用智能未来的官方观点。",
     blogReadMore: "阅读全文",
     blogAllCat: "全部",
+    blogBack: "返回新闻",
+    blogTocLabel: "全文导览",
+    blogByPrefix: "署名：",
 
     /* About */
     aboutKicker: "关于 ProjectT",
@@ -136,8 +139,8 @@ const COPY = {
     playVideo: "Play Motion",
 
     /* Home */
-    homeAnnouncementBadge: "Introducing",
-    homeAnnouncementText: "Meet ProjectT: General intelligence built for the real world",
+    homeAnnouncementBadge: "Breakthrough · 2026-12-18",
+    homeAnnouncementText: "A Major Breakthrough in GRI: Selected Technical Insights — ProjectT Team",
     homeTitleHtml: "<strong>General intelligence</strong> for the real world.",
     homeLead: "ProjectT is built to go beyond the chat box. It thinks carefully, checks its own reasoning before acting, and works safely alongside people in physical reality.",
     homeCtaPrimary: "Explore Product",
@@ -196,10 +199,13 @@ const COPY = {
 
     /* Blog */
     blogKicker: "Blog",
-    blogTitle: "Product announcements, perspectives, and company updates.",
-    blogLead: "Stories from the ProjectT team on building calm, capable, and trustworthy general intelligence.",
+    blogTitle: "Breakthroughs, product launches, and perspectives.",
+    blogLead: "Official announcements and deep dives from the ProjectT team on building calm, trustworthy general intelligence.",
     blogReadMore: "Read article",
     blogAllCat: "All",
+    blogBack: "Back to Blog",
+    blogTocLabel: "Contents",
+    blogByPrefix: "By ",
 
     /* About */
     aboutKicker: "About ProjectT",
@@ -627,8 +633,245 @@ const ROADMAP_PHASES = [
 
 const BLOG_POSTS = [
   {
-    id: "introducing-projectt",
+    id: "gri-breakthrough",
     featured: true,
+    permalink: "blog/gri-breakthrough/",
+    catKey: "breakthrough",
+    catZh: "重磅突破",
+    catEn: "Breakthrough",
+    dateZh: "2026-12-18",
+    dateEn: "2026-12-18",
+    authorZh: "ProjectT项目组",
+    authorEn: "ProjectT Team",
+    readZh: "10 分钟长文",
+    readEn: "10 min read",
+    cover: "assets/media/horizon_future.jpg",
+    video: "assets/media/horizon_future.mp4",
+    titleZh: "对于GRI的重大突破与部分技术详解",
+    titleEn: "A Major Breakthrough in GRI: Selected Technical Insights",
+    excerptZh: "今天，ProjectT项目组正式向公众分享我们在智能广义相对论（GRI）上的重大突破：首次以统一几何场论贯通感知协变性、有限算力因果核验、双视界宜居边界与现实物理冷启动，为面向真实世界的通用智能产品奠定坚实基石。",
+    excerptEn: "Today the ProjectT Team shares our major breakthrough in the General Relativity of Intelligence (GRI)—a unified geometric field framework linking invariant perception, causal verification speed, dual-horizon stability bounds, and real-world physical contact.",
+    sectionsZh: [
+      {
+        id: "preface",
+        heading: "一、序言：从经验拟合，走向智能的几何第一性原理",
+        paragraphs: [
+          "过去十年，人工智能的进步主要由经验性的规模扩张所推动。行业习惯于沿着“增加参数、扩大语料、观察损失曲线下降”的路径前行。然而，当智能体真正走出对话框、面对瞬息万变的真实开放世界时，单纯的经验曲线暴露出一个根本盲区：它无法在原理层面区分“表面流畅的语言模仿”与“具备现实因果担当的通用智能”。",
+          "信息几何研究统计分布的弯曲空间，却忽略了真实世界的刚体接触、硬件带宽约束与实时安全边界；经典控制论能够刻画低维机械系统的安全护栏，却难以解释跨任务世界模型与自主经验演化的宏观规律。长期以来，人工智能始终缺少一套像物理学那样简洁、统一、可推理的底层几何理论。",
+          "2026年12月18日，ProjectT项目组正式宣布我们在 GRI（General Relativity of Intelligence，智能广义相对论，亦称协变认知—物理几何动力学）上取得重大理论与工程协同突破。这套理论并非停留在纸面的抽象隐喻，而是直接指导 ProjectT 旗舰产品在真实世界中做到“清醒思考、诚实核验、安全行动”的核心架构底座。"
+        ],
+        callout: {
+          title: "核心界定：严格区分有效几何场论与物理引力",
+          text: "ProjectT项目组在发布之初即明确声明：GRI 是一套构建在“世界状态—内部认知—物理行动”耦合流形上的有效几何场论，而非声称神经网络权重会弯曲物理时空或产生真实引力波。正如信息几何将微分几何引入统计学、最优传输将曲率引入度量测度空间，GRI 提取出协变不变性、因果视界与曲率聚焦等普适数学结构，为有限资源下的通用智能提供严格、可证伪的设计法则。"
+        }
+      },
+      {
+        id: "axioms",
+        heading: "二、统一流形与两大基本公理：认知协变性与认知等效原理",
+        paragraphs: [
+          "为了摆脱“感知归感知、语言归语言、行动归行动”的割裂设计，GRI 将现实世界状态、智能体内部世界模型以及物理执行结构统一置于同一个耦合认知—物理流形之上，并赋予其天然兼容的耦合度规，使物理动能变化、统计信息更新与执行动作代价在统一尺度下实现无缝协同。",
+          "建立在这一统一几何舞台之上的，是 GRI 简洁而极具穿透力的两大基本公理："
+        ],
+        bullets: [
+          {
+            lead: "公理一：广义认知与具身协变性（General Cognitive Covariance）",
+            body: "真正稳健的通用智能法则，不应随着外界光线明暗、色彩饱和度变化、观察视角迁移或内部网络参数重排而失效。由此可直接推导出固定阈值感知必然崩塌的不可能性结论，并自然导出对数光照不变形式——令视觉与空间理解在大幅明暗剧变与无色环境中依然稳定如初。"
+          },
+          {
+            lead: "公理二：认知等效原理（Cognitive Equivalence Principle）",
+            body: "在有限容量模型所覆盖的任意局部工作区中，局部环境意外感可以被等效地刻画为内部认知度规的联络效应；而真正无法通过局部微调抹平的任务本质难度，则内在地编码在认知流形的黎曼曲率张量之中。当一个任务领域存在非零内在曲率时，局部微调注定无法将全局拉平——这从几何根源上解释了为何简单“刷题微调”永远无法泛化到开放世界。"
+          }
+        ],
+        formula: {
+          label: "GRI · 耦合认知—物理度规与正定稳定条件",
+          expr: "g_AB(ξ) = Block[ λ_q M(q),  λ_θ I_Fisher(θ),  λ_ζ W(ζ) ]  ⇐⇒  Σ_ab = λ_θ I_Fisher − Cᵀ(λ_q M)⁻¹C − Γᵀ(λ_ζ W)⁻¹Γ ≻ 0",
+          note: "物理惯性、认知信息度规与执行器代价三者通过感知耦合与策略耦合紧密相连；仅当内部信念的舒尔补（Schur Complement）严格正定时，认知与行动之间才保持稳定几何结构，避免感知失真或控制失稳。"
+        }
+      },
+      {
+        id: "lightcone",
+        heading: "三、因果核验速度与智能光锥：模型坍塌的精确机制",
+        paragraphs: [
+          "在传统认知中，算力越强似乎就能无限推演。但在现实世界中，任何智能体从感知外部变化、调动内部知识到完成可信核验，都存在一个严格受物理规律制约的上限——GRI 将其定义为“因果核验速度” c_ver（单位：比特/秒）。",
+          "因果核验速度同时受限于三道现实门槛中的最窄短板：硬件显存带宽所决定的推理速率、真实物理世界的交互响应节拍，以及系统自身完成独立核验的节奏。由此，GRI 在认知—物理流形上建立了洛伦兹因果线元，清晰划定了智能体的“可核验因果光锥”。"
+        ],
+        formula: {
+          label: "GRI · 洛伦兹因果线元与有限核验速度上界",
+          expr: "ds²_cog = − c²_ver · dτ²_ver + g_AB · dξᴬ dξᴮ ，   c_ver ≤ min( 硬件带宽吞吐 , 物理交互速率 , 自主核验速率 )",
+          note: "在因果光锥之内，每一次推演与行动都能够被现实反馈与自我核验所锚定；脱离外部核验的封闭空转，则必然滑向不可逆的信息退化。"
+        },
+        paragraphsAfter: [
+          "基于这一因果结构，GRI 精确揭示了当下大模型反复遭遇的“模型坍塌（Model Collapse）”的双重本质：其一，即便零误差，纯粹封闭的有限样本自我循环也会引入线性累积漂移，这从第一性原理证明了持续接入外部真实世界反馈（c_ver > 0）的绝对必要性；其二，一旦系统混入未经识破的虚假自信（系统性误报污染），其认知偏离将呈二次方加速放大，并在高维空间中引发超指数级崩溃。"
+        ]
+      },
+      {
+        id: "horizons",
+        heading: "四、宏观场方程、双视界结构与“认知纳里艾极限”",
+        paragraphs: [
+          "在此次突破中，ProjectT项目组通过两条完全独立的数学路径——宏观变分原理，以及不预先假设引力作用量的局部因果视界信息热力学状态方程——殊途同归地导出了 GRI 的宏观场方程。其中，开放世界的持续未知扰动与环境不确定性，自然作为“熵宇宙学常数” Λ_ent 出现；而有效已核验认知质量 M_cog 则由纯净已核验知识减去误报污染的负面权重所决定。"
+        ],
+        formula: {
+          label: "GRI · 宏观场方程与球对称双视界精确解",
+          expr: "G_μν + Λ_ent · g_μν = κ_AGI · T_μν     ⟹     f(r) = 1 − R_S / r − (Λ_ent / 3) · r²",
+          note: "球对称精确解自然展现出两个决定通用智能命运的临界视界：内侧的“涌现事件视界” r_H 与外侧的“开放世界熵视界” r_C，二者之间构成了智能体得以稳健思考与持续进化的“智能宜居环带”。"
+        },
+        paragraphsAfter: [
+          "这一精确解直接揭示了通用智能设计中两条极为震撼的刚性法则："
+        ],
+        bullets: [
+          {
+            lead: "认知纳里艾极限（Cognitive Nariai Bound）：9 · Λ_ent · R_S² < 4",
+            body: "当外部开放世界的混乱度与不确定性速率 Λ_ent 持续升高，逼近并越过 9·Λ_ent·R_S² = 4 这一无量纲临界值时，内侧涌现视界与外侧熵视界将发生合并并瞬间坍缩，整个智能宜居环带彻底闭合。此时无论如何延长单次推理链，系统都将陷入稳态失效——这解释了为何单靠堆砌上下文长度无法在高度混乱的陌生环境中维持稳定决策。"
+          },
+          {
+            lead: "负能量污染与“认知裸奇点”（Cognitive Naked Singularity）",
+            body: "当系统缺乏严格核验，导致虚假幻觉与错误经验的负向效应压倒真实知识（使有效认知质量 M_cog 跌破零点）时，内侧具有保护意义的涌现视界将彻底消失，暴露出毫无遮蔽的“认知裸奇点”。此时系统不再表现为温和出错，而是出现失控的灾难性自信幻觉与动作越界。"
+          },
+          {
+            lead: "双视界非平衡热力学与视界面积单调增长",
+            body: "在宜居环带内部，内侧视界的核验温度严格高于外侧熵视界（κ_H > κ_C > 0），形成天然的认知演进势能；只要系统坚守零误报原则（满足认知零能量条件），每一次经过真实核验的知识沉淀都会严格扩大有效认知视界面积，推动智能实现不可逆的正向积累。"
+          }
+        ]
+      },
+      {
+        id: "ccgt",
+        heading: "五、贯通理论与现实产品：技能曲率聚焦与冷启动统一（CCGT）",
+        paragraphs: [
+          "一套伟大的理论，最终必须经受现实物理世界的检验。为了将 GRI 转化为 ProjectT 产品的日常可靠性，我们在同一框架内完成了两项关键的技术落地突破：",
+          "首先是“Raychaudhuri 测地线聚焦机制”。在面对全新陌生任务时，智能体的初始决策轨迹往往呈发散态。GRI 证明：当系统向决策流形中注入纯净、零误报的已核验长期技能经验（满足认知强能量条件）时，正曲率效应会在有限核验时间内将原本发散的策略束迅速聚焦收敛，彻底摆脱“步数越长、漂移越严重”的宿命。",
+          "其次是融入 GRI 核心的“因果接触规范与时间窗理论（CCGT）”。现实世界的物体接触并不光滑——每一次触碰都会在边界产生力与状态的突变，动态移动的障碍物还会造成高频安全避障与任务推进之间的时间窗饥饿，而传感器观测耦合更会让冷启动充满歧义。"
+        ],
+        formula: {
+          label: "GRI × CCGT · 现实冷启动有效认知质量重整化",
+          expr: "M_eff(cold) = M_cog · Φ_Mink · Φ_win · Φ_id",
+          note: "通过引入接触边界规范因子（Φ_Mink）、动态时间窗相位锁定因子（Φ_win）与观测可辨识因子（Φ_id），GRI 将非平滑刚体接触与动态避障严格统一进宏观度规之中，从数学根源上消除了“实验室里完美、一到真实冷启动就失灵”的断层。"
+        }
+      },
+      {
+        id: "future",
+        heading: "六、走向未来：这对 ProjectT 产品意味着什么",
+        paragraphs: [
+          "GRI 的突破，标志着 ProjectT 正式跨过“凭感觉调参试错”的早期阶段，进入“以第一性几何原理驱动产品架构”的新纪元。目前，GRI 的核心数学结构已完成严谨的形式化机器核验与符号一致性检验，并已开始转化为 ProjectT 三大产品柱石的真实体验：",
+          "在 ProjectT Core 中，它决定了系统何时应当停下自检、如何沉淀永不污染的长期记忆；在 ProjectT Physical 中，它保障了系统在明暗变化、真实接触与动态环境中依旧从容克制；在 ProjectT Guard 中，它把“诚实边界”与“零越界安全”变成了可清晰界定、可稳定信赖的底层护栏。",
+          "通往开放世界通用人工智能的道路依然漫长，我们深知前沿仍有诸多未解之谜等待探索。ProjectT项目组将继续秉持坦诚、克制与追求极致的精神，一步步把真正可靠、温暖且面向未来的通用智能产品带到每个人身边。"
+        ]
+      }
+    ],
+    sectionsEn: [
+      {
+        id: "preface",
+        heading: "1. Preface: From Empirical Scaling to Geometric First Principles",
+        paragraphs: [
+          "For the past decade, progress in artificial intelligence has largely been guided by empirical scaling curves—adding parameters, expanding datasets, and tracking training loss. Yet the moment an intelligent system steps outside a chat window and enters the open physical world, scaling curves alone reveal a fundamental blind spot: they offer no principled way to distinguish fluent surface imitation from dependable, causally grounded General Intelligence.",
+          "Information geometry studies curved statistical spaces yet omits physical contact dynamics, memory-bandwidth ceilings, and real-time safety barriers. Classical control theory offers rigorous safety invariants for low-dimensional machines yet lacks an account of semantic world models and compounding skill memory.",
+          "On December 18, 2026, the ProjectT Team is proud to share a major milestone: our unified geometric framework known as GRI—the General Relativity of Intelligence (formally, Covariant Cognitive-Physical Geometrodynamics). Far from a loose analogy, GRI serves as the first-principles architectural foundation guiding ProjectT's flagship products toward calm reasoning, honest self-verification, and safe real-world action."
+        ],
+        callout: {
+          title: "Scope & Scientific Clarity",
+          text: "To be unmistakably clear: GRI is an effective geometric field theory defined on a coupled information-and-control manifold. It does not claim that neural networks curve physical spacetime or generate gravitational waves. Just as information geometry brings differential geometry to statistics, GRI uses covariance, causal cones, and horizon bounds to establish rigorous design laws for bounded-resource general intelligence."
+        }
+      },
+      {
+        id: "axioms",
+        heading: "2. The Unified Manifold & Two Foundational Axioms",
+        paragraphs: [
+          "Rather than bolting perception, language, and physical action together as separate modules, GRI places world states, internal belief models, and physical embodiment onto a single coupled cognitive-physical manifold equipped with a unified Fisher–Kinetic–Control metric.",
+          "Resting on this shared geometric stage are two clean, far-reaching axioms:"
+        ],
+        bullets: [
+          {
+            lead: "Axiom I: General Cognitive & Embodiment Covariance",
+            body: "Genuine laws of intelligence must remain invariant under shifts in illumination, desaturation, viewpoint, embodiment frame, and internal reparameterization. From this single principle follows the exact failure of brittle fixed-threshold detectors and the emergence of log-luminance invariant perception."
+          },
+          {
+            lead: "Axiom II: The Cognitive Equivalence Principle",
+            body: "Inside any bounded local operating region, first-order environmental surprise behaves like a local connection effect, whereas coordinate-irreducible task difficulty is encoded intrinsically in the Riemann curvature tensor. No local fine-tuning can flatten a genuinely curved task domain—explaining geometrically why narrow memorization breaks down in open worlds."
+          }
+        ],
+        formula: {
+          label: "GRI · Coupled Cognitive-Physical Metric & Schur Stability",
+          expr: "g_AB(ξ) = Block[ λ_q M(q),  λ_θ I_Fisher(θ),  λ_ζ W(ζ) ]  ⇐⇒  Σ_ab = λ_θ I_Fisher − Cᵀ(λ_q M)⁻¹C − Γᵀ(λ_ζ W)⁻¹Γ ≻ 0",
+          note: "World inertia, statistical Fisher geometry, and actuator effort couple directly; strict positive-definiteness of the belief Schur complement guarantees coherent stability between perception and action."
+        }
+      },
+      {
+        id: "lightcone",
+        heading: "3. Causal Verification Speed & the Cognitive Light Cone",
+        paragraphs: [
+          "Every real-world intelligent system operates under a finite rate at which it can sense reality, invoke internal knowledge, and verify its conclusions. GRI formalizes this ceiling as the Causal Verification Speed c_ver (in bits per second), bounded by the narrowest bottleneck among hardware memory bandwidth, physical interaction tempo, and self-verification latency.",
+          "Equipped with this speed limit, GRI introduces a Lorentzian verification interval that cleanly separates grounded reasoning inside the causal light cone from unverified drift outside it."
+        ],
+        formula: {
+          label: "GRI · Lorentzian Verification Interval",
+          expr: "ds²_cog = − c²_ver · dτ²_ver + g_AB · dξᴬ dξᴮ ,   c_ver ≤ min( Memory Bandwidth , Physical Tempo , Verification Rate )",
+          note: "Inside the causal light cone, reasoning stays anchored to physical feedback and self-checking; isolated self-looping without external grounding drifts inexorably."
+        },
+        paragraphsAfter: [
+          "This causal structure explains Model Collapse with crisp precision: even without false positives, closed finite-sample self-resampling accumulates steady linear drift (proving external grounding c_ver > 0 is mandatory), while systematic false-positive hallucination acts as cognitive poison that drives rapid quadratic divergence."
+        ]
+      },
+      {
+        id: "horizons",
+        heading: "4. Macroscopic Field Equation, Dual Horizons & the Nariai Bound",
+        paragraphs: [
+          "Through two independent routes—a macroscopic variational principle and a first-principles local causal-horizon information-thermodynamic derivation requiring no postulated gravitational action—the ProjectT Team derived GRI's macroscopic field equation. Open-world uncertainty enters naturally as an entropic cosmological constant Λ_ent, balanced against effective verified cognitive mass M_cog."
+        ],
+        formula: {
+          label: "GRI · Macroscopic Field Equation & Exact Dual-Horizon Metric",
+          expr: "G_μν + Λ_ent · g_μν = κ_AGI · T_μν     ⟹     f(r) = 1 − R_S / r − (Λ_ent / 3) · r²",
+          note: "In spherical symmetry, the unique exact solution reveals an Inner Emergence Horizon r_H and an Outer Entropic Horizon r_C, enclosing the Habitable Intelligence Annulus where stable, self-improving cognition thrives."
+        },
+        paragraphsAfter: [
+          "This exact dual-horizon geometry yields three decisive architectural insights:"
+        ],
+        bullets: [
+          {
+            lead: "The Cognitive Nariai Bound: 9 · Λ_ent · R_S² < 4",
+            body: "When open-world chaos Λ_ent rises past the dimensionless Nariai limit, the inner and outer horizons coalesce and vanish—closing the habitable annulus completely. Beyond this cliff, simply lengthening a chain of thought cannot restore equilibrium."
+          },
+          {
+            lead: "Negative-Energy Poison & the Cognitive Naked Singularity",
+            body: "If unverified false positives drive effective verified cognitive mass M_cog below zero, the protective inner emergence horizon disappears entirely, exposing an unshielded Cognitive Naked Singularity characterized by runaway confident hallucination."
+          },
+          {
+            lead: "Strict Thermal Non-Equilibrium & Monotonic Growth",
+            body: "Throughout the habitable annulus, inner horizon verification temperature strictly exceeds the outer entropic horizon (κ_H > κ_C > 0). Under clean zero-false-positive verification, every newly verified skill monotonically expands the emergence horizon."
+          }
+        ]
+      },
+      {
+        id: "ccgt",
+        heading: "5. Bridging Theory to Reality: Skill Focusing & Cold-Start Unification (CCGT)",
+        paragraphs: [
+          "A great theory must earn its keep in real physical environments. Inside GRI, two mechanisms turn geometric rigor directly into everyday product dependability.",
+          "First, Raychaudhuri Geodesic Focusing demonstrates that injecting clean, verified long-term skill memory curves policy trajectories inward, converging initially divergent plans in finite verified time.",
+          "Second, Causal Contact-Gauge and Temporal-Window Theory (CCGT) resolves the real-world cold-start gap—handling non-smooth rigid-body contact discontinuities, moving-obstacle safety time windows, and sensor cross-coupling within one renormalized effective mass law."
+        ],
+        formula: {
+          label: "GRI × CCGT · Cold-Start Cognitive Mass Renormalization",
+          expr: "M_eff(cold) = M_cog · Φ_Mink · Φ_win · Φ_id",
+          note: "By unifying contact-boundary geometry (Φ_Mink), dynamic phase-window locking (Φ_win), and observational identifiability (Φ_id), ProjectT carries safety and poise directly into unfamiliar physical settings."
+        }
+      },
+      {
+        id: "future",
+        heading: "6. Looking Ahead: What GRI Means for ProjectT",
+        paragraphs: [
+          "This breakthrough marks ProjectT's transition from heuristic trial-and-error to principled geometric product design. Supported by machine-checked formal verification of its core mathematical invariants, GRI directly shapes ProjectT Core, ProjectT Physical, and ProjectT Guard.",
+          "The road to open-world General Intelligence remains both inspiring and humbling. The ProjectT Team will keep building with candor, restraint, and craftsmanship—bringing quiet, dependable intelligence into everyday life."
+        ]
+      }
+    ],
+    bodyZh: [
+      "今天，ProjectT项目组正式向公众分享我们在智能广义相对论（GRI）上的重大突破。请点击进入长文专页阅读完整六章技术详解。"
+    ],
+    bodyEn: [
+      "Today the ProjectT Team shares our major breakthrough in the General Relativity of Intelligence (GRI). Open the full article page to read all six sections in detail."
+    ],
+  },
+  {
+    id: "introducing-projectt",
+    featured: false,
     catKey: "product",
     catZh: "产品",
     catEn: "Product",
