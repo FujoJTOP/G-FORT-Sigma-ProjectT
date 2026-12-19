@@ -409,18 +409,21 @@ def run_ar_graft_ab(
             # Held-out continual evaluation across all seen tasks 0..tid (unseen 5th query template, use_cache=False so adapters see full prompt!)
             model.eval()
             task_scores: Dict[str, float] = {}
+            sample_preds: List[Dict[str, str]] = []
             with torch.no_grad():
                 for ev_tid in range(tid + 1):
                     correct = 0
-                    for ev_it in eval_tasks[ev_tid]:
+                    for ev_i, ev_it in enumerate(eval_tasks[ev_tid]):
                         p_ids = tokenizer(ev_it["prompt"], return_tensors="pt").input_ids.to(device)
                         gen = model.generate(p_ids, max_new_tokens=8, do_sample=False, use_cache=False, pad_token_id=pad_id)
-                        pred = tokenizer.decode(gen[0, p_ids.shape[1] :], skip_special_tokens=True)
+                        pred = tokenizer.decode(gen[0, p_ids.shape[1] :], skip_special_tokens=True).strip()
                         if ev_it["gold"] in pred:
                             correct += 1
+                        if ev_i < 2:
+                            sample_preds.append({"task": str(ev_tid), "gold": ev_it["gold"], "pred": pred[:24]})
                     task_scores[f"task_{ev_tid}_acc_pct"] = round(100.0 * correct / len(eval_tasks[ev_tid]), 2)
-            continual_matrix.append({"after_task": tid, "eval_scores": task_scores})
-            print(f"[{mode:12s} | EVAL AFTER TASK {tid}] {task_scores}", flush=True)
+            continual_matrix.append({"after_task": tid, "eval_scores": task_scores, "sample_preds": sample_preds})
+            print(f"[{mode:12s} | EVAL AFTER TASK {tid}] {task_scores} | samples={sample_preds[:3]}", flush=True)
 
         # Measure post-training base prose NLL preservation!
         model.eval()
