@@ -14,7 +14,7 @@
   let lang = localStorage.getItem(LANG_KEY) || "zh";
   let activeShowcaseId = "think";
   let activeBlogCat = "all";
-  let openRoadmapIds = new Set(["stage-3", "stage-final"]);
+  let openRoadmapIds = new Set(["stage-4", "stage-final"]);
   let mobileMenuOpen = false;
 
   const t = (key) => (COPY[lang] && COPY[lang][key] !== undefined ? COPY[lang][key] : key);
