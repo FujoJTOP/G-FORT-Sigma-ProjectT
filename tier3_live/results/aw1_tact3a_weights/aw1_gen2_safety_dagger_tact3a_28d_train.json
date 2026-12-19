@@ -1,0 +1,19 @@
+{
+  "arch": "Recurrent_GRU_192_Cut3_Obs28_LearnedDone",
+  "obs_dim": 28,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "param_count": 167047,
+  "total_episodes": 57,
+  "train_episodes": 49,
+  "val_episodes": 8,
+  "total_samples": 35953,
+  "epochs": 340,
+  "best_epoch": 323,
+  "best_val_mse": 0.007347,
+  "best_val_done_acc": 0.99793,
+  "torch_vs_numpy_parity_max_diff": 0.000853512,
+  "peak_cuda_allocated_GiB": 0.4808,
+  "out_npz": "e:\\ProjectT\\tier3_live\\results\\aw1_tact3a_weights\\aw1_gen2_safety_dagger_tact3a_28d_weights.npz",
+  "wall_s": 103.25
+}
