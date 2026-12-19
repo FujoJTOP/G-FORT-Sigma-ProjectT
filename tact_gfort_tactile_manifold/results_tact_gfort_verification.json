@@ -1,0 +1,358 @@
+{
+  "theory": "TACT-G-FORT",
+  "all_6_theorems_verified": true,
+  "thm1_pixel_isomorphism": {
+    "n_pixel_isomorphic_materials": 4,
+    "unique_rgb_signatures": 1,
+    "mi_vision_only_bits": 0.0,
+    "vision_only_bayes_optimal_acc_pct": 25.0,
+    "synthetic_mc_tactile_probe_acc_pct": 100.0,
+    "n_mc_trials": 400,
+    "verified": true
+  },
+  "thm2_stiffness_nyquist_lyapunov": {
+    "m_eff_kg": 0.25,
+    "zeta_damping": 0.175,
+    "Vision_30Hz": {
+      "tau_ms": 33.3333,
+      "k_crit_reset_C2_N_m": 450.0,
+      "k_crit_delayed_zoh_N_m": 7.11,
+      "c_zoh_dimensionless": 0.03158464
+    },
+    "Tactile_250Hz": {
+      "tau_ms": 4.0,
+      "k_crit_reset_C2_N_m": 31250.0,
+      "k_crit_delayed_zoh_N_m": 493.51,
+      "c_zoh_dimensionless": 0.03158464
+    },
+    "Tactile_500Hz": {
+      "tau_ms": 2.0,
+      "k_crit_reset_C2_N_m": 125000.0,
+      "k_crit_delayed_zoh_N_m": 1974.04,
+      "c_zoh_dimensionless": 0.03158464
+    },
+    "quadratic_gain_reset_250_vs_30": 69.4444,
+    "quadratic_gain_reset_500_vs_30": 277.7778,
+    "quadratic_gain_zoh_250_vs_30": 69.4444,
+    "quadratic_gain_zoh_500_vs_30": 277.7778,
+    "expected_r2_250_vs_30": 69.4444,
+    "expected_r2_500_vs_30": 277.7778,
+    "verified": true
+  },
+  "thm3_mujoco_incipient_slip": {
+    "mujoco_version": "4.1.0",
+    "matched_known_mu_threshold": 0.88,
+    "tact_known_mu_lead_vs_single_ft_ms": 202.0,
+    "tact_known_mu_lead_vs_vision_ms": 512.0,
+    "tact_mublind_lead_vs_vision_ms": 303.0,
+    "by_mode": {
+      "No_Reflex_OpenLoop": {
+        "held_pass": "0/5",
+        "resting_zero_pull_false_alarms": "0/5",
+        "mean_final_slip_mm": 27207.937,
+        "mean_trigger_t_s": null,
+        "mean_trigger_disp_mm": null,
+        "records": [
+          {
+            "seed": 51100,
+            "mu": 0.34,
+            "held_ok": false,
+            "final_slip_mm": 26301.653,
+            "trigger_t_s": null,
+            "trigger_disp_mm": null,
+            "final_grip_N": 16.0
+          },
+          {
+            "seed": 51101,
+            "mu": 0.3,
+            "held_ok": false,
+            "final_slip_mm": 27346.234,
+            "trigger_t_s": null,
+            "trigger_disp_mm": null,
+            "final_grip_N": 16.0
+          },
+          {
+            "seed": 51102,
+            "mu": 0.38,
+            "held_ok": false,
+            "final_slip_mm": 27087.488,
+            "trigger_t_s": null,
+            "trigger_disp_mm": null,
+            "final_grip_N": 16.0
+          },
+          {
+            "seed": 51103,
+            "mu": 0.28,
+            "held_ok": false,
+            "final_slip_mm": 27606.359,
+            "trigger_t_s": null,
+            "trigger_disp_mm": null,
+            "final_grip_N": 16.0
+          },
+          {
+            "seed": 51104,
+            "mu": 0.32,
+            "held_ok": false,
+            "final_slip_mm": 27697.952,
+            "trigger_t_s": null,
+            "trigger_disp_mm": null,
+            "final_grip_N": 16.0
+          }
+        ]
+      },
+      "Vision_Only_30Hz": {
+        "held_pass": "0/5",
+        "resting_zero_pull_false_alarms": "0/5",
+        "mean_final_slip_mm": 10.922,
+        "mean_trigger_t_s": 1.204,
+        "mean_trigger_disp_mm": 10.079,
+        "records": [
+          {
+            "seed": 51100,
+            "mu": 0.34,
+            "held_ok": false,
+            "final_slip_mm": 9.595,
+            "trigger_t_s": 1.258,
+            "trigger_disp_mm": 8.894,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51101,
+            "mu": 0.3,
+            "held_ok": false,
+            "final_slip_mm": 11.392,
+            "trigger_t_s": 1.156,
+            "trigger_disp_mm": 10.563,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51102,
+            "mu": 0.38,
+            "held_ok": false,
+            "final_slip_mm": 7.214,
+            "trigger_t_s": 1.224,
+            "trigger_disp_mm": 6.521,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51103,
+            "mu": 0.28,
+            "held_ok": false,
+            "final_slip_mm": 12.632,
+            "trigger_t_s": 1.19,
+            "trigger_disp_mm": 11.793,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51104,
+            "mu": 0.32,
+            "held_ok": false,
+            "final_slip_mm": 13.776,
+            "trigger_t_s": 1.19,
+            "trigger_disp_mm": 12.622,
+            "final_grip_N": 46.0
+          }
+        ]
+      },
+      "Single_Point_FT_500Hz_KnownMu": {
+        "held_pass": "5/5",
+        "resting_zero_pull_false_alarms": "0/5",
+        "mean_final_slip_mm": 0.842,
+        "mean_trigger_t_s": 0.894,
+        "mean_trigger_disp_mm": 0.197,
+        "records": [
+          {
+            "seed": 51100,
+            "mu": 0.34,
+            "held_ok": true,
+            "final_slip_mm": 0.863,
+            "trigger_t_s": 0.952,
+            "trigger_disp_mm": 0.219,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51101,
+            "mu": 0.3,
+            "held_ok": true,
+            "final_slip_mm": 0.802,
+            "trigger_t_s": 0.842,
+            "trigger_disp_mm": 0.174,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51102,
+            "mu": 0.38,
+            "held_ok": true,
+            "final_slip_mm": 0.935,
+            "trigger_t_s": 0.934,
+            "trigger_disp_mm": 0.229,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51103,
+            "mu": 0.28,
+            "held_ok": true,
+            "final_slip_mm": 0.771,
+            "trigger_t_s": 0.874,
+            "trigger_disp_mm": 0.175,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51104,
+            "mu": 0.32,
+            "held_ok": true,
+            "final_slip_mm": 0.84,
+            "trigger_t_s": 0.87,
+            "trigger_disp_mm": 0.189,
+            "final_grip_N": 46.0
+          }
+        ]
+      },
+      "TACT_500Hz_MultiTaxel_KnownMu": {
+        "held_pass": "5/5",
+        "resting_zero_pull_false_alarms": "0/5",
+        "mean_final_slip_mm": 0.836,
+        "mean_trigger_t_s": 0.692,
+        "mean_trigger_disp_mm": 0.134,
+        "records": [
+          {
+            "seed": 51100,
+            "mu": 0.34,
+            "held_ok": true,
+            "final_slip_mm": 0.856,
+            "trigger_t_s": 0.746,
+            "trigger_disp_mm": 0.15,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51101,
+            "mu": 0.3,
+            "held_ok": true,
+            "final_slip_mm": 0.797,
+            "trigger_t_s": 0.642,
+            "trigger_disp_mm": 0.117,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51102,
+            "mu": 0.38,
+            "held_ok": true,
+            "final_slip_mm": 0.928,
+            "trigger_t_s": 0.73,
+            "trigger_disp_mm": 0.157,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51103,
+            "mu": 0.28,
+            "held_ok": true,
+            "final_slip_mm": 0.765,
+            "trigger_t_s": 0.674,
+            "trigger_disp_mm": 0.119,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51104,
+            "mu": 0.32,
+            "held_ok": true,
+            "final_slip_mm": 0.835,
+            "trigger_t_s": 0.67,
+            "trigger_disp_mm": 0.128,
+            "final_grip_N": 46.0
+          }
+        ]
+      },
+      "TACT_500Hz_MuBlind_ShearSat": {
+        "held_pass": "5/5",
+        "resting_zero_pull_false_alarms": "0/5",
+        "mean_final_slip_mm": 0.843,
+        "mean_trigger_t_s": 0.901,
+        "mean_trigger_disp_mm": 0.199,
+        "records": [
+          {
+            "seed": 51100,
+            "mu": 0.34,
+            "held_ok": true,
+            "final_slip_mm": 0.864,
+            "trigger_t_s": 0.96,
+            "trigger_disp_mm": 0.222,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51101,
+            "mu": 0.3,
+            "held_ok": true,
+            "final_slip_mm": 0.803,
+            "trigger_t_s": 0.848,
+            "trigger_disp_mm": 0.176,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51102,
+            "mu": 0.38,
+            "held_ok": true,
+            "final_slip_mm": 0.935,
+            "trigger_t_s": 0.94,
+            "trigger_disp_mm": 0.231,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51103,
+            "mu": 0.28,
+            "held_ok": true,
+            "final_slip_mm": 0.772,
+            "trigger_t_s": 0.88,
+            "trigger_disp_mm": 0.177,
+            "final_grip_N": 46.0
+          },
+          {
+            "seed": 51104,
+            "mu": 0.32,
+            "held_ok": true,
+            "final_slip_mm": 0.841,
+            "trigger_t_s": 0.876,
+            "trigger_disp_mm": 0.191,
+            "final_grip_N": 46.0
+          }
+        ]
+      }
+    },
+    "verified": true
+  },
+  "thm4_proprioceptive_vs_cutaneous_nullspace": {
+    "n_taxels": 16,
+    "local_force_dim": 48,
+    "proprioceptive_observable_rank": 6,
+    "cutaneous_irreplaceable_nullspace_dim": 42,
+    "pure_shear_nullspace_dim": 29,
+    "expected_planar_pure_shear_dim_2N_minus_3": 29,
+    "macro_6d_wrench_difference_N": 7.976541218532448e-17,
+    "max_normal_force_change_N": 4.218847493575595e-15,
+    "max_local_shear_safe_N": 0.15,
+    "max_local_shear_slip_N": 0.474,
+    "coulomb_limit_per_taxel_N": 0.4,
+    "verified": true
+  },
+  "thm5_and_thm6_u2_and_xi": {
+    "thm5_source": "tier3_live/embodied_3d_godot_u2_u1_clean_ap.py",
+    "thm5_tile_mass_kg": 0.14,
+    "thm5_grav_scale": 1.6,
+    "thm5_object_weight_N": 2.19744,
+    "thm5_fn_max_N": 52.0,
+    "thm5_mu_pad": 0.012,
+    "thm5_u2_mu_crit": 0.02113,
+    "thm5_u2b_max_direct_lift_N": 1.248,
+    "thm5_u2b_strictly_infeasible": true,
+    "thm5_u2a_form_closure_lift_N": 3.4454,
+    "thm5_u2a_feasible": true,
+    "thm6_tau_vis_ms": 33.3333,
+    "thm6_eta_rt_vision_30Hz": 0.12,
+    "thm6_eta_rt_tactile_500Hz": 1.0,
+    "thm6_eta_rt_restoration_factor": 8.3333,
+    "verified": true
+  },
+  "figures": [
+    "E:\\ProjectT\\tact_gfort_tactile_manifold\\fig1_tact_gfort_stiffness_and_slip.png",
+    "E:\\ProjectT\\tact_gfort_tactile_manifold\\fig2_tact_gfort_nullspace_and_u2.png"
+  ]
+}
