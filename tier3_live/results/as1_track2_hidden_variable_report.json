@@ -1,0 +1,217 @@
+{
+  "benchmark": "Milestone_AS1_Track2_Hidden_Variable_Invention",
+  "torch_in_sys_modules": false,
+  "seeds": [
+    49200,
+    49301,
+    49402
+  ],
+  "overall_pass": "9/9",
+  "by_system": {
+    "sys1_hidden_mass_and_charge": {
+      "pass_count": "3/3",
+      "mean_ood_r2_base": 0.3966,
+      "mean_ood_r2_invented": 0.99987,
+      "mean_ood_r2_per_object_2shot": 0.97268
+    },
+    "sys2_hidden_thermal_state": {
+      "pass_count": "3/3",
+      "mean_ood_r2_base": -1.25445,
+      "mean_ood_r2_invented": 0.99998
+    },
+    "sys3_hidden_perturber_neptune": {
+      "pass_count": "3/3",
+      "mean_ood_r2_base": 0.02279,
+      "mean_ood_r2_invented": 0.99996
+    }
+  },
+  "wall_s": 0.34,
+  "records": [
+    {
+      "system": "sys1_hidden_mass_and_charge",
+      "seed": 49200,
+      "invented_latent_dim": 2,
+      "true_latent_dim": 2,
+      "rank_mdls": {
+        "1": 96.17,
+        "2": -1604.28,
+        "3": -1581.45
+      },
+      "mdl_global_base": 159.35,
+      "mdl_per_object_table": -1581.45,
+      "mdl_invented_latent": -1604.28,
+      "ood_r2_global_base": 0.41501,
+      "ood_r2_per_object_2shot": 0.99144,
+      "ood_r2_invented_latent_2shot": 0.99995,
+      "posthoc_latent_corr_inv_mass": 0.99999,
+      "posthoc_latent_corr_charge_over_mass": 0.99999,
+      "passed": true
+    },
+    {
+      "system": "sys2_hidden_thermal_state",
+      "seed": 49200,
+      "invented_source_law": "u_sq",
+      "invented_tau_s": 2.4839,
+      "true_tau_s": 2.5,
+      "mdl_memoryless_base": -176.58,
+      "mdl_invented_latent_state": -1403.49,
+      "ood_r2_memoryless_base": -1.25755,
+      "ood_r2_invented_latent_state": 0.99999,
+      "posthoc_corr_hidden_T_train": 1.0,
+      "posthoc_corr_hidden_T_ood": 1.0,
+      "passed": true
+    },
+    {
+      "system": "sys3_hidden_perturber_neptune",
+      "seed": 49200,
+      "fft_omega_init": 0.6981,
+      "GM_sun_base_hat": 4.32784,
+      "GM_sun_joint_hat": 4.41014,
+      "GM_sun_true": 4.41,
+      "invented_params": {
+        "GM_hid": 1.2497,
+        "R_hid": 2.3497,
+        "omega_hid": 0.6198,
+        "phi0": 0.8504
+      },
+      "true_params": {
+        "GM_hid": 1.25,
+        "R_hid": 2.35,
+        "omega_hid": 0.62,
+        "phi0": 0.85
+      },
+      "mdl_kepler_base": -1022.03,
+      "mdl_invented_hidden_body": -3461.17,
+      "ood_total_acc_r2_base": 0.99447,
+      "ood_total_acc_r2_inv": 1.0,
+      "ood_perturbation_r2_kepler_base": 0.02283,
+      "ood_perturbation_r2_invented_body": 0.99991,
+      "posthoc_hidden_body_pos_corr_ood": 0.99998,
+      "passed": true
+    },
+    {
+      "system": "sys1_hidden_mass_and_charge",
+      "seed": 49301,
+      "invented_latent_dim": 2,
+      "true_latent_dim": 2,
+      "rank_mdls": {
+        "1": -6.3,
+        "2": -1601.28,
+        "3": -1574.39
+      },
+      "mdl_global_base": 73.56,
+      "mdl_per_object_table": -1574.39,
+      "mdl_invented_latent": -1601.28,
+      "ood_r2_global_base": 0.40119,
+      "ood_r2_per_object_2shot": 0.96254,
+      "ood_r2_invented_latent_2shot": 0.99979,
+      "posthoc_latent_corr_inv_mass": 0.99999,
+      "posthoc_latent_corr_charge_over_mass": 1.0,
+      "passed": true
+    },
+    {
+      "system": "sys2_hidden_thermal_state",
+      "seed": 49301,
+      "invented_source_law": "u_sq",
+      "invented_tau_s": 2.4715,
+      "true_tau_s": 2.5,
+      "mdl_memoryless_base": -176.4,
+      "mdl_invented_latent_state": -1390.23,
+      "ood_r2_memoryless_base": -1.25802,
+      "ood_r2_invented_latent_state": 0.99999,
+      "posthoc_corr_hidden_T_train": 1.0,
+      "posthoc_corr_hidden_T_ood": 1.0,
+      "passed": true
+    },
+    {
+      "system": "sys3_hidden_perturber_neptune",
+      "seed": 49301,
+      "fft_omega_init": 0.6981,
+      "GM_sun_base_hat": 4.32756,
+      "GM_sun_joint_hat": 4.41005,
+      "GM_sun_true": 4.41,
+      "invented_params": {
+        "GM_hid": 1.2401,
+        "R_hid": 2.3426,
+        "omega_hid": 0.6199,
+        "phi0": 0.8515
+      },
+      "true_params": {
+        "GM_hid": 1.25,
+        "R_hid": 2.35,
+        "omega_hid": 0.62,
+        "phi0": 0.85
+      },
+      "mdl_kepler_base": -1021.31,
+      "mdl_invented_hidden_body": -3457.27,
+      "ood_total_acc_r2_base": 0.99447,
+      "ood_total_acc_r2_inv": 1.0,
+      "ood_perturbation_r2_kepler_base": 0.0227,
+      "ood_perturbation_r2_invented_body": 0.99999,
+      "posthoc_hidden_body_pos_corr_ood": 1.0,
+      "passed": true
+    },
+    {
+      "system": "sys1_hidden_mass_and_charge",
+      "seed": 49402,
+      "invented_latent_dim": 2,
+      "true_latent_dim": 2,
+      "rank_mdls": {
+        "1": 123.95,
+        "2": -1623.15,
+        "3": -1599.06
+      },
+      "mdl_global_base": 255.75,
+      "mdl_per_object_table": -1599.06,
+      "mdl_invented_latent": -1623.15,
+      "ood_r2_global_base": 0.37361,
+      "ood_r2_per_object_2shot": 0.96407,
+      "ood_r2_invented_latent_2shot": 0.99988,
+      "posthoc_latent_corr_inv_mass": 0.99999,
+      "posthoc_latent_corr_charge_over_mass": 1.0,
+      "passed": true
+    },
+    {
+      "system": "sys2_hidden_thermal_state",
+      "seed": 49402,
+      "invented_source_law": "u_sq",
+      "invented_tau_s": 2.4585,
+      "true_tau_s": 2.5,
+      "mdl_memoryless_base": -178.44,
+      "mdl_invented_latent_state": -1383.87,
+      "ood_r2_memoryless_base": -1.24777,
+      "ood_r2_invented_latent_state": 0.99995,
+      "posthoc_corr_hidden_T_train": 0.99999,
+      "posthoc_corr_hidden_T_ood": 0.99999,
+      "passed": true
+    },
+    {
+      "system": "sys3_hidden_perturber_neptune",
+      "seed": 49402,
+      "fft_omega_init": 0.6981,
+      "GM_sun_base_hat": 4.32785,
+      "GM_sun_joint_hat": 4.40993,
+      "GM_sun_true": 4.41,
+      "invented_params": {
+        "GM_hid": 1.237,
+        "R_hid": 2.3442,
+        "omega_hid": 0.6201,
+        "phi0": 0.8486
+      },
+      "true_params": {
+        "GM_hid": 1.25,
+        "R_hid": 2.35,
+        "omega_hid": 0.62,
+        "phi0": 0.85
+      },
+      "mdl_kepler_base": -1024.54,
+      "mdl_invented_hidden_body": -3439.57,
+      "ood_total_acc_r2_base": 0.99447,
+      "ood_total_acc_r2_inv": 1.0,
+      "ood_perturbation_r2_kepler_base": 0.02284,
+      "ood_perturbation_r2_invented_body": 0.99998,
+      "posthoc_hidden_body_pos_corr_ood": 1.0,
+      "passed": true
+    }
+  ]
+}

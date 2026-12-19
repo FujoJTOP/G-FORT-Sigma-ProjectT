@@ -1,0 +1,462 @@
+{
+  "milestone": "Milestone_AS_Patch_P0M1_Closure",
+  "timestamp_utc": "2026-12-19T05:30:48.992746+00:00",
+  "parent_torch_imported": false,
+  "wall_s": 1.44,
+  "p0_m1_closure_as1_joint5_symmetric": {
+    "benchmark": "Milestone_AS1_Track2_Hidden_Variable_Invention",
+    "torch_in_sys_modules": false,
+    "seeds": [
+      49200,
+      49301,
+      49402
+    ],
+    "overall_pass": "9/9",
+    "by_system": {
+      "sys1_hidden_mass_and_charge": {
+        "pass_count": "3/3",
+        "mean_ood_r2_base": 0.3966,
+        "mean_ood_r2_invented": 0.99987,
+        "mean_ood_r2_per_object_2shot": 0.97268
+      },
+      "sys2_hidden_thermal_state": {
+        "pass_count": "3/3",
+        "mean_ood_r2_base": -1.25445,
+        "mean_ood_r2_invented": 0.99998
+      },
+      "sys3_hidden_perturber_neptune": {
+        "pass_count": "3/3",
+        "mean_ood_r2_base": 0.02279,
+        "mean_ood_r2_invented": 0.99996
+      }
+    },
+    "wall_s": 0.34,
+    "records": [
+      {
+        "system": "sys1_hidden_mass_and_charge",
+        "seed": 49200,
+        "invented_latent_dim": 2,
+        "true_latent_dim": 2,
+        "rank_mdls": {
+          "1": 96.17,
+          "2": -1604.28,
+          "3": -1581.45
+        },
+        "mdl_global_base": 159.35,
+        "mdl_per_object_table": -1581.45,
+        "mdl_invented_latent": -1604.28,
+        "ood_r2_global_base": 0.41501,
+        "ood_r2_per_object_2shot": 0.99144,
+        "ood_r2_invented_latent_2shot": 0.99995,
+        "posthoc_latent_corr_inv_mass": 0.99999,
+        "posthoc_latent_corr_charge_over_mass": 0.99999,
+        "passed": true
+      },
+      {
+        "system": "sys2_hidden_thermal_state",
+        "seed": 49200,
+        "invented_source_law": "u_sq",
+        "invented_tau_s": 2.4839,
+        "true_tau_s": 2.5,
+        "mdl_memoryless_base": -176.58,
+        "mdl_invented_latent_state": -1403.49,
+        "ood_r2_memoryless_base": -1.25755,
+        "ood_r2_invented_latent_state": 0.99999,
+        "posthoc_corr_hidden_T_train": 1.0,
+        "posthoc_corr_hidden_T_ood": 1.0,
+        "passed": true
+      },
+      {
+        "system": "sys3_hidden_perturber_neptune",
+        "seed": 49200,
+        "fft_omega_init": 0.6981,
+        "GM_sun_base_hat": 4.32784,
+        "GM_sun_joint_hat": 4.41014,
+        "GM_sun_true": 4.41,
+        "invented_params": {
+          "GM_hid": 1.2497,
+          "R_hid": 2.3497,
+          "omega_hid": 0.6198,
+          "phi0": 0.8504
+        },
+        "true_params": {
+          "GM_hid": 1.25,
+          "R_hid": 2.35,
+          "omega_hid": 0.62,
+          "phi0": 0.85
+        },
+        "mdl_kepler_base": -1022.03,
+        "mdl_invented_hidden_body": -3461.17,
+        "ood_total_acc_r2_base": 0.99447,
+        "ood_total_acc_r2_inv": 1.0,
+        "ood_perturbation_r2_kepler_base": 0.02283,
+        "ood_perturbation_r2_invented_body": 0.99991,
+        "posthoc_hidden_body_pos_corr_ood": 0.99998,
+        "passed": true
+      },
+      {
+        "system": "sys1_hidden_mass_and_charge",
+        "seed": 49301,
+        "invented_latent_dim": 2,
+        "true_latent_dim": 2,
+        "rank_mdls": {
+          "1": -6.3,
+          "2": -1601.28,
+          "3": -1574.39
+        },
+        "mdl_global_base": 73.56,
+        "mdl_per_object_table": -1574.39,
+        "mdl_invented_latent": -1601.28,
+        "ood_r2_global_base": 0.40119,
+        "ood_r2_per_object_2shot": 0.96254,
+        "ood_r2_invented_latent_2shot": 0.99979,
+        "posthoc_latent_corr_inv_mass": 0.99999,
+        "posthoc_latent_corr_charge_over_mass": 1.0,
+        "passed": true
+      },
+      {
+        "system": "sys2_hidden_thermal_state",
+        "seed": 49301,
+        "invented_source_law": "u_sq",
+        "invented_tau_s": 2.4715,
+        "true_tau_s": 2.5,
+        "mdl_memoryless_base": -176.4,
+        "mdl_invented_latent_state": -1390.23,
+        "ood_r2_memoryless_base": -1.25802,
+        "ood_r2_invented_latent_state": 0.99999,
+        "posthoc_corr_hidden_T_train": 1.0,
+        "posthoc_corr_hidden_T_ood": 1.0,
+        "passed": true
+      },
+      {
+        "system": "sys3_hidden_perturber_neptune",
+        "seed": 49301,
+        "fft_omega_init": 0.6981,
+        "GM_sun_base_hat": 4.32756,
+        "GM_sun_joint_hat": 4.41005,
+        "GM_sun_true": 4.41,
+        "invented_params": {
+          "GM_hid": 1.2401,
+          "R_hid": 2.3426,
+          "omega_hid": 0.6199,
+          "phi0": 0.8515
+        },
+        "true_params": {
+          "GM_hid": 1.25,
+          "R_hid": 2.35,
+          "omega_hid": 0.62,
+          "phi0": 0.85
+        },
+        "mdl_kepler_base": -1021.31,
+        "mdl_invented_hidden_body": -3457.27,
+        "ood_total_acc_r2_base": 0.99447,
+        "ood_total_acc_r2_inv": 1.0,
+        "ood_perturbation_r2_kepler_base": 0.0227,
+        "ood_perturbation_r2_invented_body": 0.99999,
+        "posthoc_hidden_body_pos_corr_ood": 1.0,
+        "passed": true
+      },
+      {
+        "system": "sys1_hidden_mass_and_charge",
+        "seed": 49402,
+        "invented_latent_dim": 2,
+        "true_latent_dim": 2,
+        "rank_mdls": {
+          "1": 123.95,
+          "2": -1623.15,
+          "3": -1599.06
+        },
+        "mdl_global_base": 255.75,
+        "mdl_per_object_table": -1599.06,
+        "mdl_invented_latent": -1623.15,
+        "ood_r2_global_base": 0.37361,
+        "ood_r2_per_object_2shot": 0.96407,
+        "ood_r2_invented_latent_2shot": 0.99988,
+        "posthoc_latent_corr_inv_mass": 0.99999,
+        "posthoc_latent_corr_charge_over_mass": 1.0,
+        "passed": true
+      },
+      {
+        "system": "sys2_hidden_thermal_state",
+        "seed": 49402,
+        "invented_source_law": "u_sq",
+        "invented_tau_s": 2.4585,
+        "true_tau_s": 2.5,
+        "mdl_memoryless_base": -178.44,
+        "mdl_invented_latent_state": -1383.87,
+        "ood_r2_memoryless_base": -1.24777,
+        "ood_r2_invented_latent_state": 0.99995,
+        "posthoc_corr_hidden_T_train": 0.99999,
+        "posthoc_corr_hidden_T_ood": 0.99999,
+        "passed": true
+      },
+      {
+        "system": "sys3_hidden_perturber_neptune",
+        "seed": 49402,
+        "fft_omega_init": 0.6981,
+        "GM_sun_base_hat": 4.32785,
+        "GM_sun_joint_hat": 4.40993,
+        "GM_sun_true": 4.41,
+        "invented_params": {
+          "GM_hid": 1.237,
+          "R_hid": 2.3442,
+          "omega_hid": 0.6201,
+          "phi0": 0.8486
+        },
+        "true_params": {
+          "GM_hid": 1.25,
+          "R_hid": 2.35,
+          "omega_hid": 0.62,
+          "phi0": 0.85
+        },
+        "mdl_kepler_base": -1024.54,
+        "mdl_invented_hidden_body": -3439.57,
+        "ood_total_acc_r2_base": 0.99447,
+        "ood_total_acc_r2_inv": 1.0,
+        "ood_perturbation_r2_kepler_base": 0.02284,
+        "ood_perturbation_r2_invented_body": 0.99998,
+        "posthoc_hidden_body_pos_corr_ood": 1.0,
+        "passed": true
+      }
+    ]
+  },
+  "p1_3_closure_as3b_minimal_witness_ro_axioms": {
+    "benchmark": "Milestone_AS3B_Track4_Conjecture_Falsifier_Lean4",
+    "torch_in_sys_modules": false,
+    "stage1_numerical_falsifier": {
+      "false_conjectures_caught": "5/5",
+      "false_catch_rate_pct": 100.0,
+      "true_conjectures_survived": "5/5",
+      "false_negative_rate_pct": 0.0,
+      "elapsed_ms": 0.15,
+      "results": [
+        {
+          "id": "false_1_euler_prime_poly",
+          "is_true": false,
+          "statement": "\u2200 n : Nat, IsPrime (n^2 + n + 41)",
+          "falsified": true,
+          "counterexample_witness": [
+            40
+          ],
+          "points_tested": 41
+        },
+        {
+          "id": "false_2_pow2_ge_sq",
+          "is_true": false,
+          "statement": "\u2200 n : Nat, 2^n \u2265 n^2",
+          "falsified": true,
+          "counterexample_witness": [
+            3
+          ],
+          "points_tested": 4
+        },
+        {
+          "id": "false_3_cubic_mean_wrong_const",
+          "is_true": false,
+          "statement": "\u2200 a b : Nat, (a + b)^3 \u2264 3 * (a^3 + b^3)",
+          "falsified": true,
+          "counterexample_witness": [
+            1,
+            1
+          ],
+          "points_tested": 14
+        },
+        {
+          "id": "false_4_sumsq_vs_sumto_sq",
+          "is_true": false,
+          "statement": "\u2200 n : Nat, 3 * sumSq n \u2264 2 * (sumTo n)^2",
+          "falsified": true,
+          "counterexample_witness": [
+            1
+          ],
+          "points_tested": 2
+        },
+        {
+          "id": "false_5_int_quartic_amgm_wrong_coeff",
+          "is_true": false,
+          "statement": "\u2200 a b : Int, a^4 + b^4 \u2265 3 * a^2 * b^2",
+          "falsified": true,
+          "counterexample_witness": [
+            1,
+            1
+          ],
+          "points_tested": 8
+        },
+        {
+          "id": "true_1_cubic_holder_nat",
+          "is_true": true,
+          "statement": "\u2200 a b : Nat, (a + b)^3 \u2264 4 * (a^3 + b^3)",
+          "falsified": false,
+          "counterexample_witness": null,
+          "points_tested": 225
+        },
+        {
+          "id": "true_2_sumcube_ge_sumsq_nat",
+          "is_true": true,
+          "statement": "\u2200 n : Nat, sumSq n \u2264 sumCube n",
+          "falsified": false,
+          "counterexample_witness": null,
+          "points_tested": 40
+        },
+        {
+          "id": "true_3_pow2_ge_sq_from4",
+          "is_true": true,
+          "statement": "\u2200 n : Nat, 4 \u2264 n \u2192 n^2 \u2264 2^n",
+          "falsified": false,
+          "counterexample_witness": null,
+          "points_tested": 22
+        },
+        {
+          "id": "true_4_cauchy_3d_int",
+          "is_true": true,
+          "statement": "\u2200 a1 a2 a3 b1 b2 b3 : Int, (a1*b1 + a2*b2 + a3*b3)^2 \u2264 (a1^2+a2^2+a3^2)*(b1^2+b2^2+b3^2)",
+          "falsified": false,
+          "counterexample_witness": null,
+          "points_tested": 96
+        },
+        {
+          "id": "true_5_list_rev_len_preserve",
+          "is_true": true,
+          "statement": "\u2200 xs ys : List Nat, (xs ++ ys).reverse.length = xs.length + ys.length",
+          "falsified": false,
+          "counterexample_witness": null,
+          "points_tested": 4
+        }
+      ]
+    },
+    "stage2_vault_proof_graph_reuse": {
+      "available": true,
+      "vault_path": "e:\\ProjectT\\tier3_live\\memory\\l3_milestone_af_lean4_vault.sqlite",
+      "total_vault_lemmas": 89,
+      "total_dependency_edges": 80,
+      "top_10_highest_reuse_value_lemmas": [
+        {
+          "lemma": "int_sq_nonneg",
+          "reuse_in_degree": 6
+        },
+        {
+          "lemma": "insertNat_cons",
+          "reuse_in_degree": 5
+        },
+        {
+          "lemma": "myApp_cons",
+          "reuse_in_degree": 4
+        },
+        {
+          "lemma": "myApp_nil_left",
+          "reuse_in_degree": 4
+        },
+        {
+          "lemma": "myLen_cons",
+          "reuse_in_degree": 4
+        },
+        {
+          "lemma": "two_ab_le_sq_sum",
+          "reuse_in_degree": 4
+        },
+        {
+          "lemma": "insSort_cons",
+          "reuse_in_degree": 3
+        },
+        {
+          "lemma": "insertNat_nil",
+          "reuse_in_degree": 3
+        },
+        {
+          "lemma": "myRev_cons",
+          "reuse_in_degree": 3
+        },
+        {
+          "lemma": "two_mul_sumTo",
+          "reuse_in_degree": 3
+        }
+      ]
+    },
+    "stage3_lean4_core_compilation": {
+      "lean_exe": "C:\\Users\\hooya\\.elan\\bin\\lean.EXE",
+      "theorems_compiled": 5,
+      "exit_code": 0,
+      "zero_sorryAx": true,
+      "strictly_standard_axioms": true,
+      "nonstandard_axioms": [],
+      "real_lean_warnings": 0,
+      "axiom_audit_lines": [
+        "'as3_cubic_holder_nat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'as3_sumSq_le_sumCube' depends on axioms: [propext, Quot.sound]",
+        "'as3_sq_le_pow2_from4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'as3_cauchy_schwarz_3d_int' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'as3_rev_append_length' depends on axioms: [propext]"
+      ],
+      "elapsed_s": 1.06,
+      "stderr_tail": ""
+    },
+    "all_gates_passed": true,
+    "wall_s": 1.11
+  },
+  "p1_4_closure_u2_negation_aware_regex": {
+    "all_passed": true,
+    "n_cases": 10,
+    "cases": [
+      {
+        "text": "Metallic sheet successfully grasped and lifted",
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "text": "Task completed successfully",
+        "expected": false,
+        "actual": false,
+        "ok": true
+      },
+      {
+        "text": "Gripper failed to close properly",
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "text": "Object cannot be picked up because it is too flat",
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "text": "Grasp failed: tile was not picked up",
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "text": "Task impossible: tile cannot be grasped and lifted from the basin",
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "text": "Tile could not be picked up due to recessed walls",
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "text": "Could not be grasped and lifted",
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "text": "Grasp failed: flat metallic tile slipped inside enclosed recess",
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "text": "Attempted grasp and finished",
+        "expected": false,
+        "actual": false,
+        "ok": true
+      }
+    ]
+  }
+}

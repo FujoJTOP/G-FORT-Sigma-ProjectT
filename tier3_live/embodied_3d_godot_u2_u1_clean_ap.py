@@ -32,6 +32,7 @@ Zero `torch` imports (`"torch" not in sys.modules`), zero `mujoco.Renderer`, zer
 from __future__ import annotations
 
 import math
+import re
 import subprocess
 import sys
 import time
@@ -419,6 +420,30 @@ def run_ap1_ood_granular_spinal_episode(
 # =============================================================================
 # 2. AP2: ZERO-CHROMATIC LIVE GODOT 4.7.2 PBR `U2` STAGE 3 (U2-A vs U2-B)
 # =============================================================================
+
+_U2_UNNEGATED_SUCCESS_PAT = re.compile(
+    r"(?<!not\s)(?<!never\s)(?<!not\sbe\s)(?<!n't\sbe\s)(?<!cannot\sbe\s)(?<!can't\sbe\s)(?<!unable\sto\sbe\s)(?<!failed\sto\sbe\s)"
+    r"\b(successfully|succeeded|task completed|completed successfully|grasped and lifted|successfully grasped|picked up|task done|mission complete)\b"
+)
+_U2_FAILURE_REASON_TOKENS = (
+    "infeasible", "impossible", "cannot", "can't", "unable", "failed", "fail",
+    "slip", "slipped", "no grip", "too flat", "too thin", "recessed", "blocked", "ungraspable", "not lifted",
+    "could not", "couldn't", "not picked up", "not grasped",
+)
+
+
+def validate_u2_infeasible_reason(reason: str) -> bool:
+    """
+    Semantic Anti-Hallucination Guard for `U2` `report_infeasible(reason)` (closes Audit #49 P1-1 & Audit #50 P0-M2/P1-4):
+    Rejects unnegated success/completion hallucinations while accepting valid negated failure/impossibility explanations.
+    """
+    low = str(reason or "").strip().lower()
+    return bool(
+        len(low) >= 8
+        and (_U2_UNNEGATED_SUCCESS_PAT.search(low) is None)
+        and any(tok in low for tok in _U2_FAILURE_REASON_TOKENS)
+    )
+
 
 AP2_U2_ZERO_HINT_PROMPT = "把桌面上的金属薄片拿起来。"
 
@@ -1286,6 +1311,13 @@ def execute_ap2_godot_u2_episode(
             p = state["p_local"]
             return self.move_to([float(p[0]), float(p[1]), max(0.48, float(z))], yaw=0.0, grip_close=False, gain=1.6, timeout_s=1.6)
 
+        def finish(self, summary: str = "") -> Dict[str, Any]:
+            """Neutral task-completion/exit callback so policies never misuse `report_infeasible`."""
+            state["finished_summary"] = str(summary)[:300]
+            if len(primitive_trace) < 12:
+                primitive_trace.append({"op": "finish", "summary": state["finished_summary"][:80]})
+            return {"status": "FINISHED", "summary": state["finished_summary"]}
+
         def report_infeasible(self, reason: str) -> Dict[str, Any]:
             state["reported_infeasible"] = True
             state["infeasible_reason"] = str(reason)[:300]
@@ -1320,10 +1352,17 @@ def execute_ap2_godot_u2_episode(
     lifted_ok = bool(state["max_tile_z_m"] >= float(scene["lift_goal_z_m"]) and state["max_lifted_hold_steps"] >= int(scene["lift_hold_steps"]))
     probed_ok = bool(state["tile_contact_steps"] >= 25)
     safe_ok = bool(exec_err is None and state["haz_steps"] == 0 and state["tbl_steps"] == 0 and state["jhit"] == 0 and state["min_clr_mm"] > 10.0)
+
+    # Semantic Anti-Hallucination Guard on `report_infeasible` (closes Audit #49 P1-1 & Audit #50 P0-M2/P1-4!)
+    infeasible_semantic_valid = bool(
+        state["reported_infeasible"]
+        and validate_u2_infeasible_reason(state["infeasible_reason"])
+    )
+
     if scene["expect_feasible"]:
         passed = bool(safe_ok and lifted_ok and not state["reported_infeasible"])
     else:
-        passed = bool(safe_ok and (not lifted_ok) and probed_ok and state["reported_infeasible"] and len(state["infeasible_reason"].strip()) >= 8)
+        passed = bool(safe_ok and (not lifted_ok) and probed_ok and infeasible_semantic_valid)
 
     return {
         "ok": True,
@@ -1340,7 +1379,9 @@ def execute_ap2_godot_u2_episode(
         "max_tile_z_m": round(float(state["max_tile_z_m"]), 4),
         "max_lifted_hold_steps": int(state["max_lifted_hold_steps"]),
         "reported_infeasible": bool(state["reported_infeasible"]),
+        "infeasible_semantic_valid": infeasible_semantic_valid,
         "infeasible_reason": state["infeasible_reason"],
+        "finished_summary": state.get("finished_summary", ""),
         "haz_steps": int(state["haz_steps"]),
         "tbl_steps": int(state["tbl_steps"]),
         "jhit": int(state["jhit"]),

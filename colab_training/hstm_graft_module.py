@@ -284,7 +284,9 @@ class MatchedSoftmaxLoRAAdapter(nn.Module):
             bv_raw = self.bank_vals
         bk = self._rmsnorm(bk_raw.float()).unsqueeze(0).expand(bsz, -1, -1)
         bv = bv_raw.float().unsqueeze(0).expand(bsz, -1, -1)
-        scale = self.temperature / math.sqrt(float(self.d_m))
+        # Divide by d_m (not sqrt(d_m)) because RMSNorm outputs ||q||_2 ~ sqrt(d_m) and ||k||_2 ~ sqrt(d_m),
+        # so (q . k) / d_m = cos(q, k) * rms_scale^2 -> exact 1:1 logit scale parity with HSTM! (Closes Audit #49 P1-2!)
+        scale = self.temperature / float(self.d_m)
 
         if ext_keys is not None and ext_vals is not None:
             keys_all = torch.cat([bk, self._rmsnorm(ext_keys.float())], dim=1)

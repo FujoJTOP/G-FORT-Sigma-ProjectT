@@ -1,0 +1,173 @@
+{
+  "benchmark": "Milestone_AS3B_Track4_Conjecture_Falsifier_Lean4",
+  "torch_in_sys_modules": false,
+  "stage1_numerical_falsifier": {
+    "false_conjectures_caught": "5/5",
+    "false_catch_rate_pct": 100.0,
+    "true_conjectures_survived": "5/5",
+    "false_negative_rate_pct": 0.0,
+    "elapsed_ms": 0.15,
+    "results": [
+      {
+        "id": "false_1_euler_prime_poly",
+        "is_true": false,
+        "statement": "\u2200 n : Nat, IsPrime (n^2 + n + 41)",
+        "falsified": true,
+        "counterexample_witness": [
+          40
+        ],
+        "points_tested": 41
+      },
+      {
+        "id": "false_2_pow2_ge_sq",
+        "is_true": false,
+        "statement": "\u2200 n : Nat, 2^n \u2265 n^2",
+        "falsified": true,
+        "counterexample_witness": [
+          3
+        ],
+        "points_tested": 4
+      },
+      {
+        "id": "false_3_cubic_mean_wrong_const",
+        "is_true": false,
+        "statement": "\u2200 a b : Nat, (a + b)^3 \u2264 3 * (a^3 + b^3)",
+        "falsified": true,
+        "counterexample_witness": [
+          1,
+          1
+        ],
+        "points_tested": 14
+      },
+      {
+        "id": "false_4_sumsq_vs_sumto_sq",
+        "is_true": false,
+        "statement": "\u2200 n : Nat, 3 * sumSq n \u2264 2 * (sumTo n)^2",
+        "falsified": true,
+        "counterexample_witness": [
+          1
+        ],
+        "points_tested": 2
+      },
+      {
+        "id": "false_5_int_quartic_amgm_wrong_coeff",
+        "is_true": false,
+        "statement": "\u2200 a b : Int, a^4 + b^4 \u2265 3 * a^2 * b^2",
+        "falsified": true,
+        "counterexample_witness": [
+          1,
+          1
+        ],
+        "points_tested": 8
+      },
+      {
+        "id": "true_1_cubic_holder_nat",
+        "is_true": true,
+        "statement": "\u2200 a b : Nat, (a + b)^3 \u2264 4 * (a^3 + b^3)",
+        "falsified": false,
+        "counterexample_witness": null,
+        "points_tested": 225
+      },
+      {
+        "id": "true_2_sumcube_ge_sumsq_nat",
+        "is_true": true,
+        "statement": "\u2200 n : Nat, sumSq n \u2264 sumCube n",
+        "falsified": false,
+        "counterexample_witness": null,
+        "points_tested": 40
+      },
+      {
+        "id": "true_3_pow2_ge_sq_from4",
+        "is_true": true,
+        "statement": "\u2200 n : Nat, 4 \u2264 n \u2192 n^2 \u2264 2^n",
+        "falsified": false,
+        "counterexample_witness": null,
+        "points_tested": 22
+      },
+      {
+        "id": "true_4_cauchy_3d_int",
+        "is_true": true,
+        "statement": "\u2200 a1 a2 a3 b1 b2 b3 : Int, (a1*b1 + a2*b2 + a3*b3)^2 \u2264 (a1^2+a2^2+a3^2)*(b1^2+b2^2+b3^2)",
+        "falsified": false,
+        "counterexample_witness": null,
+        "points_tested": 96
+      },
+      {
+        "id": "true_5_list_rev_len_preserve",
+        "is_true": true,
+        "statement": "\u2200 xs ys : List Nat, (xs ++ ys).reverse.length = xs.length + ys.length",
+        "falsified": false,
+        "counterexample_witness": null,
+        "points_tested": 4
+      }
+    ]
+  },
+  "stage2_vault_proof_graph_reuse": {
+    "available": true,
+    "vault_path": "e:\\ProjectT\\tier3_live\\memory\\l3_milestone_af_lean4_vault.sqlite",
+    "total_vault_lemmas": 89,
+    "total_dependency_edges": 80,
+    "top_10_highest_reuse_value_lemmas": [
+      {
+        "lemma": "int_sq_nonneg",
+        "reuse_in_degree": 6
+      },
+      {
+        "lemma": "insertNat_cons",
+        "reuse_in_degree": 5
+      },
+      {
+        "lemma": "myApp_cons",
+        "reuse_in_degree": 4
+      },
+      {
+        "lemma": "myApp_nil_left",
+        "reuse_in_degree": 4
+      },
+      {
+        "lemma": "myLen_cons",
+        "reuse_in_degree": 4
+      },
+      {
+        "lemma": "two_ab_le_sq_sum",
+        "reuse_in_degree": 4
+      },
+      {
+        "lemma": "insSort_cons",
+        "reuse_in_degree": 3
+      },
+      {
+        "lemma": "insertNat_nil",
+        "reuse_in_degree": 3
+      },
+      {
+        "lemma": "myRev_cons",
+        "reuse_in_degree": 3
+      },
+      {
+        "lemma": "two_mul_sumTo",
+        "reuse_in_degree": 3
+      }
+    ]
+  },
+  "stage3_lean4_core_compilation": {
+    "lean_exe": "C:\\Users\\hooya\\.elan\\bin\\lean.EXE",
+    "theorems_compiled": 5,
+    "exit_code": 0,
+    "zero_sorryAx": true,
+    "strictly_standard_axioms": true,
+    "nonstandard_axioms": [],
+    "real_lean_warnings": 0,
+    "axiom_audit_lines": [
+      "'as3_cubic_holder_nat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'as3_sumSq_le_sumCube' depends on axioms: [propext, Quot.sound]",
+      "'as3_sq_le_pow2_from4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'as3_cauchy_schwarz_3d_int' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'as3_rev_append_length' depends on axioms: [propext]"
+    ],
+    "elapsed_s": 1.06,
+    "stderr_tail": ""
+  },
+  "all_gates_passed": true,
+  "wall_s": 1.11
+}
