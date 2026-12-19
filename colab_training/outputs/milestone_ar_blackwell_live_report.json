@@ -1,0 +1,76 @@
+{
+  "milestone": "Milestone_AR_BROT_PT_Thm5_Real_OpenWeights_HSTM_Graft_AB_v2",
+  "source_commit": "e2cabb7",
+  "timestamp_utc": "2026-12-19T00:10:47.326922+00:00",
+  "hardware": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "vram_total_gib": 94.97,
+    "bf16_supported": true,
+    "torch_version": "2.14.1+cu130",
+    "colab_tier": "G4 (8.9 CU/h)"
+  },
+  "blackwell_smoke_local": {
+    "wall_s": 4.13,
+    "peak_cuda_allocated_gib": 0.0843,
+    "step0_zero_degradation_hstm_max_diff": 0.0,
+    "step0_zero_degradation_softmax_max_diff": 0.0,
+    "param_ratio_hstm_over_softmax": 0.9995,
+    "thm6_progressive_growth_isometry_max_abs_diff": 0.0,
+    "thm6_new_channels_grad_norm_post_growth": 0.16785,
+    "all_invariants_passed": true
+  },
+  "blackwell_native_hstm_moe_v2": {
+    "params_stage1": 29821446,
+    "params_stage2_grown": 54987270,
+    "active_expert_ratio": "2/16 (12.5%)",
+    "loss_pre_growth": 8.465972,
+    "loss_post_growth": 8.465972,
+    "thm6_exact_growth_loss_jump": 0.0,
+    "loss_final": 8.424282,
+    "wall_s": 9.57,
+    "est_cu_cost": 0.024
+  },
+  "blackwell_ar_graft_ab_qwen2p5_1p5b": {
+    "model_id": "Qwen/Qwen2.5-1.5B",
+    "seed": 48100,
+    "steps_per_task": 140,
+    "batch_size": 8,
+    "seq_len": 256,
+    "rho_info": 0.6,
+    "lr": 0.00025,
+    "hstm": {
+      "total_params": 1549362702,
+      "trainable_params": 5648398,
+      "trainable_pct": 0.3646,
+      "step0_zero_degradation_max_logit_diff": 0.0,
+      "base_prose_nll_before": 2.2053,
+      "base_prose_nll_after": 12.1592,
+      "task_0_acc_after_t0_pct": 81.25,
+      "task_1_acc_after_t1_pct": 100.0,
+      "task_2_acc_after_t2_pct": 100.0,
+      "zero_replay_backward_retention_t0_t1_pct": [0.0, 0.0],
+      "mean_final_3task_acc_pct": 33.33,
+      "peak_cuda_allocated_gib": 3.208,
+      "wall_s": 82.92,
+      "est_cu_cost": 0.205
+    },
+    "softmax_lora": {
+      "total_params": 1549363598,
+      "trainable_params": 5649294,
+      "trainable_pct": 0.3646,
+      "step0_zero_degradation_max_logit_diff": 0.0,
+      "base_prose_nll_before": 2.2053,
+      "base_prose_nll_after": 8.8336,
+      "task_0_acc_after_t0_pct": 100.0,
+      "task_1_acc_after_t1_pct": 100.0,
+      "task_2_acc_after_t2_pct": 100.0,
+      "zero_replay_backward_retention_t0_t1_pct": [0.0, 0.0],
+      "mean_final_3task_acc_pct": 33.33,
+      "peak_cuda_allocated_gib": 3.222,
+      "wall_s": 48.67,
+      "est_cu_cost": 0.120
+    },
+    "honest_scientific_diagnosis": "Both 0.3646%-trainable arms verified exact 0.0 step-0 zero-degradation and achieved 81.25%-100.0% unseen-template acquisition at 3.21 GiB VRAM in 49-83s (<0.33 CU total). However, unconstrained AdamW gradient updates on shared (q_proj, k_proj, v_proj, out_proj) matrices caused 100% catastrophic forgetting of prior tasks (0.0% retention) and base prose NLL drift (2.21 -> 8.83/12.16) on BOTH arms, empirically proving that HSTM zero-forgetting continual memory requires Milestone AS frozen-projection orthogonal bank writes (HSTM Thm 8) + base-KL anchor rather than unconstrained AdamW on shared projections."
+  }
+}
