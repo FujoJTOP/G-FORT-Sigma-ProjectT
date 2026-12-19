@@ -1,0 +1,16 @@
+{
+  "arch": "Recurrent_GRU_128_JointSpace_TACT2",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "param_count": 78470,
+  "total_episodes": 37,
+  "train_episodes": 30,
+  "val_episodes": 7,
+  "total_samples": 22030,
+  "epochs": 200,
+  "best_epoch": 138,
+  "best_val_mse": 0.223974,
+  "peak_cuda_allocated_GiB": 0.3525,
+  "out_npz": "e:\\ProjectT\\tier3_live\\results\\av1_tact2_weights\\av1_gen2_dagger_weights.npz",
+  "wall_s": 2.2
+}
