@@ -65,6 +65,10 @@ def evaluate_physical_admission_gate(
     if not ok_ast:
         return False, f"reject_ast:{ast_msg}"
 
+    if counterfactual_check is not None:
+        if not bool(counterfactual_check.get("passed", False)):
+            return False, f"reject_counterfactual:{counterfactual_check.get('reason', 'failed')}"
+
     if not eval_results or len(eval_results) < min_clean_runs:
         return False, f"reject_insufficient_runs:{len(eval_results)}<{min_clean_runs}"
 

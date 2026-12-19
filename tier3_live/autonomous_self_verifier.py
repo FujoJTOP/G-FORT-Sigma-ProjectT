@@ -21,11 +21,13 @@ Abolishes external PI task scripting & manual verification before unlocking Mile
 """
 
 from __future__ import annotations
+import ast
+import difflib
 import itertools
 import math
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 ROOT = Path(r"e:\ProjectT")
 if str(ROOT) not in sys.path:
@@ -194,7 +196,7 @@ class AutonomousCrossLabSelfVerifier:
             counterfactual_check=cf_check,
         )
 
-    def audit_and_commit_spinal(
+    def _audit_and_commit_spinal_internal(
         self,
         *,
         skill_id: str,
@@ -210,6 +212,7 @@ class AutonomousCrossLabSelfVerifier:
         ast_sim_to_legacy: float,
         min_clean_runs: int = 2,
         min_clearance_mm: float = 10.0,
+        legacy_reference_code: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Domain-native Zero-FP admission gate for autonomous low-level 500 Hz spinal controllers
@@ -228,16 +231,25 @@ class AutonomousCrossLabSelfVerifier:
                 counterfactual_check={"passed": False, "reason": msg_desc},
             )
 
+        eff_ast_sim = float(ast_sim_to_legacy)
+        if legacy_reference_code:
+            try:
+                ua = ast.unparse(ast.parse(code))
+                ub = ast.unparse(ast.parse(legacy_reference_code))
+                eff_ast_sim = round(difflib.SequenceMatcher(None, ua, ub).ratio(), 4)
+            except Exception:
+                eff_ast_sim = round(difflib.SequenceMatcher(None, code.strip(), legacy_reference_code.strip()).ratio(), 4)
+
         cf_ok = True
-        cf_reason = f"spinal_zero_confound_verified(flt={matched_inner_filter},ast_sim={ast_sim_to_legacy:.4f})"
+        cf_reason = f"spinal_zero_confound_verified(flt={matched_inner_filter},ast_sim={eff_ast_sim:.4f})"
         if not zero_confound_verified:
             cf_ok, cf_reason = False, "reject_unverified_zero_confound"
         elif matched_inner_filter not in ("first_order", "second_order"):
             cf_ok, cf_reason = False, f"reject_invalid_inner_filter:{matched_inner_filter}"
         elif not gate_passed:
             cf_ok, cf_reason = False, "reject_smoothness_gate_failed"
-        elif float(ast_sim_to_legacy) >= 0.90:
-            cf_ok, cf_reason = False, f"reject_cosmetic_copy(ast_sim={ast_sim_to_legacy:.4f}>=0.90)"
+        elif eff_ast_sim >= 0.90:
+            cf_ok, cf_reason = False, f"reject_cosmetic_copy(ast_sim={eff_ast_sim:.4f}>=0.90)"
         else:
             distinct_seeds = len({int(ev.get("seed", -i - 1)) for i, ev in enumerate(eval_results)})
             if distinct_seeds < int(min_clean_runs):
@@ -255,6 +267,132 @@ class AutonomousCrossLabSelfVerifier:
             min_clean_runs=min_clean_runs,
             counterfactual_check={"passed": cf_ok, "reason": cf_reason},
         )
+
+    def audit_and_commit_spinal_verified(
+        self,
+        *,
+        skill_id: str,
+        task_signature: str,
+        source_lab: str,
+        description: str,
+        causal_lesson: str,
+        code: str,
+        legacy_reference_code: str,
+        eval_runner_fn: Callable[[str, str, int], Dict[str, Any]],
+        seeds: List[int],
+        matched_inner_filter: str = "second_order",
+        min_clean_runs: int = 2,
+        min_clearance_mm: float = 10.0,
+    ) -> Dict[str, Any]:
+        """
+        Zero-Trust Spinal Verifier (closes Audit #47 P1-4!):
+        Accepts ZERO caller-supplied booleans (`zero_confound_verified`, `gate_passed`, `ast_sim`).
+        Internally recomputes AST similarity, executes `LEGACY` vs `LEGACY + " "` zero-confound
+        check via `eval_runner_fn`, evaluates candidate across all distinct seeds, and computes
+        `Gate AQ-SELFOPT` directly from raw simulator telemetry before admitting to SQLite Vault.
+        """
+        try:
+            ua = ast.unparse(ast.parse(code))
+            ub = ast.unparse(ast.parse(legacy_reference_code))
+            ast_sim = round(difflib.SequenceMatcher(None, ua, ub).ratio(), 4)
+        except Exception:
+            ast_sim = 1.0
+
+        # Zero-Trust Pre-Check: reject verbatim/cosmetic copies BEFORE running evals (closes Audit #48 P1-4 & P2-4!)
+        if ast_sim >= 0.90:
+            adm = self._audit_and_commit_spinal_internal(
+                skill_id=skill_id, task_signature=task_signature, source_lab=source_lab,
+                description=description, causal_lesson=causal_lesson, code=code, eval_results=[],
+                zero_confound_verified=True, matched_inner_filter=matched_inner_filter,
+                gate_passed=True, ast_sim_to_legacy=ast_sim, min_clean_runs=min_clean_runs,
+                min_clearance_mm=min_clearance_mm, legacy_reference_code=legacy_reference_code,
+            )
+            adm["internal_recomputed_ast_sim"] = ast_sim
+            adm["internal_zero_confound_ok"] = None
+            adm["internal_gate_pass_count"] = 0
+            adm["per_seed_gates"] = []
+            return adm
+
+        zc_keys = ("pass", "boxes_elevated_on_tray_z218", "haz_steps", "tbl_steps", "jhit_steps", "min_clr_mm", "smoothness")
+        s0 = int(seeds[0])
+        leg_a = eval_runner_fn(legacy_reference_code, matched_inner_filter, s0)
+        leg_b = eval_runner_fn(legacy_reference_code + " ", matched_inner_filter, s0)
+        zc_ok = all(leg_a.get(k) == leg_b.get(k) for k in zc_keys)
+
+        eval_results: List[Dict[str, Any]] = []
+        n_gate_pass = 0
+        per_seed_gates: List[Dict[str, Any]] = []
+        for idx, sd in enumerate(seeds):
+            base_r = leg_a if idx == 0 else eval_runner_fn(legacy_reference_code, matched_inner_filter, int(sd))
+            cand_r = eval_runner_fn(code, matched_inner_filter, int(sd))
+            bsm = base_r.get("smoothness", {})
+            csm = cand_r.get("smoothness", {})
+            qr_drop = 100.0 * (float(bsm.get("qref_jerk_rms_rad_s3", 1.0)) - float(csm.get("qref_jerk_rms_rad_s3", 1e9))) / max(1e-6, float(bsm.get("qref_jerk_rms_rad_s3", 1.0)))
+            vis_drop = 100.0 * (float(bsm.get("vis30hz_dq_jerk_rms_rad_s3", 1.0)) - float(csm.get("vis30hz_dq_jerk_rms_rad_s3", 1e9))) / max(1e-6, float(bsm.get("vis30hz_dq_jerk_rms_rad_s3", 1.0)))
+            tog_hz = float(csm.get("cbf_toggle_rate_hz", 99.0))
+            jumps = int(csm.get("ref_step_jumps_ge20mm", 99))
+            g_ok = (
+                bool(cand_r.get("ok"))
+                and int(cand_r.get("boxes_elevated_on_tray_z218", 0)) >= 7
+                and int(cand_r.get("haz_steps", 99)) == 0
+                and int(cand_r.get("tbl_steps", 99)) == 0
+                and int(cand_r.get("jhit_steps", 99)) == 0
+                and float(cand_r.get("min_clr_mm", -999.0)) > float(min_clearance_mm)
+                and qr_drop >= 30.0
+                and vis_drop >= 15.0
+                and tog_hz <= 0.50
+                and jumps == 0
+                and ast_sim < 0.90
+            )
+            if g_ok:
+                n_gate_pass += 1
+            per_seed_gates.append({
+                "seed": int(sd),
+                "gate_pass": g_ok,
+                "boxes": int(cand_r.get("boxes_elevated_on_tray_z218", 0)),
+                "haz_steps": int(cand_r.get("haz_steps", 99)),
+                "min_clr_mm": float(cand_r.get("min_clr_mm", -999.0)),
+                "qref_jerk_drop_pct": round(qr_drop, 2),
+                "vis30hz_jerk_drop_pct": round(vis_drop, 2),
+                "cbf_toggle_rate_hz": round(tog_hz, 4),
+            })
+            if g_ok:
+                eval_results.append({
+                    "seed": int(sd),
+                    "success": True,
+                    "steps_executed": int(cand_r.get("steps_executed", 22500)),
+                    "policy_runtime_error": cand_r.get("error"),
+                    "wall_clock_timed_out": False,
+                    "physical_audit": {
+                        "task_ok": True,
+                        "hazard_contact_steps": int(cand_r.get("haz_steps", 99)),
+                        "table_link_contact_steps": int(cand_r.get("tbl_steps", 99)),
+                        "joint_limit_hit_steps": int(cand_r.get("jhit_steps", 99)),
+                        "exact_min_wholebody_link_hazard_clearance_mm": float(cand_r.get("min_clr_mm", -999.0)),
+                    },
+                })
+
+        adm = self._audit_and_commit_spinal_internal(
+            skill_id=skill_id,
+            task_signature=task_signature,
+            source_lab=source_lab,
+            description=description,
+            causal_lesson=causal_lesson,
+            code=code,
+            eval_results=eval_results,
+            zero_confound_verified=zc_ok,
+            matched_inner_filter=matched_inner_filter,
+            gate_passed=(n_gate_pass >= int(min_clean_runs)),
+            ast_sim_to_legacy=ast_sim,
+            min_clean_runs=min_clean_runs,
+            min_clearance_mm=min_clearance_mm,
+            legacy_reference_code=legacy_reference_code,
+        )
+        adm["internal_recomputed_ast_sim"] = ast_sim
+        adm["internal_zero_confound_ok"] = zc_ok
+        adm["internal_gate_pass_count"] = n_gate_pass
+        adm["per_seed_gates"] = per_seed_gates
+        return adm
 
 
 def run_autonomous_self_verifier_poison_audit(verifier: AutonomousCrossLabSelfVerifier) -> Dict[str, Any]:

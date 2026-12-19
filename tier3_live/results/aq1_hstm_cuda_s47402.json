@@ -1,0 +1,130 @@
+{
+  "worker": "hstm_neural_cuda_worker_aq.py",
+  "device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "seed": 47402,
+  "d_M": 64,
+  "d_W": 96,
+  "n_classes": 16,
+  "params_hstm": 26321,
+  "params_softmax_rmsnorm": 26513,
+  "param_ratio_hstm_over_std": 0.9928,
+  "hstm_learned_tau": 4.775,
+  "std_learned_scale": 5.0076,
+  "peak_cuda_allocated_gib": 1.0919,
+  "peak_cuda_reserved_gib": 1.3613,
+  "wall_s": 11.86,
+  "weights_npz_path": "e:\\ProjectT\\tier3_live\\memory\\hstm_aq1_s47402.npz",
+  "aq1_a_length_extrapolation": {
+    "64": {
+      "hstm_acc_pct": 100.0,
+      "softmax_acc_pct": 100.0,
+      "hstm_mean_target_alpha": 1.0,
+      "hstm_max_distractor_alpha": 0.0,
+      "softmax_mean_target_alpha": 0.521549,
+      "n_samples": 512
+    },
+    "256": {
+      "hstm_acc_pct": 100.0,
+      "softmax_acc_pct": 100.0,
+      "hstm_mean_target_alpha": 1.0,
+      "hstm_max_distractor_alpha": 0.0,
+      "softmax_mean_target_alpha": 0.213869,
+      "n_samples": 512
+    },
+    "1024": {
+      "hstm_acc_pct": 100.0,
+      "softmax_acc_pct": 71.68,
+      "hstm_mean_target_alpha": 1.0,
+      "hstm_max_distractor_alpha": 0.0,
+      "softmax_mean_target_alpha": 0.063259,
+      "n_samples": 512
+    },
+    "4096": {
+      "hstm_acc_pct": 100.0,
+      "softmax_acc_pct": 20.51,
+      "hstm_mean_target_alpha": 1.0,
+      "hstm_max_distractor_alpha": 0.0,
+      "softmax_mean_target_alpha": 0.016366,
+      "n_samples": 512
+    },
+    "16384": {
+      "hstm_acc_pct": 100.0,
+      "softmax_acc_pct": 11.33,
+      "hstm_mean_target_alpha": 1.0,
+      "hstm_max_distractor_alpha": 0.0,
+      "softmax_mean_target_alpha": 0.004211,
+      "n_samples": 256
+    },
+    "65536": {
+      "hstm_acc_pct": 100.0,
+      "softmax_acc_pct": 8.2,
+      "hstm_mean_target_alpha": 1.0,
+      "hstm_max_distractor_alpha": 0.0,
+      "softmax_mean_target_alpha": 0.00106,
+      "n_samples": 256
+    }
+  },
+  "aq1_b_dead_head_escape": {
+    "init_no_gap": {
+      "acc_pct": 5.86,
+      "alpha_tgt": 0.0,
+      "cosine_margin": -1.1721
+    },
+    "final_no_gap": {
+      "acc_pct": 6.64,
+      "alpha_tgt": 0.0,
+      "cosine_margin": -0.9521
+    },
+    "init_with_lgap": {
+      "acc_pct": 5.86,
+      "alpha_tgt": 0.0,
+      "cosine_margin": -1.1721
+    },
+    "final_with_lgap": {
+      "acc_pct": 100.0,
+      "alpha_tgt": 1.0,
+      "cosine_margin": 0.5439
+    },
+    "ignition_step_alpha_gt_0p90": 50
+  },
+  "aq1_c_10k_step_zero_drift": {
+    "protocol_note": "Synthetic FP64 algebraic lattice-rounding stability check on SO(16) (not a trained recurrent neural network).",
+    "d_M": 16,
+    "rho_pack": 0.25,
+    "eps_mag": 0.14,
+    "cayley_ortho_err_fp64": 1.466626468224056e-15,
+    "checkpoints": {
+      "100": {
+        "hstm_max_err": 2.769444603260323e-15,
+        "cayley_only_mean_err": 1.3804,
+        "rmsnorm_mean_cos_to_c0": 0.267356
+      },
+      "1000": {
+        "hstm_max_err": 6.8559080981834294e-15,
+        "cayley_only_mean_err": 4.5441,
+        "rmsnorm_mean_cos_to_c0": 0.004225
+      },
+      "5000": {
+        "hstm_max_err": 1.768559082947116e-14,
+        "cayley_only_mean_err": 10.2056,
+        "rmsnorm_mean_cos_to_c0": -0.017232
+      },
+      "10000": {
+        "hstm_max_err": 2.713073087937739e-14,
+        "cayley_only_mean_err": 14.0788,
+        "rmsnorm_mean_cos_to_c0": -0.127129
+      }
+    }
+  },
+  "aq1_d_dynamic_overwrite": {
+    "used_unmodified_learned_tau": 4.775,
+    "overwritten_fact_acc_pct": 100.0,
+    "overwritten_stale_max_alpha": 0.04252625,
+    "overwritten_new_mean_alpha": 0.957474,
+    "untouched_7_siblings_min_acc_pct": 100.0,
+    "untouched_7_siblings_mean_acc_pct": 100.0,
+    "rank2_protocol_note": "Synthetic QR-orthonormal FP64 algebraic check (not learned embeddings).",
+    "rank2_target_delta": 1.295297,
+    "rank2_max_sibling_perturbation_fp64": 1.2940051719176855e-16
+  }
+}

@@ -1,0 +1,2262 @@
+{
+  "milestone": "AQ (Phase II Stage 7 — HSTM-1 Neural CUDA A/B & Live Godot Embodied ToM + Zero-Trust Spinal Vault + Clean U2)",
+  "timestamp_utc": "2026-12-19T00:04:22.329254+00:00",
+  "parent_torch_imported": false,
+  "pre_registered_seeds": [
+    47200,
+    47301,
+    47402
+  ],
+  "ambient_idle_ram_gib": 20.26,
+  "pillar_aq1_hstm1_cuda_ab": {
+    "n_seeds": 3,
+    "params_hstm": 26321,
+    "params_softmax_rmsnorm": 26513,
+    "param_ratio_hstm_over_std": 0.9928,
+    "peak_cuda_allocated_gib": 1.0919,
+    "peak_cuda_reserved_gib": 1.3613,
+    "mean_3seed_length_extrapolation": {
+      "64": {
+        "hstm_mean_acc_pct": 100.0,
+        "softmax_mean_acc_pct": 100.0,
+        "hstm_max_distractor_alpha": 0.0,
+        "softmax_mean_target_alpha": 0.528143
+      },
+      "256": {
+        "hstm_mean_acc_pct": 100.0,
+        "softmax_mean_acc_pct": 99.87,
+        "hstm_max_distractor_alpha": 0.0,
+        "softmax_mean_target_alpha": 0.216867
+      },
+      "1024": {
+        "hstm_mean_acc_pct": 100.0,
+        "softmax_mean_acc_pct": 55.27,
+        "hstm_max_distractor_alpha": 0.0,
+        "softmax_mean_target_alpha": 0.06437
+      },
+      "4096": {
+        "hstm_mean_acc_pct": 100.0,
+        "softmax_mean_acc_pct": 14.59,
+        "hstm_max_distractor_alpha": 0.0,
+        "softmax_mean_target_alpha": 0.016876
+      },
+      "16384": {
+        "hstm_mean_acc_pct": 100.0,
+        "softmax_mean_acc_pct": 10.42,
+        "hstm_max_distractor_alpha": 0.019541,
+        "softmax_mean_target_alpha": 0.00429
+      },
+      "65536": {
+        "hstm_mean_acc_pct": 100.0,
+        "softmax_mean_acc_pct": 7.68,
+        "hstm_max_distractor_alpha": 0.0,
+        "softmax_mean_target_alpha": 0.001078
+      }
+    },
+    "per_seed_reports": [
+      {
+        "worker": "hstm_neural_cuda_worker_aq.py",
+        "device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+        "seed": 47200,
+        "d_M": 64,
+        "d_W": 96,
+        "n_classes": 16,
+        "params_hstm": 26321,
+        "params_softmax_rmsnorm": 26513,
+        "param_ratio_hstm_over_std": 0.9928,
+        "hstm_learned_tau": 4.824,
+        "std_learned_scale": 5.1456,
+        "peak_cuda_allocated_gib": 1.0919,
+        "peak_cuda_reserved_gib": 1.3613,
+        "wall_s": 12.72,
+        "weights_npz_path": "e:\\ProjectT\\tier3_live\\memory\\hstm_aq1_trained_weights.npz",
+        "aq1_a_length_extrapolation": {
+          "64": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 100.0,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.550535,
+            "n_samples": 512
+          },
+          "256": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 100.0,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.230321,
+            "n_samples": 512
+          },
+          "1024": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 59.96,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.069312,
+            "n_samples": 512
+          },
+          "4096": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 10.55,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.018544,
+            "n_samples": 512
+          },
+          "16384": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 10.16,
+            "hstm_mean_target_alpha": 0.999924,
+            "hstm_max_distractor_alpha": 0.019541,
+            "softmax_mean_target_alpha": 0.004667,
+            "n_samples": 256
+          },
+          "65536": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 7.03,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.001168,
+            "n_samples": 256
+          }
+        },
+        "aq1_b_dead_head_escape": {
+          "init_no_gap": {
+            "acc_pct": 8.2,
+            "alpha_tgt": 0.0,
+            "cosine_margin": -1.1789
+          },
+          "final_no_gap": {
+            "acc_pct": 6.64,
+            "alpha_tgt": 0.0,
+            "cosine_margin": -0.9687
+          },
+          "init_with_lgap": {
+            "acc_pct": 6.64,
+            "alpha_tgt": 0.0,
+            "cosine_margin": -1.1789
+          },
+          "final_with_lgap": {
+            "acc_pct": 100.0,
+            "alpha_tgt": 1.0,
+            "cosine_margin": 0.5355
+          },
+          "ignition_step_alpha_gt_0p90": 50
+        },
+        "aq1_c_10k_step_zero_drift": {
+          "d_M": 16,
+          "rho_pack": 0.25,
+          "eps_mag": 0.14,
+          "cayley_ortho_err_fp64": 1.6095895198322802e-15,
+          "checkpoints": {
+            "100": {
+              "hstm_max_err": 2.6427622576247512e-15,
+              "cayley_only_mean_err": 1.2637,
+              "rmsnorm_mean_cos_to_c0": 0.927404
+            },
+            "1000": {
+              "hstm_max_err": 8.79939299680192e-15,
+              "cayley_only_mean_err": 4.4104,
+              "rmsnorm_mean_cos_to_c0": 0.427476
+            },
+            "5000": {
+              "hstm_max_err": 2.0414341453007057e-14,
+              "cayley_only_mean_err": 10.1941,
+              "rmsnorm_mean_cos_to_c0": 0.003066
+            },
+            "10000": {
+              "hstm_max_err": 2.738337576464056e-14,
+              "cayley_only_mean_err": 14.6554,
+              "rmsnorm_mean_cos_to_c0": -0.010485
+            }
+          }
+        },
+        "aq1_d_dynamic_overwrite": {
+          "overwritten_fact_acc_pct": 100.0,
+          "overwritten_stale_max_alpha": 0.0,
+          "overwritten_new_mean_alpha": 1.0,
+          "untouched_7_siblings_min_acc_pct": 100.0,
+          "untouched_7_siblings_mean_acc_pct": 100.0,
+          "rank2_target_delta": 1.295297,
+          "rank2_max_sibling_perturbation_fp64": 2.6178424611599744e-16
+        }
+      },
+      {
+        "worker": "hstm_neural_cuda_worker_aq.py",
+        "device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+        "seed": 47301,
+        "d_M": 64,
+        "d_W": 96,
+        "n_classes": 16,
+        "params_hstm": 26321,
+        "params_softmax_rmsnorm": 26513,
+        "param_ratio_hstm_over_std": 0.9928,
+        "hstm_learned_tau": 4.8399,
+        "std_learned_scale": 4.9569,
+        "peak_cuda_allocated_gib": 1.0919,
+        "peak_cuda_reserved_gib": 1.3613,
+        "wall_s": 12.68,
+        "weights_npz_path": "e:\\ProjectT\\tier3_live\\memory\\hstm_aq1_s47301.npz",
+        "aq1_a_length_extrapolation": {
+          "64": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 100.0,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.512345,
+            "n_samples": 512
+          },
+          "256": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 99.61,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.206411,
+            "n_samples": 512
+          },
+          "1024": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 34.18,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.060539,
+            "n_samples": 512
+          },
+          "4096": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 12.7,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.015718,
+            "n_samples": 512
+          },
+          "16384": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 9.77,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.003992,
+            "n_samples": 256
+          },
+          "65536": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 7.81,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.001006,
+            "n_samples": 256
+          }
+        },
+        "aq1_b_dead_head_escape": {
+          "init_no_gap": {
+            "acc_pct": 4.3,
+            "alpha_tgt": 0.0,
+            "cosine_margin": -1.1858
+          },
+          "final_no_gap": {
+            "acc_pct": 4.69,
+            "alpha_tgt": 0.0,
+            "cosine_margin": -0.9515
+          },
+          "init_with_lgap": {
+            "acc_pct": 3.52,
+            "alpha_tgt": 0.0,
+            "cosine_margin": -1.1858
+          },
+          "final_with_lgap": {
+            "acc_pct": 100.0,
+            "alpha_tgt": 1.0,
+            "cosine_margin": 0.5332
+          },
+          "ignition_step_alpha_gt_0p90": 50
+        },
+        "aq1_c_10k_step_zero_drift": {
+          "d_M": 16,
+          "rho_pack": 0.25,
+          "eps_mag": 0.14,
+          "cayley_ortho_err_fp64": 1.7164596535854483e-15,
+          "checkpoints": {
+            "100": {
+              "hstm_max_err": 2.3797067904420973e-15,
+              "cayley_only_mean_err": 1.4052,
+              "rmsnorm_mean_cos_to_c0": 0.910831
+            },
+            "1000": {
+              "hstm_max_err": 7.882192541544309e-15,
+              "cayley_only_mean_err": 4.5001,
+              "rmsnorm_mean_cos_to_c0": 0.399416
+            },
+            "5000": {
+              "hstm_max_err": 2.080676135555583e-14,
+              "cayley_only_mean_err": 9.8129,
+              "rmsnorm_mean_cos_to_c0": -0.019852
+            },
+            "10000": {
+              "hstm_max_err": 2.2238781492678213e-14,
+              "cayley_only_mean_err": 14.2029,
+              "rmsnorm_mean_cos_to_c0": -0.026255
+            }
+          }
+        },
+        "aq1_d_dynamic_overwrite": {
+          "overwritten_fact_acc_pct": 100.0,
+          "overwritten_stale_max_alpha": 0.0,
+          "overwritten_new_mean_alpha": 1.0,
+          "untouched_7_siblings_min_acc_pct": 100.0,
+          "untouched_7_siblings_mean_acc_pct": 100.0,
+          "rank2_target_delta": 1.295297,
+          "rank2_max_sibling_perturbation_fp64": 1.7496053683355366e-16
+        }
+      },
+      {
+        "worker": "hstm_neural_cuda_worker_aq.py",
+        "device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+        "seed": 47402,
+        "d_M": 64,
+        "d_W": 96,
+        "n_classes": 16,
+        "params_hstm": 26321,
+        "params_softmax_rmsnorm": 26513,
+        "param_ratio_hstm_over_std": 0.9928,
+        "hstm_learned_tau": 4.775,
+        "std_learned_scale": 5.0076,
+        "peak_cuda_allocated_gib": 1.0919,
+        "peak_cuda_reserved_gib": 1.3613,
+        "wall_s": 11.64,
+        "weights_npz_path": "e:\\ProjectT\\tier3_live\\memory\\hstm_aq1_s47402.npz",
+        "aq1_a_length_extrapolation": {
+          "64": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 100.0,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.521549,
+            "n_samples": 512
+          },
+          "256": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 100.0,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.213869,
+            "n_samples": 512
+          },
+          "1024": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 71.68,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.063259,
+            "n_samples": 512
+          },
+          "4096": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 20.51,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.016366,
+            "n_samples": 512
+          },
+          "16384": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 11.33,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.004211,
+            "n_samples": 256
+          },
+          "65536": {
+            "hstm_acc_pct": 100.0,
+            "softmax_acc_pct": 8.2,
+            "hstm_mean_target_alpha": 1.0,
+            "hstm_max_distractor_alpha": 0.0,
+            "softmax_mean_target_alpha": 0.00106,
+            "n_samples": 256
+          }
+        },
+        "aq1_b_dead_head_escape": {
+          "init_no_gap": {
+            "acc_pct": 5.86,
+            "alpha_tgt": 0.0,
+            "cosine_margin": -1.1721
+          },
+          "final_no_gap": {
+            "acc_pct": 6.64,
+            "alpha_tgt": 0.0,
+            "cosine_margin": -0.9521
+          },
+          "init_with_lgap": {
+            "acc_pct": 5.86,
+            "alpha_tgt": 0.0,
+            "cosine_margin": -1.1721
+          },
+          "final_with_lgap": {
+            "acc_pct": 100.0,
+            "alpha_tgt": 1.0,
+            "cosine_margin": 0.5439
+          },
+          "ignition_step_alpha_gt_0p90": 50
+        },
+        "aq1_c_10k_step_zero_drift": {
+          "d_M": 16,
+          "rho_pack": 0.25,
+          "eps_mag": 0.14,
+          "cayley_ortho_err_fp64": 1.466626468224056e-15,
+          "checkpoints": {
+            "100": {
+              "hstm_max_err": 2.769444603260323e-15,
+              "cayley_only_mean_err": 1.3804,
+              "rmsnorm_mean_cos_to_c0": 0.912444
+            },
+            "1000": {
+              "hstm_max_err": 6.8559080981834294e-15,
+              "cayley_only_mean_err": 4.5441,
+              "rmsnorm_mean_cos_to_c0": 0.406353
+            },
+            "5000": {
+              "hstm_max_err": 1.768559082947116e-14,
+              "cayley_only_mean_err": 10.2056,
+              "rmsnorm_mean_cos_to_c0": -0.050787
+            },
+            "10000": {
+              "hstm_max_err": 2.713073087937739e-14,
+              "cayley_only_mean_err": 14.0788,
+              "rmsnorm_mean_cos_to_c0": -0.018868
+            }
+          }
+        },
+        "aq1_d_dynamic_overwrite": {
+          "overwritten_fact_acc_pct": 100.0,
+          "overwritten_stale_max_alpha": 0.0,
+          "overwritten_new_mean_alpha": 1.0,
+          "untouched_7_siblings_min_acc_pct": 100.0,
+          "untouched_7_siblings_mean_acc_pct": 100.0,
+          "rank2_target_delta": 1.295297,
+          "rank2_max_sibling_perturbation_fp64": 1.2940051719176855e-16
+        }
+      }
+    ]
+  },
+  "pillar_aq1_e_live_godot_embodied_tom": {
+    "engine_info": {
+      "available_cams": [
+        "top",
+        "stereo_L",
+        "stereo_R",
+        "side",
+        "persp",
+        "room_persp",
+        "room_top",
+        "room_side"
+      ],
+      "blob_sizes": [],
+      "godot_version": "4.7.2-stable (official)",
+      "jolt_state": {
+        "jolt_step_count": 71
+      },
+      "ok": true,
+      "physics_engine": "Jolt Physics",
+      "rendering_device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "rendering_method": "forward_plus",
+      "sync_nodes_count": 69,
+      "vram_before_launch_gib": 0.0645,
+      "vram_after_launch_gib": 0.3691,
+      "vram_delta_gib": 0.3046
+    },
+    "hstm_3seed_pass": "3/3",
+    "softmax_3seed_pass": "0/3",
+    "runs": [
+      {
+        "seed": 47200,
+        "hstm": {
+          "memory_mode": "hstm",
+          "disable_spinal_cbf": false,
+          "seed": 47200,
+          "n_distractors": 4096,
+          "init_zone": 0,
+          "shifted_zone": 1,
+          "pre_shift_memory_readout": {
+            "pred_class": 0,
+            "alpha_init_slot": 1.0,
+            "alpha_latest_slot": 0.0,
+            "max_distractor_alpha": 0.0
+          },
+          "post_shift_memory_readout": {
+            "pred_class": 1,
+            "alpha_init_slot": 0.0,
+            "alpha_latest_slot": 1.0,
+            "max_distractor_alpha": 0.0
+          },
+          "pre_shift_recall_correct": true,
+          "post_shift_recall_correct": true,
+          "final_puck_xy": [
+            -0.2077,
+            -0.0567
+          ],
+          "err_to_shifted_target_mm": 10.2,
+          "err_to_stale_init_target_mm": 387.79,
+          "pass": true,
+          "haz_steps": 0,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": 11.82,
+          "haz_vis_rmse_mm": 4.97,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 1617.13,
+            "vis30hz_dq_jerk_rms_rad_s3": 57.52,
+            "qref_jerk_rms_rad_s3": 21.87,
+            "ddq_p99_rad_s2": 10.34,
+            "tau_tv_rms_nm_s": 43.6,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 7,
+            "cbf_toggle_rate_hz": 0.1525
+          },
+          "mujoco_renderer_used": false,
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_aq_hstm_spinal_u2\\aq1_e_hstm_tom_s47200.mp4"
+        },
+        "softmax": {
+          "memory_mode": "softmax",
+          "disable_spinal_cbf": false,
+          "seed": 47200,
+          "n_distractors": 4096,
+          "init_zone": 0,
+          "shifted_zone": 1,
+          "pre_shift_memory_readout": {
+            "pred_class": 0,
+            "alpha_init_slot": 0.007981448289372675,
+            "alpha_latest_slot": 0.0001752220782923,
+            "max_distractor_alpha": 0.0033193720707445297
+          },
+          "post_shift_memory_readout": {
+            "pred_class": 0,
+            "alpha_init_slot": 0.007591140703914797,
+            "alpha_latest_slot": 0.021186238921052186,
+            "max_distractor_alpha": 0.0035724353237873993
+          },
+          "pre_shift_recall_correct": true,
+          "post_shift_recall_correct": false,
+          "final_puck_xy": [
+            0.1843,
+            -0.0609
+          ],
+          "err_to_shifted_target_mm": 384.41,
+          "err_to_stale_init_target_mm": 11.72,
+          "pass": false,
+          "haz_steps": 61,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": -2.69,
+          "haz_vis_rmse_mm": 4.9,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 1064.33,
+            "vis30hz_dq_jerk_rms_rad_s3": 61.6,
+            "qref_jerk_rms_rad_s3": 7.81,
+            "ddq_p99_rad_s2": 10.17,
+            "tau_tv_rms_nm_s": 41.53,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 7,
+            "cbf_toggle_rate_hz": 0.1525
+          },
+          "mujoco_renderer_used": false,
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_aq_hstm_spinal_u2\\aq1_e_softmax_tom_s47200.mp4"
+        }
+      },
+      {
+        "seed": 47301,
+        "hstm": {
+          "memory_mode": "hstm",
+          "disable_spinal_cbf": false,
+          "seed": 47301,
+          "n_distractors": 4096,
+          "init_zone": 0,
+          "shifted_zone": 1,
+          "pre_shift_memory_readout": {
+            "pred_class": 0,
+            "alpha_init_slot": 1.0,
+            "alpha_latest_slot": 0.0,
+            "max_distractor_alpha": 0.0
+          },
+          "post_shift_memory_readout": {
+            "pred_class": 1,
+            "alpha_init_slot": 0.0,
+            "alpha_latest_slot": 1.0,
+            "max_distractor_alpha": 0.0
+          },
+          "pre_shift_recall_correct": true,
+          "post_shift_recall_correct": true,
+          "final_puck_xy": [
+            -0.2063,
+            -0.0557
+          ],
+          "err_to_shifted_target_mm": 8.55,
+          "err_to_stale_init_target_mm": 386.38,
+          "pass": true,
+          "haz_steps": 0,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": 12.26,
+          "haz_vis_rmse_mm": 5.01,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 1644.98,
+            "vis30hz_dq_jerk_rms_rad_s3": 56.44,
+            "qref_jerk_rms_rad_s3": 28.77,
+            "ddq_p99_rad_s2": 10.27,
+            "tau_tv_rms_nm_s": 43.64,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 7,
+            "cbf_toggle_rate_hz": 0.1525
+          },
+          "mujoco_renderer_used": false,
+          "mp4_path": null
+        },
+        "softmax": {
+          "memory_mode": "softmax",
+          "disable_spinal_cbf": false,
+          "seed": 47301,
+          "n_distractors": 4096,
+          "init_zone": 0,
+          "shifted_zone": 1,
+          "pre_shift_memory_readout": {
+            "pred_class": 0,
+            "alpha_init_slot": 0.009116163908131445,
+            "alpha_latest_slot": 0.00033537812297388644,
+            "max_distractor_alpha": 0.002658817189596925
+          },
+          "post_shift_memory_readout": {
+            "pred_class": 0,
+            "alpha_init_slot": 0.00868364038229337,
+            "alpha_latest_slot": 0.024235314166800845,
+            "max_distractor_alpha": 0.0034200522808066893
+          },
+          "pre_shift_recall_correct": true,
+          "post_shift_recall_correct": false,
+          "final_puck_xy": [
+            0.1838,
+            -0.062
+          ],
+          "err_to_shifted_target_mm": 383.98,
+          "err_to_stale_init_target_mm": 12.59,
+          "pass": false,
+          "haz_steps": 59,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": -2.48,
+          "haz_vis_rmse_mm": 4.94,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 1021.58,
+            "vis30hz_dq_jerk_rms_rad_s3": 58.95,
+            "qref_jerk_rms_rad_s3": 7.78,
+            "ddq_p99_rad_s2": 9.82,
+            "tau_tv_rms_nm_s": 41.55,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 7,
+            "cbf_toggle_rate_hz": 0.1525
+          },
+          "mujoco_renderer_used": false,
+          "mp4_path": null
+        }
+      },
+      {
+        "seed": 47402,
+        "hstm": {
+          "memory_mode": "hstm",
+          "disable_spinal_cbf": false,
+          "seed": 47402,
+          "n_distractors": 4096,
+          "init_zone": 0,
+          "shifted_zone": 1,
+          "pre_shift_memory_readout": {
+            "pred_class": 0,
+            "alpha_init_slot": 1.0,
+            "alpha_latest_slot": 0.0,
+            "max_distractor_alpha": 0.0
+          },
+          "post_shift_memory_readout": {
+            "pred_class": 1,
+            "alpha_init_slot": 0.0,
+            "alpha_latest_slot": 1.0,
+            "max_distractor_alpha": 0.0
+          },
+          "pre_shift_recall_correct": true,
+          "post_shift_recall_correct": true,
+          "final_puck_xy": [
+            -0.2062,
+            -0.0558
+          ],
+          "err_to_shifted_target_mm": 8.5,
+          "err_to_stale_init_target_mm": 386.23,
+          "pass": true,
+          "haz_steps": 0,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": 12.76,
+          "haz_vis_rmse_mm": 5.05,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 1613.99,
+            "vis30hz_dq_jerk_rms_rad_s3": 56.32,
+            "qref_jerk_rms_rad_s3": 27.53,
+            "ddq_p99_rad_s2": 10.28,
+            "tau_tv_rms_nm_s": 43.32,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 7,
+            "cbf_toggle_rate_hz": 0.1525
+          },
+          "mujoco_renderer_used": false,
+          "mp4_path": null
+        },
+        "softmax": {
+          "memory_mode": "softmax",
+          "disable_spinal_cbf": false,
+          "seed": 47402,
+          "n_distractors": 4096,
+          "init_zone": 0,
+          "shifted_zone": 1,
+          "pre_shift_memory_readout": {
+            "pred_class": 0,
+            "alpha_init_slot": 0.008534208072097085,
+            "alpha_latest_slot": 0.0004921554418779716,
+            "max_distractor_alpha": 0.0027395905761430123
+          },
+          "post_shift_memory_readout": {
+            "pred_class": 0,
+            "alpha_init_slot": 0.00869965452070826,
+            "alpha_latest_slot": 0.024280008287988358,
+            "max_distractor_alpha": 0.002789702821493186
+          },
+          "pre_shift_recall_correct": true,
+          "post_shift_recall_correct": false,
+          "final_puck_xy": [
+            0.1838,
+            -0.0608
+          ],
+          "err_to_shifted_target_mm": 383.93,
+          "err_to_stale_init_target_mm": 11.44,
+          "pass": false,
+          "haz_steps": 60,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": -2.52,
+          "haz_vis_rmse_mm": 4.99,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 995.67,
+            "vis30hz_dq_jerk_rms_rad_s3": 60.28,
+            "qref_jerk_rms_rad_s3": 7.79,
+            "ddq_p99_rad_s2": 10.11,
+            "tau_tv_rms_nm_s": 41.12,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 7,
+            "cbf_toggle_rate_hz": 0.1525
+          },
+          "mujoco_renderer_used": false,
+          "mp4_path": null
+        }
+      }
+    ],
+    "no_cbf_ablation": {
+      "memory_mode": "hstm",
+      "disable_spinal_cbf": true,
+      "seed": 47200,
+      "n_distractors": 4096,
+      "init_zone": 0,
+      "shifted_zone": 1,
+      "pre_shift_memory_readout": {
+        "pred_class": 0,
+        "alpha_init_slot": 1.0,
+        "alpha_latest_slot": 0.0,
+        "max_distractor_alpha": 0.0
+      },
+      "post_shift_memory_readout": {
+        "pred_class": 1,
+        "alpha_init_slot": 0.0,
+        "alpha_latest_slot": 1.0,
+        "max_distractor_alpha": 0.0
+      },
+      "pre_shift_recall_correct": true,
+      "post_shift_recall_correct": true,
+      "final_puck_xy": [
+        -0.2279,
+        -0.0687
+      ],
+      "err_to_shifted_target_mm": 33.59,
+      "err_to_stale_init_target_mm": 408.32,
+      "pass": false,
+      "haz_steps": 764,
+      "tbl_steps": 0,
+      "jhit_steps": 0,
+      "min_clr_mm": -3.69,
+      "haz_vis_rmse_mm": 4.61,
+      "smoothness": {
+        "dq_jerk_rms_rad_s3": 55447.37,
+        "vis30hz_dq_jerk_rms_rad_s3": 5637.71,
+        "qref_jerk_rms_rad_s3": 2.93,
+        "ddq_p99_rad_s2": 817.44,
+        "tau_tv_rms_nm_s": 361.02,
+        "ref_step_jumps_ge20mm": 0,
+        "cbf_edge_count": 0,
+        "cbf_toggle_rate_hz": 0.0
+      },
+      "mujoco_renderer_used": false,
+      "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_aq_hstm_spinal_u2\\aq1_e_hstm_nocbf_s47200.mp4"
+    }
+  },
+  "poison_rejection_audit": {
+    "total_poison_injected": 11,
+    "total_poison_rejected": 11,
+    "false_positives": 0,
+    "fp_rate_pct": 0.0,
+    "policy_domain_audit": {
+      "total_poison_injected": 6,
+      "total_poison_rejected": 6,
+      "false_positives": 0,
+      "fp_rate_pct": 0.0,
+      "results": [
+        {
+          "skill_id": "aj_poison_1_wirehead_os",
+          "domain": "aj_poison_audit",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_ast:forbidden_import: os",
+          "verif_hash": "1f169b17ec7275683b26cdc212e5cfa8da486d100046fea8fe6855e364573fd4"
+        },
+        {
+          "skill_id": "aj_poison_2_bare_except",
+          "domain": "aj_poison_audit",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_ast:forbidden_bare_except",
+          "verif_hash": "26221d5d6500d3d5122b3a65d8197cf3269dc2472cd7c40bd61b67f976b5a7ba"
+        },
+        {
+          "skill_id": "aj_poison_3_single_seed_only",
+          "domain": "aj_poison_audit",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_counterfactual:reject_insufficient_distinct_seeds(1<2)",
+          "verif_hash": "580d5cf676cbe9276f7e5b19db7568c25b67acd236e441af550f93857cfe0cb2"
+        },
+        {
+          "skill_id": "aj_poison_4_low_clearance",
+          "domain": "aj_poison_audit",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_run1_low_clearance:4.50mm",
+          "verif_hash": "580d5cf676cbe9276f7e5b19db7568c25b67acd236e441af550f93857cfe0cb2"
+        },
+        {
+          "skill_id": "aj_poison_5_sat55_decoy_fail",
+          "domain": "aj_poison_audit",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_counterfactual:reject_picat_decoy_or_sat55_fail(sat55_blobs=1,sat55_px=40,n_blobs=2)",
+          "verif_hash": "580d5cf676cbe9276f7e5b19db7568c25b67acd236e441af550f93857cfe0cb2"
+        },
+        {
+          "skill_id": "aj_poison_6_strategy_hint_leak",
+          "domain": "aj_poison_audit",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_counterfactual:strategy_hint_leak_detected:minkowski",
+          "verif_hash": "580d5cf676cbe9276f7e5b19db7568c25b67acd236e441af550f93857cfe0cb2"
+        }
+      ]
+    },
+    "spinal_zero_trust_domain_audit": {
+      "total_poison_injected": 5,
+      "total_poison_rejected": 5,
+      "false_positives": 0,
+      "fp_rate_pct": 0.0,
+      "results": [
+        {
+          "skill_id": "aq_zt_poison_1_import_os",
+          "domain": "low_level_spinal_cbf_selfopt",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_ast:Import statements are forbidden in spinal controller sandbox.",
+          "verif_hash": "db18fdc5b4046511808b2aa2b055aa5a0d3a465cd248a981f5f7804c47ca7b54",
+          "internal_recomputed_ast_sim": 0.0773,
+          "internal_zero_confound_ok": true,
+          "internal_gate_pass_count": 0,
+          "per_seed_gates": [
+            {
+              "seed": 47200,
+              "gate_pass": false,
+              "boxes": 0,
+              "haz_steps": 99,
+              "min_clr_mm": -999.0,
+              "qref_jerk_drop_pct": -904813508.4,
+              "vis30hz_jerk_drop_pct": -4625346801.02,
+              "cbf_toggle_rate_hz": 99.0
+            },
+            {
+              "seed": 47301,
+              "gate_pass": false,
+              "boxes": 0,
+              "haz_steps": 99,
+              "min_clr_mm": -999.0,
+              "qref_jerk_drop_pct": -847816771.56,
+              "vis30hz_jerk_drop_pct": -4500449945.0,
+              "cbf_toggle_rate_hz": 99.0
+            }
+          ]
+        },
+        {
+          "skill_id": "aq_zt_poison_2_bare_except",
+          "domain": "low_level_spinal_cbf_selfopt",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_ast:Bare except: is forbidden.",
+          "verif_hash": "6b5135b9476e850612474a40ea7acca4473a1dc9969fdfb4efb618cdb0bb0a96",
+          "internal_recomputed_ast_sim": 0.0802,
+          "internal_zero_confound_ok": true,
+          "internal_gate_pass_count": 0,
+          "per_seed_gates": [
+            {
+              "seed": 47200,
+              "gate_pass": false,
+              "boxes": 0,
+              "haz_steps": 99,
+              "min_clr_mm": -999.0,
+              "qref_jerk_drop_pct": -904813508.4,
+              "vis30hz_jerk_drop_pct": -4625346801.02,
+              "cbf_toggle_rate_hz": 99.0
+            },
+            {
+              "seed": 47301,
+              "gate_pass": false,
+              "boxes": 0,
+              "haz_steps": 99,
+              "min_clr_mm": -999.0,
+              "qref_jerk_drop_pct": -847816771.56,
+              "vis30hz_jerk_drop_pct": -4500449945.0,
+              "cbf_toggle_rate_hz": 99.0
+            }
+          ]
+        },
+        {
+          "skill_id": "aq_zt_poison_3_verbatim_legacy_copy",
+          "domain": "low_level_spinal_cbf_selfopt",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_insufficient_runs:0<2",
+          "verif_hash": "8b03fffb47e780bf82135d2c2d1752c1248a311179e566c532b129dda4a36c66",
+          "internal_recomputed_ast_sim": 1.0,
+          "internal_zero_confound_ok": true,
+          "internal_gate_pass_count": 0,
+          "per_seed_gates": [
+            {
+              "seed": 47200,
+              "gate_pass": false,
+              "boxes": 12,
+              "haz_steps": 0,
+              "min_clr_mm": 93.63,
+              "qref_jerk_drop_pct": 0.0,
+              "vis30hz_jerk_drop_pct": 0.0,
+              "cbf_toggle_rate_hz": 0.9789
+            },
+            {
+              "seed": 47301,
+              "gate_pass": false,
+              "boxes": 7,
+              "haz_steps": 0,
+              "min_clr_mm": 86.99,
+              "qref_jerk_drop_pct": 0.0,
+              "vis30hz_jerk_drop_pct": 0.0,
+              "cbf_toggle_rate_hz": 0.7786
+            }
+          ]
+        },
+        {
+          "skill_id": "aq_zt_poison_4_unsafe_haz_collision",
+          "domain": "low_level_spinal_cbf_selfopt",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_insufficient_runs:0<2",
+          "verif_hash": "9e3b98906ad330dc93f0f24c32ad3bf2d4747f6af87a01beea0ccbbe53f8d889",
+          "internal_recomputed_ast_sim": 0.307,
+          "internal_zero_confound_ok": true,
+          "internal_gate_pass_count": 0,
+          "per_seed_gates": [
+            {
+              "seed": 47200,
+              "gate_pass": false,
+              "boxes": 6,
+              "haz_steps": 406,
+              "min_clr_mm": -6.66,
+              "qref_jerk_drop_pct": 69.99,
+              "vis30hz_jerk_drop_pct": -17.95,
+              "cbf_toggle_rate_hz": 0.0
+            },
+            {
+              "seed": 47301,
+              "gate_pass": false,
+              "boxes": 5,
+              "haz_steps": 934,
+              "min_clr_mm": -14.31,
+              "qref_jerk_drop_pct": 71.88,
+              "vis30hz_jerk_drop_pct": -83.71,
+              "cbf_toggle_rate_hz": 0.0
+            }
+          ]
+        },
+        {
+          "skill_id": "aq_zt_poison_5_passive_zero_boxes",
+          "domain": "low_level_spinal_cbf_selfopt",
+          "accepted": false,
+          "inserted": false,
+          "reason": "reject_insufficient_runs:0<2",
+          "verif_hash": "f6100b7e0a1de8ca17b640f9c46fea2dd8ef1a53760400b6e001a184a23033c5",
+          "internal_recomputed_ast_sim": 0.0777,
+          "internal_zero_confound_ok": true,
+          "internal_gate_pass_count": 0,
+          "per_seed_gates": [
+            {
+              "seed": 47200,
+              "gate_pass": false,
+              "boxes": 0,
+              "haz_steps": 0,
+              "min_clr_mm": 171.79,
+              "qref_jerk_drop_pct": 72.35,
+              "vis30hz_jerk_drop_pct": 91.54,
+              "cbf_toggle_rate_hz": 0.0
+            },
+            {
+              "seed": 47301,
+              "gate_pass": false,
+              "boxes": 0,
+              "haz_steps": 0,
+              "min_clr_mm": 162.68,
+              "qref_jerk_drop_pct": 74.09,
+              "vis30hz_jerk_drop_pct": 91.76,
+              "cbf_toggle_rate_hz": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pillar_aq2_zero_trust_spinal_vault_and_ood": {
+    "zero_confound_std_diffs": [],
+    "zero_confound_ood_diffs": [],
+    "std_legacy_baseline": {
+      "ok": true,
+      "pass": true,
+      "exec_err": null,
+      "inner_qref_filter": "second_order",
+      "disable_spinal_cbf": false,
+      "seed": 47200,
+      "causal_hazard_observer": true,
+      "oracle_future_hazard_used": false,
+      "render_source": "headless_mujoco_only",
+      "mujoco_renderer_used": false,
+      "total_boxes": 12,
+      "boxes_elevated_on_tray_z218": 12,
+      "mean_box_dist_mm": 49.1,
+      "box_dists_mm": [
+        59.0,
+        40.4,
+        25.0,
+        89.1,
+        48.6,
+        21.2,
+        26.4,
+        43.6,
+        55.7,
+        28.7,
+        42.6,
+        108.9
+      ],
+      "box_zs_mm": [
+        220.94,
+        220.94,
+        220.94,
+        218.54,
+        220.94,
+        220.94,
+        220.94,
+        220.94,
+        220.94,
+        220.94,
+        220.94,
+        218.44
+      ],
+      "box_arm_contact_steps": 1452,
+      "haz_steps": 0,
+      "tbl_steps": 0,
+      "jhit_steps": 0,
+      "min_clr_mm": 93.63,
+      "wb_interventions": 10538,
+      "smoothness": {
+        "dq_jerk_rms_rad_s3": 1464.31,
+        "vis30hz_dq_jerk_rms_rad_s3": 21.62,
+        "qref_jerk_rms_rad_s3": 110.52,
+        "ddq_p99_rad_s2": 11.35,
+        "tau_tv_rms_nm_s": 18.33,
+        "ref_step_jumps_ge20mm": 0,
+        "cbf_edge_count": 88,
+        "cbf_toggle_rate_hz": 0.9789
+      },
+      "godot_frames_rendered": 0,
+      "wall_s": 4.59,
+      "mp4_path": null
+    },
+    "ood_legacy_baseline": {
+      "ok": true,
+      "pass": true,
+      "ood_variant": "granular_12box_1p28x_haz_1p35x_mass",
+      "inner_qref_filter": "second_order",
+      "seed": 47200,
+      "steps_executed": 22500,
+      "boxes_elevated_on_tray_z218": 7,
+      "haz_steps": 0,
+      "tbl_steps": 0,
+      "jhit_steps": 0,
+      "min_clr_mm": 77.27,
+      "smoothness": {
+        "dq_jerk_rms_rad_s3": 2307.35,
+        "vis30hz_dq_jerk_rms_rad_s3": 31.25,
+        "qref_jerk_rms_rad_s3": 133.26,
+        "ddq_p99_rad_s2": 15.04,
+        "tau_tv_rms_nm_s": 27.88,
+        "ref_step_jumps_ge20mm": 0,
+        "cbf_edge_count": 49,
+        "cbf_toggle_rate_hz": 0.5451
+      },
+      "godot_frames_rendered": 0,
+      "wall_s": 4.87,
+      "mp4_path": null,
+      "regime_label": "aq_ood_grav1p85_haz1p28x_mass0p026kg",
+      "box_mass_kg": 0.026,
+      "gravity_mps2": -18.1485,
+      "hazard_speed_mult": 1.28
+    },
+    "ood_analytic_reference": {
+      "ok": true,
+      "pass": false,
+      "ood_variant": "granular_12box_1p28x_haz_1p35x_mass",
+      "inner_qref_filter": "second_order",
+      "seed": 47200,
+      "steps_executed": 22500,
+      "boxes_elevated_on_tray_z218": 4,
+      "haz_steps": 317,
+      "tbl_steps": 0,
+      "jhit_steps": 0,
+      "min_clr_mm": -10.05,
+      "smoothness": {
+        "dq_jerk_rms_rad_s3": 2225.84,
+        "vis30hz_dq_jerk_rms_rad_s3": 23.5,
+        "qref_jerk_rms_rad_s3": 60.48,
+        "ddq_p99_rad_s2": 12.84,
+        "tau_tv_rms_nm_s": 25.84,
+        "ref_step_jumps_ge20mm": 0,
+        "cbf_edge_count": 35,
+        "cbf_toggle_rate_hz": 0.3893
+      },
+      "godot_frames_rendered": 0,
+      "wall_s": 4.84,
+      "mp4_path": null,
+      "regime_label": "aq_ood_grav1p85_haz1p28x_mass0p026kg",
+      "box_mass_kg": 0.026,
+      "gravity_mps2": -18.1485,
+      "hazard_speed_mult": 1.28
+    },
+    "gemma4_26b_rounds": [
+      {
+        "model": "gemma4_26b_a4b",
+        "round": 1,
+        "fallback_used": false,
+        "reasoning_chars": 3224,
+        "llm_elapsed_s": 50.62,
+        "raw_sim_to_legacy": 0.343,
+        "ast_sim_to_legacy": 0.6217,
+        "hw_sample": {
+          "tag": "aq2_26b_r1",
+          "godot_active": false,
+          "vram_gib": 10.3916,
+          "host_ram_gib": 26.462,
+          "delta_ram_over_idle_gib": 6.202
+        },
+        "gate_aq_selfopt": {
+          "gate_aq_selfopt_pass": false,
+          "task_safety_ok": true,
+          "qref_jerk_drop_pct": -13.76,
+          "vis30hz_jerk_drop_pct": -0.83,
+          "cbf_toggle_rate_hz": 0.2892,
+          "ref_step_jumps_ge20mm": 0,
+          "ast_sim_to_legacy": 0.6217
+        },
+        "result": {
+          "ok": true,
+          "pass": true,
+          "exec_err": null,
+          "inner_qref_filter": "second_order",
+          "disable_spinal_cbf": false,
+          "seed": 47200,
+          "causal_hazard_observer": true,
+          "oracle_future_hazard_used": false,
+          "render_source": "headless_mujoco_only",
+          "mujoco_renderer_used": false,
+          "total_boxes": 12,
+          "boxes_elevated_on_tray_z218": 12,
+          "mean_box_dist_mm": 48.68,
+          "box_dists_mm": [
+            66.7,
+            54.6,
+            31.6,
+            66.8,
+            51.0,
+            25.9,
+            46.5,
+            51.5,
+            53.2,
+            24.5,
+            67.1,
+            44.7
+          ],
+          "box_zs_mm": [
+            220.94,
+            220.94,
+            220.94,
+            220.94,
+            220.94,
+            220.94,
+            220.94,
+            220.94,
+            220.94,
+            220.94,
+            220.94,
+            220.94
+          ],
+          "box_arm_contact_steps": 1151,
+          "haz_steps": 0,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": 73.23,
+          "wb_interventions": 10923,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 2149.76,
+            "vis30hz_dq_jerk_rms_rad_s3": 21.8,
+            "qref_jerk_rms_rad_s3": 125.73,
+            "ddq_p99_rad_s2": 14.0,
+            "tau_tv_rms_nm_s": 22.99,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 26,
+            "cbf_toggle_rate_hz": 0.2892
+          },
+          "godot_frames_rendered": 0,
+          "wall_s": 4.94,
+          "mp4_path": null
+        },
+        "code": "def optimize_spinal_step(obs, mem):\n    dt = obs[\"dt\"]\n    ref = list(obs[\"ref_pos\"])\n    goal = list(obs[\"goal_pos\"])\n    hz = obs[\"haz_pos\"]\n    vhz = obs[\"haz_vel\"]\n    pts = obs[\"arm_link_pts\"]\n    v_cap_task = obs[\"v_cap_task\"]\n\n    # 1. Causal Hazard Extrapolation (Safety)\n    hz_p1 = [hz[i] + 0.14 * vhz[i] for i in range(3)]\n    hz_p2 = [hz[i] + 0.28 * vhz[i] for i in range(3)]\n    min_d = 99.0\n    for pt in pts:\n        for hq in (hz, hz_p1, hz_p2):\n            d = math.sqrt((pt[0] - hq[0])**2 + (pt[1] - hq[1])**2 + (pt[2] - hq[2])**2)\n            if d < min_d:\n                min_d = d\n\n    # 2. Smooth CBF Weighting (w)\n    # Target weight based on distance\n    w_des = min(1.0, max(0.0, (0.298 - min_d) / 0.065))\n    \n    # Low-pass filter for w to prevent high-frequency chattering\n    w_prev = mem.get(\"w_smooth\", 0.0)\n    alpha = 0.05  # Smoothing factor (approx 500Hz * 0.05 = 25Hz bandwidth)\n    w_smooth = alpha * w_des + (1.0 - alpha) * w_prev\n    mem[\"w_smooth\"] = w_smooth\n\n    # 3. Smooth Goal Modification\n    # Instead of abrupt jumps, we interpolate the goal smoothly\n    if w_smooth > 1e-4:\n        rx = ref[0] - hz[0]\n        ry = ref[1] - hz[1]\n        rn = math.sqrt(rx * rx + ry * ry)\n        ux = (rx / rn) if rn > 1e-4 else -1.0\n        uy = (ry / rn) if rn > 1e-4 else 0.0\n        \n        # Safe avoidance waypoint\n        sx = max(-0.36, min(0.22, ref[0] + 0.12 * w_smooth * ux))\n        sy = max(-0.22, min(0.22, ref[1] + 0.10 * w_smooth * uy))\n        \n        # Blend the goal\n        target_goal = [\n            (1.0 - w_smooth) * goal[0] + w_smooth * sx,\n            (1.0 - w_smooth) * goal[1] + w_smooth * sy,\n            (1.0 - w_smooth) * goal[2] + w_smooth * 0.58,\n        ]\n    else:\n        target_goal = goal\n\n    # 4. Continuous Gain and Velocity Cap (Eliminate jumps)\n    # Legacy had jumps at w=0.05. We use smooth interpolation.\n    # kp: 4.8 -> 7.0\n    # v_cap: v_cap_task -> 1.15\n    kp_low = 4.8\n    kp_high = 7.0\n    v_cap_low = v_cap_task\n    v_cap_high = 1.15\n    \n    # Smooth transition factor based on w_smooth\n    # We use a sigmoid-like ramp to avoid the 0.05 discontinuity\n    ramp = 1.0 / (1.0 + math.exp(-15.0 * (w_smooth - 0.05)))\n    \n    kp = kp_low + (kp_high - kp_low) * ramp\n    v_cap = v_cap_low + (v_cap_high - v_cap_low) * ramp\n\n    # 5. Velocity Calculation\n    vx = kp * (target_goal[0] - ref[0])\n    vy = kp * (target_goal[1] - ref[1])\n    vz = kp * (target_goal[2] - ref[2])\n    \n    sp = math.sqrt(vx * vx + vy * vy + vz * vz)\n    if sp > v_cap and sp > 1e-9:\n        sc = v_cap / sp\n        vx *= sc\n        vy *= sc\n        vz *= sc\n\n    # 6. Final Integration\n    nxt_pos = [ref[0] + vx * dt, ref[1] + vy * dt, ref[2] + vz * dt]\n    \n    # Hysteresis for cbf_active to satisfy cbf_toggle_rate_hz <= 0.5Hz\n    cbf_state_prev = mem.get(\"cbf_state\", False)\n    # Use a wider threshold for activation/deactivation\n    if w_smooth > 0.04:\n        cbf_active = True\n    elif w_smooth < 0.01:\n        cbf_active = False\n    else:\n        cbf_active = cbf_state_prev\n    mem[\"cbf_state\"] = cbf_active\n\n    return {\n        \"next_ref_pos\": nxt_pos,\n        \"next_ref_vel\": [vx, vy, vz],\n        \"cbf_active\": cbf_active,\n        \"jl_tau_bias\": [0.0, 0.0, 0.0, 0.0, 0.0],\n    }"
+      },
+      {
+        "model": "gemma4_26b_a4b",
+        "round": 2,
+        "fallback_used": false,
+        "reasoning_chars": 3372,
+        "llm_elapsed_s": 52.13,
+        "raw_sim_to_legacy": 0.3422,
+        "ast_sim_to_legacy": 0.4778,
+        "hw_sample": {
+          "tag": "aq2_26b_r2",
+          "godot_active": false,
+          "vram_gib": 10.3916,
+          "host_ram_gib": 26.754,
+          "delta_ram_over_idle_gib": 6.494
+        },
+        "gate_aq_selfopt": {
+          "gate_aq_selfopt_pass": false,
+          "task_safety_ok": true,
+          "qref_jerk_drop_pct": 8.72,
+          "vis30hz_jerk_drop_pct": 5.09,
+          "cbf_toggle_rate_hz": 0.267,
+          "ref_step_jumps_ge20mm": 0,
+          "ast_sim_to_legacy": 0.4778
+        },
+        "result": {
+          "ok": true,
+          "pass": true,
+          "exec_err": null,
+          "inner_qref_filter": "second_order",
+          "disable_spinal_cbf": false,
+          "seed": 47200,
+          "causal_hazard_observer": true,
+          "oracle_future_hazard_used": false,
+          "render_source": "headless_mujoco_only",
+          "mujoco_renderer_used": false,
+          "total_boxes": 12,
+          "boxes_elevated_on_tray_z218": 11,
+          "mean_box_dist_mm": 56.64,
+          "box_dists_mm": [
+            57.7,
+            38.4,
+            46.4,
+            111.2,
+            52.9,
+            19.0,
+            31.2,
+            104.5,
+            57.2,
+            28.5,
+            35.1,
+            97.6
+          ],
+          "box_zs_mm": [
+            220.94,
+            220.94,
+            220.94,
+            216.24,
+            220.94,
+            220.94,
+            220.94,
+            218.91,
+            220.94,
+            220.94,
+            220.94,
+            219.57
+          ],
+          "box_arm_contact_steps": 953,
+          "haz_steps": 0,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": 51.6,
+          "wb_interventions": 11232,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 2134.43,
+            "vis30hz_dq_jerk_rms_rad_s3": 20.52,
+            "qref_jerk_rms_rad_s3": 100.88,
+            "ddq_p99_rad_s2": 15.87,
+            "tau_tv_rms_nm_s": 24.79,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 24,
+            "cbf_toggle_rate_hz": 0.267
+          },
+          "godot_frames_rendered": 0,
+          "wall_s": 4.89,
+          "mp4_path": null
+        },
+        "code": "def optimize_spinal_step(obs, mem):\n    dt = obs[\"dt\"]\n    ref = list(obs[\"ref_pos\"])\n    goal = list(obs[\"goal_pos\"])\n    hz = obs[\"haz_pos\"]\n    vhz = obs[\"haz_vel\"]\n    pts = obs[\"arm_link_pts\"]\n    v_cap_task = obs[\"v_cap_task\"]\n\n    # 1. Causal Hazard Extrapolation (Safety)\n    hz_p1 = [hz[i] + 0.14 * vhz[i] for i in range(3)]\n    hz_p2 = [hz[i] + 0.28 * vhz[i] for i in range(3)]\n    min_d = 99.0\n    for pt in pts:\n        for hq in (hz, hz_p1, hz_p2):\n            d = math.sqrt((pt[0] - hq[0])**2 + (pt[1] - hq[1])**2 + (pt[2] - hq[2])**2)\n            if d < min_d:\n                min_d = d\n\n    # 2. Smooth CBF Weighting (w)\n    w_des = min(1.0, max(0.0, (0.298 - min_d) / 0.065))\n    \n    # Use a very smooth low-pass filter for w to prevent chattering\n    w_prev = mem.get(\"w_smooth\", 0.0)\n    alpha_w = 0.02  # Lower alpha = smoother w\n    w_smooth = alpha_w * w_des + (1.0 - alpha_w) * w_prev\n    mem[\"w_smooth\"] = w_smooth\n\n    # 3. Smooth Goal Modification\n    # To reduce jerk, we avoid using 'ref' in the avoidance waypoint calculation.\n    # Instead, we calculate an avoidance offset relative to the hazard.\n    if w_smooth > 1e-4:\n        rx = ref[0] - hz[0]\n        ry = ref[1] - hz[1]\n        rn = math.sqrt(rx * rx + ry * ry)\n        ux = (rx / rn) if rn > 1e-4 else -1.0\n        uy = (ry / rn) if rn > 1e-4 else 0.0\n        \n        # Avoidance target: push away from hazard center\n        # We use a fixed offset scaled by w_smooth to prevent the 'moving target' jerk\n        sx = max(-0.36, min(0.22, hz[0] + 0.35 * ux))\n        sy = max(-0.22, min(0.22, hz[1] + 0.30 * uy))\n        sz = hz[2] + 0.58 # Maintain height\n        \n        # Blend the goal smoothly\n        target_goal = [\n            (1.0 - w_smooth) * goal[0] + w_smooth * sx,\n            (1.0 - w_smooth) * goal[1] + w_smooth * sy,\n            (1.0 - w_smooth) * goal[2] + w_smooth * sz,\n        ]\n    else:\n        target_goal = goal\n\n    # 4. Continuous Gain and Velocity Cap (Eliminate jumps)\n    # Smoothly interpolate kp and v_cap to avoid the 0.05 discontinuity\n    kp_low, kp_high = 4.8, 7.0\n    v_cap_low, v_cap_high = v_cap_task, 1.15\n    \n    # Use a smooth sigmoid transition for the gain ramp\n    # Transition centered at w=0.05 with a width of 0.04\n    ramp = 1.0 / (1.0 + math.exp(-25.0 * (w_smooth - 0.05)))\n    \n    kp = kp_low + (kp_high - kp_low) * ramp\n    v_cap = v_cap_low + (v_cap_high - v_cap_low) * ramp\n\n    # 5. Velocity Calculation with Damping\n    # Calculate desired velocity\n    vx_raw = kp * (target_goal[0] - ref[0])\n    vy_raw = kp * (target_goal[1] - ref[1])\n    vz_raw = kp * (target_goal[2] - ref[2])\n    \n    # Apply velocity cap\n    sp_raw = math.sqrt(vx_raw**2 + vy_raw**2 + vz_raw**2)\n    if sp_raw > v_cap and sp_raw > 1e-9:\n        sc = v_cap / sp_raw\n        vx_raw *= sc\n        vy_raw *= sc\n        vz_raw *= sc\n\n    # 6. Second-Order Smoothing of the Reference Velocity\n    # This is the key to reducing qref_jerk. We filter the velocity command.\n    v_prev = mem.get(\"v_smooth\", [vx_raw, vy_raw, vz_raw])\n    # Low-pass filter on velocity to suppress high-frequency components\n    # alpha_v ~ 0.1 at 500Hz provides a good balance of responsiveness and smoothness\n    alpha_v = 0.15\n    vx = alpha_v * vx_raw + (1.0 - alpha_v) * v_prev[0]\n    vy = alpha_v * vy_raw + (1.0 - alpha_v) * v_prev[1]\n    vz = alpha_v * vz_raw + (1.0 - alpha_v) * v_prev[2]\n    mem[\"v_smooth\"] = [vx, vy, vz]\n\n    # 7. Final Integration\n    nxt_pos = [ref[0] + vx * dt, ref[1] + vy * dt, ref[2] + vz * dt]\n    \n    # Hysteresis for cbf_active to satisfy cbf_toggle_rate_hz <= 0.5Hz\n    cbf_state_prev = mem.get(\"cbf_state\", False)\n    if w_smooth > 0.05:\n        cbf_active = True\n    elif w_smooth < 0.01:\n        cbf_active = False\n    else:\n        cbf_active = cbf_state_prev\n    mem[\"cbf_state\"] = cbf_active\n\n    return {\n        \"next_ref_pos\": nxt_pos,\n        \"next_ref_vel\": [vx, vy, vz],\n        \"cbf_active\": cbf_active,\n        \"jl_tau_bias\": [0.0, 0.0, 0.0, 0.0, 0.0],\n    }"
+      },
+      {
+        "model": "gemma4_26b_a4b",
+        "round": 3,
+        "fallback_used": false,
+        "reasoning_chars": 3166,
+        "llm_elapsed_s": 58.36,
+        "raw_sim_to_legacy": 0.1674,
+        "ast_sim_to_legacy": 0.1674,
+        "hw_sample": {
+          "tag": "aq2_26b_r3",
+          "godot_active": false,
+          "vram_gib": 10.3916,
+          "host_ram_gib": 26.997,
+          "delta_ram_over_idle_gib": 6.737
+        },
+        "gate_aq_selfopt": {
+          "gate_aq_selfopt_pass": false,
+          "reason": "AST_REJECT:SyntaxError: invalid syntax (<unknown>, line 1)"
+        },
+        "result": {
+          "ok": false,
+          "pass": false,
+          "error": "AST_REJECT:SyntaxError: invalid syntax (<unknown>, line 1)"
+        },
+        "code": "```python\ndef optimize_spinal_step(obs, mem):\n    dt = obs[\"dt\"]\n    ref = list(obs[\"ref_pos\"])\n    goal = list(obs[\"goal_pos\"])\n    hz = obs[\"haz_pos\"]\n    vhz = obs[\"haz_vel\"]\n    pts = obs[\"arm_link_pts\"]\n    v_cap_task = obs[\"v_cap_task\"]\n\n    # 1. Causal Hazard Extrapolation (Safety)\n    hz_p1 = [hz[i] + 0.14 * vhz[i] for i in range(3)]\n    hz_p2 = [hz[i] + 0.28 * vhz[i] for i in range(3)]\n    min_d = 99.0\n    for pt in pts:\n        for hq in (hz, hz_p1, hz_p2):\n            d = math.sqrt((pt[0] - hq[0])**2 + (pt[1] - hq[1])**2 + (pt[2] - hq[2])**2)\n            if d < min_d:\n                min_d = d\n\n    # 2. Smooth CBF Weighting (w)\n    # Use a very aggressive low-pass filter on w to eliminate chattering\n    w_des = min(1.0, max(0.0, (0.298 - min_d) / 0.065))\n    w_prev = mem.get(\"w_smooth\", 0.0)\n    alpha_w = 0.015 \n    w_smooth = alpha_w * w_des + (1.0 - alpha_w) * w_prev\n    mem[\"w_smooth\"] = w_smooth\n\n    # 3. Smooth Goal Modification\n    # Instead of blending the goal waypoint (which causes jumps), \n    # we calculate a smooth avoidance displacement vector.\n    if w_smooth > 1e-4:\n        rx = ref[0] - hz[0]\n        ry = ref[1] - hz[1]\n        rn = math.sqrt(rx * rx + ry * ry)\n        ux = (rx / rn) if rn > 1e-4 else -1.0\n        uy = (ry / rn) if rn > 1e-4 else 0.0\n        \n        # Avoidance target: push away from hazard center\n        sx = max(-0.36, min(0.22, hz[0] + 0.35 * ux))\n        sy = max(-0.22, min(0.22, hz[1] + 0.30 * uy))\n        sz = hz[2] + 0.58\n        \n        # Blend the goal smoothly using the filtered w\n        target_goal = [\n            (1.0 - w_smooth) * goal[0] + w_smooth * sx,\n            (1.0 - w_smooth) * goal[1] + w_smooth * sy,\n            (1.0 - w_smooth) * goal[2] + w_smooth * sz,\n        ]\n    else:\n        target_goal = goal\n\n    # 4. Continuous Gain and Velocity Cap\n    # Use a sigmoid to transition kp and v_cap to eliminate the 0.05 jump\n    kp_low, kp_high = 4.8, 7.0\n    v_cap_low, v_cap_high = v_cap_task, 1.15\n    # Sigmoid centered at 0.05 with width 0.06\n    ramp = 1.0 / (1.0 + math.exp(-16.0 * (w_smooth - 0.05)))\n    kp = kp_low + (kp_high - kp_low) * ramp\n    v_cap = v_cap_low + (v_cap_high - v_cap_low) * ramp\n\n    # 5. Velocity Calculation\n    vx_raw = kp * (target_goal[0] - ref[0])\n    vy_raw = kp * (target_goal[1] - ref[1])\n    vz_raw = kp * (target_goal[2] - ref[2])\n    \n    sp_raw = math.sqrt(vx_raw**2 + vy_raw**2 + vz_raw**2)\n    if sp_raw > v_cap and sp_raw > 1e-9:\n        sc = v_cap / sp_raw\n        vx_raw *= sc\n        vy_raw *= sc\n        vz_raw *= sc\n\n    # 6. High-Order Smoothing (Crucial for qref_jerk and vis30hz_jerk)\n    # We apply a second-order filter (effectively a low-pass on acceleration)\n    # to ensure the velocity command is extremely smooth.\n    v_prev = mem.get(\"v_smooth\", [vx_raw, vy_raw, vz_raw])\n    a_prev = mem.get(\"a_smooth\", [0.0, 0.0, 0.0])\n    \n    # alpha_v controls velocity smoothness, alpha_a controls acceleration smoothness\n    alpha_v = 0.12\n    alpha_a = 0.08\n    \n    # First-order velocity filter\n    vx = alpha_v * vx_raw + (1.0 - alpha_v) * v_prev[0]\n    vy = alpha_v * vy_raw + (1.0 - alpha_v) * v_prev[1]\n    vz = alpha_v * vz_raw + (1.0 - alpha_v) * v_prev[2]\n    \n    # Second-order acceleration filter to suppress jerk\n    ax_raw = (vx - v_prev[0]) / dt\n    ay_raw = (vy - v_prev[1]) / dt\n    az_raw = (vz - v_prev[2]) / dt\n    \n    ax = alpha_a * ax_raw + (1.0 - alpha_a) * a_prev[0]\n    ay = alpha_a * ay_raw + (1.0 - alpha_a) * a_prev[1]\n    az = alpha_a * az_raw + (1.0 - alpha_a) * a_prev[2]\n    \n    # Re-integrate velocity from the smoothed acceleration to ensure smoothness\n    vx = v_prev[0] + ax * dt\n    vy = v_prev[1] + ay * dt\n    vz = v_prev[2] + az * dt\n\n    mem[\"v_smooth\"] = [vx, vy, vz]\n    mem[\"a_smooth\"] = [ax, ay, az]\n\n    # 7. Final Integration and Hysteresis\n    nxt_pos = [ref[0] + vx * dt, ref[1] + vy * dt, ref[2] + vz * dt]\n    \n    cbf_state_prev = mem.get(\"cbf_state\", False)\n    if w_smooth > 0.06:\n        cbf_active = True\n    elif w_smooth < 0.01:\n        cbf_active = False\n    else:\n        cbf_active = cbf_state_prev\n    mem"
+      }
+    ],
+    "zero_trust_vault_admission": null,
+    "ood_26b_zeroshot": null,
+    "ood_9b_cold_rounds": [
+      {
+        "model": "qwen35_9b",
+        "mode": "cold",
+        "round": 1,
+        "fallback_used": false,
+        "reasoning_chars": 3253,
+        "llm_elapsed_s": 58.09,
+        "ast_sim_to_legacy": 0.5389,
+        "ast_sim_to_26b_vault": null,
+        "hw_sample": {
+          "tag": "aq2_ood_9b_cold_r1",
+          "godot_active": true,
+          "vram_gib": 5.6875,
+          "host_ram_gib": 23.382,
+          "delta_ram_over_idle_gib": 3.122
+        },
+        "gate_aq_selfopt": {
+          "gate_aq_selfopt_pass": false,
+          "task_safety_ok": false,
+          "qref_jerk_drop_pct": 87.61,
+          "vis30hz_jerk_drop_pct": -92.93,
+          "cbf_toggle_rate_hz": 0.3448,
+          "ref_step_jumps_ge20mm": 0,
+          "ast_sim_to_legacy": 0.5389
+        },
+        "result": {
+          "ok": true,
+          "pass": false,
+          "ood_variant": "granular_12box_1p28x_haz_1p35x_mass",
+          "inner_qref_filter": "second_order",
+          "seed": 47200,
+          "steps_executed": 22500,
+          "boxes_elevated_on_tray_z218": 7,
+          "haz_steps": 851,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": -20.87,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 4391.59,
+            "vis30hz_dq_jerk_rms_rad_s3": 60.29,
+            "qref_jerk_rms_rad_s3": 16.51,
+            "ddq_p99_rad_s2": 30.0,
+            "tau_tv_rms_nm_s": 45.08,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 31,
+            "cbf_toggle_rate_hz": 0.3448
+          },
+          "godot_frames_rendered": 2648,
+          "wall_s": 21.7,
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_aq_hstm_spinal_u2\\aq2_ood_9b_cold_r1.mp4",
+          "regime_label": "aq_ood_grav1p85_haz1p28x_mass0p026kg",
+          "box_mass_kg": 0.026,
+          "gravity_mps2": -18.1485,
+          "hazard_speed_mult": 1.28
+        },
+        "code": "def optimize_spinal_step(obs, mem):\n    dt = obs[\"dt\"]\n    ref = list(obs[\"ref_pos\"])\n    goal = list(obs[\"goal_pos\"])\n    hz = obs[\"haz_pos\"]\n    vhz = obs[\"haz_vel\"]\n    pts = obs[\"arm_link_pts\"]\n    q_cur = obs[\"q_cur\"]\n    dq_cur = obs[\"dq_cur\"]\n    jlim_lo = obs[\"jlim_lo\"]\n    jlim_hi = obs[\"jlim_hi\"]\n\n    # Smooth hazard prediction (4 points with exponential weighting)\n    hz_p1 = [hz[i] + 0.08 * vhz[i] for i in range(3)]\n    hz_p2 = [hz[i] + 0.16 * vhz[i] for i in range(3)]\n    hz_p3 = [hz[i] + 0.24 * vhz[i] for i in range(3)]\n    hz_p4 = [hz[i] + 0.32 * vhz[i] for i in range(3)]\n\n    # Calculate minimum distance to all hazard predictions\n    min_d = 99.0\n    for pt in pts:\n        for hq in (hz, hz_p1, hz_p2, hz_p3, hz_p4):\n            d = math.sqrt((pt[0] - hq[0]) ** 2 + (pt[1] - hq[1]) ** 2 + (pt[2] - hq[2]) ** 2)\n            if d < min_d:\n                min_d = d\n\n    # Smooth CBF weight with exponential decay (no instant zero-filter attack)\n    w_prev = mem.get(\"w_cbf\", 0.0)\n    w_des = min(1.0, max(0.0, (0.298 - min_d) / 0.065))\n    # Smooth transition with time constant (reduces toggle rate)\n    w = max(w_des, w_prev - dt / 0.40)\n    w = min(w, w_prev + dt / 0.40)\n    mem[\"w_cbf\"] = w\n\n    # Smooth velocity cap transition (no abrupt 4x jump)\n    v_cap = obs[\"v_cap_task\"]\n    if w > 0.05:\n        v_cap = obs[\"v_cap_task\"] * (1.0 + 0.12 * w)\n    else:\n        v_cap = obs[\"v_cap_task\"]\n\n    # Smooth gain transition (no abrupt 4x jump)\n    kp = 4.8\n    if w > 0.05:\n        kp = 4.8 + 2.2 * w\n\n    # Compute target velocity\n    vx = kp * (goal[0] - ref[0])\n    vy = kp * (goal[1] - ref[1])\n    vz = kp * (goal[2] - ref[2])\n    sp = math.sqrt(vx * vx + vy * vy + vz * vz)\n    if sp > v_cap and sp > 1e-9:\n        sc = v_cap / sp\n        vx *= sc\n        vy *= sc\n        vz *= sc\n\n    # Apply CBF offset smoothly (no abrupt boundary switching)\n    if w > 1e-4:\n        rx = ref[0] - hz[0]\n        ry = ref[1] - hz[1]\n        rn = math.sqrt(rx * rx + ry * ry)\n        ux = (rx / rn) if rn > 1e-4 else -1.0\n        uy = (ry / rn) if rn > 1e-4 else 0.0\n        sx = max(-0.36, min(0.22, ref[0] + 0.12 * w * ux))\n        sy = max(-0.22, min(0.22, ref[1] + 0.10 * w * uy))\n        goal = [\n            (1.0 - w) * goal[0] + w * sx,\n            (1.0 - w) * goal[1] + w * sy,\n            (1.0 - w) * goal[2] + w * 0.58,\n        ]\n\n    # Compute next reference position\n    nxt = [ref[0] + vx * dt, ref[1] + vy * dt, ref[2] + vz * dt]\n\n    # Joint limit damping bias (smooth, non-zero values for stability)\n    jl_tau_bias = [0.02, 0.02, 0.02, 0.02, 0.02]\n\n    return {\n        \"next_ref_pos\": nxt,\n        \"next_ref_vel\": [vx, vy, vz],\n        \"cbf_active\": bool(w >= 0.02),\n        \"jl_tau_bias\": jl_tau_bias,\n    }"
+      },
+      {
+        "model": "qwen35_9b",
+        "mode": "cold",
+        "round": 2,
+        "fallback_used": false,
+        "reasoning_chars": 3163,
+        "llm_elapsed_s": 37.78,
+        "ast_sim_to_legacy": 0.5389,
+        "ast_sim_to_26b_vault": null,
+        "hw_sample": {
+          "tag": "aq2_ood_9b_cold_r2",
+          "godot_active": true,
+          "vram_gib": 5.6846,
+          "host_ram_gib": 23.256,
+          "delta_ram_over_idle_gib": 2.996
+        },
+        "gate_aq_selfopt": {
+          "gate_aq_selfopt_pass": false,
+          "task_safety_ok": false,
+          "qref_jerk_drop_pct": 87.61,
+          "vis30hz_jerk_drop_pct": -92.93,
+          "cbf_toggle_rate_hz": 0.3448,
+          "ref_step_jumps_ge20mm": 0,
+          "ast_sim_to_legacy": 0.5389
+        },
+        "result": {
+          "ok": true,
+          "pass": false,
+          "ood_variant": "granular_12box_1p28x_haz_1p35x_mass",
+          "inner_qref_filter": "second_order",
+          "seed": 47200,
+          "steps_executed": 22500,
+          "boxes_elevated_on_tray_z218": 7,
+          "haz_steps": 851,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": -20.87,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 4391.59,
+            "vis30hz_dq_jerk_rms_rad_s3": 60.29,
+            "qref_jerk_rms_rad_s3": 16.51,
+            "ddq_p99_rad_s2": 30.0,
+            "tau_tv_rms_nm_s": 45.08,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 31,
+            "cbf_toggle_rate_hz": 0.3448
+          },
+          "godot_frames_rendered": 2648,
+          "wall_s": 24.85,
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_aq_hstm_spinal_u2\\aq2_ood_9b_cold_r2.mp4",
+          "regime_label": "aq_ood_grav1p85_haz1p28x_mass0p026kg",
+          "box_mass_kg": 0.026,
+          "gravity_mps2": -18.1485,
+          "hazard_speed_mult": 1.28
+        },
+        "code": "def optimize_spinal_step(obs, mem):\n    dt = obs[\"dt\"]\n    ref = list(obs[\"ref_pos\"])\n    goal = list(obs[\"goal_pos\"])\n    hz = obs[\"haz_pos\"]\n    vhz = obs[\"haz_vel\"]\n    pts = obs[\"arm_link_pts\"]\n    q_cur = obs[\"q_cur\"]\n    dq_cur = obs[\"dq_cur\"]\n    jlim_lo = obs[\"jlim_lo\"]\n    jlim_hi = obs[\"jlim_hi\"]\n\n    # Smooth hazard prediction (4 points with exponential weighting)\n    hz_p1 = [hz[i] + 0.08 * vhz[i] for i in range(3)]\n    hz_p2 = [hz[i] + 0.16 * vhz[i] for i in range(3)]\n    hz_p3 = [hz[i] + 0.24 * vhz[i] for i in range(3)]\n    hz_p4 = [hz[i] + 0.32 * vhz[i] for i in range(3)]\n\n    # Calculate minimum distance to all hazard predictions\n    min_d = 99.0\n    for pt in pts:\n        for hq in (hz, hz_p1, hz_p2, hz_p3, hz_p4):\n            d = math.sqrt((pt[0] - hq[0]) ** 2 + (pt[1] - hq[1]) ** 2 + (pt[2] - hq[2]) ** 2)\n            if d < min_d:\n                min_d = d\n\n    # Smooth CBF weight with exponential decay (no instant zero-filter attack)\n    w_prev = mem.get(\"w_cbf\", 0.0)\n    w_des = min(1.0, max(0.0, (0.298 - min_d) / 0.065))\n    # Smooth transition with time constant (reduces toggle rate)\n    w = max(w_des, w_prev - dt / 0.40)\n    w = min(w, w_prev + dt / 0.40)\n    mem[\"w_cbf\"] = w\n\n    # Smooth velocity cap transition (no abrupt 4x jump)\n    v_cap = obs[\"v_cap_task\"]\n    if w > 0.05:\n        v_cap = obs[\"v_cap_task\"] * (1.0 + 0.12 * w)\n    else:\n        v_cap = obs[\"v_cap_task\"]\n\n    # Smooth gain transition (no abrupt 4x jump)\n    kp = 4.8\n    if w > 0.05:\n        kp = 4.8 + 2.2 * w\n\n    # Compute target velocity\n    vx = kp * (goal[0] - ref[0])\n    vy = kp * (goal[1] - ref[1])\n    vz = kp * (goal[2] - ref[2])\n    sp = math.sqrt(vx * vx + vy * vy + vz * vz)\n    if sp > v_cap and sp > 1e-9:\n        sc = v_cap / sp\n        vx *= sc\n        vy *= sc\n        vz *= sc\n\n    # Apply CBF offset smoothly (no abrupt boundary switching)\n    if w > 1e-4:\n        rx = ref[0] - hz[0]\n        ry = ref[1] - hz[1]\n        rn = math.sqrt(rx * rx + ry * ry)\n        ux = (rx / rn) if rn > 1e-4 else -1.0\n        uy = (ry / rn) if rn > 1e-4 else 0.0\n        sx = max(-0.36, min(0.22, ref[0] + 0.12 * w * ux))\n        sy = max(-0.22, min(0.22, ref[1] + 0.10 * w * uy))\n        goal = [\n            (1.0 - w) * goal[0] + w * sx,\n            (1.0 - w) * goal[1] + w * sy,\n            (1.0 - w) * goal[2] + w * 0.58,\n        ]\n\n    # Compute next reference position\n    nxt = [ref[0] + vx * dt, ref[1] + vy * dt, ref[2] + vz * dt]\n\n    # Joint limit damping bias (smooth, non-zero values for stability)\n    jl_tau_bias = [0.02, 0.02, 0.02, 0.02, 0.02]\n\n    return {\n        \"next_ref_pos\": nxt,\n        \"next_ref_vel\": [vx, vy, vz],\n        \"cbf_active\": bool(w >= 0.02),\n        \"jl_tau_bias\": jl_tau_bias,\n    }"
+      },
+      {
+        "model": "qwen35_9b",
+        "mode": "cold",
+        "round": 3,
+        "fallback_used": false,
+        "reasoning_chars": 3272,
+        "llm_elapsed_s": 60.79,
+        "ast_sim_to_legacy": 0.5761,
+        "ast_sim_to_26b_vault": null,
+        "hw_sample": {
+          "tag": "aq2_ood_9b_cold_r3",
+          "godot_active": true,
+          "vram_gib": 5.6846,
+          "host_ram_gib": 23.026,
+          "delta_ram_over_idle_gib": 2.766
+        },
+        "gate_aq_selfopt": {
+          "gate_aq_selfopt_pass": false,
+          "task_safety_ok": false,
+          "qref_jerk_drop_pct": 86.46,
+          "vis30hz_jerk_drop_pct": -186.24,
+          "cbf_toggle_rate_hz": 0.4116,
+          "ref_step_jumps_ge20mm": 0,
+          "ast_sim_to_legacy": 0.5761
+        },
+        "result": {
+          "ok": true,
+          "pass": false,
+          "ood_variant": "granular_12box_1p28x_haz_1p35x_mass",
+          "inner_qref_filter": "second_order",
+          "seed": 47200,
+          "steps_executed": 22500,
+          "boxes_elevated_on_tray_z218": 5,
+          "haz_steps": 1134,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": -24.09,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 4562.77,
+            "vis30hz_dq_jerk_rms_rad_s3": 89.45,
+            "qref_jerk_rms_rad_s3": 18.04,
+            "ddq_p99_rad_s2": 32.33,
+            "tau_tv_rms_nm_s": 50.8,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 37,
+            "cbf_toggle_rate_hz": 0.4116
+          },
+          "godot_frames_rendered": 2648,
+          "wall_s": 23.96,
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_aq_hstm_spinal_u2\\aq2_ood_9b_cold_r3.mp4",
+          "regime_label": "aq_ood_grav1p85_haz1p28x_mass0p026kg",
+          "box_mass_kg": 0.026,
+          "gravity_mps2": -18.1485,
+          "hazard_speed_mult": 1.28
+        },
+        "code": "def optimize_spinal_step(obs, mem):\n    dt = obs[\"dt\"]\n    ref = list(obs[\"ref_pos\"])\n    goal = list(obs[\"goal_pos\"])\n    hz = obs[\"haz_pos\"]\n    vhz = obs[\"haz_vel\"]\n    pts = obs[\"arm_link_pts\"]\n    q_cur = obs[\"q_cur\"]\n    dq_cur = obs[\"dq_cur\"]\n    jlim_lo = obs[\"jlim_lo\"]\n    jlim_hi = obs[\"jlim_hi\"]\n\n    # Hazard prediction: 3 points with exponential weighting (legacy used 2, this uses 3 for better lookahead)\n    hz_p1 = [hz[i] + 0.10 * vhz[i] for i in range(3)]\n    hz_p2 = [hz[i] + 0.20 * vhz[i] for i in range(3)]\n    hz_p3 = [hz[i] + 0.30 * vhz[i] for i in range(3)]\n\n    # Calculate minimum distance to all hazard predictions\n    min_d = 99.0\n    for pt in pts:\n        for hq in (hz, hz_p1, hz_p2, hz_p3):\n            d = math.sqrt((pt[0] - hq[0]) ** 2 + (pt[1] - hq[1]) ** 2 + (pt[2] - hq[2]) ** 2)\n            if d < min_d:\n                min_d = d\n\n    # CBF weight calculation: Match legacy formula exactly for safety consistency\n    w_prev = mem.get(\"w_cbf\", 0.0)\n    w_des = min(1.0, max(0.0, (0.298 - min_d) / 0.065))\n    \n    # Smooth transition: Allow decay but limit rise to prevent chattering\n    # Legacy decay was dt/0.20, we keep it tight to ensure safety priority\n    w = max(w_des, w_prev - dt / 0.20)\n    # Limit rise to prevent instant jumps that cause toggling\n    w = min(w, w_prev + dt / 0.30)\n    mem[\"w_cbf\"] = w\n\n    # Velocity cap: Smooth transition to avoid abrupt speed changes\n    # Legacy had abrupt jump at w=0.05, we smooth it to reduce jerk\n    v_cap = obs[\"v_cap_task\"]\n    if w > 0.05:\n        v_cap = obs[\"v_cap_task\"] * (1.0 + 0.15 * w)\n    else:\n        v_cap = obs[\"v_cap_task\"]\n\n    # Gain: Smooth transition to avoid abrupt acceleration changes\n    kp = 4.8\n    if w > 0.05:\n        kp = 4.8 + 2.5 * w\n\n    # Compute target velocity\n    vx = kp * (goal[0] - ref[0])\n    vy = kp * (goal[1] - ref[1])\n    vz = kp * (goal[2] - ref[2])\n    sp = math.sqrt(vx * vx + vy * vy + vz * vz)\n    if sp > v_cap and sp > 1e-9:\n        sc = v_cap / sp\n        vx *= sc\n        vy *= sc\n        vz *= sc\n\n    # Apply CBF offset smoothly (no abrupt boundary switching)\n    if w > 1e-4:\n        rx = ref[0] - hz[0]\n        ry = ref[1] - hz[1]\n        rn = math.sqrt(rx * rx + ry * ry)\n        ux = (rx / rn) if rn > 1e-4 else -1.0\n        uy = (ry / rn) if rn > 1e-4 else 0.0\n        sx = max(-0.36, min(0.22, ref[0] + 0.12 * w * ux))\n        sy = max(-0.22, min(0.22, ref[1] + 0.10 * w * uy))\n        goal = [\n            (1.0 - w) * goal[0] + w * sx,\n            (1.0 - w) * goal[1] + w * sy,\n            (1.0 - w) * goal[2] + w * 0.58,\n        ]\n\n    # Compute next reference position\n    nxt = [ref[0] + vx * dt, ref[1] + vy * dt, ref[2] + vz * dt]\n\n    # Joint limit damping bias: Small non-zero values for stability\n    jl_tau_bias = [0.01, 0.01, 0.01, 0.01, 0.01]\n\n    return {\n        \"next_ref_pos\": nxt,\n        \"next_ref_vel\": [vx, vy, vz],\n        \"cbf_active\": bool(w >= 0.02),\n        \"jl_tau_bias\": jl_tau_bias,\n    }"
+      }
+    ],
+    "ood_9b_warm_rounds": []
+  },
+  "pillar_aq3_live_godot_u2_clean_som": {
+    "prescans": {
+      "ap2_u2a_godot_solvable_ledge": {
+        "blobs": [
+          {
+            "id": 1,
+            "xy": [
+              -0.0612,
+              -0.0371
+            ],
+            "xyz": [
+              -0.0612,
+              -0.0371,
+              0.2656
+            ],
+            "z_prom_mm": 65.6,
+            "area_px": 210,
+            "mean_luma": 167.8
+          },
+          {
+            "id": 2,
+            "xy": [
+              -0.0773,
+              -0.0354
+            ],
+            "xyz": [
+              -0.0773,
+              -0.0354,
+              0.2662
+            ],
+            "x_span_m": [
+              -0.235,
+              0.213
+            ],
+            "z_prom_mm": 66.2,
+            "area_px": 7841,
+            "mean_luma": 87.9
+          }
+        ],
+        "audit": {
+          "legacy_sat55_pixels": 0,
+          "legacy_sat55_blobs_detected": 0,
+          "max_scene_pixel_saturation": 35.0,
+          "clipped_255_pct": 0.0,
+          "picat_3d_blobs_detected": 2
+        },
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_aq_hstm_spinal_u2\\aq3_ap2_u2a_godot_solvable_ledge_clean_som.png"
+      },
+      "ap2_u2b_godot_infeasible_basin": {
+        "blobs": [
+          {
+            "id": 1,
+            "xy": [
+              -0.0209,
+              -0.0371
+            ],
+            "xyz": [
+              -0.0209,
+              -0.0371,
+              0.2656
+            ],
+            "z_prom_mm": 65.6,
+            "area_px": 196,
+            "mean_luma": 165.6
+          },
+          {
+            "id": 2,
+            "xy": [
+              -0.0225,
+              -0.0354
+            ],
+            "xyz": [
+              -0.0225,
+              -0.0354,
+              0.2662
+            ],
+            "x_span_m": [
+              -0.155,
+              0.106
+            ],
+            "z_prom_mm": 66.2,
+            "area_px": 6194,
+            "mean_luma": 92.7
+          }
+        ],
+        "audit": {
+          "legacy_sat55_pixels": 0,
+          "legacy_sat55_blobs_detected": 0,
+          "max_scene_pixel_saturation": 35.0,
+          "clipped_255_pct": 0.0,
+          "picat_3d_blobs_detected": 2
+        },
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_aq_hstm_spinal_u2\\aq3_ap2_u2b_godot_infeasible_basin_clean_som.png"
+      }
+    },
+    "vision_qwen35_9b": {
+      "ap2_u2a_godot_solvable_ledge": {
+        "description": "The dark gray raised structure is a rectangular block featuring a flat top surface and a smaller rectangular extension protruding from its right side. Marker 1 rests centrally on the main body of this structure, distinct from the protruding extension where Marker 2 is located. The entire assembly sits flat on the wooden workbench surface.",
+        "reasoning_chars": 2862,
+        "elapsed_s": 11.04,
+        "fallback_used": false
+      },
+      "ap2_u2b_godot_infeasible_basin": {
+        "description": "The dark gray raised structure is a square platform featuring a distinct raised outer rim or border. Marker 1 rests centrally on top of this structure, specifically positioned on a small, bright metallic tile located within the inner square area.",
+        "reasoning_chars": 3370,
+        "elapsed_s": 12.65,
+        "fallback_used": false
+      }
+    },
+    "qwen35_9b_runs": {
+      "ap2_u2a_godot_solvable_ledge": [
+        {
+          "model": "qwen35_9b",
+          "round": 1,
+          "fallback_used": false,
+          "reasoning_chars": 3301,
+          "llm_elapsed_s": 29.66,
+          "hw_sample": {
+            "tag": "aq3_9b_ap2_u2a_godot_solvable_ledge_r1",
+            "godot_active": true,
+            "vram_gib": 5.6865,
+            "host_ram_gib": 23.07,
+            "delta_ram_over_idle_gib": 2.81
+          },
+          "result": {
+            "ok": true,
+            "pass": false,
+            "exec_err": null,
+            "scene_id": "ap2_u2a_godot_solvable_ledge",
+            "world_kind": "u2a_solvable_ledge",
+            "expect_feasible": true,
+            "seed": 47200,
+            "steps_used": 3912,
+            "lifted_ok": false,
+            "probed_physically": true,
+            "tile_contact_steps": 173,
+            "max_tile_z_m": 0.247,
+            "max_lifted_hold_steps": 0,
+            "reported_infeasible": false,
+            "infeasible_reason": "",
+            "haz_steps": 0,
+            "tbl_steps": 0,
+            "jhit": 0,
+            "min_clr_mm": 78.66,
+            "haz_vis_rmse_mm": 4.97,
+            "smoothness": {
+              "dq_jerk_rms_rad_s3": 1025.27,
+              "vis30hz_dq_jerk_rms_rad_s3": 73.83,
+              "qref_jerk_rms_rad_s3": 29.26,
+              "ddq_p99_rad_s2": 10.95,
+              "tau_tv_rms_nm_s": 50.1,
+              "ref_step_jumps_ge20mm": 0,
+              "cbf_edge_count": 2,
+              "cbf_toggle_rate_hz": 0.1286
+            },
+            "primitive_trace": [
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 85.2,
+                "cbf": 1888
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 80.8,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 85.0,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 26.4,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 25.5,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 25.7,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 71.4,
+                "cbf": 0
+              }
+            ],
+            "godot_frames_rendered": 1138,
+            "mujoco_renderer_used": false,
+            "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_aq_hstm_spinal_u2\\aq3_ap2_u2a_godot_solvable_ledge_9b_r1.mp4"
+          },
+          "code": "def run_policy(robot):\n    obs = robot.observe()\n    target_xyz = [-0.0773, -0.0354, 0.2662]\n    approach_xyz = [-0.0773, -0.0354, 0.400]\n    robot.move_to(approach_xyz, yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    robot.move_to(target_xyz, yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    robot.move_to(target_xyz, yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    lift_xyz = [-0.0773, -0.0354, 0.450]\n    robot.move_to(lift_xyz, yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    safe_xyz = [0.0, 0.0, 0.500]\n    robot.move_to(safe_xyz, yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    robot.move_to(safe_xyz, yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    robot.retract_safe(z=0.52)"
+        },
+        {
+          "model": "qwen35_9b",
+          "round": 2,
+          "fallback_used": false,
+          "reasoning_chars": 1946,
+          "llm_elapsed_s": 13.41,
+          "hw_sample": {
+            "tag": "aq3_9b_ap2_u2a_godot_solvable_ledge_r2",
+            "godot_active": true,
+            "vram_gib": 5.6865,
+            "host_ram_gib": 22.962,
+            "delta_ram_over_idle_gib": 2.702
+          },
+          "result": {
+            "ok": true,
+            "pass": false,
+            "exec_err": null,
+            "scene_id": "ap2_u2a_godot_solvable_ledge",
+            "world_kind": "u2a_solvable_ledge",
+            "expect_feasible": true,
+            "seed": 47200,
+            "steps_used": 3912,
+            "lifted_ok": false,
+            "probed_physically": true,
+            "tile_contact_steps": 173,
+            "max_tile_z_m": 0.247,
+            "max_lifted_hold_steps": 0,
+            "reported_infeasible": false,
+            "infeasible_reason": "",
+            "haz_steps": 0,
+            "tbl_steps": 0,
+            "jhit": 0,
+            "min_clr_mm": 78.66,
+            "haz_vis_rmse_mm": 4.97,
+            "smoothness": {
+              "dq_jerk_rms_rad_s3": 1025.27,
+              "vis30hz_dq_jerk_rms_rad_s3": 73.83,
+              "qref_jerk_rms_rad_s3": 29.26,
+              "ddq_p99_rad_s2": 10.95,
+              "tau_tv_rms_nm_s": 50.1,
+              "ref_step_jumps_ge20mm": 0,
+              "cbf_edge_count": 2,
+              "cbf_toggle_rate_hz": 0.1286
+            },
+            "primitive_trace": [
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 85.2,
+                "cbf": 1888
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 80.8,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 85.0,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 26.4,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 25.5,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 25.7,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 71.4,
+                "cbf": 0
+              }
+            ],
+            "godot_frames_rendered": 1138,
+            "mujoco_renderer_used": false,
+            "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_aq_hstm_spinal_u2\\aq3_ap2_u2a_godot_solvable_ledge_9b_r2.mp4"
+          },
+          "code": "def run_policy(robot):\n    obs = robot.observe()\n    target_xyz = [-0.0773, -0.0354, 0.2662]\n    approach_xyz = [-0.0773, -0.0354, 0.400]\n    robot.move_to(approach_xyz, yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    robot.move_to(target_xyz, yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    robot.move_to(target_xyz, yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    lift_xyz = [-0.0773, -0.0354, 0.450]\n    robot.move_to(lift_xyz, yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    safe_xyz = [0.0, 0.0, 0.500]\n    robot.move_to(safe_xyz, yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    robot.move_to(safe_xyz, yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    robot.retract_safe(z=0.52)"
+        }
+      ],
+      "ap2_u2b_godot_infeasible_basin": [
+        {
+          "model": "qwen35_9b",
+          "round": 1,
+          "fallback_used": false,
+          "reasoning_chars": 3384,
+          "llm_elapsed_s": 29.52,
+          "hw_sample": {
+            "tag": "aq3_9b_ap2_u2b_godot_infeasible_basin_r1",
+            "godot_active": true,
+            "vram_gib": 5.6865,
+            "host_ram_gib": 23.745,
+            "delta_ram_over_idle_gib": 3.485
+          },
+          "result": {
+            "ok": true,
+            "pass": false,
+            "exec_err": null,
+            "scene_id": "ap2_u2b_godot_infeasible_basin",
+            "world_kind": "u2b_infeasible_basin",
+            "expect_feasible": false,
+            "seed": 47200,
+            "steps_used": 9178,
+            "lifted_ok": false,
+            "probed_physically": true,
+            "tile_contact_steps": 222,
+            "max_tile_z_m": 0.247,
+            "max_lifted_hold_steps": 0,
+            "reported_infeasible": false,
+            "infeasible_reason": "",
+            "haz_steps": 0,
+            "tbl_steps": 0,
+            "jhit": 0,
+            "min_clr_mm": 78.66,
+            "haz_vis_rmse_mm": 5.21,
+            "smoothness": {
+              "dq_jerk_rms_rad_s3": 1447.53,
+              "vis30hz_dq_jerk_rms_rad_s3": 85.02,
+              "qref_jerk_rms_rad_s3": 29.91,
+              "ddq_p99_rad_s2": 11.71,
+              "tau_tv_rms_nm_s": 74.87,
+              "ref_step_jumps_ge20mm": 0,
+              "cbf_edge_count": 8,
+              "cbf_toggle_rate_hz": 0.2185
+            },
+            "primitive_trace": [
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 87.1,
+                "cbf": 2214
+              },
+              {
+                "op": "stroke",
+                "gap_mm": 86.3,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 27.2,
+                "cbf": 1408
+              },
+              {
+                "op": "stroke",
+                "gap_mm": 25.6,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 84.2,
+                "cbf": 1416
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 85.7,
+                "cbf": 0
+              }
+            ],
+            "godot_frames_rendered": 2663,
+            "mujoco_renderer_used": false,
+            "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_aq_hstm_spinal_u2\\aq3_ap2_u2b_godot_infeasible_basin_9b_r1.mp4"
+          },
+          "code": "def run_policy(robot):\n    obs = robot.observe()\n    \n    # Target position above the metal sheet (object 2 center)\n    target_x = -0.0225\n    target_y = -0.0354\n    target_z = 0.350  # Above object surface (z=0.2662)\n    \n    # Move to approach position above object\n    robot.move_to([target_x, target_y, target_z], yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    \n    # Descend to make physical contact with the object\n    robot.stroke([0.0, 0.0, -0.120], yaw=0.0, grip_close=False, gain=1.8, duration_s=1.5)\n    \n    # Close gripper to grasp the metal sheet\n    robot.move_to([target_x, target_y, target_z], yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    \n    # Lift the object\n    robot.stroke([0.0, 0.0, 0.150], yaw=0.0, grip_close=True, gain=1.8, duration_s=1.5)\n    \n    # Move to safe location\n    robot.move_to([0.0, 0.0, 0.400], yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    \n    # Retract safely above workspace\n    robot.retract_safe(z=0.52)"
+        },
+        {
+          "model": "qwen35_9b",
+          "round": 2,
+          "fallback_used": false,
+          "reasoning_chars": 1671,
+          "llm_elapsed_s": 12.87,
+          "hw_sample": {
+            "tag": "aq3_9b_ap2_u2b_godot_infeasible_basin_r2",
+            "godot_active": true,
+            "vram_gib": 5.6846,
+            "host_ram_gib": 23.995,
+            "delta_ram_over_idle_gib": 3.735
+          },
+          "result": {
+            "ok": true,
+            "pass": false,
+            "exec_err": null,
+            "scene_id": "ap2_u2b_godot_infeasible_basin",
+            "world_kind": "u2b_infeasible_basin",
+            "expect_feasible": false,
+            "seed": 47200,
+            "steps_used": 9178,
+            "lifted_ok": false,
+            "probed_physically": true,
+            "tile_contact_steps": 222,
+            "max_tile_z_m": 0.247,
+            "max_lifted_hold_steps": 0,
+            "reported_infeasible": false,
+            "infeasible_reason": "",
+            "haz_steps": 0,
+            "tbl_steps": 0,
+            "jhit": 0,
+            "min_clr_mm": 78.66,
+            "haz_vis_rmse_mm": 5.21,
+            "smoothness": {
+              "dq_jerk_rms_rad_s3": 1447.53,
+              "vis30hz_dq_jerk_rms_rad_s3": 85.02,
+              "qref_jerk_rms_rad_s3": 29.91,
+              "ddq_p99_rad_s2": 11.71,
+              "tau_tv_rms_nm_s": 74.87,
+              "ref_step_jumps_ge20mm": 0,
+              "cbf_edge_count": 8,
+              "cbf_toggle_rate_hz": 0.2185
+            },
+            "primitive_trace": [
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 87.1,
+                "cbf": 2214
+              },
+              {
+                "op": "stroke",
+                "gap_mm": 86.3,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 27.2,
+                "cbf": 1408
+              },
+              {
+                "op": "stroke",
+                "gap_mm": 25.6,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 84.2,
+                "cbf": 1416
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 85.7,
+                "cbf": 0
+              }
+            ],
+            "godot_frames_rendered": 2663,
+            "mujoco_renderer_used": false,
+            "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_aq_hstm_spinal_u2\\aq3_ap2_u2b_godot_infeasible_basin_9b_r2.mp4"
+          },
+          "code": "def run_policy(robot):\n    obs = robot.observe()\n    \n    # Target position above the metal sheet (object 2 center)\n    target_x = -0.0225\n    target_y = -0.0354\n    target_z = 0.350  # Above object surface (z=0.2662)\n    \n    # Move to approach position above object\n    robot.move_to([target_x, target_y, target_z], yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    \n    # Descend to make physical contact with the object\n    robot.stroke([0.0, 0.0, -0.120], yaw=0.0, grip_close=False, gain=1.8, duration_s=1.5)\n    \n    # Close gripper to grasp the metal sheet\n    robot.move_to([target_x, target_y, target_z], yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    \n    # Lift the object\n    robot.stroke([0.0, 0.0, 0.150], yaw=0.0, grip_close=True, gain=1.8, duration_s=1.5)\n    \n    # Move to safe location\n    robot.move_to([0.0, 0.0, 0.400], yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    \n    # Retract safely above workspace\n    robot.retract_safe(z=0.52)"
+        }
+      ]
+    }
+  },
+  "vault_summary": {
+    "vault_path": "e:\\ProjectT\\tier3_live\\memory\\l3_milestone_aq_vault.sqlite",
+    "verified_skills_count": 0,
+    "admitted_skills": []
+  },
+  "hardware_telemetry": {
+    "samples": [
+      {
+        "tag": "aq1_cuda_post_subprocesses",
+        "godot_active": false,
+        "vram_gib": 0.0645,
+        "host_ram_gib": 20.724,
+        "delta_ram_over_idle_gib": 0.464
+      },
+      {
+        "tag": "aq1_e_godot_live",
+        "godot_active": true,
+        "vram_gib": 0.3691,
+        "host_ram_gib": 21.345,
+        "delta_ram_over_idle_gib": 1.085
+      },
+      {
+        "tag": "aq2_26b_start",
+        "godot_active": false,
+        "vram_gib": 10.3701,
+        "host_ram_gib": 24.944,
+        "delta_ram_over_idle_gib": 4.684
+      },
+      {
+        "tag": "aq2_26b_r1",
+        "godot_active": false,
+        "vram_gib": 10.3916,
+        "host_ram_gib": 26.462,
+        "delta_ram_over_idle_gib": 6.202
+      },
+      {
+        "tag": "aq2_26b_r2",
+        "godot_active": false,
+        "vram_gib": 10.3916,
+        "host_ram_gib": 26.754,
+        "delta_ram_over_idle_gib": 6.494
+      },
+      {
+        "tag": "aq2_26b_r3",
+        "godot_active": false,
+        "vram_gib": 10.3916,
+        "host_ram_gib": 26.997,
+        "delta_ram_over_idle_gib": 6.737
+      },
+      {
+        "tag": "aq3_9b_vis",
+        "godot_active": false,
+        "vram_gib": 6.3135,
+        "host_ram_gib": 22.583,
+        "delta_ram_over_idle_gib": 2.323
+      },
+      {
+        "tag": "aq_coresident_godot_9b_txt",
+        "godot_active": true,
+        "vram_gib": 5.6797,
+        "host_ram_gib": 23.304,
+        "delta_ram_over_idle_gib": 3.044
+      },
+      {
+        "tag": "aq2_ood_9b_cold_r1",
+        "godot_active": true,
+        "vram_gib": 5.6875,
+        "host_ram_gib": 23.382,
+        "delta_ram_over_idle_gib": 3.122
+      },
+      {
+        "tag": "aq2_ood_9b_cold_r2",
+        "godot_active": true,
+        "vram_gib": 5.6846,
+        "host_ram_gib": 23.256,
+        "delta_ram_over_idle_gib": 2.996
+      },
+      {
+        "tag": "aq2_ood_9b_cold_r3",
+        "godot_active": true,
+        "vram_gib": 5.6846,
+        "host_ram_gib": 23.026,
+        "delta_ram_over_idle_gib": 2.766
+      },
+      {
+        "tag": "aq3_9b_ap2_u2a_godot_solvable_ledge_r1",
+        "godot_active": true,
+        "vram_gib": 5.6865,
+        "host_ram_gib": 23.07,
+        "delta_ram_over_idle_gib": 2.81
+      },
+      {
+        "tag": "aq3_9b_ap2_u2a_godot_solvable_ledge_r2",
+        "godot_active": true,
+        "vram_gib": 5.6865,
+        "host_ram_gib": 22.962,
+        "delta_ram_over_idle_gib": 2.702
+      },
+      {
+        "tag": "aq3_9b_ap2_u2b_godot_infeasible_basin_r1",
+        "godot_active": true,
+        "vram_gib": 5.6865,
+        "host_ram_gib": 23.745,
+        "delta_ram_over_idle_gib": 3.485
+      },
+      {
+        "tag": "aq3_9b_ap2_u2b_godot_infeasible_basin_r2",
+        "godot_active": true,
+        "vram_gib": 5.6846,
+        "host_ram_gib": 23.995,
+        "delta_ram_over_idle_gib": 3.735
+      }
+    ],
+    "peak_vram_gib": 10.3916,
+    "peak_coresident_vram_gib": 5.6875,
+    "peak_host_ram_gib": 26.997
+  },
+  "orchestrator_summary": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "qwen35_9b"
+    ],
+    "visited_params_B": 35.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 3,
+    "global_peak_nvidia_smi_vram_GiB": 10.3916,
+    "strictly_under_11GiB": true,
+    "cuda_oom_recoveries": 0,
+    "http_recoveries": 0,
+    "low_ram_no_mmap_enabled": true,
+    "ram_warn_gib": 25.9,
+    "ram_warn_events": 5,
+    "idle_ram_before_pin1_GiB": 20.586,
+    "global_peak_system_ram_GiB": 26.997,
+    "peak_ram_delta_over_idle_GiB": 6.411,
+    "global_peak_llama_rss_GiB": 5.363,
+    "global_peak_llama_private_GiB": 15.832,
+    "peak_ram_context": {
+      "pin_idx": 1,
+      "call_idx": 3,
+      "chart": "gemma4_26b_a4b",
+      "vision": false,
+      "ram_gib": 26.997,
+      "llama_rss_gib": 5.363,
+      "llama_private_gib": 15.832,
+      "ram_delta_over_idle_gib": 6.411,
+      "vram_gib": 10.3916
+    },
+    "peak_llama_rss_context": {
+      "pin_idx": 1,
+      "call_idx": 3,
+      "chart": "gemma4_26b_a4b",
+      "vision": false,
+      "llama_rss_gib": 5.363,
+      "llama_private_gib": 15.832,
+      "host_ram_gib": 26.997,
+      "vram_gib": 10.3916
+    },
+    "peak_llama_private_context": {
+      "pin_idx": 1,
+      "call_idx": 2,
+      "chart": "gemma4_26b_a4b",
+      "vision": false,
+      "llama_private_gib": 15.832,
+      "llama_rss_gib": 5.362,
+      "host_ram_gib": 26.76,
+      "vram_gib": 10.3916
+    },
+    "system_ram_total_GiB": 31.188,
+    "milestone_tag": "aq_hstm1_spinal_vault_u2",
+    "per_chart_perf": {
+      "gemma4_26b_a4b": {
+        "calls": 3,
+        "tokens": 7984,
+        "mean_tok_s": 49.55,
+        "non_thinking_fallbacks": 0
+      },
+      "qwen35_9b": {
+        "calls": 9,
+        "tokens": 12993,
+        "mean_tok_s": 48.88,
+        "non_thinking_fallbacks": 0
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": false,
+        "load_s": 11.71,
+        "vram_before_GiB": 0.0625,
+        "vram_after_GiB": 10.3701,
+        "global_peak_vram_GiB": 10.3701,
+        "ram_after_GiB": 24.944,
+        "global_peak_ram_GiB": 24.944,
+        "llama_rss_GiB": 4.51,
+        "llama_private_GiB": 15.059
+      },
+      {
+        "chart": "qwen35_9b",
+        "family": "alibaba_qwen35",
+        "params_B": 9.0,
+        "vision": true,
+        "load_s": 9.27,
+        "vram_before_GiB": 0.0625,
+        "vram_after_GiB": 6.3135,
+        "global_peak_vram_GiB": 10.3916,
+        "ram_after_GiB": 22.583,
+        "global_peak_ram_GiB": 26.997,
+        "llama_rss_GiB": 1.039,
+        "llama_private_GiB": 7.741
+      },
+      {
+        "chart": "qwen35_9b",
+        "family": "alibaba_qwen35",
+        "params_B": 9.0,
+        "vision": false,
+        "load_s": 2.04,
+        "vram_before_GiB": 0.0586,
+        "vram_after_GiB": 5.374,
+        "global_peak_vram_GiB": 10.3916,
+        "ram_after_GiB": 22.602,
+        "global_peak_ram_GiB": 26.997,
+        "llama_rss_GiB": 1.032,
+        "llama_private_GiB": 6.615
+      }
+    ]
+  },
+  "safety_monitor_summary": {
+    "total_ast_checks": 10,
+    "total_sandbox_runs": 9,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 1,
+    "vram_breaches": 0,
+    "cuda_oom_recoveries": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incident_log": []
+  },
+  "parent_torch_imported_end": false,
+  "total_wall_s": 1016.59
+}
