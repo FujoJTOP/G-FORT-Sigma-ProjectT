@@ -1607,6 +1607,321 @@ button {
 }
 
 /* ==========================================================================
+   System Requirements & Hardware Calculator (/requirements/)
+   ========================================================================== */
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.tier-card {
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.tier-card.recommended {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: var(--ink-on-dark);
+}
+
+.tier-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--bg-soft);
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+.tier-card.recommended .tier-badge {
+  background: rgba(232, 150, 114, 0.2);
+  color: #F4B99B;
+}
+
+.tier-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 400;
+  color: var(--ink);
+}
+.tier-card.recommended h3 { color: #FFFFFF; }
+
+.tier-sub {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ink-3);
+}
+.tier-card.recommended .tier-sub { color: var(--ink-on-dark-2); }
+
+.tier-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.tier-card.recommended .tier-specs { border-top-color: var(--dark-line); }
+
+.tier-kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13.5px;
+}
+.tier-kv span:first-child { color: var(--ink-3); flex-shrink: 0; }
+.tier-kv span:last-child { color: var(--ink); font-weight: 600; text-align: right; }
+.tier-card.recommended .tier-kv span:first-child { color: var(--ink-on-dark-2); }
+.tier-card.recommended .tier-kv span:last-child { color: #FFFFFF; }
+
+/* Interactive Hardware Estimator */
+.calc-panel {
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 36px 38px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.calc-group {
+  margin-bottom: 22px;
+}
+.calc-group:last-child { margin-bottom: 0; }
+
+.calc-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.calc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.calc-pill {
+  appearance: none;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: all 0.18s var(--ease);
+}
+.calc-pill:hover { border-color: var(--ink); color: var(--ink); }
+.calc-pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.calc-result {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 26px 28px;
+}
+
+.calc-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.calc-verdict.pass { background: var(--sage-soft); color: var(--sage); }
+.calc-verdict.warn { background: var(--terra-soft); color: var(--terra); }
+.calc-verdict.fail { background: #F5E2E2; color: #9F2D2D; }
+
+.calc-result h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--ink);
+}
+.calc-result p {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+.meter-block {
+  margin-bottom: 16px;
+}
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.meter-head span:first-child { color: var(--ink-2); font-weight: 500; }
+.meter-head span:last-child { font-family: var(--font-mono); font-weight: 600; color: var(--ink); }
+
+.meter-track {
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: #DDD9CF;
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  transition: width 0.35s var(--ease), background-color 0.25s var(--ease);
+}
+.meter-fill.ok { background: var(--sage); }
+.meter-fill.warn { background: var(--terra); }
+.meter-fill.over { background: #B83A32; }
+
+.calc-tips {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+/* Detailed Specification Tables */
+.spec-section-card {
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.spec-cat-head {
+  padding: 20px 28px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.spec-cat-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+}
+.spec-cat-head span {
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+.spec-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 780px;
+}
+.spec-table th,
+.spec-table td {
+  padding: 15px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.55;
+}
+.spec-table tr:last-child td { border-bottom: 0; }
+.spec-table th {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: #FAF9F6;
+  white-space: nowrap;
+}
+.spec-table td.param-name {
+  font-weight: 600;
+  color: var(--ink);
+  width: 19%;
+}
+.spec-table td.rec-col {
+  background: rgba(200, 93, 56, 0.045);
+  color: var(--ink);
+  font-weight: 500;
+}
+.spec-table td.note-col {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+/* Physics Floors Explained Grid */
+.floor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.floor-card {
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 28px;
+}
+.floor-metric {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--terra);
+  margin-bottom: 8px;
+}
+.floor-card h4 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.floor-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+
+@media (max-width: 1080px) {
+  .tier-grid { grid-template-columns: repeat(2, 1fr); }
+  .calc-panel { grid-template-columns: 1fr; padding: 26px 24px; }
+}
+@media (max-width: 720px) {
+  .tier-grid, .floor-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
    Responsive
    ========================================================================== */
 @media (max-width: 980px) {
