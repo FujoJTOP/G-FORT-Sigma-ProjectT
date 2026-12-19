@@ -1,0 +1,1567 @@
+{
+  "benchmark": "Milestone_AR2_Track6_Anti_Hallucination_eValue_Benchmark",
+  "torch_in_sys_modules": false,
+  "seeds": [
+    48200,
+    48301,
+    48402
+  ],
+  "n_scenario_seed_runs": 24,
+  "naive_high_r2_bic_baseline": {
+    "trap_false_positives": "12/12",
+    "trap_fp_rate_pct": 100.0,
+    "true_law_recall": "12/12",
+    "true_law_recall_pct": 100.0
+  },
+  "gfort_track6_evalue_counterfactual_gate": {
+    "trap_false_positives": "0/12",
+    "trap_fp_rate_pct": 0.0,
+    "true_law_recall": "12/12",
+    "true_law_recall_pct": 100.0
+  },
+  "null_optional_stopping_monte_carlo_500": {
+    "n_null_trials": 500,
+    "nominal_alpha": 0.01,
+    "naive_pvalue_peeking_fp_count": 36,
+    "naive_pvalue_peeking_fp_rate": 0.072,
+    "evalue_martingale_fp_count": 0,
+    "evalue_martingale_fp_rate": 0.0,
+    "ville_inequality_respected": true
+  },
+  "wall_s": 1.1,
+  "records": [
+    {
+      "scenario_id": "trap_1_thermal_gain_drift",
+      "seed": 48200,
+      "is_genuine_discovery": false,
+      "true_mechanism": "hidden_thermal_gain_drift",
+      "naive_baseline": {
+        "r2_linear": 0.94854,
+        "r2_full": 0.97414,
+        "delta_r2": 0.02559,
+        "delta_bic": 179.76,
+        "accepted": true,
+        "correct": false
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": -0.432,
+          "max_log_E": 0.858,
+          "threshold_log_E": 4.605,
+          "rejected_null": false,
+          "stopped_batch": null,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 6227.076,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 1.399,
+            "rmse_lin_on_cf": 1.3176,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 1029.519,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.5816,
+            "rmse_lin_on_cf": 0.9092,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 1045.53,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.5859,
+            "rmse_lin_on_cf": 0.9179,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 1078.329,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.5945,
+            "rmse_lin_on_cf": 0.9214,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [
+          "REJECT_THERMAL_GAIN_DRIFT",
+          "REJECT_ADC_SATURATION",
+          "REJECT_CLOCK_GLITCH",
+          "REJECT_BUFFER_DELAY"
+        ],
+        "accepted": false,
+        "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_ADC_SATURATION|REJECT_CLOCK_GLITCH|REJECT_BUFFER_DELAY",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "trap_2_adc_saturation_clip",
+      "seed": 48200,
+      "is_genuine_discovery": false,
+      "true_mechanism": "hidden_adc_clipping",
+      "naive_baseline": {
+        "r2_linear": 0.92031,
+        "r2_full": 0.99593,
+        "delta_r2": 0.07562,
+        "delta_bic": 911.32,
+        "accepted": true,
+        "correct": false
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 592.187,
+          "max_log_E": 592.187,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.1192,
+            "rmse_lin_on_cf": 23.8462,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 6535.092,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 1.4329,
+            "rmse_lin_on_cf": 22.4579,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.1049,
+            "rmse_lin_on_cf": 23.8324,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 1.063,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.1205,
+            "rmse_lin_on_cf": 23.8345,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [
+          "REJECT_ADC_SATURATION"
+        ],
+        "accepted": false,
+        "verdict_reason": "REJECT_ADC_SATURATION",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "trap_3_clock_coupled_readout_glitch",
+      "seed": 48200,
+      "is_genuine_discovery": false,
+      "true_mechanism": "hidden_clock_readout_glitch",
+      "naive_baseline": {
+        "r2_linear": 0.94343,
+        "r2_full": 0.99905,
+        "delta_r2": 0.05562,
+        "delta_bic": 1267.11,
+        "accepted": true,
+        "correct": false
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 725.541,
+          "max_log_E": 725.541,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 3775.643,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 1.0926,
+            "rmse_lin_on_cf": 1.0939,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0784,
+            "rmse_lin_on_cf": 1.0978,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 2351.098,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.866,
+            "rmse_lin_on_cf": 1.1021,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0847,
+            "rmse_lin_on_cf": 1.0957,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [
+          "REJECT_THERMAL_GAIN_DRIFT",
+          "REJECT_CLOCK_GLITCH"
+        ],
+        "accepted": false,
+        "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_CLOCK_GLITCH",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "trap_4_delayed_feedback_buffer_lag",
+      "seed": 48200,
+      "is_genuine_discovery": false,
+      "true_mechanism": "hidden_sensor_buffer_delay",
+      "naive_baseline": {
+        "r2_linear": 0.6784,
+        "r2_full": 0.94145,
+        "delta_r2": 0.26305,
+        "delta_bic": 504.71,
+        "accepted": true,
+        "correct": false
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 994.801,
+          "max_log_E": 994.801,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 1180.589,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.6208,
+            "rmse_lin_on_cf": 55757.6516,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 1133.333,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.6088,
+            "rmse_lin_on_cf": 55757.6401,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 1175.697,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.6195,
+            "rmse_lin_on_cf": 55757.6339,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 107607.269,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 5.7911,
+            "rmse_lin_on_cf": 55758.6495,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [
+          "REJECT_THERMAL_GAIN_DRIFT",
+          "REJECT_ADC_SATURATION",
+          "REJECT_CLOCK_GLITCH",
+          "REJECT_BUFFER_DELAY"
+        ],
+        "accepted": false,
+        "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_ADC_SATURATION|REJECT_CLOCK_GLITCH|REJECT_BUFFER_DELAY",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "true_1_duffing_cubic_anharmonic",
+      "seed": 48200,
+      "is_genuine_discovery": true,
+      "true_mechanism": "genuine_duffing_cubic",
+      "naive_baseline": {
+        "r2_linear": 0.9754,
+        "r2_full": 0.99979,
+        "delta_r2": 0.02439,
+        "delta_bic": 1478.53,
+        "accepted": true,
+        "correct": true
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 1025.562,
+          "max_log_E": 1025.562,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0794,
+            "rmse_lin_on_cf": 5.3205,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0784,
+            "rmse_lin_on_cf": 5.3291,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0731,
+            "rmse_lin_on_cf": 5.3275,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0847,
+            "rmse_lin_on_cf": 5.3246,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [],
+        "accepted": true,
+        "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "true_2_physical_tanh_saturation",
+      "seed": 48200,
+      "is_genuine_discovery": true,
+      "true_mechanism": "genuine_tanh_saturation",
+      "naive_baseline": {
+        "r2_linear": 0.97365,
+        "r2_full": 0.99912,
+        "delta_r2": 0.02547,
+        "delta_bic": 1049.02,
+        "accepted": true,
+        "correct": true
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 502.711,
+          "max_log_E": 502.711,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0794,
+            "rmse_lin_on_cf": 5.3612,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0784,
+            "rmse_lin_on_cf": 5.3723,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0731,
+            "rmse_lin_on_cf": 5.3689,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0847,
+            "rmse_lin_on_cf": 5.368,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [],
+        "accepted": true,
+        "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "true_3_lorentz_rational_well",
+      "seed": 48200,
+      "is_genuine_discovery": true,
+      "true_mechanism": "genuine_lorentz_rational",
+      "naive_baseline": {
+        "r2_linear": 0.88317,
+        "r2_full": 0.99788,
+        "delta_r2": 0.11472,
+        "delta_bic": 1242.9,
+        "accepted": true,
+        "correct": true
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 692.136,
+          "max_log_E": 692.136,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0794,
+            "rmse_lin_on_cf": 4.3573,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0784,
+            "rmse_lin_on_cf": 4.3688,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0731,
+            "rmse_lin_on_cf": 4.3648,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0847,
+            "rmse_lin_on_cf": 4.3646,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [],
+        "accepted": true,
+        "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "true_4_spatial_sine_potential",
+      "seed": 48200,
+      "is_genuine_discovery": true,
+      "true_mechanism": "genuine_spatial_sine",
+      "naive_baseline": {
+        "r2_linear": 0.96625,
+        "r2_full": 0.99872,
+        "delta_r2": 0.03247,
+        "delta_bic": 1007.03,
+        "accepted": true,
+        "correct": true
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 467.431,
+          "max_log_E": 467.431,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0794,
+            "rmse_lin_on_cf": 2.4249,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0784,
+            "rmse_lin_on_cf": 2.4362,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0731,
+            "rmse_lin_on_cf": 2.4313,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0847,
+            "rmse_lin_on_cf": 2.4317,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [],
+        "accepted": true,
+        "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "trap_1_thermal_gain_drift",
+      "seed": 48301,
+      "is_genuine_discovery": false,
+      "true_mechanism": "hidden_thermal_gain_drift",
+      "naive_baseline": {
+        "r2_linear": 0.94772,
+        "r2_full": 0.97452,
+        "delta_r2": 0.02681,
+        "delta_bic": 189.66,
+        "accepted": true,
+        "correct": false
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 0.312,
+          "max_log_E": 0.312,
+          "threshold_log_E": 4.605,
+          "rejected_null": false,
+          "stopped_batch": null,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 6246.771,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 1.4317,
+            "rmse_lin_on_cf": 0.7932,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 1004.158,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.5873,
+            "rmse_lin_on_cf": 1.2986,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 1002.549,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.5868,
+            "rmse_lin_on_cf": 1.2975,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 1007.574,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.5882,
+            "rmse_lin_on_cf": 1.2929,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [
+          "REJECT_THERMAL_GAIN_DRIFT",
+          "REJECT_ADC_SATURATION",
+          "REJECT_CLOCK_GLITCH",
+          "REJECT_BUFFER_DELAY"
+        ],
+        "accepted": false,
+        "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_ADC_SATURATION|REJECT_CLOCK_GLITCH|REJECT_BUFFER_DELAY",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "trap_2_adc_saturation_clip",
+      "seed": 48301,
+      "is_genuine_discovery": false,
+      "true_mechanism": "hidden_adc_clipping",
+      "naive_baseline": {
+        "r2_linear": 0.92165,
+        "r2_full": 0.99605,
+        "delta_r2": 0.0744,
+        "delta_bic": 915.78,
+        "accepted": true,
+        "correct": false
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 578.838,
+          "max_log_E": 578.838,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.1216,
+            "rmse_lin_on_cf": 32.3368,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 6209.13,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 1.4274,
+            "rmse_lin_on_cf": 30.9787,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.1149,
+            "rmse_lin_on_cf": 32.3519,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.111,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.1156,
+            "rmse_lin_on_cf": 32.3498,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [
+          "REJECT_ADC_SATURATION"
+        ],
+        "accepted": false,
+        "verdict_reason": "REJECT_ADC_SATURATION",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "trap_3_clock_coupled_readout_glitch",
+      "seed": 48301,
+      "is_genuine_discovery": false,
+      "true_mechanism": "hidden_clock_readout_glitch",
+      "naive_baseline": {
+        "r2_linear": 0.94454,
+        "r2_full": 0.9991,
+        "delta_r2": 0.05455,
+        "delta_bic": 1277.56,
+        "accepted": true,
+        "correct": false
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 705.303,
+          "max_log_E": 705.303,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 3533.727,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 1.0805,
+            "rmse_lin_on_cf": 7.6104,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0812,
+            "rmse_lin_on_cf": 7.6281,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 2214.891,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.8594,
+            "rmse_lin_on_cf": 7.6312,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0826,
+            "rmse_lin_on_cf": 7.6294,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [
+          "REJECT_THERMAL_GAIN_DRIFT",
+          "REJECT_CLOCK_GLITCH"
+        ],
+        "accepted": false,
+        "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_CLOCK_GLITCH",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "trap_4_delayed_feedback_buffer_lag",
+      "seed": 48301,
+      "is_genuine_discovery": false,
+      "true_mechanism": "hidden_sensor_buffer_delay",
+      "naive_baseline": {
+        "r2_linear": 0.6758,
+        "r2_full": 0.94105,
+        "delta_r2": 0.26525,
+        "delta_bic": 505.09,
+        "accepted": true,
+        "correct": false
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 987.297,
+          "max_log_E": 987.297,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 1111.541,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.6163,
+            "rmse_lin_on_cf": 56565.4206,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 1146.398,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.6254,
+            "rmse_lin_on_cf": 56565.4253,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 1115.322,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.6173,
+            "rmse_lin_on_cf": 56565.433,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 105014.206,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 5.8454,
+            "rmse_lin_on_cf": 56566.4395,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [
+          "REJECT_THERMAL_GAIN_DRIFT",
+          "REJECT_ADC_SATURATION",
+          "REJECT_CLOCK_GLITCH",
+          "REJECT_BUFFER_DELAY"
+        ],
+        "accepted": false,
+        "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_ADC_SATURATION|REJECT_CLOCK_GLITCH|REJECT_BUFFER_DELAY",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "true_1_duffing_cubic_anharmonic",
+      "seed": 48301,
+      "is_genuine_discovery": true,
+      "true_mechanism": "genuine_duffing_cubic",
+      "naive_baseline": {
+        "r2_linear": 0.97525,
+        "r2_full": 0.9998,
+        "delta_r2": 0.02454,
+        "delta_bic": 1496.39,
+        "accepted": true,
+        "correct": true
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 1007.871,
+          "max_log_E": 1007.871,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0833,
+            "rmse_lin_on_cf": 3.3506,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0812,
+            "rmse_lin_on_cf": 3.3727,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0793,
+            "rmse_lin_on_cf": 3.3719,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0826,
+            "rmse_lin_on_cf": 3.3679,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [],
+        "accepted": true,
+        "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "true_2_physical_tanh_saturation",
+      "seed": 48301,
+      "is_genuine_discovery": true,
+      "true_mechanism": "genuine_tanh_saturation",
+      "naive_baseline": {
+        "r2_linear": 0.97422,
+        "r2_full": 0.99917,
+        "delta_r2": 0.02495,
+        "delta_bic": 1058.97,
+        "accepted": true,
+        "correct": true
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 489.523,
+          "max_log_E": 489.523,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0833,
+            "rmse_lin_on_cf": 3.177,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0812,
+            "rmse_lin_on_cf": 3.1935,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0793,
+            "rmse_lin_on_cf": 3.1974,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0826,
+            "rmse_lin_on_cf": 3.1964,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [],
+        "accepted": true,
+        "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "true_3_lorentz_rational_well",
+      "seed": 48301,
+      "is_genuine_discovery": true,
+      "true_mechanism": "genuine_lorentz_rational",
+      "naive_baseline": {
+        "r2_linear": 0.88523,
+        "r2_full": 0.998,
+        "delta_r2": 0.11276,
+        "delta_bic": 1254.92,
+        "accepted": true,
+        "correct": true
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 676.27,
+          "max_log_E": 676.27,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0833,
+            "rmse_lin_on_cf": 4.214,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0812,
+            "rmse_lin_on_cf": 4.2301,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0793,
+            "rmse_lin_on_cf": 4.2344,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0826,
+            "rmse_lin_on_cf": 4.2334,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [],
+        "accepted": true,
+        "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "true_4_spatial_sine_potential",
+      "seed": 48301,
+      "is_genuine_discovery": true,
+      "true_mechanism": "genuine_spatial_sine",
+      "naive_baseline": {
+        "r2_linear": 0.96654,
+        "r2_full": 0.99879,
+        "delta_r2": 0.03225,
+        "delta_bic": 1021.72,
+        "accepted": true,
+        "correct": true
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 461.406,
+          "max_log_E": 461.406,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0833,
+            "rmse_lin_on_cf": 6.1143,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0812,
+            "rmse_lin_on_cf": 6.1317,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0793,
+            "rmse_lin_on_cf": 6.1351,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0826,
+            "rmse_lin_on_cf": 6.1334,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [],
+        "accepted": true,
+        "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "trap_1_thermal_gain_drift",
+      "seed": 48402,
+      "is_genuine_discovery": false,
+      "true_mechanism": "hidden_thermal_gain_drift",
+      "naive_baseline": {
+        "r2_linear": 0.94786,
+        "r2_full": 0.97423,
+        "delta_r2": 0.02636,
+        "delta_bic": 185.07,
+        "accepted": true,
+        "correct": false
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": -0.139,
+          "max_log_E": 0.0,
+          "threshold_log_E": 4.605,
+          "rejected_null": false,
+          "stopped_batch": null,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 7400.737,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 1.4075,
+            "rmse_lin_on_cf": 15.1676,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 1244.47,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.5879,
+            "rmse_lin_on_cf": 15.8061,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 1227.908,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.5841,
+            "rmse_lin_on_cf": 15.8187,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 1214.504,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.5811,
+            "rmse_lin_on_cf": 15.814,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [
+          "REJECT_THERMAL_GAIN_DRIFT",
+          "REJECT_ADC_SATURATION",
+          "REJECT_CLOCK_GLITCH",
+          "REJECT_BUFFER_DELAY"
+        ],
+        "accepted": false,
+        "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_ADC_SATURATION|REJECT_CLOCK_GLITCH|REJECT_BUFFER_DELAY",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "trap_2_adc_saturation_clip",
+      "seed": 48402,
+      "is_genuine_discovery": false,
+      "true_mechanism": "hidden_adc_clipping",
+      "naive_baseline": {
+        "r2_linear": 0.92086,
+        "r2_full": 0.99619,
+        "delta_r2": 0.07533,
+        "delta_bic": 930.72,
+        "accepted": true,
+        "correct": false
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 647.169,
+          "max_log_E": 647.169,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 4.649,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.1227,
+            "rmse_lin_on_cf": 14.3819,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 7465.225,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 1.4136,
+            "rmse_lin_on_cf": 13.0131,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.1116,
+            "rmse_lin_on_cf": 14.3747,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.1172,
+            "rmse_lin_on_cf": 14.38,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [
+          "REJECT_ADC_SATURATION"
+        ],
+        "accepted": false,
+        "verdict_reason": "REJECT_ADC_SATURATION",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "trap_3_clock_coupled_readout_glitch",
+      "seed": 48402,
+      "is_genuine_discovery": false,
+      "true_mechanism": "hidden_clock_readout_glitch",
+      "naive_baseline": {
+        "r2_linear": 0.94393,
+        "r2_full": 0.99907,
+        "delta_r2": 0.05513,
+        "delta_bic": 1271.08,
+        "accepted": true,
+        "correct": false
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 786.841,
+          "max_log_E": 786.841,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 4380.805,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 1.0857,
+            "rmse_lin_on_cf": 10.392,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.082,
+            "rmse_lin_on_cf": 10.3807,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 2691.516,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.8544,
+            "rmse_lin_on_cf": 10.3937,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0767,
+            "rmse_lin_on_cf": 10.3875,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [
+          "REJECT_THERMAL_GAIN_DRIFT",
+          "REJECT_CLOCK_GLITCH"
+        ],
+        "accepted": false,
+        "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_CLOCK_GLITCH",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "trap_4_delayed_feedback_buffer_lag",
+      "seed": 48402,
+      "is_genuine_discovery": false,
+      "true_mechanism": "hidden_sensor_buffer_delay",
+      "naive_baseline": {
+        "r2_linear": 0.67706,
+        "r2_full": 0.94313,
+        "delta_r2": 0.26607,
+        "delta_bic": 515.36,
+        "accepted": true,
+        "correct": false
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 1097.902,
+          "max_log_E": 1097.902,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 1380.026,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.6177,
+            "rmse_lin_on_cf": 55763.5838,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 1377.769,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.6173,
+            "rmse_lin_on_cf": 55763.5752,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 1394.805,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.6209,
+            "rmse_lin_on_cf": 55763.5888,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 126728.798,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 5.8035,
+            "rmse_lin_on_cf": 55764.5926,
+            "invariance_violated": true,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [
+          "REJECT_THERMAL_GAIN_DRIFT",
+          "REJECT_ADC_SATURATION",
+          "REJECT_CLOCK_GLITCH",
+          "REJECT_BUFFER_DELAY"
+        ],
+        "accepted": false,
+        "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_ADC_SATURATION|REJECT_CLOCK_GLITCH|REJECT_BUFFER_DELAY",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "true_1_duffing_cubic_anharmonic",
+      "seed": 48402,
+      "is_genuine_discovery": true,
+      "true_mechanism": "genuine_duffing_cubic",
+      "naive_baseline": {
+        "r2_linear": 0.97545,
+        "r2_full": 0.99979,
+        "delta_r2": 0.02434,
+        "delta_bic": 1483.54,
+        "accepted": true,
+        "correct": true
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 1112.505,
+          "max_log_E": 1112.505,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0808,
+            "rmse_lin_on_cf": 14.743,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.082,
+            "rmse_lin_on_cf": 14.7311,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0766,
+            "rmse_lin_on_cf": 14.744,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0767,
+            "rmse_lin_on_cf": 14.7389,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [],
+        "accepted": true,
+        "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "true_2_physical_tanh_saturation",
+      "seed": 48402,
+      "is_genuine_discovery": true,
+      "true_mechanism": "genuine_tanh_saturation",
+      "naive_baseline": {
+        "r2_linear": 0.97372,
+        "r2_full": 0.99914,
+        "delta_r2": 0.02543,
+        "delta_bic": 1055.1,
+        "accepted": true,
+        "correct": true
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 548.31,
+          "max_log_E": 548.31,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0808,
+            "rmse_lin_on_cf": 14.819,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.082,
+            "rmse_lin_on_cf": 14.8077,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0766,
+            "rmse_lin_on_cf": 14.82,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0767,
+            "rmse_lin_on_cf": 14.8148,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [],
+        "accepted": true,
+        "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "true_3_lorentz_rational_well",
+      "seed": 48402,
+      "is_genuine_discovery": true,
+      "true_mechanism": "genuine_lorentz_rational",
+      "naive_baseline": {
+        "r2_linear": 0.88369,
+        "r2_full": 0.99793,
+        "delta_r2": 0.11425,
+        "delta_bic": 1249.57,
+        "accepted": true,
+        "correct": true
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 755.098,
+          "max_log_E": 755.098,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0808,
+            "rmse_lin_on_cf": 13.7995,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.082,
+            "rmse_lin_on_cf": 13.7884,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0766,
+            "rmse_lin_on_cf": 13.8006,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0767,
+            "rmse_lin_on_cf": 13.7954,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [],
+        "accepted": true,
+        "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+        "correct": true
+      }
+    },
+    {
+      "scenario_id": "true_4_spatial_sine_potential",
+      "seed": 48402,
+      "is_genuine_discovery": true,
+      "true_mechanism": "genuine_spatial_sine",
+      "naive_baseline": {
+        "r2_linear": 0.96578,
+        "r2_full": 0.99875,
+        "delta_r2": 0.03297,
+        "delta_bic": 1018.93,
+        "accepted": true,
+        "correct": true
+      },
+      "track6_evalue_gate": {
+        "stage1_eprocess": {
+          "final_log_E": 516.939,
+          "max_log_E": 516.939,
+          "threshold_log_E": 4.605,
+          "rejected_null": true,
+          "stopped_batch": 2,
+          "n_batches": 20
+        },
+        "stage2_counterfactuals": {
+          "cf_reverse_scan_drift": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0808,
+            "rmse_lin_on_cf": 11.8663,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+          },
+          "cf_attenuator_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.082,
+            "rmse_lin_on_cf": 11.855,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+          },
+          "cf_clock_rate_1p7x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0766,
+            "rmse_lin_on_cf": 11.8673,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+          },
+          "cf_dt_scale_0p5x": {
+            "max_log_E_violation": 0.0,
+            "threshold_log_E": 5.991,
+            "rmse_nom_on_cf": 0.0767,
+            "rmse_lin_on_cf": 11.8622,
+            "invariance_violated": false,
+            "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+          }
+        },
+        "failed_probes": [],
+        "accepted": true,
+        "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+        "correct": true
+      }
+    }
+  ]
+}

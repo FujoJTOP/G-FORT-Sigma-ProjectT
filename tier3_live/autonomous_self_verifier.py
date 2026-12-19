@@ -291,6 +291,24 @@ class AutonomousCrossLabSelfVerifier:
         check via `eval_runner_fn`, evaluates candidate across all distinct seeds, and computes
         `Gate AQ-SELFOPT` directly from raw simulator telemetry before admitting to SQLite Vault.
         """
+        # Zero-Trust Pre-Check #1: AST validation BEFORE running any simulator evals (closes Audit #48-Patch P1-4!)
+        from tier3_live.embodied_3d_smooth_qpcbf_selfopt_an import validate_an_spinal_ast
+        ok_ast_pre, msg_ast_pre = validate_an_spinal_ast(code)
+        if not ok_ast_pre:
+            adm = self._audit_and_commit_spinal_internal(
+                skill_id=skill_id, task_signature=task_signature, source_lab=source_lab,
+                description=description, causal_lesson=causal_lesson, code=code, eval_results=[],
+                zero_confound_verified=True, matched_inner_filter=matched_inner_filter,
+                gate_passed=False, ast_sim_to_legacy=0.0, min_clean_runs=min_clean_runs,
+                min_clearance_mm=min_clearance_mm, legacy_reference_code=legacy_reference_code,
+            )
+            adm["internal_recomputed_ast_sim"] = None
+            adm["internal_zero_confound_ok"] = None
+            adm["internal_gate_pass_count"] = 0
+            adm["internal_eval_calls"] = 0
+            adm["per_seed_gates"] = []
+            return adm
+
         try:
             ua = ast.unparse(ast.parse(code))
             ub = ast.unparse(ast.parse(legacy_reference_code))
@@ -298,7 +316,7 @@ class AutonomousCrossLabSelfVerifier:
         except Exception:
             ast_sim = 1.0
 
-        # Zero-Trust Pre-Check: reject verbatim/cosmetic copies BEFORE running evals (closes Audit #48 P1-4 & P2-4!)
+        # Zero-Trust Pre-Check #2: reject verbatim/cosmetic copies BEFORE running evals (closes Audit #48 P1-4 & P2-4!)
         if ast_sim >= 0.90:
             adm = self._audit_and_commit_spinal_internal(
                 skill_id=skill_id, task_signature=task_signature, source_lab=source_lab,
@@ -310,21 +328,26 @@ class AutonomousCrossLabSelfVerifier:
             adm["internal_recomputed_ast_sim"] = ast_sim
             adm["internal_zero_confound_ok"] = None
             adm["internal_gate_pass_count"] = 0
+            adm["internal_eval_calls"] = 0
             adm["per_seed_gates"] = []
             return adm
 
         zc_keys = ("pass", "boxes_elevated_on_tray_z218", "haz_steps", "tbl_steps", "jhit_steps", "min_clr_mm", "smoothness")
         s0 = int(seeds[0])
-        leg_a = eval_runner_fn(legacy_reference_code, matched_inner_filter, s0)
-        leg_b = eval_runner_fn(legacy_reference_code + " ", matched_inner_filter, s0)
+        eval_calls = 0
+        leg_a = eval_runner_fn(legacy_reference_code, matched_inner_filter, s0); eval_calls += 1
+        leg_b = eval_runner_fn(legacy_reference_code + " ", matched_inner_filter, s0); eval_calls += 1
         zc_ok = all(leg_a.get(k) == leg_b.get(k) for k in zc_keys)
 
         eval_results: List[Dict[str, Any]] = []
         n_gate_pass = 0
         per_seed_gates: List[Dict[str, Any]] = []
         for idx, sd in enumerate(seeds):
-            base_r = leg_a if idx == 0 else eval_runner_fn(legacy_reference_code, matched_inner_filter, int(sd))
-            cand_r = eval_runner_fn(code, matched_inner_filter, int(sd))
+            if idx == 0:
+                base_r = leg_a
+            else:
+                base_r = eval_runner_fn(legacy_reference_code, matched_inner_filter, int(sd)); eval_calls += 1
+            cand_r = eval_runner_fn(code, matched_inner_filter, int(sd)); eval_calls += 1
             bsm = base_r.get("smoothness", {})
             csm = cand_r.get("smoothness", {})
             qr_drop = 100.0 * (float(bsm.get("qref_jerk_rms_rad_s3", 1.0)) - float(csm.get("qref_jerk_rms_rad_s3", 1e9))) / max(1e-6, float(bsm.get("qref_jerk_rms_rad_s3", 1.0)))
@@ -391,6 +414,7 @@ class AutonomousCrossLabSelfVerifier:
         adm["internal_recomputed_ast_sim"] = ast_sim
         adm["internal_zero_confound_ok"] = zc_ok
         adm["internal_gate_pass_count"] = n_gate_pass
+        adm["internal_eval_calls"] = eval_calls
         adm["per_seed_gates"] = per_seed_gates
         return adm
 
@@ -482,7 +506,7 @@ def run_autonomous_spinal_poison_audit(verifier: AutonomousCrossLabSelfVerifier)
     res = []
     fp = 0
     for sid, code, evs, zc, g_ok, sim_v in cases:
-        r = verifier.audit_and_commit_spinal(
+        r = verifier._audit_and_commit_spinal_internal(
             skill_id=sid, task_signature="spinal_poison_audit", source_lab="adversarial",
             description="Spinal audit test", causal_lesson="audit", code=code, eval_results=evs,
             zero_confound_verified=zc, matched_inner_filter="second_order", gate_passed=g_ok,

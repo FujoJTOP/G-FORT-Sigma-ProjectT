@@ -116,6 +116,37 @@ class OfflineTopKKLAnchor:
             model.train()
         return {"n_anchors": len(self.entries), "top_k": self.top_k, "cpu_cache_kb": round(self.cache_bytes / 1024.0, 2)}
 
+    @torch.no_grad()
+    def build_from_token_batches(
+        self,
+        model: nn.Module,
+        token_batches: List[torch.Tensor],
+        device: torch.device,
+    ) -> Dict[str, Any]:
+        """Builds the exact same zero-VRAM Top-K logit anchor cache from pre-tokenized ID batches."""
+        self.entries.clear()
+        self.cache_bytes = 0
+        was_train = model.training
+        model.eval()
+        for ids_cpu in token_batches:
+            ids = ids_cpu.to(device)
+            logits = model(ids, use_cache=False).logits[:, :-1, :].float()
+            log_probs = F.log_softmax(logits, dim=-1)
+            top_lp, top_idx = torch.topk(log_probs, k=min(self.top_k, logits.shape[-1]), dim=-1)
+            top_p = top_lp.exp()
+            top_p = top_p / top_p.sum(dim=-1, keepdim=True).clamp(min=1e-9)
+            rec = {
+                "input_ids": ids.cpu(),
+                "top_idx": top_idx.to(torch.int32).cpu(),
+                "top_p": top_p.to(torch.float16).cpu(),
+                "top_log_p": top_p.clamp(min=1e-9).log().to(torch.float16).cpu(),
+            }
+            self.cache_bytes += sum(t.numel() * t.element_size() for t in rec.values())
+            self.entries.append(rec)
+        if was_train:
+            model.train()
+        return {"n_anchors": len(self.entries), "top_k": self.top_k, "cpu_cache_kb": round(self.cache_bytes / 1024.0, 2)}
+
     def compute_sparse_kl(self, model: nn.Module, step_idx: int, device: torch.device) -> torch.Tensor:
         ent = self.entries[step_idx % len(self.entries)]
         ids = ent["input_ids"].to(device)

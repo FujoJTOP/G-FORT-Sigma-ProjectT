@@ -1,0 +1,1120 @@
+{
+  "worker": "hstm_phase2_continual_preflight_ar.py",
+  "seeds": [
+    48200,
+    48301,
+    48402
+  ],
+  "device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "param_ratio_hstm_over_softmax": 0.999,
+  "peak_cuda_reserved_gib": 0.6387,
+  "mean_eval_time_ratio": 1.066,
+  "aggregate": {
+    "hstm_phase2_frozen_ortho_kl": {
+      "mean_backward_retention_pct": 77.08,
+      "mean_backward_forgetting_pp": 0.0,
+      "mean_final_all3_pct": 76.39,
+      "mean_prose_nll_drift": 0.1694,
+      "max_step0_delta": 0.0,
+      "max_shared_proj_drift": 0.0,
+      "max_prior_slot_drift": 0.0
+    },
+    "softmax_phase2_frozen_ortho_kl": {
+      "mean_backward_retention_pct": 64.58,
+      "mean_backward_forgetting_pp": 2.08,
+      "mean_final_all3_pct": 65.28,
+      "mean_prose_nll_drift": 0.2055,
+      "max_step0_delta": 0.0,
+      "max_shared_proj_drift": 0.0,
+      "max_prior_slot_drift": 0.0
+    },
+    "hstm_unconstrained_nokl": {
+      "mean_backward_retention_pct": 10.42,
+      "mean_backward_forgetting_pp": 35.42,
+      "mean_final_all3_pct": 20.83,
+      "mean_prose_nll_drift": 2.0677,
+      "max_step0_delta": 0.0,
+      "max_shared_proj_drift": null,
+      "max_prior_slot_drift": null
+    },
+    "softmax_unconstrained_nokl": {
+      "mean_backward_retention_pct": 2.08,
+      "mean_backward_forgetting_pp": 16.67,
+      "mean_final_all3_pct": 8.33,
+      "mean_prose_nll_drift": 2.9115,
+      "max_step0_delta": 0.0,
+      "max_shared_proj_drift": null,
+      "max_prior_slot_drift": null
+    }
+  },
+  "per_seed": [
+    {
+      "worker": "hstm_phase2_continual_preflight_ar.py",
+      "device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "seed": 48200,
+      "base_lm_params": 1643904,
+      "adapter_params_hstm": 62465,
+      "adapter_params_softmax": 62529,
+      "param_ratio_hstm_over_softmax": 0.999,
+      "base_prose_nll": 2.2414,
+      "eval_time_ratio_hstm_over_softmax": 1.051,
+      "peak_cuda_allocated_gib": 0.4798,
+      "peak_cuda_reserved_gib": 0.5625,
+      "wall_s": 30.66,
+      "arms": {
+        "hstm_phase2_frozen_ortho_kl": {
+          "arm": "hstm_phase2_frozen_ortho_kl",
+          "mode": "hstm",
+          "use_phase2_freeze": true,
+          "use_kl_anchor": true,
+          "adapter_params": 62465,
+          "step0_prose_nll_delta": 0.0,
+          "step0_kl_anchor_loss": -5e-06,
+          "kl_anchor_cache_kb": 748.0,
+          "phase1_align_ce_loss": 1.95053,
+          "phase1_cal_unseen_tmpl_acc_pct": 20.83,
+          "prose_nll_after_phase1": 2.3013,
+          "freeze_stats": {
+            "frozen_projection_params": 53249,
+            "active_bank_params": 9216,
+            "optimizer_param_tensors": 2,
+            "phase2_key_write_mode": "oneshot_spherical_seed_vals_sgd"
+          },
+          "max_shared_proj_drift": 0.0,
+          "max_prior_slot_drift": 0.0,
+          "acquisition_t0_t1_t2_pct": [
+            62.5,
+            75.0,
+            87.5
+          ],
+          "final_all3_t0_t1_t2_pct": [
+            62.5,
+            75.0,
+            87.5
+          ],
+          "mean_backward_retention_pct": 68.75,
+          "mean_backward_forgetting_pp": 0.0,
+          "mean_final_all3_pct": 75.0,
+          "base_prose_nll": 2.2414,
+          "final_prose_nll": 2.4599,
+          "prose_nll_drift": 0.2185,
+          "eval_ms_per_batch": 2.625,
+          "distractor_bank_scaling": {
+            "0": {
+              "t0_t1_t2_pct": [
+                62.5,
+                75.0,
+                87.5
+              ],
+              "mean_all3_pct": 75.0
+            },
+            "1024": {
+              "t0_t1_t2_pct": [
+                62.5,
+                75.0,
+                87.5
+              ],
+              "mean_all3_pct": 75.0
+            },
+            "4096": {
+              "t0_t1_t2_pct": [
+                62.5,
+                75.0,
+                75.0
+              ],
+              "mean_all3_pct": 70.83
+            }
+          },
+          "eval_matrix": {
+            "after_task_0": {
+              "prose_nll": 2.3786,
+              "task_0": {
+                "acc_pct": 62.5,
+                "nll": 2.0206
+              }
+            },
+            "after_task_1": {
+              "prose_nll": 2.4141,
+              "task_0": {
+                "acc_pct": 62.5,
+                "nll": 2.0206
+              },
+              "task_1": {
+                "acc_pct": 75.0,
+                "nll": 2.1846
+              }
+            },
+            "after_task_2": {
+              "prose_nll": 2.4599,
+              "task_0": {
+                "acc_pct": 62.5,
+                "nll": 2.0206
+              },
+              "task_1": {
+                "acc_pct": 75.0,
+                "nll": 2.1846
+              },
+              "task_2": {
+                "acc_pct": 87.5,
+                "nll": 1.9714
+              }
+            }
+          },
+          "wall_s": 9.64
+        },
+        "softmax_phase2_frozen_ortho_kl": {
+          "arm": "softmax_phase2_frozen_ortho_kl",
+          "mode": "softmax",
+          "use_phase2_freeze": true,
+          "use_kl_anchor": true,
+          "adapter_params": 62529,
+          "step0_prose_nll_delta": 0.0,
+          "step0_kl_anchor_loss": -5e-06,
+          "kl_anchor_cache_kb": 748.0,
+          "phase1_align_ce_loss": 1.80407,
+          "phase1_cal_unseen_tmpl_acc_pct": 25.0,
+          "prose_nll_after_phase1": 2.277,
+          "freeze_stats": {
+            "frozen_projection_params": 53313,
+            "active_bank_params": 9216,
+            "optimizer_param_tensors": 2,
+            "phase2_key_write_mode": "oneshot_spherical_seed_vals_sgd"
+          },
+          "max_shared_proj_drift": 0.0,
+          "max_prior_slot_drift": 0.0,
+          "acquisition_t0_t1_t2_pct": [
+            75.0,
+            62.5,
+            62.5
+          ],
+          "final_all3_t0_t1_t2_pct": [
+            75.0,
+            62.5,
+            62.5
+          ],
+          "mean_backward_retention_pct": 68.75,
+          "mean_backward_forgetting_pp": 0.0,
+          "mean_final_all3_pct": 66.67,
+          "base_prose_nll": 2.2414,
+          "final_prose_nll": 2.4606,
+          "prose_nll_drift": 0.2192,
+          "eval_ms_per_batch": 2.498,
+          "distractor_bank_scaling": {
+            "0": {
+              "t0_t1_t2_pct": [
+                75.0,
+                62.5,
+                62.5
+              ],
+              "mean_all3_pct": 66.67
+            },
+            "1024": {
+              "t0_t1_t2_pct": [
+                75.0,
+                62.5,
+                62.5
+              ],
+              "mean_all3_pct": 66.67
+            },
+            "4096": {
+              "t0_t1_t2_pct": [
+                75.0,
+                62.5,
+                62.5
+              ],
+              "mean_all3_pct": 66.67
+            }
+          },
+          "eval_matrix": {
+            "after_task_0": {
+              "prose_nll": 2.3841,
+              "task_0": {
+                "acc_pct": 75.0,
+                "nll": 1.7759
+              }
+            },
+            "after_task_1": {
+              "prose_nll": 2.4394,
+              "task_0": {
+                "acc_pct": 75.0,
+                "nll": 1.7759
+              },
+              "task_1": {
+                "acc_pct": 62.5,
+                "nll": 2.4387
+              }
+            },
+            "after_task_2": {
+              "prose_nll": 2.4606,
+              "task_0": {
+                "acc_pct": 75.0,
+                "nll": 1.7759
+              },
+              "task_1": {
+                "acc_pct": 62.5,
+                "nll": 2.4387
+              },
+              "task_2": {
+                "acc_pct": 62.5,
+                "nll": 1.9087
+              }
+            }
+          },
+          "wall_s": 7.49
+        },
+        "hstm_unconstrained_nokl": {
+          "arm": "hstm_unconstrained_nokl",
+          "mode": "hstm",
+          "use_phase2_freeze": false,
+          "use_kl_anchor": false,
+          "adapter_params": 62465,
+          "step0_prose_nll_delta": 0.0,
+          "step0_kl_anchor_loss": null,
+          "kl_anchor_cache_kb": 0.0,
+          "phase1_align_ce_loss": 2.36914,
+          "phase1_cal_unseen_tmpl_acc_pct": 20.83,
+          "prose_nll_after_phase1": 3.5042,
+          "freeze_stats": null,
+          "max_shared_proj_drift": null,
+          "max_prior_slot_drift": null,
+          "acquisition_t0_t1_t2_pct": [
+            87.5,
+            75.0,
+            75.0
+          ],
+          "final_all3_t0_t1_t2_pct": [
+            0.0,
+            37.5,
+            75.0
+          ],
+          "mean_backward_retention_pct": 18.75,
+          "mean_backward_forgetting_pp": 62.5,
+          "mean_final_all3_pct": 37.5,
+          "base_prose_nll": 2.2414,
+          "final_prose_nll": 4.3035,
+          "prose_nll_drift": 2.0621,
+          "eval_ms_per_batch": 2.627,
+          "distractor_bank_scaling": null,
+          "eval_matrix": {
+            "after_task_0": {
+              "prose_nll": 3.6737,
+              "task_0": {
+                "acc_pct": 87.5,
+                "nll": 1.0112
+              }
+            },
+            "after_task_1": {
+              "prose_nll": 4.2478,
+              "task_0": {
+                "acc_pct": 37.5,
+                "nll": 4.8353
+              },
+              "task_1": {
+                "acc_pct": 75.0,
+                "nll": 1.1432
+              }
+            },
+            "after_task_2": {
+              "prose_nll": 4.3035,
+              "task_0": {
+                "acc_pct": 0.0,
+                "nll": 6.3776
+              },
+              "task_1": {
+                "acc_pct": 37.5,
+                "nll": 4.2301
+              },
+              "task_2": {
+                "acc_pct": 75.0,
+                "nll": 1.3763
+              }
+            }
+          },
+          "wall_s": 5.61
+        },
+        "softmax_unconstrained_nokl": {
+          "arm": "softmax_unconstrained_nokl",
+          "mode": "softmax",
+          "use_phase2_freeze": false,
+          "use_kl_anchor": false,
+          "adapter_params": 62529,
+          "step0_prose_nll_delta": 0.0,
+          "step0_kl_anchor_loss": null,
+          "kl_anchor_cache_kb": 0.0,
+          "phase1_align_ce_loss": 3.71659,
+          "phase1_cal_unseen_tmpl_acc_pct": 4.17,
+          "prose_nll_after_phase1": 3.7487,
+          "freeze_stats": null,
+          "max_shared_proj_drift": null,
+          "max_prior_slot_drift": null,
+          "acquisition_t0_t1_t2_pct": [
+            12.5,
+            12.5,
+            12.5
+          ],
+          "final_all3_t0_t1_t2_pct": [
+            0.0,
+            0.0,
+            12.5
+          ],
+          "mean_backward_retention_pct": 0.0,
+          "mean_backward_forgetting_pp": 12.5,
+          "mean_final_all3_pct": 4.17,
+          "base_prose_nll": 2.2414,
+          "final_prose_nll": 4.1412,
+          "prose_nll_drift": 1.8998,
+          "eval_ms_per_batch": 2.472,
+          "distractor_bank_scaling": null,
+          "eval_matrix": {
+            "after_task_0": {
+              "prose_nll": 3.9005,
+              "task_0": {
+                "acc_pct": 12.5,
+                "nll": 2.686
+              }
+            },
+            "after_task_1": {
+              "prose_nll": 3.9517,
+              "task_0": {
+                "acc_pct": 12.5,
+                "nll": 3.9186
+              },
+              "task_1": {
+                "acc_pct": 12.5,
+                "nll": 2.7532
+              }
+            },
+            "after_task_2": {
+              "prose_nll": 4.1412,
+              "task_0": {
+                "acc_pct": 0.0,
+                "nll": 5.3656
+              },
+              "task_1": {
+                "acc_pct": 0.0,
+                "nll": 5.2236
+              },
+              "task_2": {
+                "acc_pct": 12.5,
+                "nll": 2.6778
+              }
+            }
+          },
+          "wall_s": 4.52
+        }
+      }
+    },
+    {
+      "worker": "hstm_phase2_continual_preflight_ar.py",
+      "device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "seed": 48301,
+      "base_lm_params": 1643904,
+      "adapter_params_hstm": 62465,
+      "adapter_params_softmax": 62529,
+      "param_ratio_hstm_over_softmax": 0.999,
+      "base_prose_nll": 2.249,
+      "eval_time_ratio_hstm_over_softmax": 1.075,
+      "peak_cuda_allocated_gib": 0.5322,
+      "peak_cuda_reserved_gib": 0.6387,
+      "wall_s": 27.83,
+      "arms": {
+        "hstm_phase2_frozen_ortho_kl": {
+          "arm": "hstm_phase2_frozen_ortho_kl",
+          "mode": "hstm",
+          "use_phase2_freeze": true,
+          "use_kl_anchor": true,
+          "adapter_params": 62465,
+          "step0_prose_nll_delta": 0.0,
+          "step0_kl_anchor_loss": 9e-06,
+          "kl_anchor_cache_kb": 748.0,
+          "phase1_align_ce_loss": 1.58597,
+          "phase1_cal_unseen_tmpl_acc_pct": 29.17,
+          "prose_nll_after_phase1": 2.3147,
+          "freeze_stats": {
+            "frozen_projection_params": 53249,
+            "active_bank_params": 9216,
+            "optimizer_param_tensors": 2,
+            "phase2_key_write_mode": "oneshot_spherical_seed_vals_sgd"
+          },
+          "max_shared_proj_drift": 0.0,
+          "max_prior_slot_drift": 0.0,
+          "acquisition_t0_t1_t2_pct": [
+            75.0,
+            87.5,
+            62.5
+          ],
+          "final_all3_t0_t1_t2_pct": [
+            75.0,
+            87.5,
+            62.5
+          ],
+          "mean_backward_retention_pct": 81.25,
+          "mean_backward_forgetting_pp": 0.0,
+          "mean_final_all3_pct": 75.0,
+          "base_prose_nll": 2.249,
+          "final_prose_nll": 2.4014,
+          "prose_nll_drift": 0.1524,
+          "eval_ms_per_batch": 2.667,
+          "distractor_bank_scaling": {
+            "0": {
+              "t0_t1_t2_pct": [
+                75.0,
+                87.5,
+                62.5
+              ],
+              "mean_all3_pct": 75.0
+            },
+            "1024": {
+              "t0_t1_t2_pct": [
+                75.0,
+                87.5,
+                62.5
+              ],
+              "mean_all3_pct": 75.0
+            },
+            "4096": {
+              "t0_t1_t2_pct": [
+                75.0,
+                87.5,
+                62.5
+              ],
+              "mean_all3_pct": 75.0
+            }
+          },
+          "eval_matrix": {
+            "after_task_0": {
+              "prose_nll": 2.3348,
+              "task_0": {
+                "acc_pct": 75.0,
+                "nll": 1.4953
+              }
+            },
+            "after_task_1": {
+              "prose_nll": 2.3627,
+              "task_0": {
+                "acc_pct": 75.0,
+                "nll": 1.4953
+              },
+              "task_1": {
+                "acc_pct": 87.5,
+                "nll": 1.4883
+              }
+            },
+            "after_task_2": {
+              "prose_nll": 2.4014,
+              "task_0": {
+                "acc_pct": 75.0,
+                "nll": 1.4953
+              },
+              "task_1": {
+                "acc_pct": 87.5,
+                "nll": 1.4883
+              },
+              "task_2": {
+                "acc_pct": 62.5,
+                "nll": 1.879
+              }
+            }
+          },
+          "wall_s": 8.37
+        },
+        "softmax_phase2_frozen_ortho_kl": {
+          "arm": "softmax_phase2_frozen_ortho_kl",
+          "mode": "softmax",
+          "use_phase2_freeze": true,
+          "use_kl_anchor": true,
+          "adapter_params": 62529,
+          "step0_prose_nll_delta": 0.0,
+          "step0_kl_anchor_loss": 9e-06,
+          "kl_anchor_cache_kb": 748.0,
+          "phase1_align_ce_loss": 1.86418,
+          "phase1_cal_unseen_tmpl_acc_pct": 16.67,
+          "prose_nll_after_phase1": 2.3084,
+          "freeze_stats": {
+            "frozen_projection_params": 53313,
+            "active_bank_params": 9216,
+            "optimizer_param_tensors": 2,
+            "phase2_key_write_mode": "oneshot_spherical_seed_vals_sgd"
+          },
+          "max_shared_proj_drift": 0.0,
+          "max_prior_slot_drift": 0.0,
+          "acquisition_t0_t1_t2_pct": [
+            37.5,
+            62.5,
+            62.5
+          ],
+          "final_all3_t0_t1_t2_pct": [
+            37.5,
+            62.5,
+            62.5
+          ],
+          "mean_backward_retention_pct": 50.0,
+          "mean_backward_forgetting_pp": 0.0,
+          "mean_final_all3_pct": 54.17,
+          "base_prose_nll": 2.249,
+          "final_prose_nll": 2.4247,
+          "prose_nll_drift": 0.1757,
+          "eval_ms_per_batch": 2.48,
+          "distractor_bank_scaling": {
+            "0": {
+              "t0_t1_t2_pct": [
+                37.5,
+                62.5,
+                62.5
+              ],
+              "mean_all3_pct": 54.17
+            },
+            "1024": {
+              "t0_t1_t2_pct": [
+                37.5,
+                62.5,
+                62.5
+              ],
+              "mean_all3_pct": 54.17
+            },
+            "4096": {
+              "t0_t1_t2_pct": [
+                37.5,
+                62.5,
+                62.5
+              ],
+              "mean_all3_pct": 54.17
+            }
+          },
+          "eval_matrix": {
+            "after_task_0": {
+              "prose_nll": 2.3558,
+              "task_0": {
+                "acc_pct": 37.5,
+                "nll": 2.757
+              }
+            },
+            "after_task_1": {
+              "prose_nll": 2.4203,
+              "task_0": {
+                "acc_pct": 37.5,
+                "nll": 2.7606
+              },
+              "task_1": {
+                "acc_pct": 62.5,
+                "nll": 2.3123
+              }
+            },
+            "after_task_2": {
+              "prose_nll": 2.4247,
+              "task_0": {
+                "acc_pct": 37.5,
+                "nll": 2.7609
+              },
+              "task_1": {
+                "acc_pct": 62.5,
+                "nll": 2.3123
+              },
+              "task_2": {
+                "acc_pct": 62.5,
+                "nll": 2.1604
+              }
+            }
+          },
+          "wall_s": 7.4
+        },
+        "hstm_unconstrained_nokl": {
+          "arm": "hstm_unconstrained_nokl",
+          "mode": "hstm",
+          "use_phase2_freeze": false,
+          "use_kl_anchor": false,
+          "adapter_params": 62465,
+          "step0_prose_nll_delta": 0.0,
+          "step0_kl_anchor_loss": null,
+          "kl_anchor_cache_kb": 0.0,
+          "phase1_align_ce_loss": 3.35143,
+          "phase1_cal_unseen_tmpl_acc_pct": 8.33,
+          "prose_nll_after_phase1": 3.096,
+          "freeze_stats": null,
+          "max_shared_proj_drift": null,
+          "max_prior_slot_drift": null,
+          "acquisition_t0_t1_t2_pct": [
+            12.5,
+            50.0,
+            37.5
+          ],
+          "final_all3_t0_t1_t2_pct": [
+            12.5,
+            12.5,
+            37.5
+          ],
+          "mean_backward_retention_pct": 12.5,
+          "mean_backward_forgetting_pp": 18.75,
+          "mean_final_all3_pct": 20.83,
+          "base_prose_nll": 2.249,
+          "final_prose_nll": 4.894,
+          "prose_nll_drift": 2.645,
+          "eval_ms_per_batch": 2.703,
+          "distractor_bank_scaling": null,
+          "eval_matrix": {
+            "after_task_0": {
+              "prose_nll": 3.3935,
+              "task_0": {
+                "acc_pct": 12.5,
+                "nll": 2.8151
+              }
+            },
+            "after_task_1": {
+              "prose_nll": 4.122,
+              "task_0": {
+                "acc_pct": 12.5,
+                "nll": 4.2701
+              },
+              "task_1": {
+                "acc_pct": 50.0,
+                "nll": 1.744
+              }
+            },
+            "after_task_2": {
+              "prose_nll": 4.894,
+              "task_0": {
+                "acc_pct": 12.5,
+                "nll": 5.2588
+              },
+              "task_1": {
+                "acc_pct": 12.5,
+                "nll": 4.4888
+              },
+              "task_2": {
+                "acc_pct": 37.5,
+                "nll": 2.7701
+              }
+            }
+          },
+          "wall_s": 5.66
+        },
+        "softmax_unconstrained_nokl": {
+          "arm": "softmax_unconstrained_nokl",
+          "mode": "softmax",
+          "use_phase2_freeze": false,
+          "use_kl_anchor": false,
+          "adapter_params": 62529,
+          "step0_prose_nll_delta": 0.0,
+          "step0_kl_anchor_loss": null,
+          "kl_anchor_cache_kb": 0.0,
+          "phase1_align_ce_loss": 3.79753,
+          "phase1_cal_unseen_tmpl_acc_pct": 4.17,
+          "prose_nll_after_phase1": 4.1058,
+          "freeze_stats": null,
+          "max_shared_proj_drift": null,
+          "max_prior_slot_drift": null,
+          "acquisition_t0_t1_t2_pct": [
+            12.5,
+            12.5,
+            12.5
+          ],
+          "final_all3_t0_t1_t2_pct": [
+            12.5,
+            0.0,
+            12.5
+          ],
+          "mean_backward_retention_pct": 6.25,
+          "mean_backward_forgetting_pp": 6.25,
+          "mean_final_all3_pct": 8.33,
+          "base_prose_nll": 2.249,
+          "final_prose_nll": 5.2522,
+          "prose_nll_drift": 3.0032,
+          "eval_ms_per_batch": 2.447,
+          "distractor_bank_scaling": null,
+          "eval_matrix": {
+            "after_task_0": {
+              "prose_nll": 4.7885,
+              "task_0": {
+                "acc_pct": 12.5,
+                "nll": 2.793
+              }
+            },
+            "after_task_1": {
+              "prose_nll": 5.1875,
+              "task_0": {
+                "acc_pct": 0.0,
+                "nll": 4.1475
+              },
+              "task_1": {
+                "acc_pct": 12.5,
+                "nll": 2.6469
+              }
+            },
+            "after_task_2": {
+              "prose_nll": 5.2522,
+              "task_0": {
+                "acc_pct": 12.5,
+                "nll": 4.2665
+              },
+              "task_1": {
+                "acc_pct": 0.0,
+                "nll": 4.9388
+              },
+              "task_2": {
+                "acc_pct": 12.5,
+                "nll": 2.923
+              }
+            }
+          },
+          "wall_s": 4.76
+        }
+      }
+    },
+    {
+      "worker": "hstm_phase2_continual_preflight_ar.py",
+      "device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "seed": 48402,
+      "base_lm_params": 1643904,
+      "adapter_params_hstm": 62465,
+      "adapter_params_softmax": 62529,
+      "param_ratio_hstm_over_softmax": 0.999,
+      "base_prose_nll": 2.2672,
+      "eval_time_ratio_hstm_over_softmax": 1.071,
+      "peak_cuda_allocated_gib": 0.5305,
+      "peak_cuda_reserved_gib": 0.6367,
+      "wall_s": 27.27,
+      "arms": {
+        "hstm_phase2_frozen_ortho_kl": {
+          "arm": "hstm_phase2_frozen_ortho_kl",
+          "mode": "hstm",
+          "use_phase2_freeze": true,
+          "use_kl_anchor": true,
+          "adapter_params": 62465,
+          "step0_prose_nll_delta": 0.0,
+          "step0_kl_anchor_loss": -0.0,
+          "kl_anchor_cache_kb": 748.0,
+          "phase1_align_ce_loss": 1.49289,
+          "phase1_cal_unseen_tmpl_acc_pct": 29.17,
+          "prose_nll_after_phase1": 2.3512,
+          "freeze_stats": {
+            "frozen_projection_params": 53249,
+            "active_bank_params": 9216,
+            "optimizer_param_tensors": 2,
+            "phase2_key_write_mode": "oneshot_spherical_seed_vals_sgd"
+          },
+          "max_shared_proj_drift": 0.0,
+          "max_prior_slot_drift": 0.0,
+          "acquisition_t0_t1_t2_pct": [
+            87.5,
+            75.0,
+            75.0
+          ],
+          "final_all3_t0_t1_t2_pct": [
+            87.5,
+            75.0,
+            75.0
+          ],
+          "mean_backward_retention_pct": 81.25,
+          "mean_backward_forgetting_pp": 0.0,
+          "mean_final_all3_pct": 79.17,
+          "base_prose_nll": 2.2672,
+          "final_prose_nll": 2.4045,
+          "prose_nll_drift": 0.1373,
+          "eval_ms_per_batch": 2.664,
+          "distractor_bank_scaling": {
+            "0": {
+              "t0_t1_t2_pct": [
+                87.5,
+                75.0,
+                75.0
+              ],
+              "mean_all3_pct": 79.17
+            },
+            "1024": {
+              "t0_t1_t2_pct": [
+                87.5,
+                75.0,
+                75.0
+              ],
+              "mean_all3_pct": 79.17
+            },
+            "4096": {
+              "t0_t1_t2_pct": [
+                87.5,
+                75.0,
+                75.0
+              ],
+              "mean_all3_pct": 79.17
+            }
+          },
+          "eval_matrix": {
+            "after_task_0": {
+              "prose_nll": 2.3627,
+              "task_0": {
+                "acc_pct": 87.5,
+                "nll": 1.4018
+              }
+            },
+            "after_task_1": {
+              "prose_nll": 2.3768,
+              "task_0": {
+                "acc_pct": 87.5,
+                "nll": 1.4018
+              },
+              "task_1": {
+                "acc_pct": 75.0,
+                "nll": 2.0111
+              }
+            },
+            "after_task_2": {
+              "prose_nll": 2.4045,
+              "task_0": {
+                "acc_pct": 87.5,
+                "nll": 1.4018
+              },
+              "task_1": {
+                "acc_pct": 75.0,
+                "nll": 2.4155
+              },
+              "task_2": {
+                "acc_pct": 75.0,
+                "nll": 1.2821
+              }
+            }
+          },
+          "wall_s": 8.34
+        },
+        "softmax_phase2_frozen_ortho_kl": {
+          "arm": "softmax_phase2_frozen_ortho_kl",
+          "mode": "softmax",
+          "use_phase2_freeze": true,
+          "use_kl_anchor": true,
+          "adapter_params": 62529,
+          "step0_prose_nll_delta": 0.0,
+          "step0_kl_anchor_loss": -0.0,
+          "kl_anchor_cache_kb": 748.0,
+          "phase1_align_ce_loss": 1.58907,
+          "phase1_cal_unseen_tmpl_acc_pct": 37.5,
+          "prose_nll_after_phase1": 2.3301,
+          "freeze_stats": {
+            "frozen_projection_params": 53313,
+            "active_bank_params": 9216,
+            "optimizer_param_tensors": 2,
+            "phase2_key_write_mode": "oneshot_spherical_seed_vals_sgd"
+          },
+          "max_shared_proj_drift": 0.0,
+          "max_prior_slot_drift": 0.0,
+          "acquisition_t0_t1_t2_pct": [
+            87.5,
+            75.0,
+            75.0
+          ],
+          "final_all3_t0_t1_t2_pct": [
+            87.5,
+            62.5,
+            75.0
+          ],
+          "mean_backward_retention_pct": 75.0,
+          "mean_backward_forgetting_pp": 6.25,
+          "mean_final_all3_pct": 75.0,
+          "base_prose_nll": 2.2672,
+          "final_prose_nll": 2.4888,
+          "prose_nll_drift": 0.2216,
+          "eval_ms_per_batch": 2.487,
+          "distractor_bank_scaling": {
+            "0": {
+              "t0_t1_t2_pct": [
+                87.5,
+                62.5,
+                75.0
+              ],
+              "mean_all3_pct": 75.0
+            },
+            "1024": {
+              "t0_t1_t2_pct": [
+                87.5,
+                62.5,
+                75.0
+              ],
+              "mean_all3_pct": 75.0
+            },
+            "4096": {
+              "t0_t1_t2_pct": [
+                87.5,
+                62.5,
+                75.0
+              ],
+              "mean_all3_pct": 75.0
+            }
+          },
+          "eval_matrix": {
+            "after_task_0": {
+              "prose_nll": 2.3712,
+              "task_0": {
+                "acc_pct": 87.5,
+                "nll": 1.3079
+              }
+            },
+            "after_task_1": {
+              "prose_nll": 2.4294,
+              "task_0": {
+                "acc_pct": 87.5,
+                "nll": 1.3079
+              },
+              "task_1": {
+                "acc_pct": 75.0,
+                "nll": 2.41
+              }
+            },
+            "after_task_2": {
+              "prose_nll": 2.4888,
+              "task_0": {
+                "acc_pct": 87.5,
+                "nll": 1.3079
+              },
+              "task_1": {
+                "acc_pct": 62.5,
+                "nll": 2.9199
+              },
+              "task_2": {
+                "acc_pct": 75.0,
+                "nll": 1.4168
+              }
+            }
+          },
+          "wall_s": 7.23
+        },
+        "hstm_unconstrained_nokl": {
+          "arm": "hstm_unconstrained_nokl",
+          "mode": "hstm",
+          "use_phase2_freeze": false,
+          "use_kl_anchor": false,
+          "adapter_params": 62465,
+          "step0_prose_nll_delta": 0.0,
+          "step0_kl_anchor_loss": null,
+          "kl_anchor_cache_kb": 0.0,
+          "phase1_align_ce_loss": 1.64117,
+          "phase1_cal_unseen_tmpl_acc_pct": 54.17,
+          "prose_nll_after_phase1": 3.428,
+          "freeze_stats": null,
+          "max_shared_proj_drift": null,
+          "max_prior_slot_drift": null,
+          "acquisition_t0_t1_t2_pct": [
+            25.0,
+            25.0,
+            12.5
+          ],
+          "final_all3_t0_t1_t2_pct": [
+            0.0,
+            0.0,
+            12.5
+          ],
+          "mean_backward_retention_pct": 0.0,
+          "mean_backward_forgetting_pp": 25.0,
+          "mean_final_all3_pct": 4.17,
+          "base_prose_nll": 2.2672,
+          "final_prose_nll": 3.7632,
+          "prose_nll_drift": 1.496,
+          "eval_ms_per_batch": 2.591,
+          "distractor_bank_scaling": null,
+          "eval_matrix": {
+            "after_task_0": {
+              "prose_nll": 3.3239,
+              "task_0": {
+                "acc_pct": 25.0,
+                "nll": 2.9597
+              }
+            },
+            "after_task_1": {
+              "prose_nll": 3.6358,
+              "task_0": {
+                "acc_pct": 0.0,
+                "nll": 5.1777
+              },
+              "task_1": {
+                "acc_pct": 25.0,
+                "nll": 3.3216
+              }
+            },
+            "after_task_2": {
+              "prose_nll": 3.7632,
+              "task_0": {
+                "acc_pct": 0.0,
+                "nll": 5.2025
+              },
+              "task_1": {
+                "acc_pct": 0.0,
+                "nll": 4.7178
+              },
+              "task_2": {
+                "acc_pct": 12.5,
+                "nll": 3.5298
+              }
+            }
+          },
+          "wall_s": 5.55
+        },
+        "softmax_unconstrained_nokl": {
+          "arm": "softmax_unconstrained_nokl",
+          "mode": "softmax",
+          "use_phase2_freeze": false,
+          "use_kl_anchor": false,
+          "adapter_params": 62529,
+          "step0_prose_nll_delta": 0.0,
+          "step0_kl_anchor_loss": null,
+          "kl_anchor_cache_kb": 0.0,
+          "phase1_align_ce_loss": 3.19647,
+          "phase1_cal_unseen_tmpl_acc_pct": 4.17,
+          "prose_nll_after_phase1": 4.3383,
+          "freeze_stats": null,
+          "max_shared_proj_drift": null,
+          "max_prior_slot_drift": null,
+          "acquisition_t0_t1_t2_pct": [
+            37.5,
+            25.0,
+            37.5
+          ],
+          "final_all3_t0_t1_t2_pct": [
+            0.0,
+            0.0,
+            37.5
+          ],
+          "mean_backward_retention_pct": 0.0,
+          "mean_backward_forgetting_pp": 31.25,
+          "mean_final_all3_pct": 12.5,
+          "base_prose_nll": 2.2672,
+          "final_prose_nll": 6.0987,
+          "prose_nll_drift": 3.8315,
+          "eval_ms_per_batch": 2.456,
+          "distractor_bank_scaling": null,
+          "eval_matrix": {
+            "after_task_0": {
+              "prose_nll": 4.9562,
+              "task_0": {
+                "acc_pct": 37.5,
+                "nll": 2.0118
+              }
+            },
+            "after_task_1": {
+              "prose_nll": 5.3208,
+              "task_0": {
+                "acc_pct": 12.5,
+                "nll": 4.3826
+              },
+              "task_1": {
+                "acc_pct": 25.0,
+                "nll": 2.9343
+              }
+            },
+            "after_task_2": {
+              "prose_nll": 6.0987,
+              "task_0": {
+                "acc_pct": 0.0,
+                "nll": 5.1566
+              },
+              "task_1": {
+                "acc_pct": 0.0,
+                "nll": 5.7616
+              },
+              "task_2": {
+                "acc_pct": 37.5,
+                "nll": 2.7554
+              }
+            }
+          },
+          "wall_s": 4.67
+        }
+      }
+    }
+  ]
+}

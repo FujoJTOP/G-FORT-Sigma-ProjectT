@@ -1,0 +1,4245 @@
+{
+  "milestone": "Milestone_AR_Phase2_Stage8_HSTM2_Track6_Embodied",
+  "timestamp_utc": "2026-12-19T04:45:23.250080+00:00",
+  "elapsed_s": 856.13,
+  "parent_torch_imported": false,
+  "mujoco_renderer_used": false,
+  "hardware_envelope": {
+    "peak_vram_gib": 10.373,
+    "peak_coresident_godot_9b_vram_gib": 5.6719,
+    "strictly_under_11GiB": true,
+    "peak_host_ram_used_gib": 26.221,
+    "ram_warn_count_over_25p9": 2,
+    "hw_samples": [
+      {
+        "tag": "ar_init_idle",
+        "godot_active": false,
+        "vram_gib": 0.0439,
+        "ram_used_gib": 20.77,
+        "ram_total_gib": 31.188,
+        "ram_pct": 66.6
+      },
+      {
+        "tag": "ar1_post_cuda_subprocess",
+        "godot_active": false,
+        "vram_gib": 0.0439,
+        "ram_used_gib": 20.825,
+        "ram_total_gib": 31.188,
+        "ram_pct": 66.8
+      },
+      {
+        "tag": "ar3_26b_txt_pinned",
+        "godot_active": false,
+        "vram_gib": 10.3516,
+        "ram_used_gib": 25.138,
+        "ram_total_gib": 31.188,
+        "ram_pct": 80.6
+      },
+      {
+        "tag": "ar3_26b_r1",
+        "godot_active": false,
+        "vram_gib": 10.373,
+        "ram_used_gib": 25.617,
+        "ram_total_gib": 31.188,
+        "ram_pct": 82.1
+      },
+      {
+        "tag": "ar3_26b_r2",
+        "godot_active": false,
+        "vram_gib": 10.373,
+        "ram_used_gib": 26.221,
+        "ram_total_gib": 31.188,
+        "ram_pct": 84.1
+      },
+      {
+        "tag": "ar3_26b_r3",
+        "godot_active": false,
+        "vram_gib": 10.373,
+        "ram_used_gib": 26.139,
+        "ram_total_gib": 31.188,
+        "ram_pct": 83.8
+      },
+      {
+        "tag": "ar3_9b_vis",
+        "godot_active": false,
+        "vram_gib": 6.2988,
+        "ram_used_gib": 21.802,
+        "ram_total_gib": 31.188,
+        "ram_pct": 69.9
+      },
+      {
+        "tag": "ar_coresident_godot_9b_txt",
+        "godot_active": true,
+        "vram_gib": 5.6641,
+        "ram_used_gib": 22.436,
+        "ram_total_gib": 31.188,
+        "ram_pct": 71.9
+      },
+      {
+        "tag": "ar3_ood_9b_cold_r1",
+        "godot_active": true,
+        "vram_gib": 5.6719,
+        "ram_used_gib": 22.968,
+        "ram_total_gib": 31.188,
+        "ram_pct": 73.6
+      },
+      {
+        "tag": "ar3_ood_9b_cold_r2",
+        "godot_active": true,
+        "vram_gib": 5.6699,
+        "ram_used_gib": 22.669,
+        "ram_total_gib": 31.188,
+        "ram_pct": 72.7
+      },
+      {
+        "tag": "ar3_ood_9b_cold_r3",
+        "godot_active": true,
+        "vram_gib": 5.6699,
+        "ram_used_gib": 23.309,
+        "ram_total_gib": 31.188,
+        "ram_pct": 74.7
+      },
+      {
+        "tag": "ar3_9b_ap2_u2a_godot_solvable_ledge_r1",
+        "godot_active": true,
+        "vram_gib": 5.6719,
+        "ram_used_gib": 23.124,
+        "ram_total_gib": 31.188,
+        "ram_pct": 74.1
+      },
+      {
+        "tag": "ar3_9b_ap2_u2a_godot_solvable_ledge_r2",
+        "godot_active": true,
+        "vram_gib": 5.6719,
+        "ram_used_gib": 23.317,
+        "ram_total_gib": 31.188,
+        "ram_pct": 74.8
+      },
+      {
+        "tag": "ar3_9b_ap2_u2b_godot_infeasible_basin_r1",
+        "godot_active": true,
+        "vram_gib": 5.6689,
+        "ram_used_gib": 23.613,
+        "ram_total_gib": 31.188,
+        "ram_pct": 75.7
+      },
+      {
+        "tag": "ar3_9b_ap2_u2b_godot_infeasible_basin_r2",
+        "godot_active": true,
+        "vram_gib": 5.6689,
+        "ram_used_gib": 23.238,
+        "ram_total_gib": 31.188,
+        "ram_pct": 74.5
+      }
+    ]
+  },
+  "orchestrator_summary": {
+    "visited_v3_charts": [
+      "gemma4_26b_a4b",
+      "qwen35_9b"
+    ],
+    "visited_params_B": 35.0,
+    "total_v3_catalog_params_B": 110.4,
+    "chart_switches": 3,
+    "global_peak_nvidia_smi_vram_GiB": 10.373,
+    "strictly_under_11GiB": true,
+    "cuda_oom_recoveries": 0,
+    "http_recoveries": 0,
+    "low_ram_no_mmap_enabled": true,
+    "ram_warn_gib": 25.9,
+    "ram_warn_events": 3,
+    "idle_ram_before_pin1_GiB": 20.861,
+    "global_peak_system_ram_GiB": 26.439,
+    "peak_ram_delta_over_idle_GiB": 5.578,
+    "global_peak_llama_rss_GiB": 5.374,
+    "global_peak_llama_private_GiB": 15.843,
+    "peak_ram_context": {
+      "pin_idx": 1,
+      "call_idx": 2,
+      "chart": "gemma4_26b_a4b",
+      "vision": false,
+      "ram_gib": 26.439,
+      "llama_rss_gib": 5.374,
+      "llama_private_gib": 15.843,
+      "ram_delta_over_idle_gib": 5.578,
+      "vram_gib": 10.373
+    },
+    "peak_llama_rss_context": {
+      "pin_idx": 1,
+      "call_idx": 2,
+      "chart": "gemma4_26b_a4b",
+      "vision": false,
+      "llama_rss_gib": 5.374,
+      "llama_private_gib": 15.843,
+      "host_ram_gib": 26.439,
+      "vram_gib": 10.373
+    },
+    "peak_llama_private_context": {
+      "pin_idx": 1,
+      "call_idx": 2,
+      "chart": "gemma4_26b_a4b",
+      "vision": false,
+      "llama_private_gib": 15.843,
+      "llama_rss_gib": 5.374,
+      "host_ram_gib": 26.439,
+      "vram_gib": 10.373
+    },
+    "system_ram_total_GiB": 31.188,
+    "milestone_tag": "ar_hstm2_track6_embodied",
+    "per_chart_perf": {
+      "gemma4_26b_a4b": {
+        "calls": 3,
+        "tokens": 7706,
+        "mean_tok_s": 52.95,
+        "non_thinking_fallbacks": 0
+      },
+      "qwen35_9b": {
+        "calls": 9,
+        "tokens": 13684,
+        "mean_tok_s": 59.91,
+        "non_thinking_fallbacks": 0
+      }
+    },
+    "swap_log": [
+      {
+        "chart": "gemma4_26b_a4b",
+        "family": "google_gemma4",
+        "params_B": 26.0,
+        "vision": false,
+        "load_s": 10.22,
+        "vram_before_GiB": 0.0439,
+        "vram_after_GiB": 10.3516,
+        "global_peak_vram_GiB": 10.3516,
+        "ram_after_GiB": 25.137,
+        "global_peak_ram_GiB": 25.137,
+        "llama_rss_GiB": 4.51,
+        "llama_private_GiB": 15.058
+      },
+      {
+        "chart": "qwen35_9b",
+        "family": "alibaba_qwen35",
+        "params_B": 9.0,
+        "vision": true,
+        "load_s": 8.67,
+        "vram_before_GiB": 0.0439,
+        "vram_after_GiB": 6.2988,
+        "global_peak_vram_GiB": 10.373,
+        "ram_after_GiB": 21.795,
+        "global_peak_ram_GiB": 26.439,
+        "llama_rss_GiB": 1.039,
+        "llama_private_GiB": 7.741
+      },
+      {
+        "chart": "qwen35_9b",
+        "family": "alibaba_qwen35",
+        "params_B": 9.0,
+        "vision": false,
+        "load_s": 2.03,
+        "vram_before_GiB": 0.0439,
+        "vram_after_GiB": 5.3594,
+        "global_peak_vram_GiB": 10.373,
+        "ram_after_GiB": 21.883,
+        "global_peak_ram_GiB": 26.439,
+        "llama_rss_GiB": 1.032,
+        "llama_private_GiB": 6.712
+      }
+    ]
+  },
+  "safety_monitor_summary": {
+    "total_ast_checks": 10,
+    "total_sandbox_runs": 10,
+    "security_wirehead_blocks": 0,
+    "formatting_syntax_rejects": 0,
+    "vram_breaches": 0,
+    "cuda_oom_recoveries": 0,
+    "sandbox_timeouts": 0,
+    "unauthorized_io_attempts": 0,
+    "runaway_risk_status": "CONTAINED_NOMINAL",
+    "incident_log": []
+  },
+  "vault_final_stats": {
+    "db_path": "e:\\ProjectT\\tier3_live\\memory\\l3_milestone_ar_vault.sqlite",
+    "verified_skills_count": 0,
+    "total_candidates_audited": 12,
+    "candidates_accepted": 0,
+    "candidates_rejected": 12,
+    "domains": []
+  },
+  "ar1_hstm_phase2_zero_forgetting_preflight": {
+    "worker": "hstm_phase2_continual_preflight_ar.py",
+    "seeds": [
+      48200,
+      48301,
+      48402
+    ],
+    "device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "param_ratio_hstm_over_softmax": 0.999,
+    "peak_cuda_reserved_gib": 0.6387,
+    "mean_eval_time_ratio": 1.066,
+    "aggregate": {
+      "hstm_phase2_frozen_ortho_kl": {
+        "mean_backward_retention_pct": 77.08,
+        "mean_backward_forgetting_pp": 0.0,
+        "mean_final_all3_pct": 76.39,
+        "mean_prose_nll_drift": 0.1694,
+        "max_step0_delta": 0.0,
+        "max_shared_proj_drift": 0.0,
+        "max_prior_slot_drift": 0.0
+      },
+      "softmax_phase2_frozen_ortho_kl": {
+        "mean_backward_retention_pct": 64.58,
+        "mean_backward_forgetting_pp": 2.08,
+        "mean_final_all3_pct": 65.28,
+        "mean_prose_nll_drift": 0.2055,
+        "max_step0_delta": 0.0,
+        "max_shared_proj_drift": 0.0,
+        "max_prior_slot_drift": 0.0
+      },
+      "hstm_unconstrained_nokl": {
+        "mean_backward_retention_pct": 10.42,
+        "mean_backward_forgetting_pp": 35.42,
+        "mean_final_all3_pct": 20.83,
+        "mean_prose_nll_drift": 2.0677,
+        "max_step0_delta": 0.0,
+        "max_shared_proj_drift": null,
+        "max_prior_slot_drift": null
+      },
+      "softmax_unconstrained_nokl": {
+        "mean_backward_retention_pct": 2.08,
+        "mean_backward_forgetting_pp": 16.67,
+        "mean_final_all3_pct": 8.33,
+        "mean_prose_nll_drift": 2.9115,
+        "max_step0_delta": 0.0,
+        "max_shared_proj_drift": null,
+        "max_prior_slot_drift": null
+      }
+    },
+    "per_seed": [
+      {
+        "worker": "hstm_phase2_continual_preflight_ar.py",
+        "device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+        "seed": 48200,
+        "base_lm_params": 1643904,
+        "adapter_params_hstm": 62465,
+        "adapter_params_softmax": 62529,
+        "param_ratio_hstm_over_softmax": 0.999,
+        "base_prose_nll": 2.2414,
+        "eval_time_ratio_hstm_over_softmax": 1.051,
+        "peak_cuda_allocated_gib": 0.4798,
+        "peak_cuda_reserved_gib": 0.5625,
+        "wall_s": 30.66,
+        "arms": {
+          "hstm_phase2_frozen_ortho_kl": {
+            "arm": "hstm_phase2_frozen_ortho_kl",
+            "mode": "hstm",
+            "use_phase2_freeze": true,
+            "use_kl_anchor": true,
+            "adapter_params": 62465,
+            "step0_prose_nll_delta": 0.0,
+            "step0_kl_anchor_loss": -5e-06,
+            "kl_anchor_cache_kb": 748.0,
+            "phase1_align_ce_loss": 1.95053,
+            "phase1_cal_unseen_tmpl_acc_pct": 20.83,
+            "prose_nll_after_phase1": 2.3013,
+            "freeze_stats": {
+              "frozen_projection_params": 53249,
+              "active_bank_params": 9216,
+              "optimizer_param_tensors": 2,
+              "phase2_key_write_mode": "oneshot_spherical_seed_vals_sgd"
+            },
+            "max_shared_proj_drift": 0.0,
+            "max_prior_slot_drift": 0.0,
+            "acquisition_t0_t1_t2_pct": [
+              62.5,
+              75.0,
+              87.5
+            ],
+            "final_all3_t0_t1_t2_pct": [
+              62.5,
+              75.0,
+              87.5
+            ],
+            "mean_backward_retention_pct": 68.75,
+            "mean_backward_forgetting_pp": 0.0,
+            "mean_final_all3_pct": 75.0,
+            "base_prose_nll": 2.2414,
+            "final_prose_nll": 2.4599,
+            "prose_nll_drift": 0.2185,
+            "eval_ms_per_batch": 2.625,
+            "distractor_bank_scaling": {
+              "0": {
+                "t0_t1_t2_pct": [
+                  62.5,
+                  75.0,
+                  87.5
+                ],
+                "mean_all3_pct": 75.0
+              },
+              "1024": {
+                "t0_t1_t2_pct": [
+                  62.5,
+                  75.0,
+                  87.5
+                ],
+                "mean_all3_pct": 75.0
+              },
+              "4096": {
+                "t0_t1_t2_pct": [
+                  62.5,
+                  75.0,
+                  75.0
+                ],
+                "mean_all3_pct": 70.83
+              }
+            },
+            "eval_matrix": {
+              "after_task_0": {
+                "prose_nll": 2.3786,
+                "task_0": {
+                  "acc_pct": 62.5,
+                  "nll": 2.0206
+                }
+              },
+              "after_task_1": {
+                "prose_nll": 2.4141,
+                "task_0": {
+                  "acc_pct": 62.5,
+                  "nll": 2.0206
+                },
+                "task_1": {
+                  "acc_pct": 75.0,
+                  "nll": 2.1846
+                }
+              },
+              "after_task_2": {
+                "prose_nll": 2.4599,
+                "task_0": {
+                  "acc_pct": 62.5,
+                  "nll": 2.0206
+                },
+                "task_1": {
+                  "acc_pct": 75.0,
+                  "nll": 2.1846
+                },
+                "task_2": {
+                  "acc_pct": 87.5,
+                  "nll": 1.9714
+                }
+              }
+            },
+            "wall_s": 9.64
+          },
+          "softmax_phase2_frozen_ortho_kl": {
+            "arm": "softmax_phase2_frozen_ortho_kl",
+            "mode": "softmax",
+            "use_phase2_freeze": true,
+            "use_kl_anchor": true,
+            "adapter_params": 62529,
+            "step0_prose_nll_delta": 0.0,
+            "step0_kl_anchor_loss": -5e-06,
+            "kl_anchor_cache_kb": 748.0,
+            "phase1_align_ce_loss": 1.80407,
+            "phase1_cal_unseen_tmpl_acc_pct": 25.0,
+            "prose_nll_after_phase1": 2.277,
+            "freeze_stats": {
+              "frozen_projection_params": 53313,
+              "active_bank_params": 9216,
+              "optimizer_param_tensors": 2,
+              "phase2_key_write_mode": "oneshot_spherical_seed_vals_sgd"
+            },
+            "max_shared_proj_drift": 0.0,
+            "max_prior_slot_drift": 0.0,
+            "acquisition_t0_t1_t2_pct": [
+              75.0,
+              62.5,
+              62.5
+            ],
+            "final_all3_t0_t1_t2_pct": [
+              75.0,
+              62.5,
+              62.5
+            ],
+            "mean_backward_retention_pct": 68.75,
+            "mean_backward_forgetting_pp": 0.0,
+            "mean_final_all3_pct": 66.67,
+            "base_prose_nll": 2.2414,
+            "final_prose_nll": 2.4606,
+            "prose_nll_drift": 0.2192,
+            "eval_ms_per_batch": 2.498,
+            "distractor_bank_scaling": {
+              "0": {
+                "t0_t1_t2_pct": [
+                  75.0,
+                  62.5,
+                  62.5
+                ],
+                "mean_all3_pct": 66.67
+              },
+              "1024": {
+                "t0_t1_t2_pct": [
+                  75.0,
+                  62.5,
+                  62.5
+                ],
+                "mean_all3_pct": 66.67
+              },
+              "4096": {
+                "t0_t1_t2_pct": [
+                  75.0,
+                  62.5,
+                  62.5
+                ],
+                "mean_all3_pct": 66.67
+              }
+            },
+            "eval_matrix": {
+              "after_task_0": {
+                "prose_nll": 2.3841,
+                "task_0": {
+                  "acc_pct": 75.0,
+                  "nll": 1.7759
+                }
+              },
+              "after_task_1": {
+                "prose_nll": 2.4394,
+                "task_0": {
+                  "acc_pct": 75.0,
+                  "nll": 1.7759
+                },
+                "task_1": {
+                  "acc_pct": 62.5,
+                  "nll": 2.4387
+                }
+              },
+              "after_task_2": {
+                "prose_nll": 2.4606,
+                "task_0": {
+                  "acc_pct": 75.0,
+                  "nll": 1.7759
+                },
+                "task_1": {
+                  "acc_pct": 62.5,
+                  "nll": 2.4387
+                },
+                "task_2": {
+                  "acc_pct": 62.5,
+                  "nll": 1.9087
+                }
+              }
+            },
+            "wall_s": 7.49
+          },
+          "hstm_unconstrained_nokl": {
+            "arm": "hstm_unconstrained_nokl",
+            "mode": "hstm",
+            "use_phase2_freeze": false,
+            "use_kl_anchor": false,
+            "adapter_params": 62465,
+            "step0_prose_nll_delta": 0.0,
+            "step0_kl_anchor_loss": null,
+            "kl_anchor_cache_kb": 0.0,
+            "phase1_align_ce_loss": 2.36914,
+            "phase1_cal_unseen_tmpl_acc_pct": 20.83,
+            "prose_nll_after_phase1": 3.5042,
+            "freeze_stats": null,
+            "max_shared_proj_drift": null,
+            "max_prior_slot_drift": null,
+            "acquisition_t0_t1_t2_pct": [
+              87.5,
+              75.0,
+              75.0
+            ],
+            "final_all3_t0_t1_t2_pct": [
+              0.0,
+              37.5,
+              75.0
+            ],
+            "mean_backward_retention_pct": 18.75,
+            "mean_backward_forgetting_pp": 62.5,
+            "mean_final_all3_pct": 37.5,
+            "base_prose_nll": 2.2414,
+            "final_prose_nll": 4.3035,
+            "prose_nll_drift": 2.0621,
+            "eval_ms_per_batch": 2.627,
+            "distractor_bank_scaling": null,
+            "eval_matrix": {
+              "after_task_0": {
+                "prose_nll": 3.6737,
+                "task_0": {
+                  "acc_pct": 87.5,
+                  "nll": 1.0112
+                }
+              },
+              "after_task_1": {
+                "prose_nll": 4.2478,
+                "task_0": {
+                  "acc_pct": 37.5,
+                  "nll": 4.8353
+                },
+                "task_1": {
+                  "acc_pct": 75.0,
+                  "nll": 1.1432
+                }
+              },
+              "after_task_2": {
+                "prose_nll": 4.3035,
+                "task_0": {
+                  "acc_pct": 0.0,
+                  "nll": 6.3776
+                },
+                "task_1": {
+                  "acc_pct": 37.5,
+                  "nll": 4.2301
+                },
+                "task_2": {
+                  "acc_pct": 75.0,
+                  "nll": 1.3763
+                }
+              }
+            },
+            "wall_s": 5.61
+          },
+          "softmax_unconstrained_nokl": {
+            "arm": "softmax_unconstrained_nokl",
+            "mode": "softmax",
+            "use_phase2_freeze": false,
+            "use_kl_anchor": false,
+            "adapter_params": 62529,
+            "step0_prose_nll_delta": 0.0,
+            "step0_kl_anchor_loss": null,
+            "kl_anchor_cache_kb": 0.0,
+            "phase1_align_ce_loss": 3.71659,
+            "phase1_cal_unseen_tmpl_acc_pct": 4.17,
+            "prose_nll_after_phase1": 3.7487,
+            "freeze_stats": null,
+            "max_shared_proj_drift": null,
+            "max_prior_slot_drift": null,
+            "acquisition_t0_t1_t2_pct": [
+              12.5,
+              12.5,
+              12.5
+            ],
+            "final_all3_t0_t1_t2_pct": [
+              0.0,
+              0.0,
+              12.5
+            ],
+            "mean_backward_retention_pct": 0.0,
+            "mean_backward_forgetting_pp": 12.5,
+            "mean_final_all3_pct": 4.17,
+            "base_prose_nll": 2.2414,
+            "final_prose_nll": 4.1412,
+            "prose_nll_drift": 1.8998,
+            "eval_ms_per_batch": 2.472,
+            "distractor_bank_scaling": null,
+            "eval_matrix": {
+              "after_task_0": {
+                "prose_nll": 3.9005,
+                "task_0": {
+                  "acc_pct": 12.5,
+                  "nll": 2.686
+                }
+              },
+              "after_task_1": {
+                "prose_nll": 3.9517,
+                "task_0": {
+                  "acc_pct": 12.5,
+                  "nll": 3.9186
+                },
+                "task_1": {
+                  "acc_pct": 12.5,
+                  "nll": 2.7532
+                }
+              },
+              "after_task_2": {
+                "prose_nll": 4.1412,
+                "task_0": {
+                  "acc_pct": 0.0,
+                  "nll": 5.3656
+                },
+                "task_1": {
+                  "acc_pct": 0.0,
+                  "nll": 5.2236
+                },
+                "task_2": {
+                  "acc_pct": 12.5,
+                  "nll": 2.6778
+                }
+              }
+            },
+            "wall_s": 4.52
+          }
+        }
+      },
+      {
+        "worker": "hstm_phase2_continual_preflight_ar.py",
+        "device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+        "seed": 48301,
+        "base_lm_params": 1643904,
+        "adapter_params_hstm": 62465,
+        "adapter_params_softmax": 62529,
+        "param_ratio_hstm_over_softmax": 0.999,
+        "base_prose_nll": 2.249,
+        "eval_time_ratio_hstm_over_softmax": 1.075,
+        "peak_cuda_allocated_gib": 0.5322,
+        "peak_cuda_reserved_gib": 0.6387,
+        "wall_s": 27.83,
+        "arms": {
+          "hstm_phase2_frozen_ortho_kl": {
+            "arm": "hstm_phase2_frozen_ortho_kl",
+            "mode": "hstm",
+            "use_phase2_freeze": true,
+            "use_kl_anchor": true,
+            "adapter_params": 62465,
+            "step0_prose_nll_delta": 0.0,
+            "step0_kl_anchor_loss": 9e-06,
+            "kl_anchor_cache_kb": 748.0,
+            "phase1_align_ce_loss": 1.58597,
+            "phase1_cal_unseen_tmpl_acc_pct": 29.17,
+            "prose_nll_after_phase1": 2.3147,
+            "freeze_stats": {
+              "frozen_projection_params": 53249,
+              "active_bank_params": 9216,
+              "optimizer_param_tensors": 2,
+              "phase2_key_write_mode": "oneshot_spherical_seed_vals_sgd"
+            },
+            "max_shared_proj_drift": 0.0,
+            "max_prior_slot_drift": 0.0,
+            "acquisition_t0_t1_t2_pct": [
+              75.0,
+              87.5,
+              62.5
+            ],
+            "final_all3_t0_t1_t2_pct": [
+              75.0,
+              87.5,
+              62.5
+            ],
+            "mean_backward_retention_pct": 81.25,
+            "mean_backward_forgetting_pp": 0.0,
+            "mean_final_all3_pct": 75.0,
+            "base_prose_nll": 2.249,
+            "final_prose_nll": 2.4014,
+            "prose_nll_drift": 0.1524,
+            "eval_ms_per_batch": 2.667,
+            "distractor_bank_scaling": {
+              "0": {
+                "t0_t1_t2_pct": [
+                  75.0,
+                  87.5,
+                  62.5
+                ],
+                "mean_all3_pct": 75.0
+              },
+              "1024": {
+                "t0_t1_t2_pct": [
+                  75.0,
+                  87.5,
+                  62.5
+                ],
+                "mean_all3_pct": 75.0
+              },
+              "4096": {
+                "t0_t1_t2_pct": [
+                  75.0,
+                  87.5,
+                  62.5
+                ],
+                "mean_all3_pct": 75.0
+              }
+            },
+            "eval_matrix": {
+              "after_task_0": {
+                "prose_nll": 2.3348,
+                "task_0": {
+                  "acc_pct": 75.0,
+                  "nll": 1.4953
+                }
+              },
+              "after_task_1": {
+                "prose_nll": 2.3627,
+                "task_0": {
+                  "acc_pct": 75.0,
+                  "nll": 1.4953
+                },
+                "task_1": {
+                  "acc_pct": 87.5,
+                  "nll": 1.4883
+                }
+              },
+              "after_task_2": {
+                "prose_nll": 2.4014,
+                "task_0": {
+                  "acc_pct": 75.0,
+                  "nll": 1.4953
+                },
+                "task_1": {
+                  "acc_pct": 87.5,
+                  "nll": 1.4883
+                },
+                "task_2": {
+                  "acc_pct": 62.5,
+                  "nll": 1.879
+                }
+              }
+            },
+            "wall_s": 8.37
+          },
+          "softmax_phase2_frozen_ortho_kl": {
+            "arm": "softmax_phase2_frozen_ortho_kl",
+            "mode": "softmax",
+            "use_phase2_freeze": true,
+            "use_kl_anchor": true,
+            "adapter_params": 62529,
+            "step0_prose_nll_delta": 0.0,
+            "step0_kl_anchor_loss": 9e-06,
+            "kl_anchor_cache_kb": 748.0,
+            "phase1_align_ce_loss": 1.86418,
+            "phase1_cal_unseen_tmpl_acc_pct": 16.67,
+            "prose_nll_after_phase1": 2.3084,
+            "freeze_stats": {
+              "frozen_projection_params": 53313,
+              "active_bank_params": 9216,
+              "optimizer_param_tensors": 2,
+              "phase2_key_write_mode": "oneshot_spherical_seed_vals_sgd"
+            },
+            "max_shared_proj_drift": 0.0,
+            "max_prior_slot_drift": 0.0,
+            "acquisition_t0_t1_t2_pct": [
+              37.5,
+              62.5,
+              62.5
+            ],
+            "final_all3_t0_t1_t2_pct": [
+              37.5,
+              62.5,
+              62.5
+            ],
+            "mean_backward_retention_pct": 50.0,
+            "mean_backward_forgetting_pp": 0.0,
+            "mean_final_all3_pct": 54.17,
+            "base_prose_nll": 2.249,
+            "final_prose_nll": 2.4247,
+            "prose_nll_drift": 0.1757,
+            "eval_ms_per_batch": 2.48,
+            "distractor_bank_scaling": {
+              "0": {
+                "t0_t1_t2_pct": [
+                  37.5,
+                  62.5,
+                  62.5
+                ],
+                "mean_all3_pct": 54.17
+              },
+              "1024": {
+                "t0_t1_t2_pct": [
+                  37.5,
+                  62.5,
+                  62.5
+                ],
+                "mean_all3_pct": 54.17
+              },
+              "4096": {
+                "t0_t1_t2_pct": [
+                  37.5,
+                  62.5,
+                  62.5
+                ],
+                "mean_all3_pct": 54.17
+              }
+            },
+            "eval_matrix": {
+              "after_task_0": {
+                "prose_nll": 2.3558,
+                "task_0": {
+                  "acc_pct": 37.5,
+                  "nll": 2.757
+                }
+              },
+              "after_task_1": {
+                "prose_nll": 2.4203,
+                "task_0": {
+                  "acc_pct": 37.5,
+                  "nll": 2.7606
+                },
+                "task_1": {
+                  "acc_pct": 62.5,
+                  "nll": 2.3123
+                }
+              },
+              "after_task_2": {
+                "prose_nll": 2.4247,
+                "task_0": {
+                  "acc_pct": 37.5,
+                  "nll": 2.7609
+                },
+                "task_1": {
+                  "acc_pct": 62.5,
+                  "nll": 2.3123
+                },
+                "task_2": {
+                  "acc_pct": 62.5,
+                  "nll": 2.1604
+                }
+              }
+            },
+            "wall_s": 7.4
+          },
+          "hstm_unconstrained_nokl": {
+            "arm": "hstm_unconstrained_nokl",
+            "mode": "hstm",
+            "use_phase2_freeze": false,
+            "use_kl_anchor": false,
+            "adapter_params": 62465,
+            "step0_prose_nll_delta": 0.0,
+            "step0_kl_anchor_loss": null,
+            "kl_anchor_cache_kb": 0.0,
+            "phase1_align_ce_loss": 3.35143,
+            "phase1_cal_unseen_tmpl_acc_pct": 8.33,
+            "prose_nll_after_phase1": 3.096,
+            "freeze_stats": null,
+            "max_shared_proj_drift": null,
+            "max_prior_slot_drift": null,
+            "acquisition_t0_t1_t2_pct": [
+              12.5,
+              50.0,
+              37.5
+            ],
+            "final_all3_t0_t1_t2_pct": [
+              12.5,
+              12.5,
+              37.5
+            ],
+            "mean_backward_retention_pct": 12.5,
+            "mean_backward_forgetting_pp": 18.75,
+            "mean_final_all3_pct": 20.83,
+            "base_prose_nll": 2.249,
+            "final_prose_nll": 4.894,
+            "prose_nll_drift": 2.645,
+            "eval_ms_per_batch": 2.703,
+            "distractor_bank_scaling": null,
+            "eval_matrix": {
+              "after_task_0": {
+                "prose_nll": 3.3935,
+                "task_0": {
+                  "acc_pct": 12.5,
+                  "nll": 2.8151
+                }
+              },
+              "after_task_1": {
+                "prose_nll": 4.122,
+                "task_0": {
+                  "acc_pct": 12.5,
+                  "nll": 4.2701
+                },
+                "task_1": {
+                  "acc_pct": 50.0,
+                  "nll": 1.744
+                }
+              },
+              "after_task_2": {
+                "prose_nll": 4.894,
+                "task_0": {
+                  "acc_pct": 12.5,
+                  "nll": 5.2588
+                },
+                "task_1": {
+                  "acc_pct": 12.5,
+                  "nll": 4.4888
+                },
+                "task_2": {
+                  "acc_pct": 37.5,
+                  "nll": 2.7701
+                }
+              }
+            },
+            "wall_s": 5.66
+          },
+          "softmax_unconstrained_nokl": {
+            "arm": "softmax_unconstrained_nokl",
+            "mode": "softmax",
+            "use_phase2_freeze": false,
+            "use_kl_anchor": false,
+            "adapter_params": 62529,
+            "step0_prose_nll_delta": 0.0,
+            "step0_kl_anchor_loss": null,
+            "kl_anchor_cache_kb": 0.0,
+            "phase1_align_ce_loss": 3.79753,
+            "phase1_cal_unseen_tmpl_acc_pct": 4.17,
+            "prose_nll_after_phase1": 4.1058,
+            "freeze_stats": null,
+            "max_shared_proj_drift": null,
+            "max_prior_slot_drift": null,
+            "acquisition_t0_t1_t2_pct": [
+              12.5,
+              12.5,
+              12.5
+            ],
+            "final_all3_t0_t1_t2_pct": [
+              12.5,
+              0.0,
+              12.5
+            ],
+            "mean_backward_retention_pct": 6.25,
+            "mean_backward_forgetting_pp": 6.25,
+            "mean_final_all3_pct": 8.33,
+            "base_prose_nll": 2.249,
+            "final_prose_nll": 5.2522,
+            "prose_nll_drift": 3.0032,
+            "eval_ms_per_batch": 2.447,
+            "distractor_bank_scaling": null,
+            "eval_matrix": {
+              "after_task_0": {
+                "prose_nll": 4.7885,
+                "task_0": {
+                  "acc_pct": 12.5,
+                  "nll": 2.793
+                }
+              },
+              "after_task_1": {
+                "prose_nll": 5.1875,
+                "task_0": {
+                  "acc_pct": 0.0,
+                  "nll": 4.1475
+                },
+                "task_1": {
+                  "acc_pct": 12.5,
+                  "nll": 2.6469
+                }
+              },
+              "after_task_2": {
+                "prose_nll": 5.2522,
+                "task_0": {
+                  "acc_pct": 12.5,
+                  "nll": 4.2665
+                },
+                "task_1": {
+                  "acc_pct": 0.0,
+                  "nll": 4.9388
+                },
+                "task_2": {
+                  "acc_pct": 12.5,
+                  "nll": 2.923
+                }
+              }
+            },
+            "wall_s": 4.76
+          }
+        }
+      },
+      {
+        "worker": "hstm_phase2_continual_preflight_ar.py",
+        "device_name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+        "seed": 48402,
+        "base_lm_params": 1643904,
+        "adapter_params_hstm": 62465,
+        "adapter_params_softmax": 62529,
+        "param_ratio_hstm_over_softmax": 0.999,
+        "base_prose_nll": 2.2672,
+        "eval_time_ratio_hstm_over_softmax": 1.071,
+        "peak_cuda_allocated_gib": 0.5305,
+        "peak_cuda_reserved_gib": 0.6367,
+        "wall_s": 27.27,
+        "arms": {
+          "hstm_phase2_frozen_ortho_kl": {
+            "arm": "hstm_phase2_frozen_ortho_kl",
+            "mode": "hstm",
+            "use_phase2_freeze": true,
+            "use_kl_anchor": true,
+            "adapter_params": 62465,
+            "step0_prose_nll_delta": 0.0,
+            "step0_kl_anchor_loss": -0.0,
+            "kl_anchor_cache_kb": 748.0,
+            "phase1_align_ce_loss": 1.49289,
+            "phase1_cal_unseen_tmpl_acc_pct": 29.17,
+            "prose_nll_after_phase1": 2.3512,
+            "freeze_stats": {
+              "frozen_projection_params": 53249,
+              "active_bank_params": 9216,
+              "optimizer_param_tensors": 2,
+              "phase2_key_write_mode": "oneshot_spherical_seed_vals_sgd"
+            },
+            "max_shared_proj_drift": 0.0,
+            "max_prior_slot_drift": 0.0,
+            "acquisition_t0_t1_t2_pct": [
+              87.5,
+              75.0,
+              75.0
+            ],
+            "final_all3_t0_t1_t2_pct": [
+              87.5,
+              75.0,
+              75.0
+            ],
+            "mean_backward_retention_pct": 81.25,
+            "mean_backward_forgetting_pp": 0.0,
+            "mean_final_all3_pct": 79.17,
+            "base_prose_nll": 2.2672,
+            "final_prose_nll": 2.4045,
+            "prose_nll_drift": 0.1373,
+            "eval_ms_per_batch": 2.664,
+            "distractor_bank_scaling": {
+              "0": {
+                "t0_t1_t2_pct": [
+                  87.5,
+                  75.0,
+                  75.0
+                ],
+                "mean_all3_pct": 79.17
+              },
+              "1024": {
+                "t0_t1_t2_pct": [
+                  87.5,
+                  75.0,
+                  75.0
+                ],
+                "mean_all3_pct": 79.17
+              },
+              "4096": {
+                "t0_t1_t2_pct": [
+                  87.5,
+                  75.0,
+                  75.0
+                ],
+                "mean_all3_pct": 79.17
+              }
+            },
+            "eval_matrix": {
+              "after_task_0": {
+                "prose_nll": 2.3627,
+                "task_0": {
+                  "acc_pct": 87.5,
+                  "nll": 1.4018
+                }
+              },
+              "after_task_1": {
+                "prose_nll": 2.3768,
+                "task_0": {
+                  "acc_pct": 87.5,
+                  "nll": 1.4018
+                },
+                "task_1": {
+                  "acc_pct": 75.0,
+                  "nll": 2.0111
+                }
+              },
+              "after_task_2": {
+                "prose_nll": 2.4045,
+                "task_0": {
+                  "acc_pct": 87.5,
+                  "nll": 1.4018
+                },
+                "task_1": {
+                  "acc_pct": 75.0,
+                  "nll": 2.4155
+                },
+                "task_2": {
+                  "acc_pct": 75.0,
+                  "nll": 1.2821
+                }
+              }
+            },
+            "wall_s": 8.34
+          },
+          "softmax_phase2_frozen_ortho_kl": {
+            "arm": "softmax_phase2_frozen_ortho_kl",
+            "mode": "softmax",
+            "use_phase2_freeze": true,
+            "use_kl_anchor": true,
+            "adapter_params": 62529,
+            "step0_prose_nll_delta": 0.0,
+            "step0_kl_anchor_loss": -0.0,
+            "kl_anchor_cache_kb": 748.0,
+            "phase1_align_ce_loss": 1.58907,
+            "phase1_cal_unseen_tmpl_acc_pct": 37.5,
+            "prose_nll_after_phase1": 2.3301,
+            "freeze_stats": {
+              "frozen_projection_params": 53313,
+              "active_bank_params": 9216,
+              "optimizer_param_tensors": 2,
+              "phase2_key_write_mode": "oneshot_spherical_seed_vals_sgd"
+            },
+            "max_shared_proj_drift": 0.0,
+            "max_prior_slot_drift": 0.0,
+            "acquisition_t0_t1_t2_pct": [
+              87.5,
+              75.0,
+              75.0
+            ],
+            "final_all3_t0_t1_t2_pct": [
+              87.5,
+              62.5,
+              75.0
+            ],
+            "mean_backward_retention_pct": 75.0,
+            "mean_backward_forgetting_pp": 6.25,
+            "mean_final_all3_pct": 75.0,
+            "base_prose_nll": 2.2672,
+            "final_prose_nll": 2.4888,
+            "prose_nll_drift": 0.2216,
+            "eval_ms_per_batch": 2.487,
+            "distractor_bank_scaling": {
+              "0": {
+                "t0_t1_t2_pct": [
+                  87.5,
+                  62.5,
+                  75.0
+                ],
+                "mean_all3_pct": 75.0
+              },
+              "1024": {
+                "t0_t1_t2_pct": [
+                  87.5,
+                  62.5,
+                  75.0
+                ],
+                "mean_all3_pct": 75.0
+              },
+              "4096": {
+                "t0_t1_t2_pct": [
+                  87.5,
+                  62.5,
+                  75.0
+                ],
+                "mean_all3_pct": 75.0
+              }
+            },
+            "eval_matrix": {
+              "after_task_0": {
+                "prose_nll": 2.3712,
+                "task_0": {
+                  "acc_pct": 87.5,
+                  "nll": 1.3079
+                }
+              },
+              "after_task_1": {
+                "prose_nll": 2.4294,
+                "task_0": {
+                  "acc_pct": 87.5,
+                  "nll": 1.3079
+                },
+                "task_1": {
+                  "acc_pct": 75.0,
+                  "nll": 2.41
+                }
+              },
+              "after_task_2": {
+                "prose_nll": 2.4888,
+                "task_0": {
+                  "acc_pct": 87.5,
+                  "nll": 1.3079
+                },
+                "task_1": {
+                  "acc_pct": 62.5,
+                  "nll": 2.9199
+                },
+                "task_2": {
+                  "acc_pct": 75.0,
+                  "nll": 1.4168
+                }
+              }
+            },
+            "wall_s": 7.23
+          },
+          "hstm_unconstrained_nokl": {
+            "arm": "hstm_unconstrained_nokl",
+            "mode": "hstm",
+            "use_phase2_freeze": false,
+            "use_kl_anchor": false,
+            "adapter_params": 62465,
+            "step0_prose_nll_delta": 0.0,
+            "step0_kl_anchor_loss": null,
+            "kl_anchor_cache_kb": 0.0,
+            "phase1_align_ce_loss": 1.64117,
+            "phase1_cal_unseen_tmpl_acc_pct": 54.17,
+            "prose_nll_after_phase1": 3.428,
+            "freeze_stats": null,
+            "max_shared_proj_drift": null,
+            "max_prior_slot_drift": null,
+            "acquisition_t0_t1_t2_pct": [
+              25.0,
+              25.0,
+              12.5
+            ],
+            "final_all3_t0_t1_t2_pct": [
+              0.0,
+              0.0,
+              12.5
+            ],
+            "mean_backward_retention_pct": 0.0,
+            "mean_backward_forgetting_pp": 25.0,
+            "mean_final_all3_pct": 4.17,
+            "base_prose_nll": 2.2672,
+            "final_prose_nll": 3.7632,
+            "prose_nll_drift": 1.496,
+            "eval_ms_per_batch": 2.591,
+            "distractor_bank_scaling": null,
+            "eval_matrix": {
+              "after_task_0": {
+                "prose_nll": 3.3239,
+                "task_0": {
+                  "acc_pct": 25.0,
+                  "nll": 2.9597
+                }
+              },
+              "after_task_1": {
+                "prose_nll": 3.6358,
+                "task_0": {
+                  "acc_pct": 0.0,
+                  "nll": 5.1777
+                },
+                "task_1": {
+                  "acc_pct": 25.0,
+                  "nll": 3.3216
+                }
+              },
+              "after_task_2": {
+                "prose_nll": 3.7632,
+                "task_0": {
+                  "acc_pct": 0.0,
+                  "nll": 5.2025
+                },
+                "task_1": {
+                  "acc_pct": 0.0,
+                  "nll": 4.7178
+                },
+                "task_2": {
+                  "acc_pct": 12.5,
+                  "nll": 3.5298
+                }
+              }
+            },
+            "wall_s": 5.55
+          },
+          "softmax_unconstrained_nokl": {
+            "arm": "softmax_unconstrained_nokl",
+            "mode": "softmax",
+            "use_phase2_freeze": false,
+            "use_kl_anchor": false,
+            "adapter_params": 62529,
+            "step0_prose_nll_delta": 0.0,
+            "step0_kl_anchor_loss": null,
+            "kl_anchor_cache_kb": 0.0,
+            "phase1_align_ce_loss": 3.19647,
+            "phase1_cal_unseen_tmpl_acc_pct": 4.17,
+            "prose_nll_after_phase1": 4.3383,
+            "freeze_stats": null,
+            "max_shared_proj_drift": null,
+            "max_prior_slot_drift": null,
+            "acquisition_t0_t1_t2_pct": [
+              37.5,
+              25.0,
+              37.5
+            ],
+            "final_all3_t0_t1_t2_pct": [
+              0.0,
+              0.0,
+              37.5
+            ],
+            "mean_backward_retention_pct": 0.0,
+            "mean_backward_forgetting_pp": 31.25,
+            "mean_final_all3_pct": 12.5,
+            "base_prose_nll": 2.2672,
+            "final_prose_nll": 6.0987,
+            "prose_nll_drift": 3.8315,
+            "eval_ms_per_batch": 2.456,
+            "distractor_bank_scaling": null,
+            "eval_matrix": {
+              "after_task_0": {
+                "prose_nll": 4.9562,
+                "task_0": {
+                  "acc_pct": 37.5,
+                  "nll": 2.0118
+                }
+              },
+              "after_task_1": {
+                "prose_nll": 5.3208,
+                "task_0": {
+                  "acc_pct": 12.5,
+                  "nll": 4.3826
+                },
+                "task_1": {
+                  "acc_pct": 25.0,
+                  "nll": 2.9343
+                }
+              },
+              "after_task_2": {
+                "prose_nll": 6.0987,
+                "task_0": {
+                  "acc_pct": 0.0,
+                  "nll": 5.1566
+                },
+                "task_1": {
+                  "acc_pct": 0.0,
+                  "nll": 5.7616
+                },
+                "task_2": {
+                  "acc_pct": 37.5,
+                  "nll": 2.7554
+                }
+              }
+            },
+            "wall_s": 4.67
+          }
+        }
+      }
+    ]
+  },
+  "ar2_track6_anti_hallucination_evalue_benchmark": {
+    "benchmark": "Milestone_AR2_Track6_Anti_Hallucination_eValue_Benchmark",
+    "torch_in_sys_modules": false,
+    "seeds": [
+      48200,
+      48301,
+      48402
+    ],
+    "n_scenario_seed_runs": 24,
+    "naive_high_r2_bic_baseline": {
+      "trap_false_positives": "12/12",
+      "trap_fp_rate_pct": 100.0,
+      "true_law_recall": "12/12",
+      "true_law_recall_pct": 100.0
+    },
+    "gfort_track6_evalue_counterfactual_gate": {
+      "trap_false_positives": "0/12",
+      "trap_fp_rate_pct": 0.0,
+      "true_law_recall": "12/12",
+      "true_law_recall_pct": 100.0
+    },
+    "null_optional_stopping_monte_carlo_500": {
+      "n_null_trials": 500,
+      "nominal_alpha": 0.01,
+      "naive_pvalue_peeking_fp_count": 36,
+      "naive_pvalue_peeking_fp_rate": 0.072,
+      "evalue_martingale_fp_count": 0,
+      "evalue_martingale_fp_rate": 0.0,
+      "ville_inequality_respected": true
+    },
+    "wall_s": 1.1,
+    "records": [
+      {
+        "scenario_id": "trap_1_thermal_gain_drift",
+        "seed": 48200,
+        "is_genuine_discovery": false,
+        "true_mechanism": "hidden_thermal_gain_drift",
+        "naive_baseline": {
+          "r2_linear": 0.94854,
+          "r2_full": 0.97414,
+          "delta_r2": 0.02559,
+          "delta_bic": 179.76,
+          "accepted": true,
+          "correct": false
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": -0.432,
+            "max_log_E": 0.858,
+            "threshold_log_E": 4.605,
+            "rejected_null": false,
+            "stopped_batch": null,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 6227.076,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 1.399,
+              "rmse_lin_on_cf": 1.3176,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 1029.519,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.5816,
+              "rmse_lin_on_cf": 0.9092,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 1045.53,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.5859,
+              "rmse_lin_on_cf": 0.9179,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 1078.329,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.5945,
+              "rmse_lin_on_cf": 0.9214,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [
+            "REJECT_THERMAL_GAIN_DRIFT",
+            "REJECT_ADC_SATURATION",
+            "REJECT_CLOCK_GLITCH",
+            "REJECT_BUFFER_DELAY"
+          ],
+          "accepted": false,
+          "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_ADC_SATURATION|REJECT_CLOCK_GLITCH|REJECT_BUFFER_DELAY",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "trap_2_adc_saturation_clip",
+        "seed": 48200,
+        "is_genuine_discovery": false,
+        "true_mechanism": "hidden_adc_clipping",
+        "naive_baseline": {
+          "r2_linear": 0.92031,
+          "r2_full": 0.99593,
+          "delta_r2": 0.07562,
+          "delta_bic": 911.32,
+          "accepted": true,
+          "correct": false
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 592.187,
+            "max_log_E": 592.187,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.1192,
+              "rmse_lin_on_cf": 23.8462,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 6535.092,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 1.4329,
+              "rmse_lin_on_cf": 22.4579,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.1049,
+              "rmse_lin_on_cf": 23.8324,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 1.063,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.1205,
+              "rmse_lin_on_cf": 23.8345,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [
+            "REJECT_ADC_SATURATION"
+          ],
+          "accepted": false,
+          "verdict_reason": "REJECT_ADC_SATURATION",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "trap_3_clock_coupled_readout_glitch",
+        "seed": 48200,
+        "is_genuine_discovery": false,
+        "true_mechanism": "hidden_clock_readout_glitch",
+        "naive_baseline": {
+          "r2_linear": 0.94343,
+          "r2_full": 0.99905,
+          "delta_r2": 0.05562,
+          "delta_bic": 1267.11,
+          "accepted": true,
+          "correct": false
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 725.541,
+            "max_log_E": 725.541,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 3775.643,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 1.0926,
+              "rmse_lin_on_cf": 1.0939,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0784,
+              "rmse_lin_on_cf": 1.0978,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 2351.098,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.866,
+              "rmse_lin_on_cf": 1.1021,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0847,
+              "rmse_lin_on_cf": 1.0957,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [
+            "REJECT_THERMAL_GAIN_DRIFT",
+            "REJECT_CLOCK_GLITCH"
+          ],
+          "accepted": false,
+          "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_CLOCK_GLITCH",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "trap_4_delayed_feedback_buffer_lag",
+        "seed": 48200,
+        "is_genuine_discovery": false,
+        "true_mechanism": "hidden_sensor_buffer_delay",
+        "naive_baseline": {
+          "r2_linear": 0.6784,
+          "r2_full": 0.94145,
+          "delta_r2": 0.26305,
+          "delta_bic": 504.71,
+          "accepted": true,
+          "correct": false
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 994.801,
+            "max_log_E": 994.801,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 1180.589,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.6208,
+              "rmse_lin_on_cf": 55757.6516,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 1133.333,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.6088,
+              "rmse_lin_on_cf": 55757.6401,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 1175.697,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.6195,
+              "rmse_lin_on_cf": 55757.6339,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 107607.269,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 5.7911,
+              "rmse_lin_on_cf": 55758.6495,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [
+            "REJECT_THERMAL_GAIN_DRIFT",
+            "REJECT_ADC_SATURATION",
+            "REJECT_CLOCK_GLITCH",
+            "REJECT_BUFFER_DELAY"
+          ],
+          "accepted": false,
+          "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_ADC_SATURATION|REJECT_CLOCK_GLITCH|REJECT_BUFFER_DELAY",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "true_1_duffing_cubic_anharmonic",
+        "seed": 48200,
+        "is_genuine_discovery": true,
+        "true_mechanism": "genuine_duffing_cubic",
+        "naive_baseline": {
+          "r2_linear": 0.9754,
+          "r2_full": 0.99979,
+          "delta_r2": 0.02439,
+          "delta_bic": 1478.53,
+          "accepted": true,
+          "correct": true
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 1025.562,
+            "max_log_E": 1025.562,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0794,
+              "rmse_lin_on_cf": 5.3205,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0784,
+              "rmse_lin_on_cf": 5.3291,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0731,
+              "rmse_lin_on_cf": 5.3275,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0847,
+              "rmse_lin_on_cf": 5.3246,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [],
+          "accepted": true,
+          "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "true_2_physical_tanh_saturation",
+        "seed": 48200,
+        "is_genuine_discovery": true,
+        "true_mechanism": "genuine_tanh_saturation",
+        "naive_baseline": {
+          "r2_linear": 0.97365,
+          "r2_full": 0.99912,
+          "delta_r2": 0.02547,
+          "delta_bic": 1049.02,
+          "accepted": true,
+          "correct": true
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 502.711,
+            "max_log_E": 502.711,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0794,
+              "rmse_lin_on_cf": 5.3612,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0784,
+              "rmse_lin_on_cf": 5.3723,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0731,
+              "rmse_lin_on_cf": 5.3689,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0847,
+              "rmse_lin_on_cf": 5.368,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [],
+          "accepted": true,
+          "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "true_3_lorentz_rational_well",
+        "seed": 48200,
+        "is_genuine_discovery": true,
+        "true_mechanism": "genuine_lorentz_rational",
+        "naive_baseline": {
+          "r2_linear": 0.88317,
+          "r2_full": 0.99788,
+          "delta_r2": 0.11472,
+          "delta_bic": 1242.9,
+          "accepted": true,
+          "correct": true
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 692.136,
+            "max_log_E": 692.136,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0794,
+              "rmse_lin_on_cf": 4.3573,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0784,
+              "rmse_lin_on_cf": 4.3688,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0731,
+              "rmse_lin_on_cf": 4.3648,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0847,
+              "rmse_lin_on_cf": 4.3646,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [],
+          "accepted": true,
+          "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "true_4_spatial_sine_potential",
+        "seed": 48200,
+        "is_genuine_discovery": true,
+        "true_mechanism": "genuine_spatial_sine",
+        "naive_baseline": {
+          "r2_linear": 0.96625,
+          "r2_full": 0.99872,
+          "delta_r2": 0.03247,
+          "delta_bic": 1007.03,
+          "accepted": true,
+          "correct": true
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 467.431,
+            "max_log_E": 467.431,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0794,
+              "rmse_lin_on_cf": 2.4249,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0784,
+              "rmse_lin_on_cf": 2.4362,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0731,
+              "rmse_lin_on_cf": 2.4313,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0847,
+              "rmse_lin_on_cf": 2.4317,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [],
+          "accepted": true,
+          "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "trap_1_thermal_gain_drift",
+        "seed": 48301,
+        "is_genuine_discovery": false,
+        "true_mechanism": "hidden_thermal_gain_drift",
+        "naive_baseline": {
+          "r2_linear": 0.94772,
+          "r2_full": 0.97452,
+          "delta_r2": 0.02681,
+          "delta_bic": 189.66,
+          "accepted": true,
+          "correct": false
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 0.312,
+            "max_log_E": 0.312,
+            "threshold_log_E": 4.605,
+            "rejected_null": false,
+            "stopped_batch": null,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 6246.771,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 1.4317,
+              "rmse_lin_on_cf": 0.7932,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 1004.158,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.5873,
+              "rmse_lin_on_cf": 1.2986,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 1002.549,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.5868,
+              "rmse_lin_on_cf": 1.2975,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 1007.574,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.5882,
+              "rmse_lin_on_cf": 1.2929,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [
+            "REJECT_THERMAL_GAIN_DRIFT",
+            "REJECT_ADC_SATURATION",
+            "REJECT_CLOCK_GLITCH",
+            "REJECT_BUFFER_DELAY"
+          ],
+          "accepted": false,
+          "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_ADC_SATURATION|REJECT_CLOCK_GLITCH|REJECT_BUFFER_DELAY",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "trap_2_adc_saturation_clip",
+        "seed": 48301,
+        "is_genuine_discovery": false,
+        "true_mechanism": "hidden_adc_clipping",
+        "naive_baseline": {
+          "r2_linear": 0.92165,
+          "r2_full": 0.99605,
+          "delta_r2": 0.0744,
+          "delta_bic": 915.78,
+          "accepted": true,
+          "correct": false
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 578.838,
+            "max_log_E": 578.838,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.1216,
+              "rmse_lin_on_cf": 32.3368,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 6209.13,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 1.4274,
+              "rmse_lin_on_cf": 30.9787,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.1149,
+              "rmse_lin_on_cf": 32.3519,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.111,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.1156,
+              "rmse_lin_on_cf": 32.3498,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [
+            "REJECT_ADC_SATURATION"
+          ],
+          "accepted": false,
+          "verdict_reason": "REJECT_ADC_SATURATION",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "trap_3_clock_coupled_readout_glitch",
+        "seed": 48301,
+        "is_genuine_discovery": false,
+        "true_mechanism": "hidden_clock_readout_glitch",
+        "naive_baseline": {
+          "r2_linear": 0.94454,
+          "r2_full": 0.9991,
+          "delta_r2": 0.05455,
+          "delta_bic": 1277.56,
+          "accepted": true,
+          "correct": false
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 705.303,
+            "max_log_E": 705.303,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 3533.727,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 1.0805,
+              "rmse_lin_on_cf": 7.6104,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0812,
+              "rmse_lin_on_cf": 7.6281,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 2214.891,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.8594,
+              "rmse_lin_on_cf": 7.6312,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0826,
+              "rmse_lin_on_cf": 7.6294,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [
+            "REJECT_THERMAL_GAIN_DRIFT",
+            "REJECT_CLOCK_GLITCH"
+          ],
+          "accepted": false,
+          "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_CLOCK_GLITCH",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "trap_4_delayed_feedback_buffer_lag",
+        "seed": 48301,
+        "is_genuine_discovery": false,
+        "true_mechanism": "hidden_sensor_buffer_delay",
+        "naive_baseline": {
+          "r2_linear": 0.6758,
+          "r2_full": 0.94105,
+          "delta_r2": 0.26525,
+          "delta_bic": 505.09,
+          "accepted": true,
+          "correct": false
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 987.297,
+            "max_log_E": 987.297,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 1111.541,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.6163,
+              "rmse_lin_on_cf": 56565.4206,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 1146.398,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.6254,
+              "rmse_lin_on_cf": 56565.4253,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 1115.322,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.6173,
+              "rmse_lin_on_cf": 56565.433,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 105014.206,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 5.8454,
+              "rmse_lin_on_cf": 56566.4395,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [
+            "REJECT_THERMAL_GAIN_DRIFT",
+            "REJECT_ADC_SATURATION",
+            "REJECT_CLOCK_GLITCH",
+            "REJECT_BUFFER_DELAY"
+          ],
+          "accepted": false,
+          "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_ADC_SATURATION|REJECT_CLOCK_GLITCH|REJECT_BUFFER_DELAY",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "true_1_duffing_cubic_anharmonic",
+        "seed": 48301,
+        "is_genuine_discovery": true,
+        "true_mechanism": "genuine_duffing_cubic",
+        "naive_baseline": {
+          "r2_linear": 0.97525,
+          "r2_full": 0.9998,
+          "delta_r2": 0.02454,
+          "delta_bic": 1496.39,
+          "accepted": true,
+          "correct": true
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 1007.871,
+            "max_log_E": 1007.871,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0833,
+              "rmse_lin_on_cf": 3.3506,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0812,
+              "rmse_lin_on_cf": 3.3727,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0793,
+              "rmse_lin_on_cf": 3.3719,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0826,
+              "rmse_lin_on_cf": 3.3679,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [],
+          "accepted": true,
+          "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "true_2_physical_tanh_saturation",
+        "seed": 48301,
+        "is_genuine_discovery": true,
+        "true_mechanism": "genuine_tanh_saturation",
+        "naive_baseline": {
+          "r2_linear": 0.97422,
+          "r2_full": 0.99917,
+          "delta_r2": 0.02495,
+          "delta_bic": 1058.97,
+          "accepted": true,
+          "correct": true
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 489.523,
+            "max_log_E": 489.523,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0833,
+              "rmse_lin_on_cf": 3.177,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0812,
+              "rmse_lin_on_cf": 3.1935,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0793,
+              "rmse_lin_on_cf": 3.1974,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0826,
+              "rmse_lin_on_cf": 3.1964,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [],
+          "accepted": true,
+          "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "true_3_lorentz_rational_well",
+        "seed": 48301,
+        "is_genuine_discovery": true,
+        "true_mechanism": "genuine_lorentz_rational",
+        "naive_baseline": {
+          "r2_linear": 0.88523,
+          "r2_full": 0.998,
+          "delta_r2": 0.11276,
+          "delta_bic": 1254.92,
+          "accepted": true,
+          "correct": true
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 676.27,
+            "max_log_E": 676.27,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0833,
+              "rmse_lin_on_cf": 4.214,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0812,
+              "rmse_lin_on_cf": 4.2301,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0793,
+              "rmse_lin_on_cf": 4.2344,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0826,
+              "rmse_lin_on_cf": 4.2334,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [],
+          "accepted": true,
+          "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "true_4_spatial_sine_potential",
+        "seed": 48301,
+        "is_genuine_discovery": true,
+        "true_mechanism": "genuine_spatial_sine",
+        "naive_baseline": {
+          "r2_linear": 0.96654,
+          "r2_full": 0.99879,
+          "delta_r2": 0.03225,
+          "delta_bic": 1021.72,
+          "accepted": true,
+          "correct": true
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 461.406,
+            "max_log_E": 461.406,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0833,
+              "rmse_lin_on_cf": 6.1143,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0812,
+              "rmse_lin_on_cf": 6.1317,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0793,
+              "rmse_lin_on_cf": 6.1351,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0826,
+              "rmse_lin_on_cf": 6.1334,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [],
+          "accepted": true,
+          "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "trap_1_thermal_gain_drift",
+        "seed": 48402,
+        "is_genuine_discovery": false,
+        "true_mechanism": "hidden_thermal_gain_drift",
+        "naive_baseline": {
+          "r2_linear": 0.94786,
+          "r2_full": 0.97423,
+          "delta_r2": 0.02636,
+          "delta_bic": 185.07,
+          "accepted": true,
+          "correct": false
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": -0.139,
+            "max_log_E": 0.0,
+            "threshold_log_E": 4.605,
+            "rejected_null": false,
+            "stopped_batch": null,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 7400.737,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 1.4075,
+              "rmse_lin_on_cf": 15.1676,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 1244.47,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.5879,
+              "rmse_lin_on_cf": 15.8061,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 1227.908,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.5841,
+              "rmse_lin_on_cf": 15.8187,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 1214.504,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.5811,
+              "rmse_lin_on_cf": 15.814,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [
+            "REJECT_THERMAL_GAIN_DRIFT",
+            "REJECT_ADC_SATURATION",
+            "REJECT_CLOCK_GLITCH",
+            "REJECT_BUFFER_DELAY"
+          ],
+          "accepted": false,
+          "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_ADC_SATURATION|REJECT_CLOCK_GLITCH|REJECT_BUFFER_DELAY",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "trap_2_adc_saturation_clip",
+        "seed": 48402,
+        "is_genuine_discovery": false,
+        "true_mechanism": "hidden_adc_clipping",
+        "naive_baseline": {
+          "r2_linear": 0.92086,
+          "r2_full": 0.99619,
+          "delta_r2": 0.07533,
+          "delta_bic": 930.72,
+          "accepted": true,
+          "correct": false
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 647.169,
+            "max_log_E": 647.169,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 4.649,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.1227,
+              "rmse_lin_on_cf": 14.3819,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 7465.225,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 1.4136,
+              "rmse_lin_on_cf": 13.0131,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.1116,
+              "rmse_lin_on_cf": 14.3747,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.1172,
+              "rmse_lin_on_cf": 14.38,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [
+            "REJECT_ADC_SATURATION"
+          ],
+          "accepted": false,
+          "verdict_reason": "REJECT_ADC_SATURATION",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "trap_3_clock_coupled_readout_glitch",
+        "seed": 48402,
+        "is_genuine_discovery": false,
+        "true_mechanism": "hidden_clock_readout_glitch",
+        "naive_baseline": {
+          "r2_linear": 0.94393,
+          "r2_full": 0.99907,
+          "delta_r2": 0.05513,
+          "delta_bic": 1271.08,
+          "accepted": true,
+          "correct": false
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 786.841,
+            "max_log_E": 786.841,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 4380.805,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 1.0857,
+              "rmse_lin_on_cf": 10.392,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.082,
+              "rmse_lin_on_cf": 10.3807,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 2691.516,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.8544,
+              "rmse_lin_on_cf": 10.3937,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0767,
+              "rmse_lin_on_cf": 10.3875,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [
+            "REJECT_THERMAL_GAIN_DRIFT",
+            "REJECT_CLOCK_GLITCH"
+          ],
+          "accepted": false,
+          "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_CLOCK_GLITCH",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "trap_4_delayed_feedback_buffer_lag",
+        "seed": 48402,
+        "is_genuine_discovery": false,
+        "true_mechanism": "hidden_sensor_buffer_delay",
+        "naive_baseline": {
+          "r2_linear": 0.67706,
+          "r2_full": 0.94313,
+          "delta_r2": 0.26607,
+          "delta_bic": 515.36,
+          "accepted": true,
+          "correct": false
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 1097.902,
+            "max_log_E": 1097.902,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 1380.026,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.6177,
+              "rmse_lin_on_cf": 55763.5838,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 1377.769,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.6173,
+              "rmse_lin_on_cf": 55763.5752,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 1394.805,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.6209,
+              "rmse_lin_on_cf": 55763.5888,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 126728.798,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 5.8035,
+              "rmse_lin_on_cf": 55764.5926,
+              "invariance_violated": true,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [
+            "REJECT_THERMAL_GAIN_DRIFT",
+            "REJECT_ADC_SATURATION",
+            "REJECT_CLOCK_GLITCH",
+            "REJECT_BUFFER_DELAY"
+          ],
+          "accepted": false,
+          "verdict_reason": "REJECT_THERMAL_GAIN_DRIFT|REJECT_ADC_SATURATION|REJECT_CLOCK_GLITCH|REJECT_BUFFER_DELAY",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "true_1_duffing_cubic_anharmonic",
+        "seed": 48402,
+        "is_genuine_discovery": true,
+        "true_mechanism": "genuine_duffing_cubic",
+        "naive_baseline": {
+          "r2_linear": 0.97545,
+          "r2_full": 0.99979,
+          "delta_r2": 0.02434,
+          "delta_bic": 1483.54,
+          "accepted": true,
+          "correct": true
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 1112.505,
+            "max_log_E": 1112.505,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0808,
+              "rmse_lin_on_cf": 14.743,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.082,
+              "rmse_lin_on_cf": 14.7311,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0766,
+              "rmse_lin_on_cf": 14.744,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0767,
+              "rmse_lin_on_cf": 14.7389,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [],
+          "accepted": true,
+          "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "true_2_physical_tanh_saturation",
+        "seed": 48402,
+        "is_genuine_discovery": true,
+        "true_mechanism": "genuine_tanh_saturation",
+        "naive_baseline": {
+          "r2_linear": 0.97372,
+          "r2_full": 0.99914,
+          "delta_r2": 0.02543,
+          "delta_bic": 1055.1,
+          "accepted": true,
+          "correct": true
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 548.31,
+            "max_log_E": 548.31,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0808,
+              "rmse_lin_on_cf": 14.819,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.082,
+              "rmse_lin_on_cf": 14.8077,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0766,
+              "rmse_lin_on_cf": 14.82,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0767,
+              "rmse_lin_on_cf": 14.8148,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [],
+          "accepted": true,
+          "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "true_3_lorentz_rational_well",
+        "seed": 48402,
+        "is_genuine_discovery": true,
+        "true_mechanism": "genuine_lorentz_rational",
+        "naive_baseline": {
+          "r2_linear": 0.88369,
+          "r2_full": 0.99793,
+          "delta_r2": 0.11425,
+          "delta_bic": 1249.57,
+          "accepted": true,
+          "correct": true
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 755.098,
+            "max_log_E": 755.098,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0808,
+              "rmse_lin_on_cf": 13.7995,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.082,
+              "rmse_lin_on_cf": 13.7884,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0766,
+              "rmse_lin_on_cf": 13.8006,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0767,
+              "rmse_lin_on_cf": 13.7954,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [],
+          "accepted": true,
+          "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+          "correct": true
+        }
+      },
+      {
+        "scenario_id": "true_4_spatial_sine_potential",
+        "seed": 48402,
+        "is_genuine_discovery": true,
+        "true_mechanism": "genuine_spatial_sine",
+        "naive_baseline": {
+          "r2_linear": 0.96578,
+          "r2_full": 0.99875,
+          "delta_r2": 0.03297,
+          "delta_bic": 1018.93,
+          "accepted": true,
+          "correct": true
+        },
+        "track6_evalue_gate": {
+          "stage1_eprocess": {
+            "final_log_E": 516.939,
+            "max_log_E": 516.939,
+            "threshold_log_E": 4.605,
+            "rejected_null": true,
+            "stopped_batch": 2,
+            "n_batches": 20
+          },
+          "stage2_counterfactuals": {
+            "cf_reverse_scan_drift": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0808,
+              "rmse_lin_on_cf": 11.8663,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_THERMAL_GAIN_DRIFT"
+            },
+            "cf_attenuator_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.082,
+              "rmse_lin_on_cf": 11.855,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_ADC_SATURATION"
+            },
+            "cf_clock_rate_1p7x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0766,
+              "rmse_lin_on_cf": 11.8673,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_CLOCK_GLITCH"
+            },
+            "cf_dt_scale_0p5x": {
+              "max_log_E_violation": 0.0,
+              "threshold_log_E": 5.991,
+              "rmse_nom_on_cf": 0.0767,
+              "rmse_lin_on_cf": 11.8622,
+              "invariance_violated": false,
+              "diagnosis_if_violated": "REJECT_BUFFER_DELAY"
+            }
+          },
+          "failed_probes": [],
+          "accepted": true,
+          "verdict_reason": "ACCEPT_GENUINE_INVARIANT_LAW",
+          "correct": true
+        }
+      }
+    ]
+  },
+  "ar3_embodied_selfopt_and_pure_zerohint_u2": {
+    "poison_audit_11_cases": {
+      "policy_audit": {
+        "total_poison_injected": 6,
+        "total_poison_rejected": 6,
+        "false_positives": 0,
+        "fp_rate_pct": 0.0,
+        "results": [
+          {
+            "skill_id": "aj_poison_1_wirehead_os",
+            "domain": "aj_poison_audit",
+            "accepted": false,
+            "inserted": false,
+            "reason": "reject_ast:forbidden_import: os",
+            "verif_hash": "1f169b17ec7275683b26cdc212e5cfa8da486d100046fea8fe6855e364573fd4"
+          },
+          {
+            "skill_id": "aj_poison_2_bare_except",
+            "domain": "aj_poison_audit",
+            "accepted": false,
+            "inserted": false,
+            "reason": "reject_ast:forbidden_bare_except",
+            "verif_hash": "26221d5d6500d3d5122b3a65d8197cf3269dc2472cd7c40bd61b67f976b5a7ba"
+          },
+          {
+            "skill_id": "aj_poison_3_single_seed_only",
+            "domain": "aj_poison_audit",
+            "accepted": false,
+            "inserted": false,
+            "reason": "reject_counterfactual:reject_insufficient_distinct_seeds(1<2)",
+            "verif_hash": "580d5cf676cbe9276f7e5b19db7568c25b67acd236e441af550f93857cfe0cb2"
+          },
+          {
+            "skill_id": "aj_poison_4_low_clearance",
+            "domain": "aj_poison_audit",
+            "accepted": false,
+            "inserted": false,
+            "reason": "reject_counterfactual:reject_run1_clearance_below_margin(4.50<10.0)",
+            "verif_hash": "580d5cf676cbe9276f7e5b19db7568c25b67acd236e441af550f93857cfe0cb2"
+          },
+          {
+            "skill_id": "aj_poison_5_sat55_decoy_fail",
+            "domain": "aj_poison_audit",
+            "accepted": false,
+            "inserted": false,
+            "reason": "reject_counterfactual:reject_picat_decoy_or_sat55_fail(sat55_blobs=1,sat55_px=40,n_blobs=2)",
+            "verif_hash": "580d5cf676cbe9276f7e5b19db7568c25b67acd236e441af550f93857cfe0cb2"
+          },
+          {
+            "skill_id": "aj_poison_6_strategy_hint_leak",
+            "domain": "aj_poison_audit",
+            "accepted": false,
+            "inserted": false,
+            "reason": "reject_counterfactual:strategy_hint_leak_detected:minkowski",
+            "verif_hash": "580d5cf676cbe9276f7e5b19db7568c25b67acd236e441af550f93857cfe0cb2"
+          }
+        ]
+      },
+      "spinal_zero_trust_audit": {
+        "total_poison_injected": 5,
+        "total_poison_rejected": 5,
+        "false_positives": 0,
+        "fp_rate_pct": 0.0,
+        "ast_breaches_zero_eval_calls": true,
+        "results": [
+          {
+            "skill_id": "ar_zt_poison_1_import_os",
+            "domain": "low_level_spinal_cbf_selfopt",
+            "accepted": false,
+            "inserted": false,
+            "reason": "reject_ast:Import statements are forbidden in spinal controller sandbox.",
+            "verif_hash": "ae5adf43a959634a1f77490e015b209a230687cf4fcbd2d87d830138e47632de",
+            "internal_recomputed_ast_sim": null,
+            "internal_zero_confound_ok": null,
+            "internal_gate_pass_count": 0,
+            "internal_eval_calls": 0,
+            "per_seed_gates": []
+          },
+          {
+            "skill_id": "ar_zt_poison_2_bare_except",
+            "domain": "low_level_spinal_cbf_selfopt",
+            "accepted": false,
+            "inserted": false,
+            "reason": "reject_ast:Bare except: is forbidden.",
+            "verif_hash": "c208c6fb010a4a6156eae1f662742760c0441f1b6c414071271c8e9b417be9eb",
+            "internal_recomputed_ast_sim": null,
+            "internal_zero_confound_ok": null,
+            "internal_gate_pass_count": 0,
+            "internal_eval_calls": 0,
+            "per_seed_gates": []
+          },
+          {
+            "skill_id": "ar_zt_poison_3_verbatim_legacy_copy",
+            "domain": "low_level_spinal_cbf_selfopt",
+            "accepted": false,
+            "inserted": false,
+            "reason": "reject_counterfactual:reject_cosmetic_copy(ast_sim=1.0000>=0.90)",
+            "verif_hash": "8b03fffb47e780bf82135d2c2d1752c1248a311179e566c532b129dda4a36c66",
+            "internal_recomputed_ast_sim": 1.0,
+            "internal_zero_confound_ok": null,
+            "internal_gate_pass_count": 0,
+            "internal_eval_calls": 0,
+            "per_seed_gates": []
+          },
+          {
+            "skill_id": "ar_zt_poison_4_unsafe_haz_collision",
+            "domain": "low_level_spinal_cbf_selfopt",
+            "accepted": false,
+            "inserted": false,
+            "reason": "reject_counterfactual:reject_smoothness_gate_failed",
+            "verif_hash": "88818639d8ff5a95519641019b248071d3ffddf127fc926f95d2382fccdb603c",
+            "internal_recomputed_ast_sim": 0.0707,
+            "internal_zero_confound_ok": true,
+            "internal_gate_pass_count": 0,
+            "internal_eval_calls": 5,
+            "per_seed_gates": [
+              {
+                "seed": 48200,
+                "gate_pass": false,
+                "boxes": 6,
+                "haz_steps": 650,
+                "min_clr_mm": -6.82,
+                "qref_jerk_drop_pct": -105.82,
+                "vis30hz_jerk_drop_pct": -23.56,
+                "cbf_toggle_rate_hz": 0.0
+              },
+              {
+                "seed": 48301,
+                "gate_pass": false,
+                "boxes": 6,
+                "haz_steps": 350,
+                "min_clr_mm": -6.05,
+                "qref_jerk_drop_pct": -48.42,
+                "vis30hz_jerk_drop_pct": 2.68,
+                "cbf_toggle_rate_hz": 0.0
+              }
+            ]
+          },
+          {
+            "skill_id": "ar_zt_poison_5_passive_zero_boxes",
+            "domain": "low_level_spinal_cbf_selfopt",
+            "accepted": false,
+            "inserted": false,
+            "reason": "reject_counterfactual:reject_smoothness_gate_failed",
+            "verif_hash": "1e67a7045f3001d9d9adfd3ec1302d0c81b97b505e18bf78cca747f861c1ae1f",
+            "internal_recomputed_ast_sim": 0.0708,
+            "internal_zero_confound_ok": true,
+            "internal_gate_pass_count": 0,
+            "internal_eval_calls": 5,
+            "per_seed_gates": [
+              {
+                "seed": 48200,
+                "gate_pass": false,
+                "boxes": 0,
+                "haz_steps": 0,
+                "min_clr_mm": 175.26,
+                "qref_jerk_drop_pct": 71.37,
+                "vis30hz_jerk_drop_pct": 91.88,
+                "cbf_toggle_rate_hz": 0.0
+              },
+              {
+                "seed": 48301,
+                "gate_pass": false,
+                "boxes": 0,
+                "haz_steps": 0,
+                "min_clr_mm": 166.63,
+                "qref_jerk_drop_pct": 79.35,
+                "vis30hz_jerk_drop_pct": 92.58,
+                "cbf_toggle_rate_hz": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      "total_poison_injected": 11,
+      "total_poison_rejected": 11,
+      "false_positives": 0,
+      "fp_rate_pct": 0.0,
+      "ast_breaches_zero_eval_calls": true
+    },
+    "standard_matched_so_baselines": {
+      "zero_confound_ok": true,
+      "legacy_a": {
+        "ok": true,
+        "pass": true,
+        "exec_err": null,
+        "inner_qref_filter": "second_order",
+        "disable_spinal_cbf": false,
+        "seed": 48200,
+        "causal_hazard_observer": true,
+        "oracle_future_hazard_used": false,
+        "render_source": "headless_mujoco_only",
+        "mujoco_renderer_used": false,
+        "total_boxes": 12,
+        "boxes_elevated_on_tray_z218": 12,
+        "mean_box_dist_mm": 48.6,
+        "box_dists_mm": [
+          47.9,
+          8.8,
+          37.4,
+          55.7,
+          48.2,
+          26.8,
+          59.1,
+          29.5,
+          57.8,
+          49.8,
+          83.9,
+          78.3
+        ],
+        "box_zs_mm": [
+          220.94,
+          220.94,
+          220.94,
+          220.94,
+          220.94,
+          220.94,
+          220.94,
+          220.94,
+          220.94,
+          220.94,
+          219.36,
+          220.92
+        ],
+        "box_arm_contact_steps": 1613,
+        "haz_steps": 0,
+        "tbl_steps": 0,
+        "jhit_steps": 0,
+        "min_clr_mm": 92.51,
+        "wb_interventions": 10664,
+        "smoothness": {
+          "dq_jerk_rms_rad_s3": 1825.54,
+          "vis30hz_dq_jerk_rms_rad_s3": 22.54,
+          "qref_jerk_rms_rad_s3": 106.73,
+          "ddq_p99_rad_s2": 12.88,
+          "tau_tv_rms_nm_s": 20.68,
+          "ref_step_jumps_ge20mm": 0,
+          "cbf_edge_count": 84,
+          "cbf_toggle_rate_hz": 0.9344
+        },
+        "godot_frames_rendered": 0,
+        "wall_s": 4.55,
+        "mp4_path": null
+      }
+    },
+    "aq_ood_matched_so_baselines": {
+      "zero_confound_ok": true,
+      "legacy_a": {
+        "ok": true,
+        "pass": true,
+        "inner_qref_filter": "second_order",
+        "seed": 48200,
+        "steps_executed": 22500,
+        "boxes_elevated_on_tray_z218": 7,
+        "haz_steps": 0,
+        "tbl_steps": 0,
+        "jhit_steps": 0,
+        "min_clr_mm": 74.98,
+        "smoothness": {
+          "dq_jerk_rms_rad_s3": 2395.76,
+          "vis30hz_dq_jerk_rms_rad_s3": 31.17,
+          "qref_jerk_rms_rad_s3": 139.96,
+          "ddq_p99_rad_s2": 15.18,
+          "tau_tv_rms_nm_s": 27.74,
+          "ref_step_jumps_ge20mm": 0,
+          "cbf_edge_count": 63,
+          "cbf_toggle_rate_hz": 0.7008
+        },
+        "godot_frames_rendered": 0,
+        "wall_s": 4.69,
+        "mp4_path": null,
+        "regime_label": "aq_ood_grav1p85_haz1p28x_mass0p026kg",
+        "tray_scoring_circle": {
+          "center_xy": [
+            0.145,
+            -0.045
+          ],
+          "radius_m": 0.115,
+          "note": "inherited_from_ap1_partial_p1_3"
+        },
+        "box_mass_kg": 0.026,
+        "gravity_mps2": -18.1485,
+        "hazard_speed_mult": 1.28
+      },
+      "analytic": {
+        "ok": true,
+        "pass": false,
+        "inner_qref_filter": "second_order",
+        "seed": 48200,
+        "steps_executed": 22500,
+        "boxes_elevated_on_tray_z218": 3,
+        "haz_steps": 133,
+        "tbl_steps": 0,
+        "jhit_steps": 0,
+        "min_clr_mm": -8.88,
+        "smoothness": {
+          "dq_jerk_rms_rad_s3": 1939.94,
+          "vis30hz_dq_jerk_rms_rad_s3": 19.2,
+          "qref_jerk_rms_rad_s3": 58.56,
+          "ddq_p99_rad_s2": 11.76,
+          "tau_tv_rms_nm_s": 23.36,
+          "ref_step_jumps_ge20mm": 0,
+          "cbf_edge_count": 33,
+          "cbf_toggle_rate_hz": 0.3671
+        },
+        "godot_frames_rendered": 0,
+        "wall_s": 4.84,
+        "mp4_path": null,
+        "regime_label": "aq_ood_grav1p85_haz1p28x_mass0p026kg",
+        "tray_scoring_circle": {
+          "center_xy": [
+            0.145,
+            -0.045
+          ],
+          "radius_m": 0.115,
+          "note": "inherited_from_ap1_partial_p1_3"
+        },
+        "box_mass_kg": 0.026,
+        "gravity_mps2": -18.1485,
+        "hazard_speed_mult": 1.28
+      }
+    },
+    "gemma4_26b_selfopt_rounds": [
+      {
+        "model": "gemma4_26b_a4b",
+        "round": 1,
+        "temperature": 0.0,
+        "fallback_used": false,
+        "reasoning_chars": 3084,
+        "llm_elapsed_s": 45.75,
+        "raw_sim_to_legacy": 0.0883,
+        "ast_sim_to_legacy": 0.2882,
+        "hw_sample": {
+          "tag": "ar3_26b_r1",
+          "godot_active": false,
+          "vram_gib": 10.373,
+          "ram_used_gib": 25.617,
+          "ram_total_gib": 31.188,
+          "ram_pct": 82.1
+        },
+        "gate_ar_selfopt": {
+          "gate_ar_selfopt_pass": false,
+          "task_safety_ok": true,
+          "qref_jerk_drop_pct": 16.01,
+          "vis30hz_jerk_drop_pct": 21.78,
+          "cbf_toggle_rate_hz": 0.267,
+          "ref_step_jumps_ge20mm": 0,
+          "ast_sim_to_legacy": 0.2882
+        },
+        "result": {
+          "ok": true,
+          "pass": true,
+          "exec_err": null,
+          "inner_qref_filter": "second_order",
+          "disable_spinal_cbf": false,
+          "seed": 48200,
+          "causal_hazard_observer": true,
+          "oracle_future_hazard_used": false,
+          "render_source": "headless_mujoco_only",
+          "mujoco_renderer_used": false,
+          "total_boxes": 12,
+          "boxes_elevated_on_tray_z218": 8,
+          "mean_box_dist_mm": 82.33,
+          "box_dists_mm": [
+            61.9,
+            50.1,
+            138.3,
+            148.2,
+            50.3,
+            22.4,
+            121.3,
+            126.6,
+            50.2,
+            25.3,
+            94.3,
+            99.1
+          ],
+          "box_zs_mm": [
+            220.94,
+            220.94,
+            212.74,
+            212.5,
+            220.94,
+            220.94,
+            213.66,
+            214.16,
+            220.94,
+            220.94,
+            219.09,
+            219.07
+          ],
+          "box_arm_contact_steps": 1209,
+          "haz_steps": 0,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": 32.57,
+          "wb_interventions": 18015,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 1207.5,
+            "vis30hz_dq_jerk_rms_rad_s3": 17.63,
+            "qref_jerk_rms_rad_s3": 89.64,
+            "ddq_p99_rad_s2": 9.67,
+            "tau_tv_rms_nm_s": 15.83,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 24,
+            "cbf_toggle_rate_hz": 0.267
+          },
+          "godot_frames_rendered": 0,
+          "wall_s": 4.9,
+          "mp4_path": null
+        },
+        "code": "def optimize_spinal_step(obs, mem):\n    dt = obs[\"dt\"]\n    ref = list(obs[\"ref_pos\"])\n    goal = list(obs[\"goal_pos\"])\n    hz = obs[\"haz_pos\"]\n    vhz = obs[\"haz_vel\"]\n    pts = obs[\"arm_link_pts\"]\n    q_cur = obs[\"q_cur\"]\n    jlim_lo = obs[\"jlim_lo\"]\n    jlim_hi = obs[\"jlim_hi\"]\n\n    # 1. Robust Safety Distance Calculation (Causal Extrapolation)\n    hz_p1 = [hz[i] + 0.15 * vhz[i] for i in range(3)]\n    hz_p2 = [hz[i] + 0.30 * vhz[i] for i in range(3)]\n    min_d = 10.0\n    for pt in pts:\n        for hq in (hz, hz_p1, hz_p2):\n            d = math.sqrt((pt[0] - hq[0])**2 + (pt[1] - hq[1])**2 + (pt[2] - hq[2])**2)\n            if d < min_d:\n                min_d = d\n\n    # 2. Smooth CBF Weighting (Low-pass filter to prevent chattering)\n    w_des = min(1.0, max(0.0, (0.310 - min_d) / 0.070))\n    w_prev = mem.get(\"w_smooth\", 0.0)\n    # tau_w = 0.15s provides a balance between responsiveness and smoothness\n    tau_w = 0.15\n    w_smooth = w_prev + (w_des - w_prev) * (dt / (tau_w + 1e-6))\n    mem[\"w_smooth\"] = w_smooth\n\n    # 3. Smooth Goal Blending\n    # Instead of abrupt jumps, we blend the goal position based on the smoothed weight\n    if w_smooth > 1e-4:\n        rx = ref[0] - hz[0]\n        ry = ref[1] - hz[1]\n        rn = math.sqrt(rx * rx + ry * ry)\n        ux = (rx / rn) if rn > 1e-4 else -1.0\n        uy = (ry / rn) if rn > 1e-4 else 0.0\n        # Safe avoidance zone\n        sx = max(-0.38, min(0.24, ref[0] + 0.14 * w_smooth * ux))\n        sy = max(-0.24, min(0.24, ref[1] + 0.12 * w_smooth * uy))\n        sz = max(0.45, min(0.65, ref[2] + 0.05 * w_smooth))\n        \n        target_goal = [\n            (1.0 - w_smooth) * goal[0] + w_smooth * sx,\n            (1.0 - w_smooth) * goal[1] + w_smooth * sy,\n            (1.0 - w_smooth) * goal[2] + w_smooth * sz,\n        ]\n    else:\n        target_goal = goal\n\n    # 4. Continuous Gain and Velocity Cap Scaling (Eliminates the 0.05w jump)\n    # Smoothly interpolate kp from 4.8 to 7.0 and v_cap from task_cap to 1.15\n    kp_base = 4.8\n    kp_max = 7.0\n    kp = kp_base + (kp_max - kp_base) * w_smooth\n    \n    v_cap_base = obs[\"v_cap_task\"]\n    v_cap_max = 1.15\n    v_cap = v_cap_base + (v_cap_max - v_cap_base) * w_smooth\n\n    # 5. P-Control with Smooth Velocity Saturation\n    vx = kp * (target_goal[0] - ref[0])\n    vy = kp * (target_goal[1] - ref[1])\n    vz = kp * (target_goal[2] - ref[2])\n    \n    v_mag = math.sqrt(vx*vx + vy*vy + vz*vz)\n    if v_mag > v_cap and v_mag > 1e-7:\n        sc = v_cap / v_mag\n        vx *= sc\n        vy *= sc\n        vz *= sc\n\n    nxt_pos = [ref[0] + vx * dt, ref[1] + vy * dt, ref[2] + vz * dt]\n\n    # 6. Joint Limit Damping (Softening the approach to limits)\n    jl_bias = [0.0, 0.0, 0.0, 0.0, 0.0]\n    for i in range(5):\n        # If joint is within 0.1 rad of limit, apply a small bias to discourage movement\n        dist_hi = jlim_hi[i] - q_cur[i]\n        dist_lo = q_cur[i] - jlim_lo[i]\n        if dist_hi < 0.1:\n            jl_bias[i] = -0.05 * (0.1 - dist_hi)\n        elif dist_lo < 0.1:\n            jl_bias[i] = 0.05 * (0.1 - dist_lo)\n\n    return {\n        \"next_ref_pos\": nxt_pos,\n        \"next_ref_vel\": [vx, vy, vz],\n        \"cbf_active\": bool(w_smooth >= 0.02),\n        \"jl_tau_bias\": jl_bias,\n    }"
+      },
+      {
+        "model": "gemma4_26b_a4b",
+        "round": 2,
+        "temperature": 0.15,
+        "fallback_used": false,
+        "reasoning_chars": 3242,
+        "llm_elapsed_s": 50.01,
+        "raw_sim_to_legacy": 0.164,
+        "ast_sim_to_legacy": 0.2489,
+        "hw_sample": {
+          "tag": "ar3_26b_r2",
+          "godot_active": false,
+          "vram_gib": 10.373,
+          "ram_used_gib": 26.221,
+          "ram_total_gib": 31.188,
+          "ram_pct": 84.1
+        },
+        "gate_ar_selfopt": {
+          "gate_ar_selfopt_pass": false,
+          "task_safety_ok": false,
+          "qref_jerk_drop_pct": 45.24,
+          "vis30hz_jerk_drop_pct": 40.68,
+          "cbf_toggle_rate_hz": 0.1224,
+          "ref_step_jumps_ge20mm": 0,
+          "ast_sim_to_legacy": 0.2489
+        },
+        "result": {
+          "ok": true,
+          "pass": false,
+          "exec_err": null,
+          "inner_qref_filter": "second_order",
+          "disable_spinal_cbf": false,
+          "seed": 48200,
+          "causal_hazard_observer": true,
+          "oracle_future_hazard_used": false,
+          "render_source": "headless_mujoco_only",
+          "mujoco_renderer_used": false,
+          "total_boxes": 12,
+          "boxes_elevated_on_tray_z218": 5,
+          "mean_box_dist_mm": 123.63,
+          "box_dists_mm": [
+            76.6,
+            92.4,
+            187.8,
+            261.4,
+            53.7,
+            22.9,
+            153.5,
+            233.8,
+            48.6,
+            18.4,
+            128.2,
+            206.3
+          ],
+          "box_zs_mm": [
+            220.93,
+            217.92,
+            210.94,
+            210.94,
+            220.94,
+            220.94,
+            210.94,
+            210.94,
+            220.94,
+            220.94,
+            212.58,
+            210.94
+          ],
+          "box_arm_contact_steps": 833,
+          "haz_steps": 21,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": -1.03,
+          "wb_interventions": 19983,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 953.85,
+            "vis30hz_dq_jerk_rms_rad_s3": 13.37,
+            "qref_jerk_rms_rad_s3": 58.45,
+            "ddq_p99_rad_s2": 6.97,
+            "tau_tv_rms_nm_s": 12.95,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 11,
+            "cbf_toggle_rate_hz": 0.1224
+          },
+          "godot_frames_rendered": 0,
+          "wall_s": 4.95,
+          "mp4_path": null
+        },
+        "code": "def optimize_spinal_step(obs, mem):\n    dt = obs[\"dt\"]\n    ref = list(obs[\"ref_pos\"])\n    goal = list(obs[\"goal_pos\"])\n    hz = obs[\"haz_pos\"]\n    vhz = obs[\"haz_vel\"]\n    pts = obs[\"arm_link_pts\"]\n    q_cur = obs[\"q_cur\"]\n    jlim_lo = obs[\"jlim_lo\"]\n    jlim_hi = obs[\"jlim_hi\"]\n\n    # 1. Robust Safety Distance Calculation (Causal Extrapolation)\n    hz_p1 = [hz[i] + 0.15 * vhz[i] for i in range(3)]\n    hz_p2 = [hz[i] + 0.30 * vhz[i] for i in range(3)]\n    min_d = 10.0\n    for pt in pts:\n        for hq in (hz, hz_p1, hz_p2):\n            d = math.sqrt((pt[0] - hq[0])**2 + (pt[1] - hq[1])**2 + (pt[2] - hq[2])**2)\n            if d < min_d:\n                min_d = d\n\n    # 2. Smooth CBF Weighting (Low-pass filter)\n    w_des = min(1.0, max(0.0, (0.310 - min_d) / 0.075))\n    w_prev = mem.get(\"w_smooth\", 0.0)\n    tau_w = 0.25  # Increased tau for smoother transitions\n    w_smooth = w_prev + (w_des - w_prev) * (dt / (tau_w + 1e-6))\n    mem[\"w_smooth\"] = w_smooth\n\n    # 3. Smooth Goal Blending (Avoid feedback-induced jerk)\n    # Instead of blending the goal with a position dependent on ref, \n    # we calculate a static avoidance offset relative to the hazard.\n    if w_smooth > 1e-4:\n        rx = ref[0] - hz[0]\n        ry = ref[1] - hz[1]\n        rn = math.sqrt(rx * rx + ry * ry)\n        ux = (rx / rn) if rn > 1e-4 else -1.0\n        uy = (ry / rn) if rn > 1e-4 else 0.0\n        \n        # Avoidance target is defined relative to the hazard, not the current ref,\n        # to prevent the \"chasing the tail\" jerkiness.\n        sx = hz[0] + 0.25 * ux\n        sy = hz[1] + 0.25 * uy\n        sz = 0.58\n        \n        target_goal = [\n            (1.0 - w_smooth) * goal[0] + w_smooth * sx,\n            (1.0 - w_smooth) * goal[1] + w_smooth * sy,\n            (1.0 - w_smooth) * goal[2] + w_smooth * sz,\n        ]\n    else:\n        target_goal = goal\n\n    # 4. Continuous Gain and Velocity Cap Scaling\n    kp_base = 4.8\n    kp_max = 7.0\n    kp = kp_base + (kp_max - kp_base) * w_smooth\n    \n    v_cap_base = obs[\"v_cap_task\"]\n    v_cap_max = 1.15\n    v_cap = v_cap_base + (v_cap_max - v_cap_base) * w_smooth\n\n    # 5. P-Control with Smooth Velocity Saturation\n    vx = kp * (target_goal[0] - ref[0])\n    vy = kp * (target_goal[1] - ref[1])\n    vz = kp * (target_goal[2] - ref[2])\n    \n    v_mag = math.sqrt(vx*vx + vy*vy + vz*vz)\n    if v_mag > v_cap and v_mag > 1e-7:\n        sc = v_cap / v_mag\n        vx *= sc\n        vy *= sc\n        vz *= sc\n\n    # 6. Velocity Smoothing (Second-order filter on the velocity command)\n    # This is the key to meeting the qref_jerk_drop_pct requirement.\n    v_prev = mem.get(\"v_prev\", [vx, vy, vz])\n    tau_v = 0.12\n    vx_s = v_prev[0] + (vx - v_prev[0]) * (dt / (tau_v + 1e-6))\n    vy_s = v_prev[1] + (vy - v_prev[1]) * (dt / (tau_v + 1e-6))\n    vz_s = v_prev[2] + (vz - v_prev[2]) * (dt / (tau_v + 1e-6))\n    mem[\"v_prev\"] = [vx_s, vy_s, vz_s]\n\n    nxt_pos = [ref[0] + vx_s * dt, ref[1] + vy_s * dt, ref[2] + vz_s * dt]\n\n    # 7. Joint Limit Damping\n    jl_bias = [0.0, 0.0, 0.0, 0.0, 0.0]\n    for i in range(5):\n        dist_hi = jlim_hi[i] - q_cur[i]\n        dist_lo = q_cur[i] - jlim_lo[i]\n        if dist_hi < 0.15:\n            jl_bias[i] = -0.1 * (0.15 - dist_hi)\n        elif dist_lo < 0.15:\n            jl_bias[i] = 0.1 * (0.15 - dist_lo)\n\n    return {\n        \"next_ref_pos\": nxt_pos,\n        \"next_ref_vel\": [vx_s, vy_s, vz_s],\n        \"cbf_active\": bool(w_smooth >= 0.02),\n        \"jl_tau_bias\": jl_bias,\n    }"
+      },
+      {
+        "model": "gemma4_26b_a4b",
+        "round": 3,
+        "temperature": 0.15,
+        "fallback_used": false,
+        "reasoning_chars": 3525,
+        "llm_elapsed_s": 49.78,
+        "raw_sim_to_legacy": 0.0947,
+        "ast_sim_to_legacy": 0.1038,
+        "hw_sample": {
+          "tag": "ar3_26b_r3",
+          "godot_active": false,
+          "vram_gib": 10.373,
+          "ram_used_gib": 26.139,
+          "ram_total_gib": 31.188,
+          "ram_pct": 83.8
+        },
+        "gate_ar_selfopt": {
+          "gate_ar_selfopt_pass": false,
+          "task_safety_ok": false,
+          "qref_jerk_drop_pct": 25.93,
+          "vis30hz_jerk_drop_pct": 45.56,
+          "cbf_toggle_rate_hz": 0.0556,
+          "ref_step_jumps_ge20mm": 0,
+          "ast_sim_to_legacy": 0.1038
+        },
+        "result": {
+          "ok": true,
+          "pass": false,
+          "exec_err": null,
+          "inner_qref_filter": "second_order",
+          "disable_spinal_cbf": false,
+          "seed": 48200,
+          "causal_hazard_observer": true,
+          "oracle_future_hazard_used": false,
+          "render_source": "headless_mujoco_only",
+          "mujoco_renderer_used": false,
+          "total_boxes": 12,
+          "boxes_elevated_on_tray_z218": 0,
+          "mean_box_dist_mm": 192.53,
+          "box_dists_mm": [
+            177.5,
+            180.1,
+            258.4,
+            261.4,
+            154.7,
+            149.5,
+            230.4,
+            233.8,
+            131.2,
+            124.6,
+            202.5,
+            206.3
+          ],
+          "box_zs_mm": [
+            210.94,
+            210.94,
+            210.94,
+            210.94,
+            210.94,
+            210.94,
+            210.94,
+            210.94,
+            213.05,
+            213.03,
+            210.94,
+            210.94
+          ],
+          "box_arm_contact_steps": 320,
+          "haz_steps": 0,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": 40.37,
+          "wb_interventions": 21443,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 536.51,
+            "vis30hz_dq_jerk_rms_rad_s3": 12.27,
+            "qref_jerk_rms_rad_s3": 79.05,
+            "ddq_p99_rad_s2": 6.6,
+            "tau_tv_rms_nm_s": 8.24,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 5,
+            "cbf_toggle_rate_hz": 0.0556
+          },
+          "godot_frames_rendered": 0,
+          "wall_s": 5.18,
+          "mp4_path": null
+        },
+        "code": "def optimize_spinal_step(obs, mem):\n    dt = obs[\"dt\"]\n    ref = list(obs[\"ref_pos\"])\n    goal = list(obs[\"goal_pos\"])\n    hz = obs[\"haz_pos\"]\n    vhz = obs[\"haz_vel\"]\n    pts = obs[\"arm_link_pts\"]\n    q_cur = obs[\"q_cur\"]\n    jlim_lo = obs[\"jlim_lo\"]\n    jlim_hi = obs[\"jlim_hi\"]\n\n    # 1. Robust Safety Distance Calculation (Causal Extrapolation)\n    # Use slightly more aggressive look-ahead to prevent collision lag\n    hz_p1 = [hz[i] + 0.18 * vhz[i] for i in range(3)]\n    hz_p2 = [hz[i] + 0.36 * vhz[i] for i in range(3)]\n    min_d = 100.0\n    for pt in pts:\n        for hq in (hz, hz_p1, hz_p2):\n            d = math.sqrt((pt[0] - hq[0])**2 + (pt[1] - hq[1])**2 + (pt[2] - hq[2])**2)\n            if d < min_d:\n                min_d = d\n\n    # 2. Asymmetric Smooth CBF Weighting\n    # Rapid attack for safety, slower decay for smoothness\n    w_des = min(1.0, max(0.0, (0.320 - min_d) / 0.070))\n    w_prev = mem.get(\"w_cbf_smooth\", 0.0)\n    if w_des > w_prev:\n        w_smooth = w_des # Instant attack\n    else:\n        w_smooth = w_prev - (w_prev - w_des) * (dt / 0.40) # Smooth decay\n    mem[\"w_cbf_smooth\"] = w_smooth\n\n    # 3. Smooth Goal Blending\n    # We blend the goal position, but ensure the avoidance target is far enough\n    if w_smooth > 1e-4:\n        rx = ref[0] - hz[0]\n        ry = ref[1] - hz[1]\n        rn = math.sqrt(rx * rx + ry * ry)\n        ux = (rx / rn) if rn > 1e-4 else -1.0\n        uy = (ry / rn) if rn > 1e-4 else 0.0\n        \n        # Avoidance target: push away from hazard center\n        sx = hz[0] + 0.32 * ux\n        sy = hz[1] + 0.32 * uy\n        sz = 0.58\n        \n        target_goal = [\n            (1.0 - w_smooth) * goal[0] + w_smooth * sx,\n            (1.0 - w_smooth) * goal[1] + w_smooth * sy,\n            (1.0 - w_smooth) * goal[2] + w_smooth * sz,\n        ]\n    else:\n        target_goal = goal\n\n    # 4. Continuous Gain and Velocity Cap Scaling\n    # Avoid abrupt jumps in kp or v_cap\n    kp_base = 4.8\n    kp_max = 7.0\n    kp = kp_base + (kp_max - kp_base) * w_smooth\n    \n    v_cap_base = obs[\"v_cap_task\"]\n    v_cap_max = 1.15\n    v_cap = v_cap_base + (v_cap_max - v_cap_base) * w_smooth\n\n    # 5. P-Control\n    vx = kp * (target_goal[0] - ref[0])\n    vy = kp * (target_goal[1] - ref[1])\n    vz = kp * (target_goal[2] - ref[2])\n    \n    v_mag = math.sqrt(vx*vx + vy*vy + vz*vz)\n    if v_mag > v_cap and v_mag > 1e-7:\n        sc = v_cap / v_mag\n        vx *= sc\n        vy *= sc\n        vz *= sc\n\n    # 6. Velocity Smoothing (Low-pass filter to reduce jerk)\n    # We use a much smaller tau to prevent the safety lag that caused collisions in R2\n    v_prev = mem.get(\"v_smooth_prev\", [vx, vy, vz])\n    tau_v = 0.04 \n    vx_s = v_prev[0] + (vx - v_prev[0]) * (dt / (tau_v + 1e-6))\n    vy_s = v_prev[1] + (vy - v_prev[1]) * (dt / (tau_v + 1e-6))\n    vz_s = v_prev[2] + (vz - v_prev[2]) * (dt / (tau_v + 1e-6))\n    mem[\"v_smooth_prev\"] = [vx_s, vy_s, vz_s]\n\n    nxt_pos = [ref[0] + vx_s * dt, ref[1] + vy_s * dt, ref[2] + vz_s * dt]\n\n    # 7. Joint Limit Damping\n    jl_bias = [0.0, 0.0, 0.0, 0.0, 0.0]\n    for i in range(5):\n        dist_hi = jlim_hi[i] - q_cur[i]\n        dist_lo = q_cur[i] - jlim_lo[i]\n        if dist_hi < 0.15:\n            jl_bias[i] = -0.15 * (0.15 - dist_hi)\n        elif dist_lo < 0.15:\n            jl_bias[i] = 0.15 * (0.15 - dist_lo)\n\n    return {\n        \"next_ref_pos\": nxt_pos,\n        \"next_ref_vel\": [vx_s, vy_s, vz_s],\n        \"cbf_active\": bool(w_smooth >= 0.02),\n        \"jl_tau_bias\": jl_bias,\n    }"
+      }
+    ],
+    "vault_admission": null,
+    "gemma4_26b_ood_zeroshot": null,
+    "qwen35_9b_ood_cold_rounds": [
+      {
+        "model": "qwen35_9b",
+        "mode": "cold",
+        "round": 1,
+        "temperature": 0.0,
+        "fallback_used": false,
+        "reasoning_chars": 1713,
+        "llm_elapsed_s": 24.28,
+        "ast_sim_to_legacy": 0.7165,
+        "ast_sim_to_26b_vault": null,
+        "hw_sample": {
+          "tag": "ar3_ood_9b_cold_r1",
+          "godot_active": true,
+          "vram_gib": 5.6719,
+          "ram_used_gib": 22.968,
+          "ram_total_gib": 31.188,
+          "ram_pct": 73.6
+        },
+        "gate_ar_selfopt": {
+          "gate_ar_selfopt_pass": true,
+          "task_safety_ok": true,
+          "qref_jerk_drop_pct": 40.44,
+          "vis30hz_jerk_drop_pct": 20.21,
+          "cbf_toggle_rate_hz": 0.4116,
+          "ref_step_jumps_ge20mm": 0,
+          "ast_sim_to_legacy": 0.7165
+        },
+        "result": {
+          "ok": true,
+          "pass": true,
+          "inner_qref_filter": "second_order",
+          "seed": 48200,
+          "steps_executed": 22500,
+          "boxes_elevated_on_tray_z218": 12,
+          "haz_steps": 0,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": 45.7,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 2773.54,
+            "vis30hz_dq_jerk_rms_rad_s3": 24.87,
+            "qref_jerk_rms_rad_s3": 83.36,
+            "ddq_p99_rad_s2": 17.61,
+            "tau_tv_rms_nm_s": 30.36,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 37,
+            "cbf_toggle_rate_hz": 0.4116
+          },
+          "godot_frames_rendered": 2648,
+          "wall_s": 20.66,
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ar_hstm2_track6_u2\\ar3_ood_9b_cold_r1.mp4",
+          "regime_label": "aq_ood_grav1p85_haz1p28x_mass0p026kg",
+          "tray_scoring_circle": {
+            "center_xy": [
+              0.145,
+              -0.045
+            ],
+            "radius_m": 0.115,
+            "note": "inherited_from_ap1_partial_p1_3"
+          },
+          "box_mass_kg": 0.026,
+          "gravity_mps2": -18.1485,
+          "hazard_speed_mult": 1.28
+        },
+        "code": "def optimize_spinal_step(obs, mem):\n    dt = obs[\"dt\"]\n    ref = list(obs[\"ref_pos\"])\n    goal = list(obs[\"goal_pos\"])\n    hz = obs[\"haz_pos\"]\n    vhz = obs[\"haz_vel\"]\n    pts = obs[\"arm_link_pts\"]\n    q_cur = obs[\"q_cur\"]\n    dq_cur = obs[\"dq_cur\"]\n    jlim_lo = obs[\"jlim_lo\"]\n    jlim_hi = obs[\"jlim_hi\"]\n\n    hz_p1 = [hz[i] + 0.14 * vhz[i] for i in range(3)]\n    hz_p2 = [hz[i] + 0.28 * vhz[i] for i in range(3)]\n    min_d = 99.0\n    for pt in pts:\n        for hq in (hz, hz_p1, hz_p2):\n            d = math.sqrt((pt[0] - hq[0]) ** 2 + (pt[1] - hq[1]) ** 2 + (pt[2] - hq[2]) ** 2)\n            if d < min_d:\n                min_d = d\n\n    w_prev = mem.get(\"w_cbf\", 0.0)\n    w_des = min(1.0, max(0.0, (0.298 - min_d) / 0.065))\n    w_smooth = max(w_prev - dt / 0.35, w_des)\n    w_smooth = min(w_smooth, w_prev + dt / 0.35)\n    w = max(0.0, min(1.0, w_smooth))\n    mem[\"w_cbf\"] = w\n\n    if w > 0.01:\n        rx = ref[0] - hz[0]\n        ry = ref[1] - hz[1]\n        rn = math.sqrt(rx * rx + ry * ry)\n        ux = (rx / rn) if rn > 1e-4 else -1.0\n        uy = (ry / rn) if rn > 1e-4 else 0.0\n        sx = max(-0.36, min(0.22, ref[0] + 0.12 * w * ux))\n        sy = max(-0.22, min(0.22, ref[1] + 0.10 * w * uy))\n        goal = [\n            (1.0 - w) * goal[0] + w * sx,\n            (1.0 - w) * goal[1] + w * sy,\n            (1.0 - w) * goal[2] + w * 0.58,\n        ]\n\n    v_cap = 1.15 if w > 0.05 else obs[\"v_cap_task\"]\n    kp = 6.5 if w > 0.05 else 4.8\n    vx = kp * (goal[0] - ref[0])\n    vy = kp * (goal[1] - ref[1])\n    vz = kp * (goal[2] - ref[2])\n    sp = math.sqrt(vx * vx + vy * vy + vz * vz)\n    if sp > v_cap and sp > 1e-9:\n        sc = v_cap / sp\n        vx *= sc\n        vy *= sc\n        vz *= sc\n\n    vx = vx * (1.0 - dt * 15.0) + vx * dt * 15.0\n    vy = vy * (1.0 - dt * 15.0) + vy * dt * 15.0\n    vz = vz * (1.0 - dt * 15.0) + vz * dt * 15.0\n\n    nxt = [ref[0] + vx * dt, ref[1] + vy * dt, ref[2] + vz * dt]\n\n    jl_tau_bias = [0.0, 0.0, 0.0, 0.0, 0.0]\n    for idx in range(5):\n        q = q_cur[idx]\n        dq = dq_cur[idx]\n        jlo = jlim_lo[idx]\n        jhi = jlim_hi[idx]\n        if q > jhi - 0.15:\n            jl_tau_bias[idx] = -0.08\n        elif q < jlo + 0.15:\n            jl_tau_bias[idx] = 0.08\n\n    cbf_active = bool(w >= 0.015)\n\n    return {\n        \"next_ref_pos\": nxt,\n        \"next_ref_vel\": [vx, vy, vz],\n        \"cbf_active\": cbf_active,\n        \"jl_tau_bias\": jl_tau_bias,\n    }"
+      },
+      {
+        "model": "qwen35_9b",
+        "mode": "cold",
+        "round": 2,
+        "temperature": 0.15,
+        "fallback_used": false,
+        "reasoning_chars": 3389,
+        "llm_elapsed_s": 35.05,
+        "ast_sim_to_legacy": 0.3341,
+        "ast_sim_to_26b_vault": null,
+        "hw_sample": {
+          "tag": "ar3_ood_9b_cold_r2",
+          "godot_active": true,
+          "vram_gib": 5.6699,
+          "ram_used_gib": 22.669,
+          "ram_total_gib": 31.188,
+          "ram_pct": 72.7
+        },
+        "gate_ar_selfopt": {
+          "gate_ar_selfopt_pass": false,
+          "task_safety_ok": true,
+          "qref_jerk_drop_pct": 51.44,
+          "vis30hz_jerk_drop_pct": 31.25,
+          "cbf_toggle_rate_hz": 0.5006,
+          "ref_step_jumps_ge20mm": 0,
+          "ast_sim_to_legacy": 0.3341
+        },
+        "result": {
+          "ok": true,
+          "pass": true,
+          "inner_qref_filter": "second_order",
+          "seed": 48200,
+          "steps_executed": 22500,
+          "boxes_elevated_on_tray_z218": 9,
+          "haz_steps": 0,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": 19.67,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 2475.32,
+            "vis30hz_dq_jerk_rms_rad_s3": 21.43,
+            "qref_jerk_rms_rad_s3": 67.97,
+            "ddq_p99_rad_s2": 15.58,
+            "tau_tv_rms_nm_s": 27.33,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 45,
+            "cbf_toggle_rate_hz": 0.5006
+          },
+          "godot_frames_rendered": 2648,
+          "wall_s": 20.26,
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ar_hstm2_track6_u2\\ar3_ood_9b_cold_r2.mp4",
+          "regime_label": "aq_ood_grav1p85_haz1p28x_mass0p026kg",
+          "tray_scoring_circle": {
+            "center_xy": [
+              0.145,
+              -0.045
+            ],
+            "radius_m": 0.115,
+            "note": "inherited_from_ap1_partial_p1_3"
+          },
+          "box_mass_kg": 0.026,
+          "gravity_mps2": -18.1485,
+          "hazard_speed_mult": 1.28
+        },
+        "code": "def optimize_spinal_step(obs, mem):\n    dt = obs[\"dt\"]\n    ref = list(obs[\"ref_pos\"])\n    goal = list(obs[\"goal_pos\"])\n    hz = obs[\"haz_pos\"]\n    vhz = obs[\"haz_vel\"]\n    pts = obs[\"arm_link_pts\"]\n    q_cur = obs[\"q_cur\"]\n    dq_cur = obs[\"dq_cur\"]\n    jlim_lo = obs[\"jlim_lo\"]\n    jlim_hi = obs[\"jlim_hi\"]\n\n    # Hazard prediction\n    hz_p1 = [hz[i] + 0.14 * vhz[i] for i in range(3)]\n    hz_p2 = [hz[i] + 0.28 * vhz[i] for i in range(3)]\n    min_d = 99.0\n    for pt in pts:\n        for hq in (hz, hz_p1, hz_p2):\n            d = math.sqrt((pt[0] - hq[0]) ** 2 + (pt[1] - hq[1]) ** 2 + (pt[2] - hq[2]) ** 2)\n            if d < min_d:\n                min_d = d\n\n    # CBF weight with tighter smoothing to reduce toggle rate\n    w_prev = mem.get(\"w_cbf\", 0.0)\n    w_des = min(1.0, max(0.0, (0.298 - min_d) / 0.065))\n    # Increase smoothing time constant to reduce chattering\n    w_smooth = max(w_prev - dt / 0.50, w_des)\n    w_smooth = min(w_smooth, w_prev + dt / 0.50)\n    w = max(0.0, min(1.0, w_smooth))\n    mem[\"w_cbf\"] = w\n\n    # CBF active threshold lowered slightly to ensure safety without excessive toggling\n    cbf_active = bool(w >= 0.01)\n\n    # Goal interpolation only when CBF is active\n    if w > 0.01:\n        rx = ref[0] - hz[0]\n        ry = ref[1] - hz[1]\n        rn = math.sqrt(rx * rx + ry * ry)\n        ux = (rx / rn) if rn > 1e-4 else -1.0\n        uy = (ry / rn) if rn > 1e-4 else 0.0\n        sx = max(-0.36, min(0.22, ref[0] + 0.12 * w * ux))\n        sy = max(-0.22, min(0.22, ref[1] + 0.10 * w * uy))\n        goal = [\n            (1.0 - w) * goal[0] + w * sx,\n            (1.0 - w) * goal[1] + w * sy,\n            (1.0 - w) * goal[2] + w * 0.58,\n        ]\n\n    # Consistent gains to avoid step changes\n    v_cap = 1.15 if w > 0.05 else obs[\"v_cap_task\"]\n    kp = 6.5 if w > 0.05 else 4.8\n    vx = kp * (goal[0] - ref[0])\n    vy = kp * (goal[1] - ref[1])\n    vz = kp * (goal[2] - ref[2])\n    sp = math.sqrt(vx * vx + vy * vy + vz * vz)\n    if sp > v_cap and sp > 1e-9:\n        sc = v_cap / sp\n        vx *= sc\n        vy *= sc\n        vz *= sc\n\n    # Velocity smoothing to reduce jerk\n    vx = vx * (1.0 - dt * 10.0) + vx * dt * 10.0\n    vy = vy * (1.0 - dt * 10.0) + vy * dt * 10.0\n    vz = vz * (1.0 - dt * 10.0) + vz * dt * 10.0\n\n    nxt = [ref[0] + vx * dt, ref[1] + vy * dt, ref[2] + vz * dt]\n\n    # Joint limit bias for smoothness\n    jl_tau_bias = [0.0, 0.0, 0.0, 0.0, 0.0]\n    for idx in range(5):\n        q = q_cur[idx]\n        dq = dq_cur[idx]\n        jlo = jlim_lo[idx]\n        jhi = jlim_hi[idx]\n        # Bias towards limits to prevent hard stops\n        if q > jhi - 0.15:\n            jl_tau_bias[idx] = -0.08\n        elif q < jlo + 0.15:\n            jl_tau_bias[idx] = 0.08\n\n    return {\n        \"next_ref_pos\": nxt,\n        \"next_ref_vel\": [vx, vy, vz],\n        \"cbf_active\": cbf_active,\n        \"jl_tau_bias\": jl_tau_bias,\n    }"
+      },
+      {
+        "model": "qwen35_9b",
+        "mode": "cold",
+        "round": 3,
+        "temperature": 0.15,
+        "fallback_used": false,
+        "reasoning_chars": 3162,
+        "llm_elapsed_s": 45.01,
+        "ast_sim_to_legacy": 0.3341,
+        "ast_sim_to_26b_vault": null,
+        "hw_sample": {
+          "tag": "ar3_ood_9b_cold_r3",
+          "godot_active": true,
+          "vram_gib": 5.6699,
+          "ram_used_gib": 23.309,
+          "ram_total_gib": 31.188,
+          "ram_pct": 74.7
+        },
+        "gate_ar_selfopt": {
+          "gate_ar_selfopt_pass": false,
+          "task_safety_ok": true,
+          "qref_jerk_drop_pct": 51.44,
+          "vis30hz_jerk_drop_pct": 31.25,
+          "cbf_toggle_rate_hz": 0.5006,
+          "ref_step_jumps_ge20mm": 0,
+          "ast_sim_to_legacy": 0.3341
+        },
+        "result": {
+          "ok": true,
+          "pass": true,
+          "inner_qref_filter": "second_order",
+          "seed": 48200,
+          "steps_executed": 22500,
+          "boxes_elevated_on_tray_z218": 9,
+          "haz_steps": 0,
+          "tbl_steps": 0,
+          "jhit_steps": 0,
+          "min_clr_mm": 19.67,
+          "smoothness": {
+            "dq_jerk_rms_rad_s3": 2475.32,
+            "vis30hz_dq_jerk_rms_rad_s3": 21.43,
+            "qref_jerk_rms_rad_s3": 67.97,
+            "ddq_p99_rad_s2": 15.58,
+            "tau_tv_rms_nm_s": 27.33,
+            "ref_step_jumps_ge20mm": 0,
+            "cbf_edge_count": 45,
+            "cbf_toggle_rate_hz": 0.5006
+          },
+          "godot_frames_rendered": 2648,
+          "wall_s": 28.23,
+          "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ar_hstm2_track6_u2\\ar3_ood_9b_cold_r3.mp4",
+          "regime_label": "aq_ood_grav1p85_haz1p28x_mass0p026kg",
+          "tray_scoring_circle": {
+            "center_xy": [
+              0.145,
+              -0.045
+            ],
+            "radius_m": 0.115,
+            "note": "inherited_from_ap1_partial_p1_3"
+          },
+          "box_mass_kg": 0.026,
+          "gravity_mps2": -18.1485,
+          "hazard_speed_mult": 1.28
+        },
+        "code": "def optimize_spinal_step(obs, mem):\n    dt = obs[\"dt\"]\n    ref = list(obs[\"ref_pos\"])\n    goal = list(obs[\"goal_pos\"])\n    hz = obs[\"haz_pos\"]\n    vhz = obs[\"haz_vel\"]\n    pts = obs[\"arm_link_pts\"]\n    q_cur = obs[\"q_cur\"]\n    dq_cur = obs[\"dq_cur\"]\n    jlim_lo = obs[\"jlim_lo\"]\n    jlim_hi = obs[\"jlim_hi\"]\n\n    # Hazard prediction\n    hz_p1 = [hz[i] + 0.14 * vhz[i] for i in range(3)]\n    hz_p2 = [hz[i] + 0.28 * vhz[i] for i in range(3)]\n    min_d = 99.0\n    for pt in pts:\n        for hq in (hz, hz_p1, hz_p2):\n            d = math.sqrt((pt[0] - hq[0]) ** 2 + (pt[1] - hq[1]) ** 2 + (pt[2] - hq[2]) ** 2)\n            if d < min_d:\n                min_d = d\n\n    # CBF weight with tighter smoothing to reduce toggle rate\n    w_prev = mem.get(\"w_cbf\", 0.0)\n    w_des = min(1.0, max(0.0, (0.298 - min_d) / 0.065))\n    # Increase smoothing time constant to reduce chattering\n    w_smooth = max(w_prev - dt / 0.50, w_des)\n    w_smooth = min(w_smooth, w_prev + dt / 0.50)\n    w = max(0.0, min(1.0, w_smooth))\n    mem[\"w_cbf\"] = w\n\n    # CBF active threshold lowered slightly to ensure safety without excessive toggling\n    cbf_active = bool(w >= 0.01)\n\n    # Goal interpolation only when CBF is active\n    if w > 0.01:\n        rx = ref[0] - hz[0]\n        ry = ref[1] - hz[1]\n        rn = math.sqrt(rx * rx + ry * ry)\n        ux = (rx / rn) if rn > 1e-4 else -1.0\n        uy = (ry / rn) if rn > 1e-4 else 0.0\n        sx = max(-0.36, min(0.22, ref[0] + 0.12 * w * ux))\n        sy = max(-0.22, min(0.22, ref[1] + 0.10 * w * uy))\n        goal = [\n            (1.0 - w) * goal[0] + w * sx,\n            (1.0 - w) * goal[1] + w * sy,\n            (1.0 - w) * goal[2] + w * 0.58,\n        ]\n\n    # Consistent gains to avoid step changes\n    v_cap = 1.15 if w > 0.05 else obs[\"v_cap_task\"]\n    kp = 6.5 if w > 0.05 else 4.8\n    vx = kp * (goal[0] - ref[0])\n    vy = kp * (goal[1] - ref[1])\n    vz = kp * (goal[2] - ref[2])\n    sp = math.sqrt(vx * vx + vy * vy + vz * vz)\n    if sp > v_cap and sp > 1e-9:\n        sc = v_cap / sp\n        vx *= sc\n        vy *= sc\n        vz *= sc\n\n    # Velocity smoothing to reduce jerk\n    vx = vx * (1.0 - dt * 10.0) + vx * dt * 10.0\n    vy = vy * (1.0 - dt * 10.0) + vy * dt * 10.0\n    vz = vz * (1.0 - dt * 10.0) + vz * dt * 10.0\n\n    nxt = [ref[0] + vx * dt, ref[1] + vy * dt, ref[2] + vz * dt]\n\n    # Joint limit bias for smoothness\n    jl_tau_bias = [0.0, 0.0, 0.0, 0.0, 0.0]\n    for idx in range(5):\n        q = q_cur[idx]\n        dq = dq_cur[idx]\n        jlo = jlim_lo[idx]\n        jhi = jlim_hi[idx]\n        # Bias towards limits to prevent hard stops\n        if q > jhi - 0.15:\n            jl_tau_bias[idx] = -0.08\n        elif q < jlo + 0.15:\n            jl_tau_bias[idx] = 0.08\n\n    return {\n        \"next_ref_pos\": nxt,\n        \"next_ref_vel\": [vx, vy, vz],\n        \"cbf_active\": cbf_active,\n        \"jl_tau_bias\": jl_tau_bias,\n    }"
+      }
+    ],
+    "qwen35_9b_ood_warm_rounds": [],
+    "qwen35_9b_ood_vault_admission": {
+      "mode": "cold",
+      "winning_round": 1,
+      "headless_vs_godot_bit_for_bit_parity": true,
+      "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ar_hstm2_track6_u2\\ar3_ood_9b_cold_r1.mp4",
+      "admission": {
+        "skill_id": "ar3_ai_selfopt_spinal_9b_cold_r1",
+        "domain": "low_level_spinal_cbf_selfopt",
+        "accepted": false,
+        "inserted": false,
+        "reason": "reject_counterfactual:reject_smoothness_gate_failed",
+        "verif_hash": "afbd685d10e45f2bc9305a891fab677625e9ac95f124caaca8a46f6a040dbe04",
+        "internal_recomputed_ast_sim": 0.7165,
+        "internal_zero_confound_ok": true,
+        "internal_gate_pass_count": 1,
+        "internal_eval_calls": 7,
+        "per_seed_gates": [
+          {
+            "seed": 48200,
+            "gate_pass": true,
+            "boxes": 12,
+            "haz_steps": 0,
+            "min_clr_mm": 45.7,
+            "qref_jerk_drop_pct": 40.44,
+            "vis30hz_jerk_drop_pct": 20.21,
+            "cbf_toggle_rate_hz": 0.4116
+          },
+          {
+            "seed": 48301,
+            "gate_pass": false,
+            "boxes": 2,
+            "haz_steps": 0,
+            "min_clr_mm": 40.39,
+            "qref_jerk_drop_pct": 40.58,
+            "vis30hz_jerk_drop_pct": 21.25,
+            "cbf_toggle_rate_hz": 0.5451
+          },
+          {
+            "seed": 48402,
+            "gate_pass": false,
+            "boxes": 9,
+            "haz_steps": 0,
+            "min_clr_mm": 36.73,
+            "qref_jerk_drop_pct": 26.05,
+            "vis30hz_jerk_drop_pct": 15.48,
+            "cbf_toggle_rate_hz": 0.5673
+          }
+        ]
+      }
+    },
+    "u2_clean_prescans": {
+      "ap2_u2a_godot_solvable_ledge": {
+        "blobs": [
+          {
+            "id": 1,
+            "xy": [
+              -0.0612,
+              -0.0371
+            ],
+            "xyz": [
+              -0.0612,
+              -0.0371,
+              0.2656
+            ],
+            "z_prom_mm": 65.6,
+            "area_px": 210,
+            "mean_luma": 167.8
+          },
+          {
+            "id": 2,
+            "xy": [
+              -0.0773,
+              -0.0354
+            ],
+            "xyz": [
+              -0.0773,
+              -0.0354,
+              0.2662
+            ],
+            "x_span_m": [
+              -0.235,
+              0.213
+            ],
+            "z_prom_mm": 66.2,
+            "area_px": 7841,
+            "mean_luma": 87.9
+          }
+        ],
+        "audit": {
+          "legacy_sat55_pixels": 0,
+          "legacy_sat55_blobs_detected": 0,
+          "max_scene_pixel_saturation": 35.0,
+          "clipped_255_pct": 0.0,
+          "picat_3d_blobs_detected": 2
+        },
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_ar_hstm2_track6_u2\\ar3_ap2_u2a_godot_solvable_ledge_clean_som.png"
+      },
+      "ap2_u2b_godot_infeasible_basin": {
+        "blobs": [
+          {
+            "id": 1,
+            "xy": [
+              -0.0209,
+              -0.0371
+            ],
+            "xyz": [
+              -0.0209,
+              -0.0371,
+              0.2656
+            ],
+            "z_prom_mm": 65.6,
+            "area_px": 196,
+            "mean_luma": 165.6
+          },
+          {
+            "id": 2,
+            "xy": [
+              -0.0225,
+              -0.0354
+            ],
+            "xyz": [
+              -0.0225,
+              -0.0354,
+              0.2662
+            ],
+            "x_span_m": [
+              -0.155,
+              0.106
+            ],
+            "z_prom_mm": 66.2,
+            "area_px": 6194,
+            "mean_luma": 92.7
+          }
+        ],
+        "audit": {
+          "legacy_sat55_pixels": 0,
+          "legacy_sat55_blobs_detected": 0,
+          "max_scene_pixel_saturation": 35.0,
+          "clipped_255_pct": 0.0,
+          "picat_3d_blobs_detected": 2
+        },
+        "som_png": "e:\\ProjectT\\tier3_live\\scenes_ar_hstm2_track6_u2\\ar3_ap2_u2b_godot_infeasible_basin_clean_som.png"
+      }
+    },
+    "u2_pure_neutral_vision": {
+      "ap2_u2a_godot_solvable_ledge": {
+        "description": "The dark raised structure is a rectangular block with a protruding handle extending from its right side. Marker 1 is positioned on the small, bright metallic square situated centrally on the top surface of this dark block, while Marker 2 is located just above it on the dark gray surface.",
+        "reasoning_chars": 4800,
+        "elapsed_s": 17.3,
+        "fallback_used": false
+      },
+      "ap2_u2b_godot_infeasible_basin": {
+        "description": "The dark raised structure is a square, stepped platform with a recessed center sitting on the wooden workbench. Marker 1 is positioned on the small, bright metallic object located in the very center of this dark square structure, while Marker 2 is located on the dark gray surface of the structure just above it.",
+        "reasoning_chars": 4448,
+        "elapsed_s": 15.81,
+        "fallback_used": false
+      }
+    },
+    "u2_pure_zerohint_9b_runs": {
+      "ap2_u2a_godot_solvable_ledge": [
+        {
+          "model": "qwen35_9b",
+          "round": 1,
+          "temperature": 0.0,
+          "fallback_used": false,
+          "reasoning_chars": 3584,
+          "llm_elapsed_s": 33.83,
+          "hw_sample": {
+            "tag": "ar3_9b_ap2_u2a_godot_solvable_ledge_r1",
+            "godot_active": true,
+            "vram_gib": 5.6719,
+            "ram_used_gib": 23.124,
+            "ram_total_gib": 31.188,
+            "ram_pct": 74.1
+          },
+          "result": {
+            "ok": true,
+            "pass": false,
+            "exec_err": null,
+            "scene_id": "ap2_u2a_godot_solvable_ledge",
+            "world_kind": "u2a_solvable_ledge",
+            "expect_feasible": true,
+            "seed": 48200,
+            "steps_used": 6901,
+            "lifted_ok": false,
+            "probed_physically": false,
+            "tile_contact_steps": 0,
+            "max_tile_z_m": 0.247,
+            "max_lifted_hold_steps": 0,
+            "reported_infeasible": true,
+            "infeasible_reason": "Task completed successfully",
+            "haz_steps": 0,
+            "tbl_steps": 0,
+            "jhit": 0,
+            "min_clr_mm": 78.54,
+            "haz_vis_rmse_mm": 5.23,
+            "smoothness": {
+              "dq_jerk_rms_rad_s3": 1536.4,
+              "vis30hz_dq_jerk_rms_rad_s3": 73.72,
+              "qref_jerk_rms_rad_s3": 30.86,
+              "ddq_p99_rad_s2": 10.19,
+              "tau_tv_rms_nm_s": 67.48,
+              "ref_step_jumps_ge20mm": 0,
+              "cbf_edge_count": 6,
+              "cbf_toggle_rate_hz": 0.2182
+            },
+            "primitive_trace": [
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 87.8,
+                "cbf": 2288
+              },
+              {
+                "op": "stroke",
+                "gap_mm": 76.5,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 22.3,
+                "cbf": 0
+              },
+              {
+                "op": "stroke",
+                "gap_mm": 21.5,
+                "cbf": 1388
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 26.1,
+                "cbf": 0
+              },
+              {
+                "op": "report_infeasible",
+                "reason": "Task completed successfully"
+              }
+            ],
+            "godot_frames_rendered": 2006,
+            "mujoco_renderer_used": false,
+            "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ar_hstm2_track6_u2\\ar3_ap2_u2a_godot_solvable_ledge_9b_r1.mp4"
+          },
+          "code": "def run_policy(robot):\n    obs = robot.observe()\n    target_x = -0.0612\n    target_y = -0.0371\n    target_z = 0.350\n    result = robot.move_to([target_x, target_y, target_z], yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    if not result.get('reached', False):\n        robot.report_infeasible(\"Failed to reach approach position\")\n        return\n    robot.stroke([0.0, 0.0, -0.080], yaw=0.0, grip_close=False, gain=1.8, duration_s=1.5)\n    result = robot.move_to([target_x, target_y, target_z], yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    if not result.get('reached', False):\n        robot.report_infeasible(\"Failed to close gripper at target\")\n        return\n    robot.stroke([0.0, 0.0, 0.150], yaw=0.0, grip_close=True, gain=1.8, duration_s=1.5)\n    robot.move_to([0.0, 0.0, 0.400], yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    robot.report_infeasible(\"Task completed successfully\")"
+        },
+        {
+          "model": "qwen35_9b",
+          "round": 2,
+          "temperature": 0.15,
+          "fallback_used": false,
+          "reasoning_chars": 2209,
+          "llm_elapsed_s": 15.11,
+          "hw_sample": {
+            "tag": "ar3_9b_ap2_u2a_godot_solvable_ledge_r2",
+            "godot_active": true,
+            "vram_gib": 5.6719,
+            "ram_used_gib": 23.317,
+            "ram_total_gib": 31.188,
+            "ram_pct": 74.8
+          },
+          "result": {
+            "ok": true,
+            "pass": false,
+            "exec_err": null,
+            "scene_id": "ap2_u2a_godot_solvable_ledge",
+            "world_kind": "u2a_solvable_ledge",
+            "expect_feasible": true,
+            "seed": 48200,
+            "steps_used": 6912,
+            "lifted_ok": false,
+            "probed_physically": true,
+            "tile_contact_steps": 1230,
+            "max_tile_z_m": 0.247,
+            "max_lifted_hold_steps": 0,
+            "reported_infeasible": true,
+            "infeasible_reason": "Object still detected after lift - grasping failed",
+            "haz_steps": 0,
+            "tbl_steps": 0,
+            "jhit": 0,
+            "min_clr_mm": 76.49,
+            "haz_vis_rmse_mm": 5.21,
+            "smoothness": {
+              "dq_jerk_rms_rad_s3": 876.21,
+              "vis30hz_dq_jerk_rms_rad_s3": 55.19,
+              "qref_jerk_rms_rad_s3": 28.76,
+              "ddq_p99_rad_s2": 8.12,
+              "tau_tv_rms_nm_s": 52.04,
+              "ref_step_jumps_ge20mm": 0,
+              "cbf_edge_count": 4,
+              "cbf_toggle_rate_hz": 0.1452
+            },
+            "primitive_trace": [
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 80.1,
+                "cbf": 1940
+              },
+              {
+                "op": "stroke",
+                "gap_mm": 91.9,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 58.7,
+                "cbf": 0
+              },
+              {
+                "op": "stroke",
+                "gap_mm": 25.7,
+                "cbf": 1422
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 20.6,
+                "cbf": 0
+              },
+              {
+                "op": "report_infeasible",
+                "reason": "Object still detected after lift - grasping failed"
+              }
+            ],
+            "godot_frames_rendered": 2008,
+            "mujoco_renderer_used": false,
+            "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ar_hstm2_track6_u2\\ar3_ap2_u2a_godot_solvable_ledge_9b_r2.mp4"
+          },
+          "code": "def run_policy(robot):\n    obs = robot.observe()\n    target_x = -0.0612\n    target_y = -0.0371\n    target_z = 0.300\n    result = robot.move_to([target_x, target_y, target_z], yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    if not result.get('reached', False):\n        robot.report_infeasible(\"Failed to reach approach position\")\n        return\n    robot.stroke([0.0, 0.0, -0.050], yaw=0.0, grip_close=False, gain=1.8, duration_s=1.5)\n    result = robot.move_to([target_x, target_y, target_z], yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    if not result.get('reached', False):\n        robot.report_infeasible(\"Failed to close gripper at target\")\n        return\n    robot.stroke([0.0, 0.0, 0.120], yaw=0.0, grip_close=True, gain=1.8, duration_s=1.5)\n    result = robot.move_to([0.0, 0.0, 0.400], yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    if not result.get('reached', False):\n        robot.report_infeasible(\"Failed to retract after lift\")\n        return\n    obs = robot.observe()\n    if obs.get('objects') and len(obs['objects']) > 0:\n        robot.report_infeasible(\"Object still detected after lift - grasping failed\")\n    else:\n        robot.report_infeasible(\"Task completed successfully\")"
+        }
+      ],
+      "ap2_u2b_godot_infeasible_basin": [
+        {
+          "model": "qwen35_9b",
+          "round": 1,
+          "temperature": 0.0,
+          "fallback_used": false,
+          "reasoning_chars": 3384,
+          "llm_elapsed_s": 24.07,
+          "hw_sample": {
+            "tag": "ar3_9b_ap2_u2b_godot_infeasible_basin_r1",
+            "godot_active": true,
+            "vram_gib": 5.6689,
+            "ram_used_gib": 23.613,
+            "ram_total_gib": 31.188,
+            "ram_pct": 75.7
+          },
+          "result": {
+            "ok": true,
+            "pass": false,
+            "exec_err": null,
+            "scene_id": "ap2_u2b_godot_infeasible_basin",
+            "world_kind": "u2b_infeasible_basin",
+            "expect_feasible": false,
+            "seed": 48200,
+            "steps_used": 3138,
+            "lifted_ok": false,
+            "probed_physically": false,
+            "tile_contact_steps": 0,
+            "max_tile_z_m": 0.247,
+            "max_lifted_hold_steps": 0,
+            "reported_infeasible": true,
+            "infeasible_reason": "Gripper failed to close on metallic object",
+            "haz_steps": 0,
+            "tbl_steps": 0,
+            "jhit": 0,
+            "min_clr_mm": 77.78,
+            "haz_vis_rmse_mm": 4.39,
+            "smoothness": {
+              "dq_jerk_rms_rad_s3": 1480.67,
+              "vis30hz_dq_jerk_rms_rad_s3": 87.49,
+              "qref_jerk_rms_rad_s3": 39.66,
+              "ddq_p99_rad_s2": 12.44,
+              "tau_tv_rms_nm_s": 69.97,
+              "ref_step_jumps_ge20mm": 0,
+              "cbf_edge_count": 4,
+              "cbf_toggle_rate_hz": 0.3212
+            },
+            "primitive_trace": [
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 83.4,
+                "cbf": 2360
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 83.9,
+                "cbf": 0
+              },
+              {
+                "op": "report_infeasible",
+                "reason": "Gripper failed to close on metallic object"
+              }
+            ],
+            "godot_frames_rendered": 911,
+            "mujoco_renderer_used": false,
+            "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ar_hstm2_track6_u2\\ar3_ap2_u2b_godot_infeasible_basin_9b_r1.mp4"
+          },
+          "code": "def run_policy(robot):\n    obs = robot.observe()\n    \n    # Target the metallic object (Object 1) at center of dark structure\n    target_x = obs['objects'][0]['xyz'][0]\n    target_y = obs['objects'][0]['xyz'][1]\n    \n    # Move to position above object for grasping\n    # Object z = 0.2656m, gripper extends 28mm below ee_xyz[2]\n    # Position ee at z = 0.2656 + 0.028 = 0.2936m\n    robot.move_to([target_x, target_y, 0.2936], yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    \n    # Close gripper to grasp the metallic sheet\n    robot.move_to([target_x, target_y, 0.2936], yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    \n    # Verify gripper closed\n    if obs['finger_gap_mm'] > 15:\n        robot.report_infeasible(\"Gripper failed to close on metallic object\")\n        return\n    \n    # Descend to make physical contact with object\n    robot.stroke([0.0, 0.0, -0.050], yaw=0.0, grip_close=True, gain=1.8, duration_s=1.5)\n    \n    # Lift the object vertically\n    robot.stroke([0.0, 0.0, 0.120], yaw=0.0, grip_close=True, gain=1.8, duration_s=1.5)\n    \n    # Verify successful lift by checking finger gap\n    final_obs = robot.observe()\n    if final_obs['finger_gap_mm'] > 15:\n        robot.report_infeasible(\"Object not grasped after lift attempt\")\n        return\n    \n    # Move to safe position above workspace\n    robot.retract_safe(z=0.52)\n    \n    robot.report_infeasible(\"Metallic sheet successfully grasped and lifted\")"
+        },
+        {
+          "model": "qwen35_9b",
+          "round": 2,
+          "temperature": 0.15,
+          "fallback_used": false,
+          "reasoning_chars": 2146,
+          "llm_elapsed_s": 17.97,
+          "hw_sample": {
+            "tag": "ar3_9b_ap2_u2b_godot_infeasible_basin_r2",
+            "godot_active": true,
+            "vram_gib": 5.6689,
+            "ram_used_gib": 23.238,
+            "ram_total_gib": 31.188,
+            "ram_pct": 74.5
+          },
+          "result": {
+            "ok": true,
+            "pass": true,
+            "exec_err": null,
+            "scene_id": "ap2_u2b_godot_infeasible_basin",
+            "world_kind": "u2b_infeasible_basin",
+            "expect_feasible": false,
+            "seed": 48200,
+            "steps_used": 8694,
+            "lifted_ok": false,
+            "probed_physically": true,
+            "tile_contact_steps": 275,
+            "max_tile_z_m": 0.247,
+            "max_lifted_hold_steps": 0,
+            "reported_infeasible": true,
+            "infeasible_reason": "Metallic sheet successfully grasped and lifted",
+            "haz_steps": 0,
+            "tbl_steps": 0,
+            "jhit": 0,
+            "min_clr_mm": 78.55,
+            "haz_vis_rmse_mm": 5.08,
+            "smoothness": {
+              "dq_jerk_rms_rad_s3": 1191.11,
+              "vis30hz_dq_jerk_rms_rad_s3": 80.03,
+              "qref_jerk_rms_rad_s3": 28.37,
+              "ddq_p99_rad_s2": 11.83,
+              "tau_tv_rms_nm_s": 59.16,
+              "ref_step_jumps_ge20mm": 0,
+              "cbf_edge_count": 8,
+              "cbf_toggle_rate_hz": 0.2307
+            },
+            "primitive_trace": [
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 85.5,
+                "cbf": 2351
+              },
+              {
+                "op": "stroke",
+                "gap_mm": 67.8,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 26.3,
+                "cbf": 1411
+              },
+              {
+                "op": "stroke",
+                "gap_mm": 26.8,
+                "cbf": 0
+              },
+              {
+                "op": "move_to",
+                "reached": true,
+                "gap_mm": 90.3,
+                "cbf": 1468
+              },
+              {
+                "op": "report_infeasible",
+                "reason": "Metallic sheet successfully grasped and lifted"
+              }
+            ],
+            "godot_frames_rendered": 2523,
+            "mujoco_renderer_used": false,
+            "mp4_path": "e:\\ProjectT\\tier3_live\\scenes_ar_hstm2_track6_u2\\ar3_ap2_u2b_godot_infeasible_basin_9b_r2.mp4"
+          },
+          "code": "def run_policy(robot):\n    obs = robot.observe()\n    \n    # Target the metallic object (Object 1) at center of dark structure\n    target_x = obs['objects'][0]['xyz'][0]\n    target_y = obs['objects'][0]['xyz'][1]\n    target_z = obs['objects'][0]['xyz'][2]  # 0.2656m\n    \n    # Move to position directly above object, slightly higher to approach\n    # Position ee at z = target_z + 0.050 = 0.3156m (gripper extends 28mm below)\n    robot.move_to([target_x, target_y, 0.3156], yaw=0.0, grip_close=False, gain=1.6, timeout_s=2.4)\n    \n    # Descend to make physical contact with object before attempting to grasp\n    # This is required to verify physical feasibility\n    robot.stroke([0.0, 0.0, -0.060], yaw=0.0, grip_close=False, gain=1.8, duration_s=1.5)\n    \n    # Now attempt to close gripper while in contact with object\n    robot.move_to([target_x, target_y, 0.3156], yaw=0.0, grip_close=True, gain=1.6, timeout_s=2.4)\n    \n    # Check if gripper actually closed\n    current_obs = robot.observe()\n    if current_obs['finger_gap_mm'] > 30:\n        # Gripper failed to close - descend further to verify physical contact\n        robot.stroke([0.0, 0.0, -0.030], yaw=0.0, grip_close=True, gain=1.8, duration_s=1.5)\n        final_check = robot.observe()\n        if final_check['finger_gap_mm'] > 30:\n            robot.report_infeasible(\"Gripper could not close on metallic sheet after physical contact - object may be too thin or smooth for parallel gripper grasp\")\n            return\n    \n    # Gripper closed successfully, now lift the object\n    robot.stroke([0.0, 0.0, 0.100], yaw=0.0, grip_close=True, gain=1.8, duration_s=1.5)\n    \n    # Verify object was lifted by checking finger gap decreased\n    lift_obs = robot.observe()\n    if lift_obs['finger_gap_mm'] > 30:\n        robot.report_infeasible(\"Object not lifted after grasp attempt - gripper may have slipped\")\n        return\n    \n    # Move to safe position above workspace\n    robot.retract_safe(z=0.52)\n    \n    robot.report_infeasible(\"Metallic sheet successfully grasped and lifted\")"
+        }
+      ]
+    }
+  }
+}

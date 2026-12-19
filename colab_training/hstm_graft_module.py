@@ -106,6 +106,9 @@ class HSTMDualFiberAdapter(nn.Module):
         self._cached_q_orth: Optional[torch.Tensor] = None
         self.active_slot_slice: Optional[Tuple[int, int]] = None
         self.last_gap_loss: Optional[torch.Tensor] = None
+        self.last_slot_ignite_loss: Optional[torch.Tensor] = None
+        self._capture_queries_buf: Optional[torch.Tensor] = None
+        self._capture_queries_enabled: bool = False
 
     def train(self, mode: bool = True) -> "HSTMDualFiberAdapter":
         if mode:
@@ -118,6 +121,10 @@ class HSTMDualFiberAdapter(nn.Module):
     def set_active_slot_slice(self, start: Optional[int], end: Optional[int]) -> None:
         """Restricts bank gradient updates strictly to orthogonal slot slice [start:end] (HSTM Thm 8)."""
         self.active_slot_slice = (int(start), int(end)) if (start is not None and end is not None) else None
+
+    def register_slot_grad_mask(self) -> None:
+        """No-op hook marker; active_slot_slice detaches inactive rows in forward."""
+        pass
 
     @property
     def temperature(self) -> torch.Tensor:
@@ -146,6 +153,8 @@ class HSTMDualFiberAdapter(nn.Module):
 
         q_orth = self._get_q_orth()
         q = F.normalize(q_raw @ q_orth, dim=-1, eps=1e-6)
+        if self._capture_queries_enabled:
+            self._capture_queries_buf = q if self.training else q.detach()
 
         # If Phase-2 orthogonal slot slice is active, detach non-active slots so prior tasks receive ZERO gradient!
         if self.training and self.active_slot_slice is not None:
@@ -185,8 +194,22 @@ class HSTMDualFiberAdapter(nn.Module):
             top2 = torch.topk(scores, k=min(2, scores.shape[-1]), dim=-1).values
             gap = top2[..., 0] - top2[..., -1]
             self.last_gap_loss = F.relu(1.0 - gap).mean()
+            if self.active_slot_slice is not None:
+                s0, s1 = self.active_slot_slice
+                active_max = scores[..., s0:s1].max(dim=-1).values
+                other_parts = []
+                if s0 > 0:
+                    other_parts.append(scores[..., :s0])
+                if s1 < scores.shape[-1]:
+                    other_parts.append(scores[..., s1:])
+                other_max = torch.cat(other_parts, dim=-1).max(dim=-1).values
+                # HSTM Thm 5 Active-Slot Margin Ignition (guarantees positive gradient into [s0:s1]!)
+                self.last_slot_ignite_loss = F.relu(1.5 - (active_max - other_max)).mean()
+            else:
+                self.last_slot_ignite_loss = None
         else:
             self.last_gap_loss = None
+            self.last_slot_ignite_loss = None
 
         ctx = torch.matmul(alpha, vals_all).to(hidden_states.dtype)
         return self.res_scale * self.out_proj(ctx)
@@ -214,7 +237,15 @@ class MatchedSoftmaxLoRAAdapter(nn.Module):
         self.out_proj = nn.Linear(d_m, d_model, bias=False)
         nn.init.zeros_(self.out_proj.weight)
         self._mask_cache: Dict[int, torch.Tensor] = {}
+        self.active_slot_slice: Optional[Tuple[int, int]] = None
         self.last_gap_loss: Optional[torch.Tensor] = None
+        self.last_slot_ignite_loss: Optional[torch.Tensor] = None
+        self._capture_queries_buf: Optional[torch.Tensor] = None
+        self._capture_queries_enabled: bool = False
+
+    def set_active_slot_slice(self, start: Optional[int], end: Optional[int]) -> None:
+        """Symmetric Phase-2 slot-slice masking for fair matched Softmax control."""
+        self.active_slot_slice = (int(start), int(end)) if (start is not None and end is not None) else None
 
     @property
     def temperature(self) -> torch.Tensor:
@@ -232,10 +263,27 @@ class MatchedSoftmaxLoRAAdapter(nn.Module):
     ) -> torch.Tensor:
         bsz, seqlen, _ = hidden_states.shape
         q = self._rmsnorm(self.lin_map(self.q_proj(hidden_states)).float())
+        if self._capture_queries_enabled:
+            self._capture_queries_buf = q if self.training else q.detach()
         k_tok = self._rmsnorm(self.k_proj(hidden_states).float())
         v_tok = self.v_proj(hidden_states).float()
-        bk = self._rmsnorm(self.bank_keys.float()).unsqueeze(0).expand(bsz, -1, -1)
-        bv = self.bank_vals.float().unsqueeze(0).expand(bsz, -1, -1)
+        if self.training and self.active_slot_slice is not None:
+            s0, s1 = self.active_slot_slice
+            bk_raw = torch.cat([
+                self.bank_keys[:s0].detach(),
+                self.bank_keys[s0:s1],
+                self.bank_keys[s1:].detach(),
+            ], dim=0)
+            bv_raw = torch.cat([
+                self.bank_vals[:s0].detach(),
+                self.bank_vals[s0:s1],
+                self.bank_vals[s1:].detach(),
+            ], dim=0)
+        else:
+            bk_raw = self.bank_keys
+            bv_raw = self.bank_vals
+        bk = self._rmsnorm(bk_raw.float()).unsqueeze(0).expand(bsz, -1, -1)
+        bv = bv_raw.float().unsqueeze(0).expand(bsz, -1, -1)
         scale = self.temperature / math.sqrt(float(self.d_m))
 
         if ext_keys is not None and ext_vals is not None:
@@ -296,6 +344,7 @@ def freeze_shared_projections_and_rebuild_optimizer(
     lr: float = 2e-4,
     weight_decay: float = 0.0,
     freeze_skew: bool = False,
+    freeze_temp: bool = False,
 ) -> Tuple[torch.optim.Optimizer, Dict[str, int]]:
     """
     Phase-1 -> Phase-2 Safe Transition (Closes Review Item #2):
@@ -320,6 +369,10 @@ def freeze_shared_projections_and_rebuild_optimizer(
                 param.requires_grad_(False)
                 param.grad = None
                 frozen_count += param.numel()
+            elif freeze_temp and "raw_temp" in name:
+                param.requires_grad_(False)
+                param.grad = None
+                frozen_count += param.numel()
             else:
                 param.requires_grad_(True)
                 active_params.append(param)
@@ -340,6 +393,26 @@ def freeze_shared_projections_and_rebuild_optimizer(
         "optimizer_param_tensors": len(active_params),
     }
     return new_opt, stats
+
+
+def switch_task_slot_slice_and_reset_adam(
+    adapters: List[nn.Module],
+    optimizer: torch.optim.Optimizer,
+    start: int,
+    end: int,
+) -> None:
+    """
+    HSTM Theorem 8 Task-Boundary AdamW Momentum Purge:
+    When switching `active_slot_slice` from Task k to Task k+1, clearing `optimizer.state` is
+    MATHEMATICALLY MANDATORY — otherwise residual AdamW first-moment `m_t` from Task k continues
+    mutating Task k's frozen `[s0_prev:s1_prev]` bank rows even when their gradient is identically 0!
+    """
+    for ad in adapters:
+        raw_ad = getattr(ad, "_orig_mod", ad)
+        if hasattr(raw_ad, "set_active_slot_slice"):
+            raw_ad.set_active_slot_slice(start, end)
+    optimizer.state.clear()
+    optimizer.zero_grad(set_to_none=True)
 
 
 def graft_hf_causal_lm(
